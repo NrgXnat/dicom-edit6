@@ -1,0 +1,9 @@
+// comment
+
+foo := "bar"
+(2222, 3333) := foo
+(1000, 1010) := fun[ foo, (2040,1000)]
+(1000, 1010) := fun[ "snafu", "fubar", nuf[ "fee", "fie", foo]]
+(3333, [foe]00) := foo
+
+((1000, 1010)/(3333, [foe]00)) := "fee fie foe"
