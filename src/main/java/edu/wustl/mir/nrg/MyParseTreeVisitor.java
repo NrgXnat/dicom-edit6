@@ -1,7 +1,7 @@
 package edu.wustl.mir.nrg;
 
+import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
-import org.dcm4che2.data.DicomObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -55,6 +55,9 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         String assignedString = assignedValue.asString();
         String lvalueString = visit(ctx.lvalue()).asString();
         System.out.println("Assignment: " + lvalueString + " = " + assignedString);
+
+        dicomObject.assign( lvalueString, assignedValue);
+
         return assignedValue;
     }
 
@@ -71,11 +74,12 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         element = element.substring(0, element.length()-1);  // strip trailing ')'
 
         int tag = (int) Long.parseLong( group + element, 16);
+        String tagString = group + "," + element;
         Value value;
         if( ctx.getParent().getParent() instanceof DE4Parser.TagLvalueContext) {
             // if parent is lvalue, return the tag
-//             Value value = new Value( group + "," + element);
-            value = new Value( tag);
+             value = new Value( tagString);
+//            value = new Value( tag);
         }
         else {
             // else, (parent is term), return the value at the tag.

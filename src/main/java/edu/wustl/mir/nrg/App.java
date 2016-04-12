@@ -1,5 +1,6 @@
 package edu.wustl.mir.nrg;
 
+import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.BaseErrorListener;
 import org.antlr.v4.runtime.CharStream;
@@ -10,8 +11,6 @@ import org.antlr.v4.runtime.TokenStream;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
-import org.dcm4che2.data.DicomObject;
-import org.dcm4che2.io.DicomInputStream;
 
 import java.io.File;
 import java.io.IOException;
@@ -59,8 +58,8 @@ public class App
         System.out.println("parse ok");
 
         try {
-            DicomInputStream dis = new DicomInputStream( App.class.getClassLoader().getResourceAsStream("data/242.dcm"));
-            DicomObject dicomObject = dis.readDicomObject();
+            DicomObject dicomObject = new DicomObject( App.class.getClassLoader().getResourceAsStream("data/242.dcm"));
+
             visitor.setDicomObject( dicomObject);
             visitor.visit(tree);
         }

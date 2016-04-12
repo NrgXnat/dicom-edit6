@@ -94,7 +94,7 @@ public_tag : PUBLIC_GROUP ',' PUBLIC_ELEMENT ;
 pvt_tag    : PVT_GROUP ',' PVT_ELEMENT ;
 wildcard_tag    : WILDCARD_GROUP ',' PUBLIC_ELEMENT ;
 
-sequence : '(' tag ('/' tag)+ ')' ;
+sequence : '(' (tag | SEQ_WILDCARD) ('/' (tag | SEQ_WILDCARD))+ ')' ;
 
 PUBLIC_GROUP   : '(' EVEN_HEXWORD ;
 PVT_GROUP      : '(' ODD_HEXWORD ;
@@ -114,6 +114,8 @@ fragment EVEN_HEXWORD : HEXDIGIT HEXDIGIT HEXDIGIT EVEN_HEXDIGIT ;
 fragment ODD_HEXWORD  : HEXDIGIT HEXDIGIT HEXDIGIT ODD_HEXDIGIT ;
 fragment WILDCARD_HEXWORD  : HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT_WILDCARD ;
 fragment HEXWORD      : EVEN_HEXWORD | ODD_HEXWORD | WILDCARD_HEXWORD ;
+
+SEQ_WILDCARD : [?*] ;
 
 WS : [ \t]+ -> skip ; // skip spaces, tabs
 
