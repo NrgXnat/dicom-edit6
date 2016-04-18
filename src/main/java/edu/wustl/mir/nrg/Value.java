@@ -18,6 +18,10 @@ public class Value {
         return (Boolean)value;
     }
 
+    public Integer asInteger() {
+        return (Integer)value;
+    }
+
     public Double asDouble() {
         return (Double)value;
     }

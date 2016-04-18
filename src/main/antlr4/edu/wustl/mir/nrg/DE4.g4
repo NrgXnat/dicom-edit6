@@ -28,10 +28,18 @@ assignment
 //	|	TAG ':=' NEW ID LEFT termlist RIGHT
 	;
 
+//lvalue
+//	:	tag   # tagLvalue
+////	|	tagpatternpath
+////	|	nestabletag
+//	;
+
+// split the lvalues into subtype to better leverage the parsing.
 lvalue
-	:	tag   # tagLvalue
-//	|	tagpatternpath
-//	|	nestabletag
+	:	public_tag     # publicTagLvalue
+	|	pvt_tag        # pvtTagLvalue
+	|	wildcard_tag   # wildcardTagLvalue
+	|	sequence       # sequeneLvalue
 	;
 
 value	:	term

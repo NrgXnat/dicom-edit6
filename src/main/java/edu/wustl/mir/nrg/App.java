@@ -62,6 +62,9 @@ public class App
 
             visitor.setDicomObject( dicomObject);
             visitor.visit(tree);
+
+            System.out.println( dicomObject);
+
         }
         catch (ParseCancellationException e) {
             System.out.println("We choked with " + e.getMessage());

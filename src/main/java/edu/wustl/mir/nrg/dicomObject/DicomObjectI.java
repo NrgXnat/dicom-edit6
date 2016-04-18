@@ -12,7 +12,15 @@ import edu.wustl.mir.nrg.Value;
  */
 public interface DicomObjectI {
 
+    void assign( int tag, Value value);
+
     void assign( String tag, Value value);
 
     String getString(int tag);
+
+    int resolvePrivateTag( int tag, String pvtCreator, boolean create);
+
+//    int createPrivateTag(int tag, String pvtCreator);
+
+    void assign(int[] tags, Value assignedValue);
 }

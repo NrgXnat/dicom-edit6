@@ -1,7 +1,9 @@
 package edu.wustl.mir.nrg;
 
 import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
+import org.dcm4che2.util.TagUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -14,7 +16,6 @@ import java.util.Map;
 public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 
     private Map<String, Value> variables = new HashMap<String, Value>();
-    private Map<String, String> pvtCreators = new HashMap<String, String>();
     private DicomObject dicomObject;
 
     public void setDicomObject( DicomObject dicomObject) {
@@ -53,10 +54,48 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     public Value visitAssignment(DE4Parser.AssignmentContext ctx) {
         Value assignedValue = visit( ctx.value());
         String assignedString = assignedValue.asString();
-        String lvalueString = visit(ctx.lvalue()).asString();
-        System.out.println("Assignment: " + lvalueString + " = " + assignedString);
+//        String lvalueString = visit(ctx.lvalue()).asString();
+//        System.out.println("Assignment: " + lvalueString + " = " + assignedString);
 
-        dicomObject.assign( lvalueString, assignedValue);
+        if( ctx.lvalue() instanceof DE4Parser.PublicTagLvalueContext) {
+            DE4Parser.PublicTagLvalueContext cx = (DE4Parser.PublicTagLvalueContext) ctx.lvalue();
+            Value v = visit(cx.public_tag());
+
+            int tag = v.asInteger();
+            dicomObject.assign( tag, assignedValue);
+            System.out.println("Assignment, public tag: " + TagUtils.toString(tag) + " = " + assignedString);
+        }
+        else if( ctx.lvalue() instanceof DE4Parser.PvtTagLvalueContext) {
+            DE4Parser.PvtTagLvalueContext cx = (DE4Parser.PvtTagLvalueContext) ctx.lvalue();
+            Value v = visit(cx.pvt_tag());
+
+            int tag = v.asInteger();
+            dicomObject.assign( tag, assignedValue);
+            System.out.println("Assignment, private tag: " + TagUtils.toString(tag) + " = " + assignedString);
+        }
+        else if( ctx.lvalue() instanceof DE4Parser.SequeneLvalueContext) {
+            DE4Parser.SequeneLvalueContext cx = (DE4Parser.SequeneLvalueContext) ctx.lvalue();
+            List<DE4Parser.TagContext> tagContexts = cx.sequence().tag();
+
+            int[] tags = new int[tagContexts.size()];
+
+            for( int i = 0; i < tags.length; i++) {
+                Value v = visit(tagContexts.get(i));
+                tags[i] = v.asInteger();
+                System.out.println(v);
+            }
+
+            StringBuilder sb = new StringBuilder();
+            for( DE4Parser.TagContext c: tagContexts) {
+                sb.append(c.getText());
+            }
+
+            dicomObject.assign( tags, assignedValue);
+            System.out.println("Assignment, sequence: " + sb + " = " + assignedString);
+        }
+        else {
+            System.out.println("Unimplemented assignment context: " + ctx);
+        }
 
         return assignedValue;
     }
@@ -74,12 +113,11 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         element = element.substring(0, element.length()-1);  // strip trailing ')'
 
         int tag = (int) Long.parseLong( group + element, 16);
-        String tagString = group + "," + element;
+
         Value value;
-        if( ctx.getParent().getParent() instanceof DE4Parser.TagLvalueContext) {
-            // if parent is lvalue, return the tag
-             value = new Value( tagString);
-//            value = new Value( tag);
+        if( isLValueContext( ctx)) {
+            // if ancestor is lvalue, return the tag
+            value = new Value( tag);
         }
         else {
             // else, (parent is term), return the value at the tag.
@@ -89,38 +127,71 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return value;
     }
 
-    @Override
-    public Value visitPvt_tag(DE4Parser.Pvt_tagContext ctx) {
+    private boolean isLValueContext(ParserRuleContext ctx) {
+        boolean b = false;
+        do {
+            if( ctx instanceof DE4Parser.LvalueContext) {
+                b = true;
+                break;
+            }
+        } while (( ctx = ctx.getParent()) != null);
+        return b;
+    }
+
+    /**
+     * Map the private tag context into a private tag in block 00. This "generic"
+     * private tag will then need to be resolved into its actual block in the dicom object.
+     *
+     * @param ctx
+     * @return
+     */
+    private int getGenericPrivateTag( DE4Parser.Pvt_tagContext ctx) {
         String group = ctx.PVT_GROUP().getText();
         group = group.substring(1);  // strip leading '('
         String element = ctx.PVT_ELEMENT().getText();
         element = element.substring(0, element.length()-1);  // strip trailing ')'
 
+        String subindex = element.substring(element.indexOf("]")+1);
+
+        int tag = Integer.parseInt( group + "00" + subindex, 16);
+        return tag;
+    }
+
+    private String getPrivateTagCreatorID( DE4Parser.Pvt_tagContext ctx) {
+        String element = ctx.PVT_ELEMENT().getText();
+
         String pvtCreator = element.substring(1, element.indexOf("]"));
-        String subindex = element.substring(element.indexOf("]"));
 
-        String blockIndex;
-        if( pvtCreators.containsKey(pvtCreator)) {
-            blockIndex = pvtCreators.get(pvtCreator);
-        }
-        else {
-            blockIndex = pvtCreators.put( pvtCreator, findPrivateBlockIndex( group, pvtCreator, dicomObject));
-        }
+        return pvtCreator;
+    }
 
+    @Override
+    public Value visitPvtTagLvalue(DE4Parser.PvtTagLvalueContext ctx) {
+        int tag = getGenericPrivateTag( ctx.pvt_tag());
+        String pvtCreator = getPrivateTagCreatorID( ctx.pvt_tag());
+        tag = dicomObject.resolvePrivateTag( tag, pvtCreator, true);
+//        if( tag == -1) {
+//            tag = dicomObject.createPrivateTag( tag, pvtCreator);
+//        }
+        return new Value( tag);
+    }
+
+    @Override
+    public Value visitPvt_tag(DE4Parser.Pvt_tagContext ctx) {
+        String pvtCreator = getPrivateTagCreatorID( ctx);
+        int tag = getGenericPrivateTag( ctx);
         Value value;
-        if( blockIndex == null) {
-            value = new Value( null);
+
+        if( isLValueContext( ctx)) {
+            // if ancestor is lvalue, return the tag
+//            value = visit( ctx.getParent());
+            tag = dicomObject.resolvePrivateTag( tag, pvtCreator, true);
+            value = new Value( tag);
         }
         else {
-            int tag = (int) Long.parseLong( group + blockIndex + subindex, 16);
-            if( ctx.getParent().getParent() instanceof DE4Parser.TagLvalueContext) {
-                // if parent is lvalue, return the tag
-                value = new Value( tag);
-            }
-            else {
-                // else, (parent is term), return the value at the tag.
-                value = new Value( dicomObject.getString( tag));
-            }
+            // else, (parent is term), return the value at the tag.
+            tag = dicomObject.resolvePrivateTag( tag, pvtCreator, false);
+            value = new Value( dicomObject.getString( tag));
         }
 
         return value;
@@ -185,12 +256,6 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         }
     }
 
-    @Override
-    public Value visitTagLvalue(DE4Parser.TagLvalueContext ctx) {
-//        ctx.tag().
-        return super.visitTagLvalue(ctx);
-    }
-
     private Value evaluateFunction(String functionName, List<Value> args) {
         StringBuilder sb = new StringBuilder();
         sb.append("[");
@@ -203,19 +268,4 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return new Value( sb.toString());
     }
 
-    private String findPrivateBlockIndex( String group, String pvtCreator, DicomObject dicomObject) {
-        String blockIndex = null;
-        int groupTag = (int) Long.parseLong( group, 16);
-        groupTag = groupTag * 0x10000;
-
-        for( int i = 16; i < 256; i++) {
-            int tag = groupTag + i;
-            if( pvtCreator.equals( dicomObject.getString( tag))) {
-                blockIndex = Integer.toHexString( i);
-                break;
-            }
-        }
-
-        return blockIndex;
-    }
-}
+ }
