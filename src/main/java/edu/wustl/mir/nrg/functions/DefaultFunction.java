@@ -1,0 +1,30 @@
+package edu.wustl.mir.nrg.functions;
+
+import edu.wustl.mir.nrg.Value;
+
+import java.util.List;
+
+/**
+ * Created by drm on 4/20/16.
+ */
+public class DefaultFunction implements Function {
+
+    static String FUNCTION_NAME = "default";
+
+    public String getName() {
+        return FUNCTION_NAME;
+    }
+
+    public Value execute( List<Value> args) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        sb.append( FUNCTION_NAME);
+        for (Value arg : args) {
+            sb.append(",");
+            sb.append(arg.asString());
+        }
+        sb.append("]");
+
+        return new Value( sb.toString());
+    }
+}

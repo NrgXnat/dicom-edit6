@@ -23,4 +23,8 @@ public interface DicomObjectI {
 //    int createPrivateTag(int tag, String pvtCreator);
 
     void assign(int[] tags, Value assignedValue);
+
+    void delete(int[] tags);
+
+    void delete(int tag);
 }

@@ -1,6 +1,7 @@
 package edu.wustl.mir.nrg;
 
 import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
+import edu.wustl.mir.nrg.functions.FunctionManager;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.dcm4che2.util.TagUtils;
@@ -256,16 +257,104 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         }
     }
 
-    private Value evaluateFunction(String functionName, List<Value> args) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[");
-        sb.append( functionName);
-        for (Value arg : args) {
-            sb.append(",");
-            sb.append(arg.asString());
-        }
-        sb.append("]");
-        return new Value( sb.toString());
+    @Override
+    public Value visitTagTerm(DE4Parser.TagTermContext ctx) {
+        return super.visitTagTerm(ctx);
     }
 
- }
+    private Value evaluateFunction(String functionName, List<Value> args) {
+        FunctionManager functionManager = FunctionManager.getInstance();
+        Value v = functionManager.execute( functionName, args);
+        return v;
+    }
+
+    @Override
+    public Value visitDeletion(DE4Parser.DeletionContext ctx) {
+        Value value;
+        if( ctx.lvalue() instanceof DE4Parser.PublicTagLvalueContext) {
+            DE4Parser.PublicTagLvalueContext cx = (DE4Parser.PublicTagLvalueContext) ctx.lvalue();
+            Value v = visit(cx.public_tag());
+
+            int tag = v.asInteger();
+            dicomObject.delete( tag);
+            System.out.println("Delete, public tag: " + TagUtils.toString(tag));
+            value  = new Value(TagUtils.toString(tag));
+        }
+        else if( ctx.lvalue() instanceof DE4Parser.PvtTagLvalueContext) {
+            DE4Parser.PvtTagLvalueContext cx = (DE4Parser.PvtTagLvalueContext) ctx.lvalue();
+            Value v = visit(cx.pvt_tag());
+
+            int tag = v.asInteger();
+            dicomObject.delete( tag);
+            System.out.println("Delete, private tag: " + TagUtils.toString(tag));
+            value  = new Value(TagUtils.toString(tag));
+        }
+        else if( ctx.lvalue() instanceof DE4Parser.SequeneLvalueContext) {
+            DE4Parser.SequeneLvalueContext cx = (DE4Parser.SequeneLvalueContext) ctx.lvalue();
+            List<DE4Parser.TagContext> tagContexts = cx.sequence().tag();
+
+            int[] tags = new int[tagContexts.size()];
+
+            for( int i = 0; i < tags.length; i++) {
+                Value v = visit(tagContexts.get(i));
+                tags[i] = v.asInteger();
+                System.out.println(v);
+            }
+
+            StringBuilder sb = new StringBuilder();
+            for( DE4Parser.TagContext c: tagContexts) {
+                sb.append(c.getText());
+            }
+
+            dicomObject.delete( tags);
+            System.out.println("Delete, sequence: " + sb);
+            value  = new Value( sb.toString());
+        }
+        else {
+            System.out.println("Unimplemented delete context: " + ctx);
+            value = Value.VOID;
+        }
+
+        return value;
+    }
+
+    @Override
+    public Value visitConstraint(DE4Parser.ConstraintContext ctx) {
+        List<DE4Parser.ConditionContext> conditions = ctx.condition();
+        boolean doAction = true;
+        for( DE4Parser.ConditionContext conditionContext: conditions) {
+            Value v = visit(conditionContext);
+            if( v.asBoolean() == false) {
+                doAction = false;
+                break;
+            }
+        }
+
+        Value value = Value.VOID;
+        if( doAction) {
+            DE4Parser.StatementContext statementContext = (DE4Parser.StatementContext) ctx.getParent();
+            value = visit( statementContext.action());
+        }
+        return value;
+    }
+
+    @Override
+    public Value visitCondition(DE4Parser.ConditionContext ctx) {
+        String op = ctx.conditionOperator().getText();
+        String s1 = visit(ctx.value(0)).asString();
+        String s2 = visit(ctx.value(1)).asString();
+        Value v;
+        switch (op) {
+            case "=":
+                v = new Value( s1.equals(s2));
+                break;
+            case "~":
+                v = new Value( s1.matches(s2));
+                break;
+            default:
+                v = new Value(false);
+                System.out.println("Unknown conditional operator: " + op);
+        }
+        return v;
+    }
+}

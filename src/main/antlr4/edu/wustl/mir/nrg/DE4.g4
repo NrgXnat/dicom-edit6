@@ -76,10 +76,16 @@ constraint
 	:	(condition CONSTRAINS)+
 	;
 
+//condition
+//	:	value EQUALS value    # conditionEquals
+//	|	value MATCHES value   # conditionMatches
+//	;
+
 condition
-	:	value EQUALS value
-	|	value MATCHES value
-	;
+	:	value conditionOperator value ;
+
+conditionOperator
+    :   EQUALS | MATCHES ;
 
 initialization
 	:	ID ASSIGN value

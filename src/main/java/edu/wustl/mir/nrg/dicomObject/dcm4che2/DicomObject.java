@@ -97,6 +97,86 @@ public class DicomObject implements DicomObjectI {
 //        return dobj.resolveTag(tag, pvtCreator, true);
 //    }
 
+//    @Override
+//    public void delete(int[] tags) {
+//        org.dcm4che2.data.DicomObject tmpdobj = dobj;
+//        DicomElement el = tmpdobj.get(tags[0]);
+//        int tag = 0;
+//        for( int i = 1; i < tags.length; i++) {
+//            if( el == null) return;
+//            el = getElement( el, tags[i]);
+//            tag = tags[i];
+//        }
+//        el.getDicomObject().remove(tag);
+//    }
+
+    @Override
+    public void delete(int[] tags) {
+        org.dcm4che2.data.DicomObject tmpdobj = dobj;
+        DicomElement el = tmpdobj.get(tags[0]);
+        int tag = 0;
+        for( int i = 1; i < tags.length; i++) {
+            tmpdobj = getDO( el, tags[i]);
+            if( tmpdobj != null) {
+                el = tmpdobj.get(tags[i]);
+                tag = tags[i];
+            }
+            else {
+                System.out.println("Delete failed to find tag." );
+                return;
+            }
+        }
+        tmpdobj.remove(tag);
+    }
+
+    /**
+     * Get matching element contained in sequence element or null.
+     * A sequence element can contain multiple dicomObjects (items) so search them all.
+     *
+     * @param seqElement
+     * @param tag
+     * @return
+     */
+    private DicomElement getElement( DicomElement seqElement, int tag) {
+        org.dcm4che2.data.DicomObject tmpdobj = null;
+        if( seqElement != null && seqElement.hasItems()) {
+            int itemCount = seqElement.countItems();
+            for( int j = 0; j < itemCount; j++) {
+                tmpdobj = seqElement.getDicomObject(j);
+                if( tmpdobj.contains(tag)) {
+                    return tmpdobj.get(tag);
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Get the DicomObject in the seqElement that contains the tag.
+     *
+     * @param seqElement
+     * @param tag
+     * @return
+     */
+    private org.dcm4che2.data.DicomObject getDO( DicomElement seqElement, int tag) {
+        org.dcm4che2.data.DicomObject tmpdobj;
+        if( seqElement != null && seqElement.hasItems()) {
+            int itemCount = seqElement.countItems();
+            for( int j = 0; j < itemCount; j++) {
+                tmpdobj = seqElement.getDicomObject(j);
+                if( tmpdobj.contains(tag)) {
+                    return tmpdobj;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void delete(int tag) {
+        dobj.remove(tag);
+    }
+
     public String toString() {
         return dobj.toString();
     }
