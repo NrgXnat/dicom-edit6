@@ -1,5 +1,6 @@
 package edu.wustl.mir.nrg.functions;
 
+import edu.wustl.mir.nrg.ScriptEvaluationException;
 import edu.wustl.mir.nrg.Value;
 
 import java.util.List;
@@ -11,5 +12,7 @@ public interface Function {
 
     String getName();
 
-    Value execute( List<Value> args);
+    String getUsage();
+
+    Value execute( List<Value> args) throws ScriptEvaluationException;
 }

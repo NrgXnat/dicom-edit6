@@ -1,5 +1,6 @@
 package edu.wustl.mir.nrg.functions;
 
+import edu.wustl.mir.nrg.ScriptEvaluationException;
 import edu.wustl.mir.nrg.Value;
 
 import java.util.HashMap;
@@ -17,8 +18,13 @@ public class FunctionManager {
         functions = new HashMap<>();
         functionManager = this;
 
-        Function f = new ConcatenateFunction();
-        add( f);
+        add( new ConcatenateFunction());
+        add( new FormatFunction());
+        add( new LowercaseFunction());
+        add( new SubstringFunction());
+        add( new ReplaceFunction());
+        add( new HashUIDFunction());
+        add( new NewUIDFunction());
     }
 
     public void add( Function f) {
@@ -39,7 +45,7 @@ public class FunctionManager {
         return functionManager;
     }
 
-    public Value execute(String functionName, List<Value> args) {
+    public Value execute(String functionName, List<Value> args) throws ScriptEvaluationException {
 
         Function function = functions.get(functionName.toLowerCase());
 

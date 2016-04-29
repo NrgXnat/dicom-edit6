@@ -212,22 +212,32 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 
     @Override
     public Value visitFunctionTerm(DE4Parser.FunctionTermContext ctx) {
-        System.out.println("Encountered function term.");
-        String functionName = ctx.function().ID().getText();
-        Value termListValue = visit( ctx.function().termlist());
-        List<Value> args = termListValue.asValueList();
-        Value value = evaluateFunction( functionName, args);
-        System.out.println("Function is " + value.asString());
+        Value value;
+        String functionName = null;
+        try {
+            System.out.println("Encountered function term.");
+            functionName = ctx.function().ID().getText();
+            DE4Parser.TermlistContext c = ctx.function().termlist();
+            Value termListValue = (c == null)? new Value( new ArrayList<Value>()): visit( ctx.function().termlist());
+            List<Value> args = termListValue.asValueList();
+            value = evaluateFunction(functionName, args);
+            System.out.println("Function " + functionName + " = " + value.asString());
+        }
+        catch( ScriptEvaluationException e) {
+            System.out.println( "Error evaluating " + ("null".equals(functionName)? "unknown": functionName));
+            System.out.println( e.getMessage());
+            value = Value.VOID;
+        }
         return value;
     }
 
     @Override
     public Value visitTermlist(DE4Parser.TermlistContext ctx) {
         System.out.println("Encountered term list.");
-        int termCount = ctx.term().size();
         List<Value> values = new ArrayList<Value>();
-        for( int i = 0; i < termCount; i++) {
-            values.add( visit( ctx.term().get(i)));
+        int termCount = ctx.term().size();
+        for (int i = 0; i < termCount; i++) {
+            values.add(visit(ctx.term().get(i)));
         }
         return new Value( values);
     }
@@ -258,11 +268,16 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
+    public Value visitNumberTerm(DE4Parser.NumberTermContext ctx) {
+        return new Value( ctx.getText());
+    }
+
+    @Override
     public Value visitTagTerm(DE4Parser.TagTermContext ctx) {
         return super.visitTagTerm(ctx);
     }
 
-    private Value evaluateFunction(String functionName, List<Value> args) {
+    private Value evaluateFunction(String functionName, List<Value> args) throws ScriptEvaluationException {
         FunctionManager functionManager = FunctionManager.getInstance();
         Value v = functionManager.execute( functionName, args);
         return v;

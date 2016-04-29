@@ -1,0 +1,95 @@
+package edu.wustl.mir.nrg;
+
+import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
+import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.BaseErrorListener;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.RecognitionException;
+import org.antlr.v4.runtime.Recognizer;
+import org.antlr.v4.runtime.TokenStream;
+import org.antlr.v4.runtime.tree.ParseTree;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+public class ScriptApplicator {
+    private MyParseTreeVisitor visitor;
+    private ParseTree tree;
+
+    public ScriptApplicator(InputStream in) throws IOException {
+
+        DE4Lexer lexer;
+        try {
+            ANTLRInputStream ais = new ANTLRInputStream(in);
+            lexer = new DE4Lexer( ais);
+        }
+        finally {
+            if( in != null) in.close();
+        }
+
+        TokenStream tokenStream = new CommonTokenStream(lexer);
+        DE4Parser parser = new DE4Parser(tokenStream);
+        parser.addErrorListener(new BaseErrorListener() {
+            @Override
+            public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
+                throw new IllegalStateException("failed to parse at line " + line + " due to " + msg, e);
+            }
+        });
+
+        visitor = new MyParseTreeVisitor();
+        tree = parser.script();
+        System.out.println("parse ok");
+    }
+
+    public DicomObject apply( File file) throws IOException {
+        DicomObject dicomObject = new DicomObject( file);
+        return apply( dicomObject);
+    }
+
+    public DicomObject apply( InputStream is) throws IOException {
+        DicomObject dicomObject = new DicomObject( is);
+        return apply( dicomObject);
+    }
+
+    public DicomObject apply( DicomObject dicomObject) {
+
+        visitor.setDicomObject( dicomObject);
+        visitor.visit(tree);
+        return dicomObject;
+    }
+
+    private static File mapFileName(File f) {
+        final String presuffix = "-mod";
+        final File dir = f.getParentFile();
+        final StringBuilder name = new StringBuilder(f.getName());
+        final int presuffixLoc = name.lastIndexOf(".");
+        if (presuffixLoc < 0) {
+            name.append(presuffix);
+        } else {
+            name.insert(presuffixLoc, presuffix);
+        }
+        return new File(dir, name.toString());
+    }
+
+    public static void main(final String args[]) {
+        final ScriptApplicator applicator;
+
+        try {
+            try (InputStream is = (0 == args.length || "-".equals(args[0]) ? System.in : new FileInputStream(args[0]))) {
+                applicator = new ScriptApplicator(is);
+            }
+
+            for (int i = 1; i < args.length; i++) {
+                final File f = new File(args[i]);
+                try (FileOutputStream out = new FileOutputStream(mapFileName(f))) {
+                    applicator.apply( f).write(out);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

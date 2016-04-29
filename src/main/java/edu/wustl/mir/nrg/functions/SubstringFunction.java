@@ -1,0 +1,28 @@
+package edu.wustl.mir.nrg.functions;
+
+import edu.wustl.mir.nrg.Value;
+
+import java.util.List;
+
+/**
+ * Created by drm on 4/24/16.
+ */
+public class SubstringFunction implements Function {
+
+    @Override
+    public String getName() {
+        return "substring";
+    }
+
+    @Override
+    public String getUsage() { return "Usage";}
+
+    @Override
+    public Value execute(List<Value> values) {
+        String s = values.get(0).asString();
+        int beginIndex = values.get(1).asInteger();
+        int endIndex = values.get(2).asInteger();
+
+        return new Value( s.substring(beginIndex, endIndex));
+    }
+}

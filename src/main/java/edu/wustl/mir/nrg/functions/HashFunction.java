@@ -15,6 +15,11 @@ public class HashFunction implements Function {
     }
 
     @Override
+    public String getUsage() {
+        return "Usage";
+    }
+
+    @Override
     public Value execute(List<Value> args) {
         return null;
     }

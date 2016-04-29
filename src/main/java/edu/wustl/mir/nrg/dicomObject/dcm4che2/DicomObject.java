@@ -7,10 +7,11 @@ import org.dcm4che2.data.DicomElement;
 import org.dcm4che2.data.VR;
 import org.dcm4che2.data.VRMap;
 import org.dcm4che2.io.DicomInputStream;
+import org.dcm4che2.io.DicomOutputStream;
 import org.dcm4che2.util.TagUtils;
 
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
+import java.util.zip.GZIPInputStream;
 
 /**
  * This version of DicomObjectI delegates to dcm4che2 DicomObject.
@@ -20,6 +21,15 @@ import java.io.InputStream;
 public class DicomObject implements DicomObjectI {
 
     private org.dcm4che2.data.DicomObject dobj;
+
+    public DicomObject( File f) throws IOException {
+        InputStream fin = new FileInputStream( f);
+        if (f.getName().endsWith("gz")) {
+            fin = new GZIPInputStream(fin);
+        }
+        DicomInputStream dis = new DicomInputStream(fin);
+        dobj = dis.readDicomObject();
+    }
 
     public DicomObject( InputStream is) throws IOException {
         DicomInputStream dis = new DicomInputStream(is);
@@ -179,5 +189,18 @@ public class DicomObject implements DicomObjectI {
 
     public String toString() {
         return dobj.toString();
+    }
+
+    @Override
+    public void write(OutputStream os) throws IOException {
+        try (DicomOutputStream out = new DicomOutputStream( os)){
+            out.writeDicomFile( dobj);
+            System.out.println( dobj);
+        }
+    }
+
+    @Override
+    public boolean contains( int tag) {
+        return dobj.contains(tag);
     }
 }

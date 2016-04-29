@@ -15,6 +15,11 @@ public class ConcatenateFunction implements Function {
         return FUNCTION_NAME;
     }
 
+    @Override
+    public String getUsage() {
+        return "Usage";
+    }
+
     public Value execute(List<Value> args) {
         StringBuilder sb = new StringBuilder();
         for (Value arg : args) {

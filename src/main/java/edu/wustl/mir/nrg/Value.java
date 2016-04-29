@@ -19,7 +19,16 @@ public class Value {
     }
 
     public Integer asInteger() {
-        return (Integer)value;
+        Integer i = null;
+        if( value != null) {
+            if( value instanceof Integer) {
+                i = (Integer) value;
+            }
+            else {
+                i = Integer.valueOf( value.toString());
+            }
+        }
+        return i;
     }
 
     public Double asDouble() {

@@ -2,6 +2,9 @@ package edu.wustl.mir.nrg.dicomObject;
 
 import edu.wustl.mir.nrg.Value;
 
+import java.io.IOException;
+import java.io.OutputStream;
+
 /**
  * Interface for manipulating the DicomObject.
  *
@@ -27,4 +30,8 @@ public interface DicomObjectI {
     void delete(int[] tags);
 
     void delete(int tag);
+
+    void write(OutputStream os) throws IOException;
+
+    boolean contains( int tag);
 }

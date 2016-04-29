@@ -27,4 +27,9 @@ public class DefaultFunction implements Function {
 
         return new Value( sb.toString());
     }
+
+    @Override
+    public String getUsage() {
+        return "Usage: default function just echos arguments.";
+    }
 }

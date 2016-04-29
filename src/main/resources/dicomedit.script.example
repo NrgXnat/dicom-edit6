@@ -43,10 +43,19 @@
 // - ((0054,0410) / (0054,0411) / (0008,0100))
 // - ((0054,0410) / (0054,0412))
 
+
+// fun with functions.
+
 foo := "bar"
 //(0010, 0010) := fun[foo, (0010,0020)]
-(0010, 0010) := concatenate[foo, (0010,0020)]
+//(0010, 0010) := concatenate[foo, (0010,0020)]
 //(0010, 0010) := concatenate[foo, concatenate[foo]]
+(0010, 0010) := format["foo {0} {1}", "fizzle", "drizzle"]
 
-(0010,0010) = "foo" : (0010,0010) := "foofoo"
+
+// fun with conditionals
+
+//foo := "bar"
+//(0010, 0010) := foo
+//(0010,0010) = "bar" : (0010,0010) := "foofoo"
 
