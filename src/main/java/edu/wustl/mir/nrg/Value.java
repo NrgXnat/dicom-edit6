@@ -45,6 +45,14 @@ public class Value {
         return value instanceof Double;
     }
 
+    public boolean isScalar() {
+        return true;
+    }
+
+    public boolean matches( int tag) {
+
+    }
+
     @Override
     public int hashCode() {
 

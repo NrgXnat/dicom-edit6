@@ -74,9 +74,9 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
             dicomObject.assign( tag, assignedValue);
             System.out.println("Assignment, private tag: " + TagUtils.toString(tag) + " = " + assignedString);
         }
-        else if( ctx.lvalue() instanceof DE4Parser.SequeneLvalueContext) {
-            DE4Parser.SequeneLvalueContext cx = (DE4Parser.SequeneLvalueContext) ctx.lvalue();
-            List<DE4Parser.TagContext> tagContexts = cx.sequence().tag();
+        else if( ctx.lvalue() instanceof DE4Parser.TagpathLvalueContext) {
+            DE4Parser.TagpathLvalueContext cx = (DE4Parser.TagpathLvalueContext) ctx.lvalue();
+            List<DE4Parser.TagpathelementContext> tagContexts = cx.tagpath().tagpathelement();
 
             int[] tags = new int[tagContexts.size()];
 
@@ -99,6 +99,11 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         }
 
         return assignedValue;
+    }
+
+    @Override
+    public Value visitTagpath( DE4Parser.TagpathContext ctx) {
+        return null;
     }
 
     @Override

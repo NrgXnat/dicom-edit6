@@ -14,6 +14,7 @@ statement
 	|	constraint action
 	|	initialization
 	|	description
+//	|	tagpath
 	;
 
 action
@@ -28,18 +29,12 @@ assignment
 //	|	TAG ':=' NEW ID LEFT termlist RIGHT
 	;
 
-//lvalue
-//	:	tag   # tagLvalue
-////	|	tagpatternpath
-////	|	nestabletag
-//	;
-
 // split the lvalues into subtype to better leverage the parsing.
 lvalue
 	:	public_tag     # publicTagLvalue
 	|	pvt_tag        # pvtTagLvalue
-	|	wildcard_tag   # wildcardTagLvalue
-	|	sequence       # sequeneLvalue
+//	|	sequence       # sequeneLvalue
+	|	tagpath       # tagpathLvalue
 	;
 
 value	:	term
@@ -100,36 +95,45 @@ description
 tag
     : public_tag
     | pvt_tag
-    | wildcard_tag
-    | sequence
     ;
+
+element: public_tag | pvt_tag ;
+seq_element: element itemnumber ;
+
+tagpath: tagpathelement ('.' tagpathelement)* ;
+
+itemnumber: '[' ITEMNUMBER ']';
+
+ITEMNUMBER: INTEGER | ITEM_WILDCARD ;
+
+//tagpathelement: tag (itemnumber)? ;
+tagpathelement: element | seq_element | seq_wildcard ;
+seq_wildcard: SEQ_WILDCARD;
 
 public_tag : PUBLIC_GROUP ',' PUBLIC_ELEMENT ;
 pvt_tag    : PVT_GROUP ',' PVT_ELEMENT ;
-wildcard_tag    : WILDCARD_GROUP ',' PUBLIC_ELEMENT ;
 
-sequence : '(' (tag | SEQ_WILDCARD) ('/' (tag | SEQ_WILDCARD))+ ')' ;
+//sequence : '(' (tag | SEQ_WILDCARD) ('/' (tag | SEQ_WILDCARD))+ ')' ;
 
 PUBLIC_GROUP   : '(' EVEN_HEXWORD ;
 PVT_GROUP      : '(' ODD_HEXWORD ;
-WILDCARD_GROUP      : '(' WILDCARD_HEXWORD ;
 PUBLIC_ELEMENT : HEXWORD ')';
 PVT_ELEMENT    : '[' IDENT ']' HEXDIGIT HEXDIGIT ')';
 
-fragment ODD_HEXDIGIT  :	[13579bBdDfF];
+HEXDIGIT_WILDCARD: [Xx] ;
 
-fragment EVEN_HEXDIGIT :	[02468aAcCeE];
+fragment ODD_HEXDIGIT  :	[13579bBdDfF] | [#];
 
-fragment WILDCARD_HEXDIGIT : [Xx#];
+fragment EVEN_HEXDIGIT :	[02468aAcCeE] | [@];
 
-fragment HEXDIGIT : ODD_HEXDIGIT | EVEN_HEXDIGIT | WILDCARD_HEXDIGIT;
+fragment HEXDIGIT : ODD_HEXDIGIT | EVEN_HEXDIGIT | HEXDIGIT_WILDCARD ;
 
-fragment EVEN_HEXWORD : (ODD_HEXDIGIT | EVEN_HEXDIGIT ) (ODD_HEXDIGIT | EVEN_HEXDIGIT ) (ODD_HEXDIGIT | EVEN_HEXDIGIT ) EVEN_HEXDIGIT ;
-fragment ODD_HEXWORD  : (ODD_HEXDIGIT | EVEN_HEXDIGIT ) (ODD_HEXDIGIT | EVEN_HEXDIGIT ) (ODD_HEXDIGIT | EVEN_HEXDIGIT ) ODD_HEXDIGIT ;
-fragment WILDCARD_HEXWORD  : (ODD_HEXDIGIT | EVEN_HEXDIGIT | WILDCARD_HEXDIGIT) (ODD_HEXDIGIT | EVEN_HEXDIGIT | WILDCARD_HEXDIGIT) (ODD_HEXDIGIT | EVEN_HEXDIGIT | WILDCARD_HEXDIGIT) (ODD_HEXDIGIT | EVEN_HEXDIGIT |WILDCARD_HEXDIGIT) ;
-fragment HEXWORD      : EVEN_HEXWORD | ODD_HEXWORD | WILDCARD_HEXWORD ;
+fragment EVEN_HEXWORD : HEXDIGIT HEXDIGIT HEXDIGIT EVEN_HEXDIGIT ;
+fragment ODD_HEXWORD  : HEXDIGIT HEXDIGIT HEXDIGIT ODD_HEXDIGIT ;
+fragment HEXWORD      : HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT ;
 
-SEQ_WILDCARD : [?*] ;
+ITEM_WILDCARD : [?*] ;
+SEQ_WILDCARD : [@#] ;
 
 WS : [ \t]+ -> skip ; // skip spaces, tabs
 
