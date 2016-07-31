@@ -4,7 +4,6 @@ import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
 import edu.wustl.mir.nrg.functions.FunctionManager;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
-import org.dcm4che2.util.TagUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,7 +26,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     public Value visitScript(DE4Parser.ScriptContext ctx) {
         System.out.println("Encountered script.");
         for( int i = 0; i < ctx.statement().size(); i++) {
-            System.out.println("visit statement " + i + ": " + ctx.statement(i));
+            System.out.println("visit statement " + i + ": " + ctx.statement(i).getText());
             this.visit(ctx.statement(i));
         }
         return new Value(null);
@@ -55,44 +54,52 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     public Value visitAssignment(DE4Parser.AssignmentContext ctx) {
         Value assignedValue = visit( ctx.value());
         String assignedString = assignedValue.asString();
+
+        Value lvalue = visit(ctx.lvalue());
+        TagPath tp = (TagPath) lvalue.asObject();
+
+        dicomObject.assign( tp, assignedString);
+
 //        String lvalueString = visit(ctx.lvalue()).asString();
 //        System.out.println("Assignment: " + lvalueString + " = " + assignedString);
 
-        if( ctx.lvalue() instanceof DE4Parser.PublicTagLvalueContext) {
-            DE4Parser.PublicTagLvalueContext cx = (DE4Parser.PublicTagLvalueContext) ctx.lvalue();
-            Value v = visit(cx.public_tag());
-
-            int tag = v.asInteger();
-            dicomObject.assign( tag, assignedValue);
-            System.out.println("Assignment, public tag: " + TagUtils.toString(tag) + " = " + assignedString);
-        }
-        else if( ctx.lvalue() instanceof DE4Parser.PvtTagLvalueContext) {
-            DE4Parser.PvtTagLvalueContext cx = (DE4Parser.PvtTagLvalueContext) ctx.lvalue();
-            Value v = visit(cx.pvt_tag());
-
-            int tag = v.asInteger();
-            dicomObject.assign( tag, assignedValue);
-            System.out.println("Assignment, private tag: " + TagUtils.toString(tag) + " = " + assignedString);
-        }
-        else if( ctx.lvalue() instanceof DE4Parser.TagpathLvalueContext) {
+//        if( ctx.lvalue() instanceof DE4Parser.PublicTagLvalueContext) {
+//            DE4Parser.PublicTagLvalueContext cx = (DE4Parser.PublicTagLvalueContext) ctx.lvalue();
+//            Value v = visit(cx.public_tag());
+//
+//            int tag = v.asInteger();
+//            dicomObject.assign( tag, assignedValue);
+//            System.out.println("Assignment, public tag: " + TagUtils.toString(tag) + " = " + assignedString);
+//        }
+//        else if( ctx.lvalue() instanceof DE4Parser.PvtTagLvalueContext) {
+//            DE4Parser.PvtTagLvalueContext cx = (DE4Parser.PvtTagLvalueContext) ctx.lvalue();
+//            Value v = visit(cx.pvt_tag());
+//
+//            int tag = v.asInteger();
+//            dicomObject.assign( tag, assignedValue);
+//            System.out.println("Assignment, private tag: " + TagUtils.toString(tag) + " = " + assignedString);
+//        }
+        if( ctx.lvalue() instanceof DE4Parser.TagpathLvalueContext) {
             DE4Parser.TagpathLvalueContext cx = (DE4Parser.TagpathLvalueContext) ctx.lvalue();
-            List<DE4Parser.TagpathelementContext> tagContexts = cx.tagpath().tagpathelement();
+            DE4Parser.TagpathContext tagpathContext = cx.tagpath();
 
-            int[] tags = new int[tagContexts.size()];
+            Value v = visit(tagpathContext);
 
-            for( int i = 0; i < tags.length; i++) {
-                Value v = visit(tagContexts.get(i));
-                tags[i] = v.asInteger();
-                System.out.println(v);
-            }
+//            int[] tags = new int[tagContexts.size()];
+//
+//            for( int i = 0; i < tags.length; i++) {
+//                Value v = visit(tagContexts.get(i));
+//                tags[i] = v.asInteger();
+//                System.out.println(v);
+//            }
 
             StringBuilder sb = new StringBuilder();
-            for( DE4Parser.TagContext c: tagContexts) {
-                sb.append(c.getText());
-            }
+//            for( DE4Parser.TagContext c: tagContexts) {
+//                sb.append(c.getText());
+//            }
 
-            dicomObject.assign( tags, assignedValue);
-            System.out.println("Assignment, sequence: " + sb + " = " + assignedString);
+//            dicomObject.assign( tags, assignedValue);
+//            System.out.println("Assignment, sequence: " + sb + " = " + assignedString);
         }
         else {
             System.out.println("Unimplemented assignment context: " + ctx);
@@ -101,10 +108,15 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return assignedValue;
     }
 
-    @Override
-    public Value visitTagpath( DE4Parser.TagpathContext ctx) {
-        return null;
-    }
+//    @Override
+//    public Value visitTagpath( DE4Parser.TagpathContext ctx) {
+//        List<DE4Parser.TagpathelementContext> tpectx = ctx.tagpathelement();
+//        for( DE4Parser.TagpathelementContext c: tpectx) {
+//            Value v = visit( c);
+//        }
+//
+//        return null;
+//    }
 
     @Override
     public Value visitTag(DE4Parser.TagContext ctx) {
@@ -112,25 +124,45 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitPublic_tag(DE4Parser.Public_tagContext ctx) {
-        String group = ctx.PUBLIC_GROUP().getText();
-        group = group.substring(1);  // strip leading '('
-        String element = ctx.PUBLIC_ELEMENT().getText();
-        element = element.substring(0, element.length()-1);  // strip trailing ')'
-
-        int tag = (int) Long.parseLong( group + element, 16);
-
-        Value value;
-        if( isLValueContext( ctx)) {
-            // if ancestor is lvalue, return the tag
-            value = new Value( tag);
+    public Value visitTagpath(DE4Parser.TagpathContext ctx) {
+        TagPath tp = new TagPath();
+        List<DE4Parser.Seq_elementContext> seq_elementContexts = ctx.seq_element();
+        for(DE4Parser.Seq_elementContext sctx: seq_elementContexts) {
+            Value v = visit(sctx);
+            tp.addTag( (Tag) v.asObject());
+        }
+        if( ctx.element() != null) {
+            Value v = visit( ctx.element());
+            tp.addTag( (Tag) v.asObject());
         }
         else {
-            // else, (parent is term), return the value at the tag.
-            value = new Value( dicomObject.getString( tag));
+            System.out.println("TagPath must include an element");
         }
+        return new Value( tp);
+    }
 
-        return value;
+    @Override
+    public Value visitSeq_element(DE4Parser.Seq_elementContext ctx) {
+//        String elementString = visit(ctx.element()).toString();
+        Tag tag = (Tag) visit(ctx.element()).asObject();
+        String itemNumberString = null;
+        if( ctx.itemnumber() != null) {
+            itemNumberString = visit(ctx.itemnumber()).toString();
+        }
+        TagSequence ts = new TagSequence( tag, itemNumberString);
+        return new Value( ts);
+    }
+
+//    @Override
+//    public Value visitElement(DE4Parser.ElementContext ctx) {
+//        Value value =  super.visitElement(ctx);
+//        TagPath tp = new TagPath( value.asString());
+//        return new Value( tp);
+//    }
+
+    @Override
+    public Value visitItemnumber(DE4Parser.ItemnumberContext ctx) {
+        return new Value( ctx.ITEMNUMBER().getText());
     }
 
     private boolean isLValueContext(ParserRuleContext ctx) {
@@ -142,6 +174,30 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
             }
         } while (( ctx = ctx.getParent()) != null);
         return b;
+    }
+
+    @Override
+    public Value visitPublic_tag(DE4Parser.Public_tagContext ctx) {
+        String group = ctx.PUBLIC_GROUP().getText();
+        group = group.substring(1);  // strip leading '('
+        String element = ctx.PUBLIC_ELEMENT().getText();
+        element = element.substring(0, element.length()-1);  // strip trailing ')'
+
+        TagPublic t = new TagPublic( group, element);
+        return new Value( t);
+    }
+
+    @Override
+    public Value visitPvt_tag(DE4Parser.Pvt_tagContext ctx) {
+        String group = ctx.PVT_GROUP().getText();
+        group = group.substring(1);  // strip leading '('
+        String element = ctx.PVT_ELEMENT().getText();
+        element = element.substring(0, element.length()-1);  // strip trailing ')'
+        String pvtCreatorID = element.substring(1, element.indexOf("]"));
+        String subindex = element.substring(element.indexOf("]")+1);
+
+        TagPrivate t = new TagPrivate(group, pvtCreatorID, subindex);
+        return new Value( t);
     }
 
     /**
@@ -171,49 +227,28 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return pvtCreator;
     }
 
-    @Override
-    public Value visitPvtTagLvalue(DE4Parser.PvtTagLvalueContext ctx) {
-        int tag = getGenericPrivateTag( ctx.pvt_tag());
-        String pvtCreator = getPrivateTagCreatorID( ctx.pvt_tag());
-        tag = dicomObject.resolvePrivateTag( tag, pvtCreator, true);
-//        if( tag == -1) {
-//            tag = dicomObject.createPrivateTag( tag, pvtCreator);
+//    @Override
+//    public Value visitPvtTagLvalue(DE4Parser.PvtTagLvalueContext ctx) {
+//        int tag = getGenericPrivateTag( ctx.pvt_tag());
+//        String pvtCreator = getPrivateTagCreatorID( ctx.pvt_tag());
+//        tag = dicomObject.resolvePrivateTag( tag, pvtCreator, true);
+////        if( tag == -1) {
+////            tag = dicomObject.createPrivateTag( tag, pvtCreator);
+////        }
+//        return new Value( tag);
+//    }
+
+//    @Override
+//    public Value visitSequence(DE4Parser.SequenceContext ctx) {
+//        System.out.println("Encountered sequence.");
+//        int termCount = ctx.tag().size();
+//        StringBuilder sb = new StringBuilder();
+//        for( int i = 0; i < termCount; i++) {
+//            String tagString = visit( ctx.tag().get(i)).asString();
+//            sb.append(tagString).append(",");
 //        }
-        return new Value( tag);
-    }
-
-    @Override
-    public Value visitPvt_tag(DE4Parser.Pvt_tagContext ctx) {
-        String pvtCreator = getPrivateTagCreatorID( ctx);
-        int tag = getGenericPrivateTag( ctx);
-        Value value;
-
-        if( isLValueContext( ctx)) {
-            // if ancestor is lvalue, return the tag
-//            value = visit( ctx.getParent());
-            tag = dicomObject.resolvePrivateTag( tag, pvtCreator, true);
-            value = new Value( tag);
-        }
-        else {
-            // else, (parent is term), return the value at the tag.
-            tag = dicomObject.resolvePrivateTag( tag, pvtCreator, false);
-            value = new Value( dicomObject.getString( tag));
-        }
-
-        return value;
-    }
-
-    @Override
-    public Value visitSequence(DE4Parser.SequenceContext ctx) {
-        System.out.println("Encountered sequence.");
-        int termCount = ctx.tag().size();
-        StringBuilder sb = new StringBuilder();
-        for( int i = 0; i < termCount; i++) {
-            String tagString = visit( ctx.tag().get(i)).asString();
-            sb.append(tagString).append(",");
-        }
-        return new Value( sb.substring(0,sb.length()-1));
-    }
+//        return new Value( sb.substring(0,sb.length()-1));
+//    }
 
     @Override
     public Value visitFunctionTerm(DE4Parser.FunctionTermContext ctx) {
@@ -278,8 +313,18 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitTagTerm(DE4Parser.TagTermContext ctx) {
-        return super.visitTagTerm(ctx);
+    public Value visitTagPathTerm(DE4Parser.TagPathTermContext ctx) {
+        Value vtp = visit(ctx.tagpath());
+        TagPath tp = (TagPath) vtp.asObject();
+        Value v;
+        if( tp.isSingular()) {
+            v = new Value( dicomObject.getString(tp));
+        }
+        else {
+            System.out.println( "Path to multiple tags not allowed as term: " + tp.toString());
+            v = Value.VOID;
+        }
+        return v;
     }
 
     private Value evaluateFunction(String functionName, List<Value> args) throws ScriptEvaluationException {
@@ -288,55 +333,55 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return v;
     }
 
-    @Override
-    public Value visitDeletion(DE4Parser.DeletionContext ctx) {
-        Value value;
-        if( ctx.lvalue() instanceof DE4Parser.PublicTagLvalueContext) {
-            DE4Parser.PublicTagLvalueContext cx = (DE4Parser.PublicTagLvalueContext) ctx.lvalue();
-            Value v = visit(cx.public_tag());
-
-            int tag = v.asInteger();
-            dicomObject.delete( tag);
-            System.out.println("Delete, public tag: " + TagUtils.toString(tag));
-            value  = new Value(TagUtils.toString(tag));
-        }
-        else if( ctx.lvalue() instanceof DE4Parser.PvtTagLvalueContext) {
-            DE4Parser.PvtTagLvalueContext cx = (DE4Parser.PvtTagLvalueContext) ctx.lvalue();
-            Value v = visit(cx.pvt_tag());
-
-            int tag = v.asInteger();
-            dicomObject.delete( tag);
-            System.out.println("Delete, private tag: " + TagUtils.toString(tag));
-            value  = new Value(TagUtils.toString(tag));
-        }
-        else if( ctx.lvalue() instanceof DE4Parser.SequeneLvalueContext) {
-            DE4Parser.SequeneLvalueContext cx = (DE4Parser.SequeneLvalueContext) ctx.lvalue();
-            List<DE4Parser.TagContext> tagContexts = cx.sequence().tag();
-
-            int[] tags = new int[tagContexts.size()];
-
-            for( int i = 0; i < tags.length; i++) {
-                Value v = visit(tagContexts.get(i));
-                tags[i] = v.asInteger();
-                System.out.println(v);
-            }
-
-            StringBuilder sb = new StringBuilder();
-            for( DE4Parser.TagContext c: tagContexts) {
-                sb.append(c.getText());
-            }
-
-            dicomObject.delete( tags);
-            System.out.println("Delete, sequence: " + sb);
-            value  = new Value( sb.toString());
-        }
-        else {
-            System.out.println("Unimplemented delete context: " + ctx);
-            value = Value.VOID;
-        }
-
-        return value;
-    }
+//    @Override
+//    public Value visitDeletion(DE4Parser.DeletionContext ctx) {
+//        Value value;
+//        if( ctx.lvalue() instanceof DE4Parser.PublicTagLvalueContext) {
+//            DE4Parser.PublicTagLvalueContext cx = (DE4Parser.PublicTagLvalueContext) ctx.lvalue();
+//            Value v = visit(cx.public_tag());
+//
+//            int tag = v.asInteger();
+//            dicomObject.delete( tag);
+//            System.out.println("Delete, public tag: " + TagUtils.toString(tag));
+//            value  = new Value(TagUtils.toString(tag));
+//        }
+//        else if( ctx.lvalue() instanceof DE4Parser.PvtTagLvalueContext) {
+//            DE4Parser.PvtTagLvalueContext cx = (DE4Parser.PvtTagLvalueContext) ctx.lvalue();
+//            Value v = visit(cx.pvt_tag());
+//
+//            int tag = v.asInteger();
+//            dicomObject.delete( tag);
+//            System.out.println("Delete, private tag: " + TagUtils.toString(tag));
+//            value  = new Value(TagUtils.toString(tag));
+//        }
+////        else if( ctx.lvalue() instanceof DE4Parser.SequeneLvalueContext) {
+////            DE4Parser.SequeneLvalueContext cx = (DE4Parser.SequeneLvalueContext) ctx.lvalue();
+////            List<DE4Parser.TagContext> tagContexts = cx.sequence().tag();
+////
+////            int[] tags = new int[tagContexts.size()];
+////
+////            for( int i = 0; i < tags.length; i++) {
+////                Value v = visit(tagContexts.get(i));
+////                tags[i] = v.asInteger();
+////                System.out.println(v);
+////            }
+////
+////            StringBuilder sb = new StringBuilder();
+////            for( DE4Parser.TagContext c: tagContexts) {
+////                sb.append(c.getText());
+////            }
+////
+////            dicomObject.delete( tags);
+////            System.out.println("Delete, sequence: " + sb);
+////            value  = new Value( sb.toString());
+////        }
+//        else {
+//            System.out.println("Unimplemented delete context: " + ctx);
+//            value = Value.VOID;
+//        }
+//
+//        return value;
+//    }
 
     @Override
     public Value visitConstraint(DE4Parser.ConstraintContext ctx) {

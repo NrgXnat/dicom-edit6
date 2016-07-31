@@ -10,9 +10,13 @@ public class Value {
 
     final Object value;
 
+    public Value() { this.value = new Object();}
+
     public Value(Object value) {
         this.value = value;
     }
+
+    public Object asObject() { return value;}
 
     public Boolean asBoolean() {
         return (Boolean)value;
@@ -47,10 +51,6 @@ public class Value {
 
     public boolean isScalar() {
         return true;
-    }
-
-    public boolean matches( int tag) {
-
     }
 
     @Override

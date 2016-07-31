@@ -1,6 +1,6 @@
 package edu.wustl.mir.nrg.dicomObject.dcm4che2;
 
-import edu.wustl.mir.nrg.Value;
+import edu.wustl.mir.nrg.*;
 import edu.wustl.mir.nrg.dicomObject.DicomObjectI;
 import org.dcm4che2.data.BasicDicomObject;
 import org.dcm4che2.data.DicomElement;
@@ -11,6 +11,9 @@ import org.dcm4che2.io.DicomOutputStream;
 import org.dcm4che2.util.TagUtils;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.zip.GZIPInputStream;
 
 /**
@@ -55,22 +58,6 @@ public class DicomObject implements DicomObjectI {
 
     }
 
-//    @Override
-//    public void assign(int[] tagPath, Value value) {
-//        VRMap vrmap = VRMap.getVRMap();
-//        VR vr = vrmap.vrOf(tagPath[tagPath.length-1]);
-//
-//        org.dcm4che2.data.DicomObject tmpdobj = dobj;
-//        for( int i = 0; i < tagPath.length - 1; i++) {
-//            DicomElement element = tmpdobj.putSequence(tagPath[i]);
-//            org.dcm4che2.data.DicomObject foo = element.getDicomObject();
-//            org.dcm4che2.data.DicomObject newdobj = new BasicDicomObject();
-//            element.addDicomObject( newdobj);
-//            tmpdobj = newdobj;
-//        }
-//        tmpdobj.putString( tagPath[tagPath.length-1], VR.LO, value.asString());
-//    }
-
     @Override
     public void assign(int[] tagPath, Value value) {
         VRMap vrmap = VRMap.getVRMap();
@@ -89,7 +76,125 @@ public class DicomObject implements DicomObjectI {
             }
             tmpdobj = newdobj;
         }
+        // TODO: Use the right VR.
         tmpdobj.putString( tagPath[tagPath.length-1], VR.LO, value.asString());
+    }
+
+//    public int[] resolveTagPath( TagPath tp) {
+//        int[] tags = new int[tp.size()];
+//        for( Tag t: tp.getTags()) {
+//            if( t instanceof TagSequence) {
+//                DicomElement de = tmpdobj.get( ((TagSequence) t).getTag().);
+//            }
+//        }
+//
+//    }
+
+//    @Override
+//    public void assign(TagPath tagPath, String value) {
+//        if( tagPath.isSingular()) {
+//            VRMap vrmap = VRMap.getVRMap();
+////        VR vr = vrmap.vrOf(tagPath[tagPath.length-1]);
+//
+//            org.dcm4che2.data.DicomObject tmpdobj = dobj;
+//            for( Tag t: tagPath.getTags()) {
+//                if( t instanceof TagSequence) {
+//                    DicomElement de = tmpdobj.get( ((TagSequence) t).getTag().asInt());
+//                }
+//            }
+//            for (int i = 0; i < tagPath.size() - 1; i++) {
+//                DicomElement element = tmpdobj.get( tmpdobj.get(i));
+//                if (element == null) {
+//                    element = tmpdobj.putSequence(tagPath[i]);
+//                }
+//                org.dcm4che2.data.DicomObject newdobj = element.getDicomObject();
+//                if (newdobj == null) {
+//                    newdobj = new BasicDicomObject();
+//                    element.addDicomObject(newdobj);
+//                }
+//                tmpdobj = newdobj;
+//            }
+//            // TODO: Use the right VR.
+//            tmpdobj.putString(tagPath[tagPath.size() - 1], VR.LO, value.asString());
+//        }
+//        else {
+//            System.out.println("You can't assign to a tagpath that maps to multiple tags.");
+//        }
+//    }
+
+    @Override
+    public void assign(TagPath tagPath, String value) {
+        if( tagPath.isSingular()) {
+            VRMap vrmap = VRMap.getVRMap();
+
+            // TODO: Use the right VR.
+//            dobj.putString( tagPath.getTagsAsArray(), VR.LO, value);
+            dobj.putString( this.resolve(tagPath), VR.LO, value);
+
+        }
+        else {
+            System.out.println("You can't assign to a tagpath that maps to multiple tags.");
+        }
+    }
+    
+    public int[] resolve( TagPath tagPath) {
+        List<Integer> tagArray = new ArrayList<>();
+        org.dcm4che2.data.DicomObject tmpdobj = dobj;
+
+        for( Tag t: tagPath.getTags()) {
+            if( t instanceof TagSequence) {
+                TagSequence ts = (TagSequence) t;
+                Tag tag = ts.getTag();
+                if( tag instanceof TagPrivate) {
+                    TagPrivate tagPrivate = (TagPrivate) tag;
+                    int resolvedTag = tmpdobj.resolveTag(tag.asInt(), tagPrivate.getPvtCreatorID(), false);
+                    if( resolvedTag == -1) {
+                        DicomElement de = tmpdobj.putSequence( tag.asInt());
+                        tmpdobj.putString( tagPrivate.getPvtCreatorIDTag(), VR.LO, tagPrivate.getPvtCreatorID());
+                        tmpdobj = de.getDicomObject();
+                        resolvedTag = tagPrivate.getPvtCreatorIDTag();
+                    }
+                    tagArray.add( resolvedTag);
+                    tagArray.add( ts.getItemNumberAsInt());
+                }
+                else if( tag instanceof TagPublic) {
+//                    TagPublic tagPublic = (TagPublic) tag;
+                    DicomElement de = tmpdobj.get( tag.asInt());
+                    if( de == null) {
+                        de = tmpdobj.putSequence( tag.asInt());
+                        de.addDicomObject(new BasicDicomObject());
+                    }
+                    tmpdobj = de.getDicomObject();
+                    tagArray.add( tag.asInt());
+                    tagArray.add( ts.getItemNumberAsInt());
+                }
+            }
+            else if( t instanceof TagPublic) {
+                tagArray.add( t.asInt());
+            }
+            else if( t instanceof TagPrivate) {
+                TagPrivate tagPrivate = (TagPrivate) t;
+                int resolvedTag = tmpdobj.resolveTag(t.asInt(), tagPrivate.getPvtCreatorID(), true);
+                if( resolvedTag == -1) {
+                    tmpdobj.putString( tagPrivate.getPvtCreatorIDTag(), VR.LO, tagPrivate.getPvtCreatorID());
+                    resolvedTag = tagPrivate.getPvtCreatorIDTag();
+                }
+                tagArray.add( resolvedTag);
+            }
+        }
+
+        int[] array = tagArray.stream().mapToInt(i->i).toArray();
+        return array;
+    }
+
+    @Override
+    public String getString(TagPath tagPath) {
+        String s;
+
+        s = dobj.getString( tagPath.getTagsAsArray());
+//        s = dobj.getString( tagPath.getTagsAsArray(), vr);
+
+        return s;
     }
 
     @Override
@@ -101,6 +206,74 @@ public class DicomObject implements DicomObjectI {
     public int resolvePrivateTag(int tag, String pvtCreator, boolean create) {
         return dobj.resolveTag(tag, pvtCreator, create);
     }
+
+    private int resolveTag( Tag tag) {
+        if( tag instanceof TagPublic) {
+            return ((TagPublic) tag).asInt();
+        }
+        else if( tag instanceof TagPrivate) {
+            int t = Integer.parseInt( ((TagPrivate) tag).getGroup() + ((TagPrivate) tag).getElement(), 16);
+            return resolvePrivateTag( t, ((TagPrivate) tag).getPvtCreatorID(), true);
+        }
+        else {
+            throw new IllegalArgumentException("Can not resolve tag of unknown type: " + tag);
+        }
+    }
+
+//    private DicomElement resolveTagPath( Tag tag) {
+//        org.dcm4che2.data.DicomObject tmpdobj = dobj;
+//        if( tag instanceof TagPublic) {
+//            return tmpdobj.get( ((TagPublic) tag).asInt());
+//        }
+//        else if( tag instanceof TagPrivate) {
+//            int t = Integer.parseInt( ((TagPrivate) tag).getGroup() + ((TagPrivate) tag).getElement(), 16);
+//            t = tmpdobj.resolveTag( t, ((TagPrivate) tag).getPvtCreatorID(), true);
+//            return tmpdobj.get(t);
+//        }
+//        else if( tag instanceof TagSequence) {
+//            DicomElement de = tmpdobj.get( ((TagSequence) tag).asInt());
+//            tmpdobj = de.getDicomObject();
+//        }
+//        else {
+//            throw new IllegalArgumentException("Can not resolve tag of unknown type: " + tag);
+//        }
+//    }
+
+    private DicomElement resolveTagPath( TagPath tagPath) {
+        org.dcm4che2.data.DicomObject tmpdobj = dobj;
+        for (int i = 0; i < tagPath.size() - 1; i++) {
+            TagSequence ts = (TagSequence) tagPath.getTags().get(i);
+            DicomElement element = tmpdobj.get( ts.asInt());
+            if (element == null) {
+                element = tmpdobj.putSequence( ts.asInt());
+            }
+            org.dcm4che2.data.DicomObject newdobj = element.getDicomObject(Integer.parseInt( ts.getItemNumber()));
+            if (newdobj == null) {
+                newdobj = new BasicDicomObject();
+                element.addDicomObject(newdobj);
+            }
+            tmpdobj = newdobj;
+        }
+        Tag tag = tagPath.getTags().get( tagPath.size()-1);
+        DicomElement de;
+        if( tag instanceof TagPublic) {
+            return tmpdobj.get( ((TagPublic) tag).asInt());
+        }
+        else if( tag instanceof TagPrivate) {
+            int t = Integer.parseInt( ((TagPrivate) tag).getGroup() + ((TagPrivate) tag).getElement(), 16);
+            t = tmpdobj.resolveTag( t, ((TagPrivate) tag).getPvtCreatorID(), true);
+            return tmpdobj.get(t);
+        }
+        else if( tag instanceof TagSequence) {
+            de = tmpdobj.get( ((TagSequence) tag).asInt());
+            tmpdobj = de.getDicomObject();
+        }
+        else {
+            throw new IllegalArgumentException("Can not resolve tag of unknown type: " + tag);
+        }
+        return de;
+    }
+
 
 //    @Override
 //    public int createPrivateTag(int tag, String pvtCreator) {
@@ -137,6 +310,43 @@ public class DicomObject implements DicomObjectI {
             }
         }
         tmpdobj.remove(tag);
+    }
+
+    public void delete( TagPath tagPath) {
+        if( tagPath.isSingular()) {
+            dobj.remove( resolve( tagPath));
+        }
+        else {
+            for( TagPath tp: getAllPaths( dobj)) {
+                if( tagPath.isMatch( tp)) {
+                    dobj.remove( resolve( tp));
+                }
+            }
+        }
+    }
+
+    public List<TagPath> getAllPaths(org.dcm4che2.data.DicomObject d) {
+        List<TagPath> paths = new ArrayList<>();
+
+        Iterator<DicomElement> iterator = d.iterator();
+        DicomElement de;
+        while( (de = iterator.next()) != null) {
+            TagPath tp = new TagPath();
+            if( de.hasItems()) {
+                for( int i = 0; i < de.countItems(); i++) {
+//                    tp.addTags( getAllPaths( de.getDicomObject(i)));
+                }
+            }
+            else {
+                if( TagUtils.isPrivateDataElement( de.tag())) {
+//                    Tag t = new TagPrivate(de.)
+                }
+            }
+
+
+        }
+
+        return paths;
     }
 
     /**
@@ -203,4 +413,10 @@ public class DicomObject implements DicomObjectI {
     public boolean contains( int tag) {
         return dobj.contains(tag);
     }
+
+    @Override
+    public List<String> getTagPaths() {
+        return null;
+    }
+
 }

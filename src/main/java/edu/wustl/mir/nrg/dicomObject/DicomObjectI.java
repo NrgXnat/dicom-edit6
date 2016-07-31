@@ -1,9 +1,11 @@
 package edu.wustl.mir.nrg.dicomObject;
 
+import edu.wustl.mir.nrg.TagPath;
 import edu.wustl.mir.nrg.Value;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.List;
 
 /**
  * Interface for manipulating the DicomObject.
@@ -21,6 +23,8 @@ public interface DicomObjectI {
 
     String getString(int tag);
 
+    String getString(TagPath tagPath);
+
     int resolvePrivateTag( int tag, String pvtCreator, boolean create);
 
 //    int createPrivateTag(int tag, String pvtCreator);
@@ -34,4 +38,8 @@ public interface DicomObjectI {
     void write(OutputStream os) throws IOException;
 
     boolean contains( int tag);
+
+    List<String> getTagPaths();
+
+    void assign(TagPath tp, String assignedString);
 }

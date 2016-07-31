@@ -31,10 +31,10 @@ assignment
 
 // split the lvalues into subtype to better leverage the parsing.
 lvalue
-	:	public_tag     # publicTagLvalue
-	|	pvt_tag        # pvtTagLvalue
+//	:	public_tag     # publicTagLvalue
+//	|	pvt_tag        # pvtTagLvalue
 //	|	sequence       # sequeneLvalue
-	|	tagpath       # tagpathLvalue
+	:	tagpath       # tagpathLvalue
 	;
 
 value	:	term
@@ -43,7 +43,7 @@ value	:	term
 term
     :	STRING      # stringTerm
 	|	number      # numberTerm
-	|	tag         # tagTerm
+	|	tagpath     # tagPathTerm
 	|	function    # functionTerm
 	|	ID          # idTerm
 	;
@@ -98,22 +98,20 @@ tag
     ;
 
 element: public_tag | pvt_tag ;
-seq_element: element itemnumber ;
+seq_element: (element itemnumber?) | seq_wildcard ;
 
-tagpath: tagpathelement ('.' tagpathelement)* ;
+tagpath: element | ((seq_element '/')+ element) ;
 
 itemnumber: '[' ITEMNUMBER ']';
 
 ITEMNUMBER: INTEGER | ITEM_WILDCARD ;
 
-//tagpathelement: tag (itemnumber)? ;
-tagpathelement: element | seq_element | seq_wildcard ;
 seq_wildcard: SEQ_WILDCARD;
 
 public_tag : PUBLIC_GROUP ',' PUBLIC_ELEMENT ;
 pvt_tag    : PVT_GROUP ',' PVT_ELEMENT ;
 
-//sequence : '(' (tag | SEQ_WILDCARD) ('/' (tag | SEQ_WILDCARD))+ ')' ;
+
 
 PUBLIC_GROUP   : '(' EVEN_HEXWORD ;
 PVT_GROUP      : '(' ODD_HEXWORD ;
@@ -132,8 +130,8 @@ fragment EVEN_HEXWORD : HEXDIGIT HEXDIGIT HEXDIGIT EVEN_HEXDIGIT ;
 fragment ODD_HEXWORD  : HEXDIGIT HEXDIGIT HEXDIGIT ODD_HEXDIGIT ;
 fragment HEXWORD      : HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT ;
 
-ITEM_WILDCARD : [?*] ;
-SEQ_WILDCARD : [@#] ;
+ITEM_WILDCARD : [%] ;
+SEQ_WILDCARD : [*?] ;
 
 WS : [ \t]+ -> skip ; // skip spaces, tabs
 
