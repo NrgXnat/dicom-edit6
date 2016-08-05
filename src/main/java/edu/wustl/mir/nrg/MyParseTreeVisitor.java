@@ -333,8 +333,14 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return v;
     }
 
-//    @Override
-//    public Value visitDeletion(DE4Parser.DeletionContext ctx) {
+    @Override
+    public Value visitDeletion(DE4Parser.DeletionContext ctx) {
+
+        Value lvalue = visit(ctx.lvalue());
+        TagPath tp = (TagPath) lvalue.asObject();
+
+        dicomObject.delete( tp);
+
 //        Value value;
 //        if( ctx.lvalue() instanceof DE4Parser.PublicTagLvalueContext) {
 //            DE4Parser.PublicTagLvalueContext cx = (DE4Parser.PublicTagLvalueContext) ctx.lvalue();
@@ -380,8 +386,8 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 //            value = Value.VOID;
 //        }
 //
-//        return value;
-//    }
+        return Value.VOID;
+    }
 
     @Override
     public Value visitConstraint(DE4Parser.ConstraintContext ctx) {

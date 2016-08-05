@@ -5,6 +5,7 @@ import edu.wustl.mir.nrg.Value;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -35,6 +36,8 @@ public interface DicomObjectI {
 
     void delete(int tag);
 
+    void delete( TagPath tagPath);
+
     void write(OutputStream os) throws IOException;
 
     boolean contains( int tag);
@@ -42,4 +45,19 @@ public interface DicomObjectI {
     List<String> getTagPaths();
 
     void assign(TagPath tp, String assignedString);
+
+    String getPrivateCreator( int tag);
+
+    boolean isSequenceElement(int t);
+
+    static boolean isPrivateDataElement(int tag) {
+        return (tag & 0x00010000) != 0;
+    }
+
+    static boolean isPrivateCreatorDataElement(int tag) {
+        return (tag & 0x00010000) != 0 && (tag & 0x0000ff00) == 0;
+    }
+
+    Iterator<DicomElementI> iterator();
+
 }

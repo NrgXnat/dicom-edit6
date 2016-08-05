@@ -1,5 +1,8 @@
 package edu.wustl.mir.nrg;
 
+import edu.wustl.mir.nrg.dicomObject.DicomObjectI;
+import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
+
 /**
  * Created by drm on 5/25/16.
  */
@@ -63,6 +66,30 @@ public abstract class Tag {
             sb.append(s);
             return sb.toString();
         }
+    }
+
+    public static Tag createTag(int t, DicomObjectI parentDicomObject) {
+        Tag tag;
+        if (DicomObjectI.isPrivateDataElement(t)) {
+            String pvtCreatorID;
+            if (DicomObjectI.isPrivateCreatorDataElement(t)) {
+                pvtCreatorID = parentDicomObject.getString(t);
+//                tag = new TagPrivate( t, pvtCreatorID);
+                tag = new TagPrivateCreator(t, pvtCreatorID);
+            } else {
+                pvtCreatorID = parentDicomObject.getPrivateCreator(t);
+                tag = new TagPrivate(t, pvtCreatorID);
+            }
+        } else {
+            tag = new TagPublic(t);
+        }
+
+        // TODO:  worried about the assummption of itemnumber here.
+        if( parentDicomObject.isSequenceElement( t)) {
+            tag = new TagSequence( tag, 0);
+        }
+
+        return tag;
     }
 
 }

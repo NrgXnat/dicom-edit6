@@ -53,6 +53,10 @@ public class TagPath {
         return tags;
     }
 
+    public Tag getLastTag() {
+        return (tags.size() > 0)? tags.get(tags.size()-1): null;
+    }
+
     /**
      * Return the tag path as an array of integers.
      *

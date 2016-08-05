@@ -1,6 +1,13 @@
 package edu.wustl.mir.nrg.dicomObject.dcm4che2;
 
-import edu.wustl.mir.nrg.*;
+import edu.wustl.mir.nrg.DicomObjectVisitor;
+import edu.wustl.mir.nrg.Tag;
+import edu.wustl.mir.nrg.TagPath;
+import edu.wustl.mir.nrg.TagPrivate;
+import edu.wustl.mir.nrg.TagPublic;
+import edu.wustl.mir.nrg.TagSequence;
+import edu.wustl.mir.nrg.Value;
+import edu.wustl.mir.nrg.dicomObject.DicomElementI;
 import edu.wustl.mir.nrg.dicomObject.DicomObjectI;
 import org.dcm4che2.data.BasicDicomObject;
 import org.dcm4che2.data.DicomElement;
@@ -37,6 +44,30 @@ public class DicomObject implements DicomObjectI {
     public DicomObject( InputStream is) throws IOException {
         DicomInputStream dis = new DicomInputStream(is);
         dobj = dis.readDicomObject();
+    }
+
+    public DicomObject(org.dcm4che2.data.DicomObject dicomObject) {
+        this.dobj = dicomObject;
+    }
+
+    @Override
+    public Iterator<DicomElementI> iterator() {
+        return new DOIterator();
+    }
+
+    public class DOIterator implements Iterator<DicomElementI> {
+
+        Iterator<DicomElement> iterator = dobj.iterator();
+
+        @Override
+        public boolean hasNext() {
+            return iterator.hasNext();
+        }
+
+        @Override
+        public DicomElementI next() {
+            return new edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomElement( iterator.next());
+        }
     }
 
     @Override
@@ -312,16 +343,28 @@ public class DicomObject implements DicomObjectI {
         tmpdobj.remove(tag);
     }
 
-    public void delete( TagPath tagPath) {
-        if( tagPath.isSingular()) {
-            dobj.remove( resolve( tagPath));
+    @Override
+    public void delete( TagPath tagPathToDelete) {
+        if( tagPathToDelete.isSingular()) {
+            System.out.println("Delete singular tagPath = " + tagPathToDelete);
+            dobj.remove( this.resolve( tagPathToDelete));
         }
         else {
-            for( TagPath tp: getAllPaths( dobj)) {
-                if( tagPath.isMatch( tp)) {
-                    dobj.remove( resolve( tp));
+            DicomObjectVisitor deleteVisitor = new DicomObjectVisitor() {
+                @Override
+                public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
+                    if (tagPathToDelete.isMatch(tagPath)) {
+                        System.out.println("Delete tagPath = " + tagPath);
+                        dobj.remove( DicomObject.this.resolve(tagPath));
+                    }
                 }
-            }
+
+                @Override
+                public void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
+
+                }
+            };
+            deleteVisitor.visit(this);
         }
     }
 
@@ -414,9 +457,43 @@ public class DicomObject implements DicomObjectI {
         return dobj.contains(tag);
     }
 
+    /**
+     * return true if an element exists at the tagpath.
+     *
+     * Handy for unit tests.
+     *
+     * @param tagArray
+     * @return
+     */
+    public boolean contains( int[] tagArray) {
+        return (dobj.get(tagArray) == null)? false: true;
+    }
+
     @Override
     public List<String> getTagPaths() {
         return null;
+    }
+
+    @Override
+    public String getPrivateCreator(int t) {
+        return dobj.getPrivateCreator(t);
+    }
+
+    @Override
+    public boolean isSequenceElement( int t) {
+        return dobj.get(t).hasItems();
+    }
+
+    public static void main(String[] args) {
+        try {
+            File fin = new File("/home/drm/projects/nrg/testdata/set0/900-00-5303/study1/series1/000000.dcm");
+            DicomObjectI dobj = new DicomObject( fin);
+            TagPath tp = (new TagPath()).addTag( new TagPublic( "0010", "0010"));
+            dobj.delete( tp);
+        }
+        catch( IOException e) {
+            e.printStackTrace();
+        }
     }
 
 }

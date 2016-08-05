@@ -100,7 +100,8 @@ tag
 element: public_tag | pvt_tag ;
 seq_element: (element itemnumber?) | seq_wildcard ;
 
-tagpath: element | ((seq_element '/')+ element) ;
+//tagpath: element | ((seq_element '/')+ element) ;
+tagpath: (element | seq_element) | ((seq_element '/')+ (element | seq_element)) ;
 
 itemnumber: '[' ITEMNUMBER ']';
 
@@ -116,7 +117,8 @@ pvt_tag    : PVT_GROUP ',' PVT_ELEMENT ;
 PUBLIC_GROUP   : '(' EVEN_HEXWORD ;
 PVT_GROUP      : '(' ODD_HEXWORD ;
 PUBLIC_ELEMENT : HEXWORD ')';
-PVT_ELEMENT    : '[' IDENT ']' HEXDIGIT HEXDIGIT ')';
+//PVT_ELEMENT    : '[' IDENT ']' HEXDIGIT HEXDIGIT ')';
+PVT_ELEMENT    : '[' PVT_CREATOR_ID ']' HEXDIGIT HEXDIGIT ')';
 
 HEXDIGIT_WILDCARD: [Xx] ;
 
@@ -152,6 +154,7 @@ ID  :	('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
     ;
 
 IDENT  : LETTER (LETTER | DIGIT | '_')*;
+PVT_CREATOR_ID  : LETTER (LETTER | DIGIT | '_' | ' ')*;
 //IDENT  : ID ;
 
 fragment LETTER : ('a'..'z' | 'A'..'Z') ;
