@@ -29,16 +29,28 @@ public abstract class DicomObjectVisitor {
     public void visit( TagPath tpContext, DicomElementI dicomElement, DicomObjectI parentDicomObject) {
         int t = dicomElement.tag();
 
-        Tag tag = Tag.createTag( t, parentDicomObject);
+        Tag tag;
+        if (DicomObjectI.isPrivateDataElement(t)) {
+            String pvtCreatorID;
+            if (DicomObjectI.isPrivateCreatorDataElement(t)) {
+                pvtCreatorID = parentDicomObject.getString(t);
+//                tag = new TagPrivate( t, pvtCreatorID);
+                tag = new TagPrivateCreator(t, pvtCreatorID);
+            } else {
+                pvtCreatorID = parentDicomObject.getPrivateCreator(t);
+                tag = new TagPrivate(t, pvtCreatorID);
+            }
+        } else {
+            tag = new TagPublic(t);
+        }
 
         if( dicomElement.hasItems()) {
 
             visitSequenceTag( (new TagPath(tpContext)).addTag(tag), dicomElement, parentDicomObject);
 
             for( int i = 0; i < dicomElement.countItems(); i++) {
-//                Tag tagSequence = new TagSequence( tag, i);
-//                visit( (new TagPath(tpContext)).addTag(tagSequence), dicomElement.getDicomObject(i));
-                visit( (new TagPath(tpContext)).addTag(tag), dicomElement.getDicomObject(i));
+                Tag tagSequence = new TagSequence( tag, i);
+                visit( (new TagPath(tpContext)).addTag(tagSequence), dicomElement.getDicomObject(i));
             }
         }
         else {

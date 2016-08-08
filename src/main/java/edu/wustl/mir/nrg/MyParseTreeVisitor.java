@@ -22,6 +22,18 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         this.dicomObject = dicomObject;
     }
 
+    public Map<String, Value> getVariables() {
+        return variables;
+    }
+
+    public void setVariable( String name, Value value) {
+        variables.put( name, value);
+    }
+
+    public Value getVariable( String name) {
+        return variables.get( name);
+    }
+
     @Override
     public Value visitScript(DE4Parser.ScriptContext ctx) {
         System.out.println("Encountered script.");
@@ -143,14 +155,25 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 
     @Override
     public Value visitSeq_element(DE4Parser.Seq_elementContext ctx) {
-//        String elementString = visit(ctx.element()).toString();
-        Tag tag = (Tag) visit(ctx.element()).asObject();
-        String itemNumberString = null;
-        if( ctx.itemnumber() != null) {
-            itemNumberString = visit(ctx.itemnumber()).toString();
+        Tag tag;
+        if( ctx.element() != null) {
+            Tag t = (Tag) visit(ctx.element()).asObject();
+            String itemNumberString = null;
+            if (ctx.itemnumber() != null) {
+                itemNumberString = visit(ctx.itemnumber()).toString();
+            }
+            tag = new TagSequence(t, itemNumberString);
         }
-        TagSequence ts = new TagSequence( tag, itemNumberString);
-        return new Value( ts);
+        else {
+            tag = (Tag) visit(ctx.seq_wildcard()).asObject();
+        }
+        return new Value( tag);
+    }
+
+    @Override
+    public Value visitSeq_wildcard(DE4Parser.Seq_wildcardContext ctx) {
+        String s = ctx.getText();
+        return new Value( new TagSequenceWildcard( s));
     }
 
 //    @Override

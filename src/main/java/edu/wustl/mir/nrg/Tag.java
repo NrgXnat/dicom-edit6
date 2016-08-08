@@ -68,28 +68,4 @@ public abstract class Tag {
         }
     }
 
-    public static Tag createTag(int t, DicomObjectI parentDicomObject) {
-        Tag tag;
-        if (DicomObjectI.isPrivateDataElement(t)) {
-            String pvtCreatorID;
-            if (DicomObjectI.isPrivateCreatorDataElement(t)) {
-                pvtCreatorID = parentDicomObject.getString(t);
-//                tag = new TagPrivate( t, pvtCreatorID);
-                tag = new TagPrivateCreator(t, pvtCreatorID);
-            } else {
-                pvtCreatorID = parentDicomObject.getPrivateCreator(t);
-                tag = new TagPrivate(t, pvtCreatorID);
-            }
-        } else {
-            tag = new TagPublic(t);
-        }
-
-        // TODO:  worried about the assummption of itemnumber here.
-        if( parentDicomObject.isSequenceElement( t)) {
-            tag = new TagSequence( tag, 0);
-        }
-
-        return tag;
-    }
-
 }

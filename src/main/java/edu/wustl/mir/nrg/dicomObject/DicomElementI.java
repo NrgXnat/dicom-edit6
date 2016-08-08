@@ -12,4 +12,6 @@ public interface DicomElementI {
     int countItems();
 
     DicomObjectI getDicomObject( int i);
+
+    void removeItem( int i);
 }

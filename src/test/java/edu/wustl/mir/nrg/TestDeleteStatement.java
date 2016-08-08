@@ -6,6 +6,8 @@ import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.PrintStream;
 
 import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertTrue;
@@ -115,44 +117,117 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteElementEverywhere() throws Exception {
-        final DicomObject src_dobj = new DicomObject(f2);
+//        final DicomObject src_dobj = new DicomObject(f2);
+        final DicomObject src_dobj = createSeqTestObject();
+
         System.out.println(src_dobj);
-        int[] s = {0x00120064};
+
         assertTrue( src_dobj.contains(s));
-        int[] s00 = {0x00120064,0,0x00080100};
+
+        assertTrue( src_dobj.contains(s0));
+        assertTrue( src_dobj.contains(s1));
+
         assertTrue( src_dobj.contains(s00));
-        int[] s01 = {0x00120064,0,0x00080102};
         assertTrue( src_dobj.contains(s01));
-        int[] s02 = {0x00120064,0,0x00080103};
-        assertTrue( src_dobj.contains(s02));
-        int[] s03 = {0x00120064,0,0x00080104};
-        assertTrue( src_dobj.contains(s03));
-        int[] s10 = {0x00120064,1,0x00080100};
         assertTrue( src_dobj.contains(s10));
-        int[] s11 = {0x00120064,1,0x00080102};
         assertTrue( src_dobj.contains(s11));
-        int[] s12 = {0x00120064,1,0x00080103};
-        assertTrue( src_dobj.contains(s12));
-        int[] s13 = {0x00120064,1,0x00080104};
-        assertTrue( src_dobj.contains(s13));
+
+        assertTrue( src_dobj.contains(s000));
+        assertTrue( src_dobj.contains(s001));
+        assertTrue( src_dobj.contains(s010));
+        assertTrue( src_dobj.contains(s011));
+        assertTrue( src_dobj.contains(s100));
+        assertTrue( src_dobj.contains(s101));
+        assertTrue( src_dobj.contains(s110));
+        assertTrue( src_dobj.contains(s111));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_EVERYWHERE));
         final DicomObject result_dobj = sa.apply(src_dobj);
 
-        assertTrue( result_dobj.contains(s));
-        assertTrue( result_dobj.contains(s00));
-        assertTrue( result_dobj.contains(s01));
-        assertTrue( result_dobj.contains(s02));
-        assertTrue( result_dobj.contains(s03));
-        assertTrue( result_dobj.contains(s10));
-        assertTrue( result_dobj.contains(s11));
-        assertTrue( result_dobj.contains(s12));
-        assertFalse( result_dobj.contains(s13));
+        assertFalse( result_dobj.contains(s));
+
+        assertFalse( result_dobj.contains(s0));
+        assertFalse( result_dobj.contains(s1));
+
+        assertFalse( result_dobj.contains(s00));
+        assertFalse( result_dobj.contains(s01));
+        assertFalse( result_dobj.contains(s10));
+        assertFalse( result_dobj.contains(s11));
+
+        assertFalse( result_dobj.contains(s000));
+        assertFalse( result_dobj.contains(s001));
+        assertFalse( result_dobj.contains(s010));
+        assertFalse( result_dobj.contains(s011));
+        assertFalse( result_dobj.contains(s100));
+        assertFalse( result_dobj.contains(s101));
+        assertFalse( result_dobj.contains(s110));
+        assertFalse( result_dobj.contains(s111));
+
         System.out.println(result_dobj);
+        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+        dv.visit( result_dobj);
+    }
+
+    @Test
+    public void testDeleteElementEverywhereBelowFirstLevel() throws Exception {
+        assertTrue( false);
+    }
+
+    @Test
+    public void testDeleteElementSecondLevelOnly() throws Exception {
+        assertTrue( false);
     }
 
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
     }
+
+    private DicomObject createSeqTestObject() {
+        final DicomObject src_dobj = new DicomObject();
+
+        src_dobj.putString( s, "PatientName");
+        int[] foo = {0x00200010};
+        src_dobj.putString( foo, "foo");
+
+        src_dobj.putString( s0, "s0");
+        src_dobj.putString( s1, "s1");
+        int[] foo2 = {0x00081032,1,0x00200010};
+        src_dobj.putString( foo2, "foo");
+
+        src_dobj.putString( s00, "s00");
+        src_dobj.putString( s01, "s01");
+        src_dobj.putString( s10, "s10");
+        src_dobj.putString( s11, "s11");
+
+        src_dobj.putString( s000, "s000");
+        src_dobj.putString( s001, "s001");
+        src_dobj.putString( s010, "s010");
+        src_dobj.putString( s011, "s011");
+        src_dobj.putString( s100, "s100");
+        src_dobj.putString( s101, "s101");
+        src_dobj.putString( s110, "s110");
+        src_dobj.putString( s111, "s111");
+
+        return src_dobj;
+    }
+
+    private static int[] s = {0x00100010};
+
+    private static int[] s0 = {0x00081032,0,0x00100010};
+    private static int[] s1 = {0x00081032,1,0x00100010};
+
+    private static int[] s00 = {0x00081032,0,0x00201032,0,0x00100010};
+    private static int[] s01 = {0x00081032,0,0x00201032,1,0x00100010};
+    private static int[] s10 = {0x00081032,1,0x00201032,0,0x00100010};
+    private static int[] s11 = {0x00081032,1,0x00201032,1,0x00100010};
+
+    private static int[] s000 = {0x00081032,0,0x00201032,0,0x00201032,0,0x00100010};
+    private static int[] s001 = {0x00081032,0,0x00201032,0,0x00201032,1,0x00100010};
+    private static int[] s010 = {0x00081032,0,0x00201032,1,0x00201032,0,0x00100010};
+    private static int[] s011 = {0x00081032,0,0x00201032,1,0x00201032,1,0x00100010};
+    private static int[] s100 = {0x00081032,1,0x00201032,0,0x00201032,0,0x00100010};
+    private static int[] s101 = {0x00081032,1,0x00201032,0,0x00201032,1,0x00100010};
+    private static int[] s110 = {0x00081032,1,0x00201032,1,0x00201032,0,0x00100010};
+    private static int[] s111 = {0x00081032,1,0x00201032,1,0x00201032,1,0x00100010};
 
 }

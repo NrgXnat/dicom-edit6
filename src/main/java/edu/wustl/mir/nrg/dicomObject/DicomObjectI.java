@@ -26,7 +26,9 @@ public interface DicomObjectI {
 
     String getString(TagPath tagPath);
 
-    int resolvePrivateTag( int tag, String pvtCreator, boolean create);
+    String getString(int[] tag);
+
+    int resolvePrivateTag(int tag, String pvtCreator, boolean create);
 
 //    int createPrivateTag(int tag, String pvtCreator);
 
@@ -59,5 +61,7 @@ public interface DicomObjectI {
     }
 
     Iterator<DicomElementI> iterator();
+
+    boolean isEmpty();
 
 }

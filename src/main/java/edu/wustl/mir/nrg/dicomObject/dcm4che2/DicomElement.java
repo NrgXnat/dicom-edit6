@@ -33,4 +33,9 @@ public class DicomElement implements DicomElementI {
     public DicomObjectI getDicomObject(int i) {
         return new edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject( element.getDicomObject( i));
     }
+
+    @Override
+    public void removeItem( int i) {
+        element.removeDicomObject(i);
+    }
 }

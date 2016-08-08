@@ -70,6 +70,10 @@ public class ScriptApplicator {
         return new File(dir, name.toString());
     }
 
+    public Value getVariable( String name) {
+        return visitor.getVariable( name);
+    }
+
     public static void main(final String args[]) {
         final ScriptApplicator applicator;
 
