@@ -1,30 +1,32 @@
 package edu.wustl.mir.nrg;
 
 import edu.wustl.mir.nrg.dicomObject.dcm4che2.DicomObject;
-import junit.framework.Test;
-import junit.framework.TestCase;
-import junit.framework.TestSuite;
 import org.dcm4che2.data.Tag;
 import org.dcm4che2.util.UIDUtils;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
-import java.util.Set;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 
 /**
  * Unit test for simple ScriptApplicator.
  */
-public class ScriptApplicatorTest extends TestCase {
+public class TestScriptApplicator {
 
-    private static final File f4 = new File(ScriptApplicatorTest.class.getClassLoader().getResource( "dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz").getPath());
-    private static final File f5 = new File(ScriptApplicatorTest.class.getClassLoader().getResource( "dicom/1.MR.head_DHead.5.1.20061214.091206.156000.0972418693.dcm.gz").getPath());
-    private static final File f6 = new File(ScriptApplicatorTest.class.getClassLoader().getResource( "dicom/1.MR.head_DHead.6.1.20061214.091206.156000.2130219399.dcm.gz").getPath());
+    private static final File f4 = new File(TestScriptApplicator.class.getClassLoader().getResource( "dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz").getPath());
+    private static final File f5 = new File(TestScriptApplicator.class.getClassLoader().getResource( "dicom/1.MR.head_DHead.5.1.20061214.091206.156000.0972418693.dcm.gz").getPath());
+    private static final File f6 = new File(TestScriptApplicator.class.getClassLoader().getResource( "dicom/1.MR.head_DHead.6.1.20061214.091206.156000.2130219399.dcm.gz").getPath());
 
     private static final String ORIG_INSITUTION = "Hospital";
     private static final String NEW_INSTITUTION = "My Test Institution";
 
-    private static final String S_ASSIGN = "(0008,0080) := \"" + NEW_INSTITUTION + "\"\n";
+    private static final String S_ASSIGN_STRING_TO_PUBLIC_TAG = "(0008,0080) := \"" + NEW_INSTITUTION + "\"\n";
     private static final String S_DELETE = "- (0010,0020)\n";
 
     private static final String S_COND_EQ = "(0020,0011) = \"5\" : (0008,103E) := \"Series Five\"\n"
@@ -96,22 +98,14 @@ public class ScriptApplicatorTest extends TestCase {
         return new ByteArrayInputStream(s.getBytes());
     }
 
-//    /**
-//     * Test method for {@link org.nrg.dcm.edit.ScriptApplicator#ScriptApplicator(java.io.InputStream)}.
-//     * @throws InvalidUIDRootException
-//     * @throws IOException
-//     */
+    /**
+     * Test method for {@link edu.wustl.mir.nrg.ScriptApplicator#ScriptApplicator(java.io.InputStream)}.
+     * @throws IOException
+     */
+    @Test
     public void testScriptApplicator() throws Exception {
-        final ByteArrayInputStream bais1 = bytes(S_ASSIGN);
+        final ByteArrayInputStream bais1 = bytes(S_ASSIGN_STRING_TO_PUBLIC_TAG);
         new ScriptApplicator(bais1);
-    }
-
-    public void testDeleteSingleTag() throws Exception {
-        final DicomObject do6 = new DicomObject(f6);
-        assertTrue(do6.contains(0x00100020));
-        final ScriptApplicator s_delete = new ScriptApplicator(bytes(S_DELETE));
-        final DicomObject do1_delete = s_delete.apply(do6);
-        assertFalse(do1_delete.contains(0x00100020));
     }
 
     public void testApplyFile() throws Exception {
@@ -119,7 +113,7 @@ public class ScriptApplicatorTest extends TestCase {
         //	final DicomObject do5 = (DicomObject)loader.apply(f5);
         final DicomObject do6 = new DicomObject(f6);
 
-        final ScriptApplicator s_assign = new ScriptApplicator(bytes(S_ASSIGN));
+        final ScriptApplicator s_assign = new ScriptApplicator(bytes(S_ASSIGN_STRING_TO_PUBLIC_TAG));
         final DicomObject do6_assign = s_assign.apply(f6);
 
         assertEquals(ORIG_INSITUTION, do6.getString(Tag.InstitutionName));
@@ -208,7 +202,7 @@ public class ScriptApplicatorTest extends TestCase {
 //     *
 //     * @param testName name of the test case
 //     */
-//    public ScriptApplicatorTest(String testName )
+//    public TestScriptApplicator(String testName )
 //    {
 //        super( testName );
 //    }
@@ -218,7 +212,7 @@ public class ScriptApplicatorTest extends TestCase {
 //     */
 //    public static Test suite()
 //    {
-//        return new TestSuite( ScriptApplicatorTest.class );
+//        return new TestSuite( TestScriptApplicator.class );
 //    }
 //
 //    /**

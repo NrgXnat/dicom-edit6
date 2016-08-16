@@ -432,6 +432,19 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return value;
     }
 
+//    @Override
+//    public Value visitConstraint(DE4Parser.ConstraintContext ctx) {
+//        DE4Parser.ConditionContext conditionContext= ctx.condition();
+//        boolean doAction = visit(conditionContext).asBoolean();
+//
+//        Value value = Value.VOID;
+//        if( doAction) {
+//            DE4Parser.StatementContext statementContext = (DE4Parser.StatementContext) ctx.getParent();
+//            value = visit( statementContext.action());
+//        }
+//        return value;
+//    }
+
     @Override
     public Value visitCondition(DE4Parser.ConditionContext ctx) {
         String op = ctx.conditionOperator().getText();

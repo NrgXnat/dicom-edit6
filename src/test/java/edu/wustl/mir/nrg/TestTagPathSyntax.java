@@ -204,7 +204,6 @@ public class TestTagPathSyntax {
         parse( bytes( SEQ_TAG_WILDCARD_ONE_AT_END));
     }
 
-
     public void parse( InputStream in) throws IOException {
 
         DE4Lexer lexer;
@@ -229,7 +228,8 @@ public class TestTagPathSyntax {
         System.out.println("parse ok: " + tree);
     }
 
-    private ByteArrayInputStream bytes(final String s) {
+    public ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
     }
+
 }

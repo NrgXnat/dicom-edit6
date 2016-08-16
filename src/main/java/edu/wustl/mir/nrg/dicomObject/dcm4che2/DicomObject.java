@@ -166,6 +166,23 @@ public class DicomObject implements DicomObjectI {
             System.out.println("You can't assign to a tagpath that maps to multiple tags.");
         }
     }
+
+    /**
+     * Add the provided string value to the private tag.
+     *
+     * Convenient for creating test DICOM objects.
+     *
+     * @param tag
+     * @param pvtCreatorID
+     * @param value
+     * @return
+     */
+    public int putString( int tag, String pvtCreatorID, String value) {
+        int t = dobj.resolveTag( tag, pvtCreatorID, true);
+        // TODO: use right VR.
+        dobj.putString( t, VR.LO, value);
+        return t;
+    }
     
     public int[] resolve( TagPath tagPath) {
         List<Integer> tagArray = new ArrayList<>();
@@ -177,7 +194,7 @@ public class DicomObject implements DicomObjectI {
                 Tag tag = ts.getTag();
                 if( tag instanceof TagPrivate) {
                     TagPrivate tagPrivate = (TagPrivate) tag;
-                    int resolvedTag = tmpdobj.resolveTag(tag.asInt(), tagPrivate.getPvtCreatorID(), false);
+                    int resolvedTag = tmpdobj.resolveTag(tag.asInt(), tagPrivate.getPvtCreatorID(), true);
                     if( resolvedTag == -1) {
                         DicomElement de = tmpdobj.putSequence( tag.asInt());
                         tmpdobj.putString( tagPrivate.getPvtCreatorIDTag(), VR.LO, tagPrivate.getPvtCreatorID());

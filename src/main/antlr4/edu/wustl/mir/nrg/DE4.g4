@@ -117,8 +117,8 @@ pvt_tag    : PVT_GROUP ',' PVT_ELEMENT ;
 PUBLIC_GROUP   : '(' EVEN_HEXWORD ;
 PVT_GROUP      : '(' ODD_HEXWORD ;
 PUBLIC_ELEMENT : HEXWORD ')';
-//PVT_ELEMENT    : '[' IDENT ']' HEXDIGIT HEXDIGIT ')';
-PVT_ELEMENT    : '[' PVT_CREATOR_ID ']' HEXDIGIT HEXDIGIT ')';
+PVT_ELEMENT    : '[' ID ']' HEXDIGIT HEXDIGIT ')';
+//PVT_ELEMENT    : '[' PVT_CREATOR_ID ']' HEXDIGIT HEXDIGIT ')';
 
 HEXDIGIT_WILDCARD: [Xx] ;
 
@@ -153,9 +153,8 @@ INTEGER	:	'0' | ('-'? '1'..'9' DIGIT*);
 ID  :	('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
     ;
 
-IDENT  : LETTER (LETTER | DIGIT | '_')*;
-PVT_CREATOR_ID  : LETTER (LETTER | DIGIT | '_' | ' ')*;
-//IDENT  : ID ;
+//IDENT  : LETTER (LETTER | DIGIT | '_')*;
+//PVT_CREATOR_ID  : LETTER (LETTER | DIGIT | '_' | ' ')*;
 
 fragment LETTER : ('a'..'z' | 'A'..'Z') ;
 
