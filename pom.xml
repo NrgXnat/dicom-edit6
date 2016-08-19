@@ -2,13 +2,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>edu.wustl.mir.nrg</groupId>
-    <artifactId>dicomeditv4</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <groupId>org.nrg</groupId>
+    <artifactId>DicomEdit</artifactId>
+    <version>6.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>dicomeditv4</name>
-    <url>http://maven.apache.org</url>
+    <name>DicomEdit</name>
+    <url>http://nrg.wustl.edu</url>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -40,6 +40,17 @@
                 <enabled>false</enabled>
             </snapshots>
         </repository>
+        <repository>
+            <id>org.nrg.xnat.maven.libraries.snapshot</id>
+            <name>XNAT Maven Snapshot Libraries</name>
+            <url>http://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot-local</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
         <!--<repository>-->
             <!--<id>org.nrg.maven.artifacts.remote</id>-->
             <!--<name>XNAT Remote Maven Repo</name>-->
@@ -53,15 +64,28 @@
         <!--</repository>-->
     </repositories>
 
+    <distributionManagement>
+        <snapshotRepository>
+            <id>XNAT Artifactory</id>
+            <name>nrgxnat-snapshots</name>
+            <url>https://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot</url>
+        </snapshotRepository>
+        <repository>
+            <id>XNAT Artifactory</id>
+            <name>nrgxnat-release</name>
+            <url>https://nrgxnat.artifactoryonline.com/nrgxnat/libs-release</url>
+        </repository>
+    </distributionManagement>
+
     <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.3</version>
+                <version>3.5.1</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>1.7</source>
+                    <target>1.7</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -77,6 +101,33 @@
                         <goals>
                             <goal>antlr4</goal>
                         </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <additionalparam>-Xdoclint:none</additionalparam>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
