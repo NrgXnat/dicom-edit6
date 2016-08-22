@@ -10,6 +10,8 @@ import org.antlr.v4.runtime.TokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
 
 import java.io.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ScriptApplicator {
     private MyParseTreeVisitor visitor;
@@ -81,8 +83,44 @@ public class ScriptApplicator {
      *
      * @return
      */
-    long getTopTag() {
+    public long getTopTag() {
         return 0x7FE00010 - 1;
+    }
+
+    /**
+     * Apply the script to the provided dcm4che2 dicom object.
+     *
+     * This is for backwards compatibility with anonymize package.
+     * @param scriptFile
+     * @param dicomObject
+     * @throws IOException
+     */
+    public void apply( File scriptFile, org.dcm4che2.data.DicomObject dicomObject) throws IOException {
+        try (FileInputStream fis = new FileInputStream( scriptFile)) {
+            ScriptApplicator applicator = new ScriptApplicator( fis);
+            DicomObject de_dobj = new DicomObject( dicomObject);
+            applicator.apply( de_dobj);
+        }
+    }
+
+    /**
+     * Return a map with variables.
+     *
+     * For compatibility with anonymize package which hardcodes use of dcm4che2.
+     *
+     * TODO: move the use of Variable into the Visitor.
+     *
+     * @return
+     */
+    public Map<String, Variable> getVariables() {
+        Map<String, Variable> map = new HashMap<>();
+
+        for( String name: visitor.getVariables().keySet()) {
+            Value value = visitor.getVariable(name);
+            Variable variable = new ScriptReferencedVariable(name);
+            map.put(name, variable);
+        }
+        return map;
     }
 
     public static void main(final String args[]) {
