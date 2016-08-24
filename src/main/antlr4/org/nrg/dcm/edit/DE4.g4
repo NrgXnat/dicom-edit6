@@ -88,7 +88,7 @@ initialization
 
 description
 	:	DESCRIBE ID STRING
-	|	DESCRIBE ID HIDDEN
+	|	DESCRIBE ID HIDDEN_TOKEN
 	|	EXPORT ID STRING
 	;
 
@@ -145,7 +145,7 @@ EQUALS	:	'=';
 MATCHES	:	'~';
 ASSIGN	:	':=';
 DESCRIBE:	'describe';
-HIDDEN	:	'hidden';
+HIDDEN_TOKEN	:	'hidden';
 EXPORT  :	'export';
 
 INTEGER	:	'0' | ('-'? '1'..'9' DIGIT*);

@@ -2,125 +2,32 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.nrg</groupId>
+    <parent>
+        <groupId>org.nrg</groupId>
+        <artifactId>parent</artifactId>
+        <version>1.7.0-SNAPSHOT</version>
+    </parent>
+
     <artifactId>DicomEdit</artifactId>
     <version>6.0-SNAPSHOT</version>
-    <packaging>jar</packaging>
 
     <name>DicomEdit</name>
     <url>http://nrg.wustl.edu</url>
 
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
-    <repositories>
-        <!--<repository>-->
-            <!--<id>dcm4che</id>-->
-            <!--<url>http://www.dcm4che.org/maven2/</url>-->
-            <!--<releases>-->
-                <!--<enabled>true</enabled>-->
-            <!--</releases>-->
-            <!--<snapshots>-->
-                <!--<enabled>false</enabled>-->
-            <!--</snapshots>-->
-        <!--</repository>-->
-        <!--<repository>-->
-            <!--<id>org.nrg.maven.artifacts.release</id>-->
-            <!--<url>http://maven.xnat.org/libs-release</url>-->
-        <!--</repository>-->
-        <repository>
-            <id>org.nrg.xnat.maven.libraries.release</id>
-            <name>XNAT Maven Release Libraries</name>
-            <url>http://nrgxnat.artifactoryonline.com/nrgxnat/libs-release</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-        <repository>
-            <id>org.nrg.xnat.maven.libraries.snapshot</id>
-            <name>XNAT Maven Snapshot Libraries</name>
-            <url>http://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot-local</url>
-            <releases>
-                <enabled>false</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-        <!--<repository>-->
-            <!--<id>org.nrg.maven.artifacts.remote</id>-->
-            <!--<name>XNAT Remote Maven Repo</name>-->
-            <!--<url>http://nrgxnat.artifactoryonline.com/nrgxnat/remote-repos</url>-->
-            <!--<releases>-->
-                <!--<enabled>true</enabled>-->
-            <!--</releases>-->
-            <!--<snapshots>-->
-                <!--<enabled>true</enabled>-->
-            <!--</snapshots>-->
-        <!--</repository>-->
-    </repositories>
-
-    <distributionManagement>
-        <snapshotRepository>
-            <id>XNAT Artifactory</id>
-            <name>nrgxnat-snapshots</name>
-            <url>https://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot</url>
-        </snapshotRepository>
-        <repository>
-            <id>XNAT Artifactory</id>
-            <name>nrgxnat-release</name>
-            <url>https://nrgxnat.artifactoryonline.com/nrgxnat/libs-release</url>
-        </repository>
-    </distributionManagement>
-
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.5.1</version>
-                <configuration>
-                    <source>1.7</source>
-                    <target>1.7</target>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.antlr</groupId>
                 <artifactId>antlr4-maven-plugin</artifactId>
-                <version>4.5</version>
-                <configuration>
-                    <listener>true</listener>
-                    <visitor>true</visitor>
-                </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>antlr4</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
-                <version>3.0.1</version>
-                <executions>
-                    <execution>
-                        <id>attach-sources</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>2.10.4</version>
                 <executions>
                     <execution>
                         <id>attach-javadocs</id>
@@ -140,30 +47,49 @@
         <dependency>
             <groupId>org.antlr</groupId>
             <artifactId>antlr4-runtime</artifactId>
-            <version>4.5.1-1</version>
         </dependency>
         <dependency>
             <groupId>dcm4che</groupId>
             <artifactId>dcm4che-core</artifactId>
-            <!--<version>2.0.29.v20160404_1810</version>-->
-            <version>2.0.29</version>
         </dependency>
         <dependency>
             <groupId>org.nrg</groupId>
             <artifactId>DicomUtils</artifactId>
-            <version>1.3.1</version>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.uuid</groupId>
             <artifactId>java-uuid-generator</artifactId>
-            <version>3.1.3</version>
         </dependency>
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <!--<version>3.8.2</version>-->
-            <version>4.12</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <repositories>
+        <repository>
+            <id>org.nrg.xnat.maven.libraries.release</id>
+            <name>XNAT Maven Release Libraries</name>
+            <url>https://nrgxnat.artifactoryonline.com/nrgxnat/libs-release</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>org.nrg.xnat.maven.libraries.snapshot</id>
+            <name>XNAT Maven Snapshot Libraries</name>
+            <url>https://nrgxnat.artifactoryonline.com/nrgxnat/libs-snapshot</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+    
 </project>
