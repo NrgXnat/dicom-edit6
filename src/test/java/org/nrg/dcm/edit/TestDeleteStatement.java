@@ -7,6 +7,7 @@ import org.junit.Test;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.PrintStream;
+import java.net.URL;
 
 import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertTrue;
@@ -38,8 +39,8 @@ public class TestDeleteStatement {
     private static final String S_DELETE_ELEMENT_ONLY_SECOND_LEVEL = "- . / (0010, 0010)\n";
 
     public TestDeleteStatement() {
-        f1 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/000.dcm").getFile());
-        f2 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/111.dcm").getFile());
+        f1 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/000.dcm").getFile().replace("%20", " "));
+        f2 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/111.dcm").getFile().replace("%20", " "));
     }
 
     @Test
