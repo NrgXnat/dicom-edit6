@@ -25,8 +25,8 @@ import static junit.framework.TestCase.assertTrue;
  */
 public class TestDeleteStatement {
 
-    private static final File f1 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/000.dcm").getPath());
-    private static final File f2 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/111.dcm").getPath());
+    private File f1;
+    private File f2;
 
     private static final String S_DELETE = "-(0010,0020)\n";
     private static final String S_DELETE_PVT = "-(0013,[CTP]10)\n";
@@ -36,6 +36,11 @@ public class TestDeleteStatement {
     private static final String S_DELETE_ELEMENT_EVERYWHERE = "- * / (0010, 0010)\n";
     private static final String S_DELETE_ELEMENT_BELOW_FIRST_LEVEL = "- + / (0010, 0010)\n";
     private static final String S_DELETE_ELEMENT_ONLY_SECOND_LEVEL = "- . / (0010, 0010)\n";
+
+    public TestDeleteStatement() {
+        f1 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/000.dcm").getPath());
+        f2 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/111.dcm").getPath());
+    }
 
     @Test
     public void testDeleteSingleTag() throws Exception {
