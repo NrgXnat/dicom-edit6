@@ -41,14 +41,16 @@ value	:	term
 	;
 
 term
-    :	STRING      # stringTerm
-	|	number      # numberTerm
+	:	number      # numberTerm
+    |	STRING      # stringTerm
 	|	tagpath     # tagPathTerm
 	|	function    # functionTerm
 	|	ID          # idTerm
 	;
 
-number : INTEGER ;
+number : INTEGER # intvalue
+       | FLOAT   # floatvalue;
+
 
 termlist
 	:	term (COMMA term)*
@@ -103,15 +105,14 @@ seq_element: (element itemnumber?) | seq_wildcard ;
 //tagpath: element | ((seq_element '/')+ element) ;
 tagpath: (element | seq_element) | ((seq_element '/')+ (element | seq_element)) ;
 
-itemnumber: '[' ITEMNUMBER ']';
-
-ITEMNUMBER: INTEGER | ITEM_WILDCARD ;
+// had to move this into itemnumber parse rule.  INTEGER confused the number parse rule.
+//ITEMNUMBER: INTEGER | ITEM_WILDCARD ;
+itemnumber: '[' (INTEGER | ITEM_WILDCARD) ']';
 
 seq_wildcard: SEQ_WILDCARD;
 
 public_tag : PUBLIC_GROUP ',' PUBLIC_ELEMENT ;
 pvt_tag    : PVT_GROUP ',' PVT_ELEMENT ;
-
 
 
 PUBLIC_GROUP   : '(' EVEN_HEXWORD ;
@@ -121,16 +122,6 @@ PVT_ELEMENT    : '[' ID ']' HEXDIGIT HEXDIGIT ')';
 //PVT_ELEMENT    : '[' PVT_CREATOR_ID ']' HEXDIGIT HEXDIGIT ')';
 
 HEXDIGIT_WILDCARD: [Xx] ;
-
-fragment ODD_HEXDIGIT  :	[13579bBdDfF] | [#];
-
-fragment EVEN_HEXDIGIT :	[02468aAcCeE] | [@];
-
-fragment HEXDIGIT : ODD_HEXDIGIT | EVEN_HEXDIGIT | HEXDIGIT_WILDCARD ;
-
-fragment EVEN_HEXWORD : HEXDIGIT HEXDIGIT HEXDIGIT EVEN_HEXDIGIT ;
-fragment ODD_HEXWORD  : HEXDIGIT HEXDIGIT HEXDIGIT ODD_HEXDIGIT ;
-fragment HEXWORD      : HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT ;
 
 ITEM_WILDCARD : [%] ;
 SEQ_WILDCARD : [*?+.] ;
@@ -148,17 +139,15 @@ DESCRIBE:	'describe';
 HIDDEN_TOKEN	:	'hidden';
 EXPORT  :	'export';
 
-INTEGER	:	'0' | ('-'? '1'..'9' DIGIT*);
+//INTEGER	:	'0' | ('-'? '1'..'9' DIGIT*);
+INTEGER	:	'0' | ('-'? NON_ZERO_DIGIT DIGIT*);
+FLOAT:  '-'? ( '0' '.' DIGIT+ | NON_ZERO_DIGIT DIGIT* '.' DIGIT+) ;
 
-ID  :	('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
+ID  :	(LETTER|'_') (LETTER|DIGIT|'_')*
     ;
 
 //IDENT  : LETTER (LETTER | DIGIT | '_')*;
 //PVT_CREATOR_ID  : LETTER (LETTER | DIGIT | '_' | ' ')*;
-
-fragment LETTER : ('a'..'z' | 'A'..'Z') ;
-
-fragment DIGIT	: ('0'..'9');
 
 COMMENT
     :   '//' ~('\n'|'\r')*
@@ -170,21 +159,33 @@ STRING
     :  '"' ( ESC_SEQ | ~('\\'|'"') )* '"'
     ;
 
-fragment
-ESC_SEQ
+fragment ODD_HEXDIGIT  :	[13579bBdDfF] | [#];
+
+fragment EVEN_HEXDIGIT :	[02468aAcCeE] | [@];
+
+fragment HEXDIGIT : ODD_HEXDIGIT | EVEN_HEXDIGIT | HEXDIGIT_WILDCARD ;
+
+fragment EVEN_HEXWORD : HEXDIGIT HEXDIGIT HEXDIGIT EVEN_HEXDIGIT ;
+fragment ODD_HEXWORD  : HEXDIGIT HEXDIGIT HEXDIGIT ODD_HEXDIGIT ;
+fragment HEXWORD      : HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT ;
+
+fragment LETTER : ('a'..'z' | 'A'..'Z') ;
+
+fragment DIGIT	: ('0' | NON_ZERO_DIGIT);
+fragment NON_ZERO_DIGIT : [1-9] ;
+
+fragment ESC_SEQ
     :   '\\' ('b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')
     |   UNICODE_ESC
     |   OCTAL_ESC
     ;
 
-fragment
-OCTAL_ESC
+fragment OCTAL_ESC
     :   '\\' ('0'..'3') ('0'..'7') ('0'..'7')
     |   '\\' ('0'..'7') ('0'..'7')
     |   '\\' ('0'..'7')
     ;
 
-fragment
-UNICODE_ESC
+fragment UNICODE_ESC
     :   '\\' 'u' HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT
     ;

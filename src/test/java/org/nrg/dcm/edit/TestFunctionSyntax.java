@@ -2,6 +2,7 @@ package org.nrg.dcm.edit;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
@@ -50,6 +51,12 @@ public class TestFunctionSyntax {
 
     @Test
     public void testSingleTermTagPathWithItemNumberAndPrivateTag() throws IOException {
+        parse( bytes( "foo_func[ (0019,[PvtCreator]32)[0]/(0010,0010)]\n"));
+    }
+
+    @Test
+    @Ignore
+    public void testSingleTermTagPathWithItemNumberAndPrivateTagWithSpace() throws IOException {
         parse( bytes( "foo_func[ (0019,[Pvt Creator]32)[0]/(0010,0010)]\n"));
     }
 

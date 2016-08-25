@@ -2,6 +2,7 @@ package org.nrg.dcm.edit;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
@@ -22,6 +23,7 @@ import java.io.InputStream;
 public class TestConstrainedActionStatementSyntax {
 
     @Test
+    @Ignore
     public void testVariableEqualVariableCondition_VariableAssignedString() throws IOException {
         parse( bytes( "foo = bar : foo:= \"foobar\"\n"));
     }

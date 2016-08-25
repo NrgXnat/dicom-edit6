@@ -185,7 +185,17 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 
     @Override
     public Value visitItemnumber(DE4Parser.ItemnumberContext ctx) {
-        return new Value( ctx.ITEMNUMBER().getText());
+        Value value;
+        if( ctx.INTEGER() != null) {
+            value = new Value( ctx.INTEGER().getText());
+        }
+        else if( ctx.ITEM_WILDCARD() != null) {
+            value = new Value( ctx.ITEM_WILDCARD().getText());
+        }
+        else {
+            value = new Value();
+        }
+        return value;
     }
 
     private boolean isLValueContext(ParserRuleContext ctx) {

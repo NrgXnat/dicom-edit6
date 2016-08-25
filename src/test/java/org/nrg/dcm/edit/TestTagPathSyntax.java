@@ -2,6 +2,7 @@ package org.nrg.dcm.edit;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
@@ -75,6 +76,7 @@ public class TestTagPathSyntax {
     }
 
     @Test
+    @Ignore
     public void testPvtCreatorIDWithSpaces() throws IOException {
         parse( bytes( PVT_CREATOR_ID_WITH_SPACES));
     }

@@ -234,7 +234,6 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    @Ignore
     public void testAssignFromNumberToPublicTag() throws IOException {
         final DicomObject src_dobj = new DicomObject();
 
