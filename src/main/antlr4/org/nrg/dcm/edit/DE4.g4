@@ -14,7 +14,7 @@ statement
 	|	constraint action
 	|	initialization
 	|	description
-//	|	tagpath
+	|	export
 	;
 
 action
@@ -89,10 +89,11 @@ initialization
 	;
 
 description
-	:	DESCRIBE ID STRING
-	|	DESCRIBE ID HIDDEN_TOKEN
-	|	EXPORT ID STRING
+	:	DESCRIBE ID STRING          # describeNamedVariable
+	|	DESCRIBE ID HIDDEN_TOKEN    # descibeHiddenVariable
 	;
+
+export : EXPORT ID STRING ;
 
 tag
     : public_tag

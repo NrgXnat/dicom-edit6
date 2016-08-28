@@ -38,7 +38,7 @@ public interface Variable {
      * Gets the concrete value for this variable.
      * @return value
      */
-    String getValue();
+    Value getValue();
     
     /**
      * Should this variable be hidden in a user interface?
@@ -75,5 +75,5 @@ public interface Variable {
      * Sets the concrete value of this variable.
      * @param value
      */
-    void setValue(String value);
+    void setValue(Value value);
  }

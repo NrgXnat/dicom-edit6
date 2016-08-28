@@ -15,22 +15,27 @@ import java.util.Map;
  */
 public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 
-    private Map<String, Value> variables = new HashMap<String, Value>();
+    private Map<String, Variable> variables = new HashMap<String, Variable>();
     private DicomObject dicomObject;
 
     public void setDicomObject( DicomObject dicomObject) {
         this.dicomObject = dicomObject;
     }
 
-    public Map<String, Value> getVariables() {
+    public Map<String, Variable> getVariables() {
         return variables;
     }
 
     public void setVariable( String name, Value value) {
-        variables.put( name, value);
+        Variable variable = getVariable( name);
+        if( variable == null) {
+            variable = new ScriptReferencedVariable( name);
+        }
+        variable.setValue( value);
+        variables.put( name, variable);
     }
 
-    public Value getVariable( String name) {
+    public Variable getVariable( String name) {
         return variables.get( name);
     }
 
@@ -58,8 +63,47 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         System.out.println("ID = " + id);
         Value value = visit(ctx.getChild(2));
         System.out.println("Value = " + value);
-        variables.put(id,value);
+        variables.put(id, new ScriptReferencedVariable(id, value));
         return value;
+    }
+
+    @Override
+    public Value visitDescribeNamedVariable(DE4Parser.DescribeNamedVariableContext ctx) {
+        String name = ctx.ID().getText();
+        Variable variable = getVariable( name);
+        if( variable == null) {
+            variable = new ScriptReferencedVariable( name);
+            variables.put( name, variable);
+        }
+        String description = extractString(ctx.DESCRIBE().toString());
+        variable.setDescription( description);
+        return new Value( description);
+    }
+
+    @Override
+    public Value visitDescibeHiddenVariable(DE4Parser.DescibeHiddenVariableContext ctx) {
+        String name = ctx.ID().getText();
+        Variable variable = getVariable( name);
+        if( variable == null) {
+            variable = new ScriptReferencedVariable( name);
+            variables.put( name, variable);
+        }
+        String hiddenToken = extractString(ctx.HIDDEN_TOKEN().toString());
+        variable.setIsHidden( true);
+        return new Value( true);
+    }
+
+    @Override
+    public Value visitExport(DE4Parser.ExportContext ctx) {
+        String name = ctx.ID().getText();
+        Variable variable = getVariable( name);
+        if( variable == null) {
+            variable = new ScriptReferencedVariable( name);
+            variables.put( name, variable);
+        }
+        String exportString = extractString(ctx.STRING().toString());
+        variable.setExportField( exportString);
+        return new Value( exportString);
     }
 
     @Override
@@ -333,7 +377,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         System.out.println("Encountered idTerm.");
         String id = ctx.ID().getText();
         if( variables.containsKey(id)) {
-            return variables.get( id);
+            return variables.get( id).getValue();
         }
         else {
             throw new ParseCancellationException("Unknown variable: " + id);
@@ -474,4 +518,21 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         }
         return v;
     }
+
+    /**
+     * Remove surrounding quotes.
+     *
+     * TODO: remove internal escaped quotes.
+     *
+     * @param s
+     * @return
+     */
+    private static String extractString( String s) {
+        final StringBuilder sb = new StringBuilder(s);
+
+        sb.deleteCharAt(0); // remove leading and trailing quotes
+        sb.deleteCharAt(sb.length() - 1);
+        return sb.toString();
+    }
+
 }

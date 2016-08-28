@@ -73,7 +73,8 @@ public class ScriptApplicator {
     }
 
     public Value getVariable( String name) {
-        return visitor.getVariable( name);
+        Variable variable = visitor.getVariable( name);
+        return (variable == null)? null: variable.getValue();
     }
 
     /**
@@ -91,16 +92,18 @@ public class ScriptApplicator {
      * Apply the script to the provided dcm4che2 dicom object.
      *
      * This is for backwards compatibility with anonymize package.
-     * @param scriptFile
+     * @param matchFile  TODO:  What is this? Ignored for now.
      * @param dicomObject
      * @throws IOException
      */
-    public void apply( File scriptFile, org.dcm4che2.data.DicomObject dicomObject) throws IOException {
-        try (FileInputStream fis = new FileInputStream( scriptFile)) {
-            ScriptApplicator applicator = new ScriptApplicator( fis);
+    public void apply( File matchFile, org.dcm4che2.data.DicomObject dicomObject) throws IOException {
+//        try (FileInputStream fis = new FileInputStream( scriptFile)) {
+//            ScriptApplicator applicator = new ScriptApplicator( fis);
+//            DicomObject de_dobj = new DicomObject( dicomObject);
+//            applicator.apply( de_dobj);
+//        }
             DicomObject de_dobj = new DicomObject( dicomObject);
-            applicator.apply( de_dobj);
-        }
+            apply( de_dobj);
     }
 
     /**
@@ -108,19 +111,30 @@ public class ScriptApplicator {
      *
      * For compatibility with anonymize package which hardcodes use of dcm4che2.
      *
-     * TODO: move the use of Variable into the Visitor.
-     *
      * @return
      */
     public Map<String, Variable> getVariables() {
-        Map<String, Variable> map = new HashMap<>();
+        return visitor.getVariables();
+//        Map<String, Variable> map = new HashMap<>();
+//
+//        for( String name: visitor.getVariables().keySet()) {
+//            Value value = visitor.getVariable(name);
+//            Variable variable = new ScriptReferencedVariable(name);
+//            map.put(name, variable);
+//        }
+//        return map;
+    }
 
-        for( String name: visitor.getVariables().keySet()) {
-            Value value = visitor.getVariable(name);
-            Variable variable = new ScriptReferencedVariable(name);
-            map.put(name, variable);
-        }
-        return map;
+    /**
+     * Set a variable.
+     *
+     * TODO: will want a "Variable" version too?
+     *
+     * @param name
+     * @param value
+     */
+    public void setVariable( String name, String value) {
+        visitor.setVariable( name, new Value( value));
     }
 
     public static void main(final String args[]) {

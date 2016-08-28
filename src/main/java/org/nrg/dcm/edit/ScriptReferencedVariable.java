@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 public final class ScriptReferencedVariable implements Variable {
     private final Logger logger = LoggerFactory.getLogger(ScriptReferencedVariable.class);
     private final String name;
-    private String value = null;
+    private Value value = null;
     private Value initValue = null;
     private boolean isHidden = false;
     private String description = null;
@@ -22,6 +22,12 @@ public final class ScriptReferencedVariable implements Variable {
 
     public ScriptReferencedVariable(final String name) {
         this.name = name;
+    }
+
+    public ScriptReferencedVariable(final String name, Value value) {
+        this.name = name;
+        this.value = value;
+        this.initValue = value;
     }
 
     /*
@@ -49,7 +55,7 @@ public final class ScriptReferencedVariable implements Variable {
     /* (non-Javadoc)
      * @see org.nrg.dcm.edit.Variable#getValue()
      */
-    public String getValue() { return value; }
+    public Value getValue() { return value; }
 
     /*
      * (non-Javadoc)
@@ -83,7 +89,6 @@ public final class ScriptReferencedVariable implements Variable {
         } else {
             throw new MultipleInitializationException(this, value);
         }
-
     }
 
     /*
@@ -97,7 +102,7 @@ public final class ScriptReferencedVariable implements Variable {
     /* (non-Javadoc)
      * @see org.nrg.dcm.edit.Variable#setValue(java.lang.String)
      */
-    public void setValue(final String value) {
+    public void setValue(final Value value) {
         logger.trace("set {} to {}", this, value);
         this.value = value;
     }
