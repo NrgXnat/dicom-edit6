@@ -19,17 +19,17 @@ public class ScriptApplicator {
 
     public ScriptApplicator(InputStream in) throws IOException {
 
-        DE4Lexer lexer;
+        DE6Lexer lexer;
         try {
             ANTLRInputStream ais = new ANTLRInputStream(in);
-            lexer = new DE4Lexer( ais);
+            lexer = new DE6Lexer( ais);
         }
         finally {
             if( in != null) in.close();
         }
 
         TokenStream tokenStream = new CommonTokenStream(lexer);
-        DE4Parser parser = new DE4Parser(tokenStream);
+        DE6Parser parser = new DE6Parser(tokenStream);
         parser.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {

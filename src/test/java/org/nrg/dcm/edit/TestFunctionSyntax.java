@@ -51,13 +51,12 @@ public class TestFunctionSyntax {
 
     @Test
     public void testSingleTermTagPathWithItemNumberAndPrivateTag() throws IOException {
-        parse( bytes( "foo_func[ (0019,[PvtCreator]32)[0]/(0010,0010)]\n"));
+        parse( bytes( "foo_func[ (0019,{PvtCreator}32)[0]/(0010,0010)]\n"));
     }
 
     @Test
-    @Ignore
     public void testSingleTermTagPathWithItemNumberAndPrivateTagWithSpace() throws IOException {
-        parse( bytes( "foo_func[ (0019,[Pvt Creator]32)[0]/(0010,0010)]\n"));
+        parse( bytes( "foo_func[ (0019,{Pvt Creator}32)[0]/(0010,0010)]\n"));
     }
 
     @Test
@@ -82,32 +81,32 @@ public class TestFunctionSyntax {
 
     @Test
     public void testTermListStringTagpath() throws IOException {
-        parse( bytes( "foo_func[ \"s1\", (0013,[CTP]10)[%] ]\n"));
+        parse( bytes( "foo_func[ \"s1\", (0013,{CTP}10)[%] ]\n"));
     }
 
     @Test
     public void testTermListTagpathFunction() throws IOException {
-        parse( bytes( "foo_func[  (xx13,[CTP]10)[%], func_funky[ var1, var2] ]\n"));
+        parse( bytes( "foo_func[  (xx13,{CTP}10)[%], func_funky[ var1, var2] ]\n"));
     }
 
     @Test
     public void testTermListCrazy() throws IOException {
-        parse( bytes( "foo_func[  (xx13,[CTP]10)[%]/(aaaa,xxff), func_funky[ var1, \"string\"], varName]\n"));
+        parse( bytes( "foo_func[  (xx13,{CTP}10)[%]/(aaaa,xxff), func_funky[ var1, \"string\"], varName]\n"));
     }
 
     public void parse( InputStream in) throws IOException {
 
-        DE4Lexer lexer;
+        DE6Lexer lexer;
         try {
             ANTLRInputStream ais = new ANTLRInputStream(in);
-            lexer = new DE4Lexer( ais);
+            lexer = new DE6Lexer( ais);
         }
         finally {
             if( in != null) in.close();
         }
 
         TokenStream tokenStream = new CommonTokenStream(lexer);
-        DE4Parser parser = new DE4Parser(tokenStream);
+        DE6Parser parser = new DE6Parser(tokenStream);
         parser.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {

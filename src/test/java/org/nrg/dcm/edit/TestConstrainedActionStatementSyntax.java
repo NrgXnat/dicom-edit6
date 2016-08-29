@@ -35,7 +35,7 @@ public class TestConstrainedActionStatementSyntax {
 
     @Test
     public void testPublicTagEqualPvtTagCondition_PvtTagAssignedFunction() throws IOException {
-        parse( bytes( "(2222,1111) = (3333, [pvtCreatorID]22) : (0013, [CTP]22) := function[ (0020, 000D)]\n"));
+        parse( bytes( "(2222,1111) = (3333, {pvtCreatorID}22) : (0013, {CTP}22) := function[ (0020, 000D)]\n"));
     }
 
     @Test
@@ -45,22 +45,22 @@ public class TestConstrainedActionStatementSyntax {
 
     @Test
     public void testTagSequenceMatchesTagSequenceCondition_TagSequenceDelete() throws IOException {
-        parse( bytes( "(1234,4321)[0]/(0019,[GE]22) ~ (0021,[pcid]00)[1]/(0010,0011) : - (0081, [foo]34)/(0010,0010)[1]/(8456,1111)\n"));
+        parse( bytes( "(1234,4321)[0]/(0019,{GE}22) ~ (0021,{pcid}00)[1]/(0010,0011) : - (0081, {foo}34)/(0010,0010)[1]/(8456,1111)\n"));
     }
 
     public void parse( InputStream in) throws IOException {
 
-        DE4Lexer lexer;
+        DE6Lexer lexer;
         try {
             ANTLRInputStream ais = new ANTLRInputStream(in);
-            lexer = new DE4Lexer( ais);
+            lexer = new DE6Lexer( ais);
         }
         finally {
             if( in != null) in.close();
         }
 
         TokenStream tokenStream = new CommonTokenStream(lexer);
-        DE4Parser parser = new DE4Parser(tokenStream);
+        DE6Parser parser = new DE6Parser(tokenStream);
         parser.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {

@@ -13,7 +13,7 @@ import java.util.Map;
 /**
  * Created by drm on 12/6/15.
  */
-public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
+public class MyParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     private Map<String, Variable> variables = new HashMap<String, Variable>();
     private DicomObject dicomObject;
@@ -40,7 +40,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitScript(DE4Parser.ScriptContext ctx) {
+    public Value visitScript(DE6Parser.ScriptContext ctx) {
         System.out.println("Encountered script.");
         for( int i = 0; i < ctx.statement().size(); i++) {
             System.out.println("visit statement " + i + ": " + ctx.statement(i).getText());
@@ -50,14 +50,14 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitStatement(DE4Parser.StatementContext ctx) {
+    public Value visitStatement(DE6Parser.StatementContext ctx) {
         System.out.println("Encountered statement.");
         this.visit(ctx.getChild(0));
         return new Value(null);
     }
 
     @Override
-    public Value visitInitialization(DE4Parser.InitializationContext ctx) {
+    public Value visitInitialization(DE6Parser.InitializationContext ctx) {
         System.out.println("Encountered initialization.");
         String id = ctx.ID().getText();
         System.out.println("ID = " + id);
@@ -68,7 +68,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitDescribeNamedVariable(DE4Parser.DescribeNamedVariableContext ctx) {
+    public Value visitDescribeNamedVariable(DE6Parser.DescribeNamedVariableContext ctx) {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
@@ -81,7 +81,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitDescibeHiddenVariable(DE4Parser.DescibeHiddenVariableContext ctx) {
+    public Value visitDescibeHiddenVariable(DE6Parser.DescibeHiddenVariableContext ctx) {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
@@ -94,7 +94,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitExport(DE4Parser.ExportContext ctx) {
+    public Value visitExport(DE6Parser.ExportContext ctx) {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
@@ -107,7 +107,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitAssignment(DE4Parser.AssignmentContext ctx) {
+    public Value visitAssignment(DE6Parser.AssignmentContext ctx) {
         Value assignedValue = visit( ctx.value());
         String assignedString = assignedValue.asString();
 
@@ -135,9 +135,9 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 //            dicomObject.assign( tag, assignedValue);
 //            System.out.println("Assignment, private tag: " + TagUtils.toString(tag) + " = " + assignedString);
 //        }
-        if( ctx.lvalue() instanceof DE4Parser.TagpathLvalueContext) {
-            DE4Parser.TagpathLvalueContext cx = (DE4Parser.TagpathLvalueContext) ctx.lvalue();
-            DE4Parser.TagpathContext tagpathContext = cx.tagpath();
+        if( ctx.lvalue() instanceof DE6Parser.TagpathLvalueContext) {
+            DE6Parser.TagpathLvalueContext cx = (DE6Parser.TagpathLvalueContext) ctx.lvalue();
+            DE6Parser.TagpathContext tagpathContext = cx.tagpath();
 
             Value v = visit(tagpathContext);
 
@@ -175,15 +175,15 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 //    }
 
     @Override
-    public Value visitTag(DE4Parser.TagContext ctx) {
+    public Value visitTag(DE6Parser.TagContext ctx) {
         return visit( ctx.getChild(0));
     }
 
     @Override
-    public Value visitTagpath(DE4Parser.TagpathContext ctx) {
+    public Value visitTagpath(DE6Parser.TagpathContext ctx) {
         TagPath tp = new TagPath();
-        List<DE4Parser.Seq_elementContext> seq_elementContexts = ctx.seq_element();
-        for(DE4Parser.Seq_elementContext sctx: seq_elementContexts) {
+        List<DE6Parser.Seq_elementContext> seq_elementContexts = ctx.seq_element();
+        for(DE6Parser.Seq_elementContext sctx: seq_elementContexts) {
             Value v = visit(sctx);
             tp.addTag( (Tag) v.asObject());
         }
@@ -198,7 +198,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitSeq_element(DE4Parser.Seq_elementContext ctx) {
+    public Value visitSeq_element(DE6Parser.Seq_elementContext ctx) {
         Tag tag;
         if( ctx.element() != null) {
             Tag t = (Tag) visit(ctx.element()).asObject();
@@ -215,20 +215,13 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitSeq_wildcard(DE4Parser.Seq_wildcardContext ctx) {
+    public Value visitSeq_wildcard(DE6Parser.Seq_wildcardContext ctx) {
         String s = ctx.getText();
         return new Value( new TagSequenceWildcard( s));
     }
 
-//    @Override
-//    public Value visitElement(DE4Parser.ElementContext ctx) {
-//        Value value =  super.visitElement(ctx);
-//        TagPath tp = new TagPath( value.asString());
-//        return new Value( tp);
-//    }
-
     @Override
-    public Value visitItemnumber(DE4Parser.ItemnumberContext ctx) {
+    public Value visitItemnumber(DE6Parser.ItemnumberContext ctx) {
         Value value;
         if( ctx.INTEGER() != null) {
             value = new Value( ctx.INTEGER().getText());
@@ -245,7 +238,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     private boolean isLValueContext(ParserRuleContext ctx) {
         boolean b = false;
         do {
-            if( ctx instanceof DE4Parser.LvalueContext) {
+            if( ctx instanceof DE6Parser.LvalueContext) {
                 b = true;
                 break;
             }
@@ -254,7 +247,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitPublic_tag(DE4Parser.Public_tagContext ctx) {
+    public Value visitPublic_tag(DE6Parser.Public_tagContext ctx) {
         String group = ctx.PUBLIC_GROUP().getText();
         group = group.substring(1);  // strip leading '('
         String element = ctx.PUBLIC_ELEMENT().getText();
@@ -264,14 +257,22 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return new Value( t);
     }
 
+    /**
+     * This hard codes some of the syntax which ain't a good thing.
+     * TODO: figure out how to not need the grouping characters in the parser or how to grab those characters by
+     * reference.
+     *
+     * @param ctx
+     * @return
+     */
     @Override
-    public Value visitPvt_tag(DE4Parser.Pvt_tagContext ctx) {
+    public Value visitPvt_tag(DE6Parser.Pvt_tagContext ctx) {
         String group = ctx.PVT_GROUP().getText();
         group = group.substring(1);  // strip leading '('
         String element = ctx.PVT_ELEMENT().getText();
         element = element.substring(0, element.length()-1);  // strip trailing ')'
-        String pvtCreatorID = element.substring(1, element.indexOf("]"));
-        String subindex = element.substring(element.indexOf("]")+1);
+        String pvtCreatorID = element.substring(1, element.indexOf("}"));
+        String subindex = element.substring(element.indexOf("}")+1);
 
         TagPrivate t = new TagPrivate(group, pvtCreatorID, subindex);
         return new Value( t);
@@ -284,7 +285,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
      * @param ctx
      * @return
      */
-    private int getGenericPrivateTag( DE4Parser.Pvt_tagContext ctx) {
+    private int getGenericPrivateTag( DE6Parser.Pvt_tagContext ctx) {
         String group = ctx.PVT_GROUP().getText();
         group = group.substring(1);  // strip leading '('
         String element = ctx.PVT_ELEMENT().getText();
@@ -296,7 +297,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
         return tag;
     }
 
-    private String getPrivateTagCreatorID( DE4Parser.Pvt_tagContext ctx) {
+    private String getPrivateTagCreatorID( DE6Parser.Pvt_tagContext ctx) {
         String element = ctx.PVT_ELEMENT().getText();
 
         String pvtCreator = element.substring(1, element.indexOf("]"));
@@ -328,13 +329,13 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 //    }
 
     @Override
-    public Value visitFunctionTerm(DE4Parser.FunctionTermContext ctx) {
+    public Value visitFunctionTerm(DE6Parser.FunctionTermContext ctx) {
         Value value;
         String functionName = null;
         try {
             System.out.println("Encountered function term.");
             functionName = ctx.function().ID().getText();
-            DE4Parser.TermlistContext c = ctx.function().termlist();
+            DE6Parser.TermlistContext c = ctx.function().termlist();
             Value termListValue = (c == null)? new Value( new ArrayList<Value>()): visit( ctx.function().termlist());
             List<Value> args = termListValue.asValueList();
             value = evaluateFunction(functionName, args);
@@ -349,7 +350,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitTermlist(DE4Parser.TermlistContext ctx) {
+    public Value visitTermlist(DE6Parser.TermlistContext ctx) {
         System.out.println("Encountered term list.");
         List<Value> values = new ArrayList<Value>();
         int termCount = ctx.term().size();
@@ -360,12 +361,12 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitValue(DE4Parser.ValueContext ctx) {
+    public Value visitValue(DE6Parser.ValueContext ctx) {
         return this.visit(ctx.getChild(0));
     }
 
     @Override
-    public Value visitStringTerm(DE4Parser.StringTermContext ctx) {
+    public Value visitStringTerm(DE6Parser.StringTermContext ctx) {
         String str = ctx.getText();
         // strip quotes
         str = str.substring(1, str.length() - 1).replace("\"\"", "\"");
@@ -373,7 +374,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitIdTerm(DE4Parser.IdTermContext ctx)  {
+    public Value visitIdTerm(DE6Parser.IdTermContext ctx)  {
         System.out.println("Encountered idTerm.");
         String id = ctx.ID().getText();
         if( variables.containsKey(id)) {
@@ -385,12 +386,12 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitNumberTerm(DE4Parser.NumberTermContext ctx) {
+    public Value visitNumberTerm(DE6Parser.NumberTermContext ctx) {
         return new Value( ctx.getText());
     }
 
     @Override
-    public Value visitTagPathTerm(DE4Parser.TagPathTermContext ctx) {
+    public Value visitTagPathTerm(DE6Parser.TagPathTermContext ctx) {
         Value vtp = visit(ctx.tagpath());
         TagPath tp = (TagPath) vtp.asObject();
         Value v;
@@ -411,7 +412,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitDeletion(DE4Parser.DeletionContext ctx) {
+    public Value visitDeletion(DE6Parser.DeletionContext ctx) {
 
         Value lvalue = visit(ctx.lvalue());
         TagPath tp = (TagPath) lvalue.asObject();
@@ -467,10 +468,10 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
     }
 
     @Override
-    public Value visitConstraint(DE4Parser.ConstraintContext ctx) {
-        List<DE4Parser.ConditionContext> conditions = ctx.condition();
+    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
+        List<DE6Parser.ConditionContext> conditions = ctx.condition();
         boolean doAction = true;
-        for( DE4Parser.ConditionContext conditionContext: conditions) {
+        for( DE6Parser.ConditionContext conditionContext: conditions) {
             Value v = visit(conditionContext);
             if( v.asBoolean() == false) {
                 doAction = false;
@@ -480,7 +481,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 
         Value value = Value.VOID;
         if( doAction) {
-            DE4Parser.StatementContext statementContext = (DE4Parser.StatementContext) ctx.getParent();
+            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
             value = visit( statementContext.action());
         }
         return value;
@@ -500,7 +501,7 @@ public class MyParseTreeVisitor extends DE4BaseVisitor<Value> {
 //    }
 
     @Override
-    public Value visitCondition(DE4Parser.ConditionContext ctx) {
+    public Value visitCondition(DE6Parser.ConditionContext ctx) {
         String op = ctx.conditionOperator().getText();
         String s1 = visit(ctx.value(0)).asString();
         String s2 = visit(ctx.value(1)).asString();

@@ -20,7 +20,7 @@ public interface DicomObjectI {
 
     void assign( int tag, Value value);
 
-    void assign( String tag, Value value);
+//    void assign( String tag, Value value);
 
     String getString(int tag);
 

@@ -32,25 +32,25 @@ public class TestTagPathSyntax {
 
     private static final String SIMPLE_PUBLIC_TAG = "(0010,0020)\n";
     private static final String SIMPLE_PUBLIC_TAG_HEXDIGITS = "(ABCE,EFab)\n";
-    private static final String SIMPLE_PVT_TAG = "(0013,[CTP]00)\n";
+    private static final String SIMPLE_PVT_TAG = "(0013,{CTP}00)\n";
     private static final String PVT_CREATOR_ID_WITH_SPACES = "(0019,[Pvt creator id]00)\n";
-    private static final String SIMPLE_PVT_TAG_HEXDIGITS = "(cdef,[CTP]AB)\n";
+    private static final String SIMPLE_PVT_TAG_HEXDIGITS = "(cdef,{CTP}AB)\n";
     private static final String TOPLEVEL_SEQ_ITEMNUMBER = "(0008, 1024)[0]\n";
     private static final String SIMPLE_TAG_IN_SPECIFIC_SEQ_ITEM = "(0008, 1024)[1]/(0010,0010)\n";
     private static final String SIMPLE_TAG_IN_NESTED_SPECIFIC_SEQ_ITEM = "(0008, 1024)[1]/(2222,1111)[0]/(0010,0010)\n";
-    private static final String SIMPLE_TAG_IN_SPECIFIC_PVT_SEQ_ITEM = "(0013,[CTP]33)[0]/(0010, 0010)\n";
-    private static final String SIMPLE_PVT_TAG_IN_SPECIFIC_PVT_SEQ_ITEM = "(0013,[CTP]33)[0]/(0013,[CTP]10)\n";
+    private static final String SIMPLE_TAG_IN_SPECIFIC_PVT_SEQ_ITEM = "(0013,{CTP}33)[0]/(0010, 0010)\n";
+    private static final String SIMPLE_PVT_TAG_IN_SPECIFIC_PVT_SEQ_ITEM = "(0013,{CTP}33)[0]/(0013,{CTP}10)\n";
     private static final String PUBLIC_TAG_WITH_DIGIT_WILDCARD_POSITION1 = "(0010,000X)\n";
     private static final String PUBLIC_TAG_WITH_DIGIT_WILDCARD_POSITION2 = "(x010,000X)\n";
     private static final String PUBLIC_TAG_WITH_DIGIT_WILDCARD_POSITION3 = "(xXx0,XXXX)\n";
     private static final String PUBLIC_TAG_WITH_EVEN_DIGIT_WILDCARD_IN_GROUP = "(001@,0010)\n";
     private static final String PUBLIC_TAG_WITH_ODD_DIGIT_WILDCARD_IN_GROUP = "(001#,0010)\n";    // expect to fail.
-    private static final String PVT_TAG_WITH_ODD_DIGIT_WILDCARD_IN_GROUP = "(001#,[STENTOR]10)\n";
-    private static final String PVT_TAG_WITH_EVEN_DIGIT_WILDCARD_IN_GROUP = "(001@,[STENTOR]10)\n";  // expect to fail.
+    private static final String PVT_TAG_WITH_ODD_DIGIT_WILDCARD_IN_GROUP = "(001#,{STENTOR}10)\n";
+    private static final String PVT_TAG_WITH_EVEN_DIGIT_WILDCARD_IN_GROUP = "(001@,{STENTOR}10)\n";  // expect to fail.
     private static final String DIGIT_WILDCARD_PUBLIC_PVT_AMBIGUITY = "(001x,0020)\n";  // expect to fail
     private static final String SIMPLE_TAG_IN_WILDCARD_SEQ_ITEM = "(0008,1024)[%]/(0010,0010)\n";
     private static final String SIMPLE_TAG_IN_NESTED_SEQ_MISSING_ITEMNUMBER = "(0008,1024)/(00a0,0010)/(0010,0010)\n";
-    private static final String ALLOWED_EXTRA_WS = "(0008 , 1024) [%] / (00ab , [Foo]10) / (0010 , 0010) \n";
+    private static final String ALLOWED_EXTRA_WS = "(0008 , 1024) [%] / (00ab , {Foo}10) / (0010 , 0010) \n";
     private static final String PUBLIC_TAG_BAD_EXTRA_WS1 = "( 0008,1024)\n"; // expect to fail.
     private static final String PUBLIC_TAG_BAD_EXTRA_WS2 = "(0008,1024 )\n"; // expect to fail.
     private static final String SEQ_TAG_WILDCARD_ANY_AT_START = "* / (0010,0010)\n";
@@ -208,17 +208,17 @@ public class TestTagPathSyntax {
 
     public void parse( InputStream in) throws IOException {
 
-        DE4Lexer lexer;
+        DE6Lexer lexer;
         try {
             ANTLRInputStream ais = new ANTLRInputStream(in);
-            lexer = new DE4Lexer( ais);
+            lexer = new DE6Lexer( ais);
         }
         finally {
             if( in != null) in.close();
         }
 
         TokenStream tokenStream = new CommonTokenStream(lexer);
-        DE4Parser parser = new DE4Parser(tokenStream);
+        DE6Parser parser = new DE6Parser(tokenStream);
         parser.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {

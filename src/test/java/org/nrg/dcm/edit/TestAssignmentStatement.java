@@ -21,13 +21,13 @@ import static org.junit.Assert.*;
  * Created by drm on 8/8/16.
  */
 public class TestAssignmentStatement {
-    public static final String ASSIGN_TO_PUBLIC_TAG_FROM_STRING = "(0008,0080) := \"" + "New Institute" + "\"\n";
-    public static final String ASSIGN_TO_PVT_TAG_FROM_STRING = "(0019,[SIEMENS]10) := \"" + "Edited SIEMENS pvt tag" + "\"\n";
-    public static final String ASSIGN_TO_PUBLIC_TAG_IN_SEQ_FROM_STRING = "(0008,1032)[1]/(0010,0010) := \"" + "Assigned string." + "\"\n";
-    public static final String ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING = "(0021,[PVT]01)[1]/(0010,0010) := \"" + "Assigned string." + "\"\n";
-    public static final String ASSIGN_TO_PLURAL_TAG_FROM_STRING = "(002#,[PVT]01)[1]/(0010,0010) := \"" + "Assigned string." + "\"\n";
-    public static final String ASSIGN_TO_VARIABLE_FROM_PUBLIC_TAG = "foo:= (0010,0010)";
-    public static final String ASSIGN_FROM_STRING_TO_PUBLIC_TAG = "(0010,0010) := \"snafu\"\n";
+    public static final String ASSIGN_TO_PUBLIC_TAG_FROM_STRING = "(0008,0080) := \"New Institute\" \n";
+    public static final String ASSIGN_TO_PVT_TAG_FROM_STRING = "(0019,{SIEMENS}10) := \"Edited SIEMENS pvt tag\" \n";
+    public static final String ASSIGN_TO_PUBLIC_TAG_IN_SEQ_FROM_STRING = "(0008,1032)[1]/(0010,0010) := \"Assigned string.\" \n";
+    public static final String ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING = "(0021,{PVT ID}01)[1]/(0010,0010) := \"Assigned string.\" \n";
+    public static final String ASSIGN_TO_PLURAL_TAG_FROM_STRING = "(002#,{PVT}01)[1]/(0010,0010) := \"Assigned string.\"\n";
+    public static final String ASSIGN_TO_VARIABLE_FROM_PUBLIC_TAG = "foo := (0010,0010)";
+    public static final String ASSIGN_FROM_STRING_TO_PUBLIC_TAG = "(0010,0010) := \"snafu\" \n";
     public static final String ASSIGN_FROM_NUMBER_TO_PUBLIC_TAG = "(0010,0010) := 666\n";
     public static final String ASSIGN_FROM_SINGULAR_TAGPATH_TO_PUBLIC_TAG = "(0010,0010) := (0008,0020)\n";
     public static final String ASSIGN_FROM_PLURAL_TAGPATH_TO_PUBLIC_TAG = "(0010,0010) := (0008,002X)\n";
@@ -141,23 +141,23 @@ public class TestAssignmentStatement {
         final DicomObject src_dobj = new DicomObject();
 
         TagPath tp1 = new TagPath();
-        tp1.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT"), 0)).addTag( new TagPublic( 0x00100010));
+        tp1.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT ID"), 0)).addTag( new TagPublic( 0x00100010));
         TagPath tp2 = new TagPath();
-        tp2.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT"), 1)).addTag( new TagPublic( 0x00100010));
+        tp2.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT ID"), 1)).addTag( new TagPublic( 0x00100010));
         src_dobj.assign( tp1, "s0");
         src_dobj.assign( tp2, "s1");
 
         int[] s  = {0x00210010};
         int[] s0 = {0x00211001,0,0x00100010};
         int[] s1 = {0x00211001,1,0x00100010};
-        assertEquals( src_dobj.getString(s), "PVT");
+        assertEquals( src_dobj.getString(s), "PVT ID");
         assertEquals( src_dobj.getString(s0), "s0");
         assertEquals( src_dobj.getString(s1), "s1");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING));
         final DicomObject result_dobj = sa.apply(src_dobj);
 
-        assertEquals( result_dobj.getString(s), "PVT");
+        assertEquals( result_dobj.getString(s), "PVT ID");
         assertEquals( result_dobj.getString(s0), "s0");
         assertEquals( result_dobj.getString(s1), "Assigned string.");
     }

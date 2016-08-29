@@ -30,7 +30,7 @@ public class TestDeleteStatement {
     private File f2;
 
     private static final String S_DELETE = "-(0010,0020)\n";
-    private static final String S_DELETE_PVT = "-(0013,[CTP]10)\n";
+    private static final String S_DELETE_PVT = "-(0013,{CTP}10)\n";
     private static final String S_DELETE_ENTIRE_SEQ = "-(0012,0064)\n";
     private static final String S_DELETE_SEQ_ITEM = "-(0012,0064)[0]\n";
     private static final String S_DELETE_ELEMENT_IN_SEQ_ITEM = "-(0012,0064)[1]/(0008,0104)\n";
