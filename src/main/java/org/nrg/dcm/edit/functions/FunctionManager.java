@@ -21,6 +21,7 @@ public class FunctionManager {
         add( new ConcatenateFunction());
         add( new FormatFunction());
         add( new LowercaseFunction());
+        add( new UppercaseFunction());
         add( new SubstringFunction());
         add( new ReplaceFunction());
         add( new HashUIDFunction());
@@ -53,7 +54,7 @@ public class FunctionManager {
             System.out.println( "Failed to find function: " + functionName);
 //            function = new DefaultFunction();
 //            return Value.VOID;
-            System.exit(1);
+            throw new ScriptEvaluationException("Failed to find function: " + functionName);
         }
         return function.execute( args);
     }
