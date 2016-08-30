@@ -26,6 +26,7 @@ public class FunctionManager {
         add( new ReplaceFunction());
         add( new HashUIDFunction());
         add( new NewUIDFunction());
+        add( new GetURLFunction());
     }
 
     public void add( Function f) {
