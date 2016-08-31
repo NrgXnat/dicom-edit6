@@ -141,10 +141,11 @@ public class ScriptApplicator {
         final ScriptApplicator applicator;
 
         try {
-//            try (InputStream is = (0 == args.length || "-".equals(args[0]) ? System.in : new FileInputStream(args[0]))) {
+            try (InputStream is = (0 == args.length || "-".equals(args[0]) ? System.in : new FileInputStream(args[0]))) {
 //            try (InputStream is = new ByteArrayInputStream("(0080,1110)/(0010,0010)/(0019,[SIEMENS]10) := (0010,0020)\n".getBytes())) {
 //            try (InputStream is = new ByteArrayInputStream("(0080,1110)[0]/(0010,0010)[0]/(0019,[SIEMENS]10) := (0010,0020)\n".getBytes())) {
-            try (InputStream is = new ByteArrayInputStream("(0080,1110)[0]/(0010,0010)[0]/(0019,[SIEMENS]10) := (0054,0410)[0]/(0054,0412)[0]/(0008,0105)\n".getBytes())) {
+//            try (InputStream is = new ByteArrayInputStream("(0080,1110)[0]/(0010,0010)[0]/(0019,[SIEMENS]10) := (0054,0410)[0]/(0054,0412)[0]/(0008,0105)\n".getBytes())) {
+//            try (InputStream is = new ByteArrayInputStream("(0008,0020) ~ \"20\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\" : (0010,4000) := \"Session 20XX\"\n".getBytes())) {
                 applicator = new ScriptApplicator(is);
             }
 
