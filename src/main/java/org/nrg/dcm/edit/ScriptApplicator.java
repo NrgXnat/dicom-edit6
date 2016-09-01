@@ -9,17 +9,34 @@ import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.TokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.*;
-import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * The entry point into the library.
+ *
+ * The applicator parses the script on creation. Dicom objects are modified by calling the applicator's apply methods.
+ *
+ */
 public class ScriptApplicator {
+    private final Logger logger = LoggerFactory.getLogger( ScriptApplicator.class);
     private MyParseTreeVisitor visitor;
     private ParseTree tree;
 
+    /**
+     * Construct the applicator from the specified anon-script stream.
+     *
+     * @param in {@link InputStream} to anon-script.
+     * @throws IOException
+     */
     public ScriptApplicator(InputStream in) throws IOException {
 
         DE6Lexer lexer;
+
+        logger.info("Creating ScriptApplicator.");
         try {
             ANTLRInputStream ais = new ANTLRInputStream(in);
             lexer = new DE6Lexer( ais);
@@ -33,45 +50,62 @@ public class ScriptApplicator {
         parser.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
-                throw new IllegalStateException("failed to parse at line " + line + " due to " + msg, e);
+                String s = "Failed to parse at line " + line + " due to " + msg ;
+                logger.error( s, e);
+                throw new IllegalStateException( s, e);
             }
         });
 
         visitor = new MyParseTreeVisitor();
         tree = parser.script();
-        System.out.println("parse ok");
+        logger.info("Parse successful.");
     }
 
+    /**
+     * Apply this script to the specified DICOM object file.
+     *
+     * @param file {@link java.io.File}  The DICOM object file.
+     * @return {@link DicomObject} the modified DicomObject.
+     * @throws IOException
+     */
     public DicomObject apply( File file) throws IOException {
+        logger.info("Applying script to file: " + file);
         DicomObject dicomObject = new DicomObject( file);
         return apply( dicomObject);
     }
 
+    /**
+     * Apply this script to the specified DICOM object input stream.
+     *
+     * @param is {@link InputStream}  The DICOM object input stream.
+     * @return {@link DicomObject} the modified DicomObject.
+     * @throws IOException
+     */
     public DicomObject apply( InputStream is) throws IOException {
         DicomObject dicomObject = new DicomObject( is);
         return apply( dicomObject);
     }
 
+    /**
+     * Apply this script to the specified DICOM object.
+     *
+     * @param dicomObject  The DICOM object.
+     * @return {@link DicomObject} the modified DicomObject.
+     */
     public DicomObject apply( DicomObject dicomObject) {
 
+        logger.trace("Applying script to Dicom object: " + dicomObject );
         visitor.setDicomObject( dicomObject);
         visitor.visit(tree);
         return dicomObject;
     }
 
-    private static File mapFileName(File f) {
-        final String presuffix = "-mod";
-        final File dir = f.getParentFile();
-        final StringBuilder name = new StringBuilder(f.getName());
-        final int presuffixLoc = name.lastIndexOf(".");
-        if (presuffixLoc < 0) {
-            name.append(presuffix);
-        } else {
-            name.insert(presuffixLoc, presuffix);
-        }
-        return new File(dir, name.toString());
-    }
-
+    /**
+     * Return the value of the defined variable with the specified name.
+     *
+     * @param name The name of the variable.
+     * @return {@link Value} the value of the named variable.
+     */
     public Value getVariable( String name) {
         Variable variable = visitor.getVariable( name);
         return (variable == null)? null: variable.getValue();
@@ -97,13 +131,8 @@ public class ScriptApplicator {
      * @throws IOException
      */
     public void apply( File matchFile, org.dcm4che2.data.DicomObject dicomObject) throws IOException {
-//        try (FileInputStream fis = new FileInputStream( scriptFile)) {
-//            ScriptApplicator applicator = new ScriptApplicator( fis);
-//            DicomObject de_dobj = new DicomObject( dicomObject);
-//            applicator.apply( de_dobj);
-//        }
-            DicomObject de_dobj = new DicomObject( dicomObject);
-            apply( de_dobj);
+        DicomObject de_dobj = new DicomObject( dicomObject);
+        apply( de_dobj);
     }
 
     /**
@@ -115,14 +144,6 @@ public class ScriptApplicator {
      */
     public Map<String, Variable> getVariables() {
         return visitor.getVariables();
-//        Map<String, Variable> map = new HashMap<>();
-//
-//        for( String name: visitor.getVariables().keySet()) {
-//            Value value = visitor.getVariable(name);
-//            Variable variable = new ScriptReferencedVariable(name);
-//            map.put(name, variable);
-//        }
-//        return map;
     }
 
     /**
@@ -137,26 +158,4 @@ public class ScriptApplicator {
         visitor.setVariable( name, new Value( value));
     }
 
-    public static void main(final String args[]) {
-        final ScriptApplicator applicator;
-
-        try {
-            try (InputStream is = (0 == args.length || "-".equals(args[0]) ? System.in : new FileInputStream(args[0]))) {
-//            try (InputStream is = new ByteArrayInputStream("(0080,1110)/(0010,0010)/(0019,[SIEMENS]10) := (0010,0020)\n".getBytes())) {
-//            try (InputStream is = new ByteArrayInputStream("(0080,1110)[0]/(0010,0010)[0]/(0019,[SIEMENS]10) := (0010,0020)\n".getBytes())) {
-//            try (InputStream is = new ByteArrayInputStream("(0080,1110)[0]/(0010,0010)[0]/(0019,[SIEMENS]10) := (0054,0410)[0]/(0054,0412)[0]/(0008,0105)\n".getBytes())) {
-//            try (InputStream is = new ByteArrayInputStream("(0008,0020) ~ \"20\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\" : (0010,4000) := \"Session 20XX\"\n".getBytes())) {
-                applicator = new ScriptApplicator(is);
-            }
-
-            for (int i = 1; i < args.length; i++) {
-                final File f = new File(args[i]);
-                try (FileOutputStream out = new FileOutputStream(mapFileName(f))) {
-                    applicator.apply( f).write(out);
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 }

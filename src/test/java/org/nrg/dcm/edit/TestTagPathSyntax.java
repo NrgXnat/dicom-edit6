@@ -4,6 +4,8 @@ import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -59,6 +61,8 @@ public class TestTagPathSyntax {
     private static final String SEQ_TAG_WILDCARD_ONE_AT_START = "? / (0010,0010)\n";
     private static final String SEQ_TAG_WILDCARD_ONE_AT_MIDDLE = "(0008,1024)[%] / ? / (0010,0010)\n";
     private static final String SEQ_TAG_WILDCARD_ONE_AT_END = "(0008,1024)[%] / (0010,0010) / ?\n";
+
+    private final Logger logger = LoggerFactory.getLogger(TestTagPathSyntax.class);
 
     @Test
     public void testSimplePublicTag() throws IOException {
@@ -227,7 +231,7 @@ public class TestTagPathSyntax {
         });
 
         ParseTree tree = parser.tagpath();
-        System.out.println("parse ok: " + tree);
+        logger.debug("parse ok: " + tree);
     }
 
     public ByteArrayInputStream bytes(final String s) {

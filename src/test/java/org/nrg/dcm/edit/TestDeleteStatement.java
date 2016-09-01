@@ -3,6 +3,8 @@ package org.nrg.dcm.edit;
 import org.nrg.dcm.edit.dicomObject.dcm4che2.DicomObject;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -25,6 +27,8 @@ import static junit.framework.TestCase.assertTrue;
  * Created by drm on 8/2/16.
  */
 public class TestDeleteStatement {
+
+    private final Logger logger = LoggerFactory.getLogger(TestDeleteStatement.class);
 
     private File f1;
     private File f2;
@@ -64,30 +68,30 @@ public class TestDeleteStatement {
     @Test
     public void testDeleteSeqAtRoot() throws Exception {
         final DicomObject src_dobj = new DicomObject(f1);
-        System.out.println( src_dobj);
+        logger.info( src_dobj.toString());
         assertTrue(src_dobj.contains(0x00120064));
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ENTIRE_SEQ));
         final DicomObject result_dobj = sa.apply(src_dobj);
         assertFalse(result_dobj.contains(0x00120064));
-        System.out.println( result_dobj);
+        logger.info( result_dobj.toString());
     }
 
     @Test
     @Ignore
     public void testDeleteSeqItem() throws Exception {
         final DicomObject src_dobj = new DicomObject(f1);
-        System.out.println( src_dobj);
+        logger.info( src_dobj.toString());
         assertTrue(src_dobj.contains(0x00120064));
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_SEQ_ITEM));
         final DicomObject result_dobj = sa.apply(src_dobj);
         assertFalse(result_dobj.contains(0x00120064));
-        System.out.println( result_dobj);
+        logger.info( result_dobj.toString());
     }
 
     @Test
     public void testDeleteSeqItemElement() throws Exception {
         final DicomObject src_dobj = new DicomObject(f1);
-        System.out.println(src_dobj);
+        logger.info(src_dobj.toString());
         int[] s = {0x00120064};
         assertTrue( src_dobj.contains(s));
         int[] s00 = {0x00120064,0,0x00080100};
@@ -119,7 +123,7 @@ public class TestDeleteStatement {
         assertTrue( result_dobj.contains(s11));
         assertTrue( result_dobj.contains(s12));
         assertFalse( result_dobj.contains(s13));
-        System.out.println(result_dobj);
+        logger.info(result_dobj.toString());
     }
 
     @Test
@@ -127,7 +131,7 @@ public class TestDeleteStatement {
 //        final DicomObject src_dobj = new DicomObject(f2);
         final DicomObject src_dobj = createSeqTestObject();
 
-        System.out.println(src_dobj);
+        logger.info(src_dobj.toString());
 
         assertTrue( src_dobj.contains(s));
 
@@ -170,7 +174,7 @@ public class TestDeleteStatement {
         assertFalse( result_dobj.contains(s110));
         assertFalse( result_dobj.contains(s111));
 
-        System.out.println(result_dobj);
+        logger.info(result_dobj.toString());
         DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
         dv.visit( result_dobj);
     }
@@ -179,7 +183,7 @@ public class TestDeleteStatement {
     public void testDeleteElementEverywhereBelowFirstLevel() throws Exception {
         final DicomObject src_dobj = createSeqTestObject();
 
-        System.out.println(src_dobj);
+        logger.info(src_dobj.toString());
 
         assertTrue( src_dobj.contains(s));
 
@@ -222,7 +226,7 @@ public class TestDeleteStatement {
         assertFalse( result_dobj.contains(s110));
         assertFalse( result_dobj.contains(s111));
 
-        System.out.println(result_dobj);
+        logger.info(result_dobj.toString());
         DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
         dv.visit( result_dobj);
     }
@@ -231,7 +235,7 @@ public class TestDeleteStatement {
     public void testDeleteElementSecondLevelOnly() throws Exception {
         final DicomObject src_dobj = createSeqTestObject();
 
-        System.out.println(src_dobj);
+        logger.info(src_dobj.toString());
 
         assertTrue( src_dobj.contains(s));
 
@@ -274,7 +278,7 @@ public class TestDeleteStatement {
         assertTrue( result_dobj.contains(s110));
         assertTrue( result_dobj.contains(s111));
 
-        System.out.println(result_dobj);
+        logger.info(result_dobj.toString());
         DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
         dv.visit( result_dobj);
     }

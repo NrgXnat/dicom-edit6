@@ -110,7 +110,4 @@ public class TestVRs {
         return new ByteArrayInputStream(s.getBytes());
     }
 
-    public static void main(String[] args) {
-        System.out.println(TagUtils.toString(TAG_AE));
-    }
 }

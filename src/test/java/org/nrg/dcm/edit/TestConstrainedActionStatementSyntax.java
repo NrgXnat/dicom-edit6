@@ -4,6 +4,8 @@ import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -21,6 +23,8 @@ import java.io.InputStream;
  * Created by drm on 8/8/16.
  */
 public class TestConstrainedActionStatementSyntax {
+
+    private final Logger logger = LoggerFactory.getLogger(( TestConstrainedActionStatementSyntax.class));
 
     @Test
     @Ignore
@@ -69,7 +73,7 @@ public class TestConstrainedActionStatementSyntax {
         });
 
         ParseTree tree = parser.statement();
-        System.out.println("parse ok: " + tree);
+        logger.info("parse ok: " + tree);
     }
 
     public ByteArrayInputStream bytes(final String s) {

@@ -17,6 +17,8 @@ import org.dcm4che2.data.VRMap;
 import org.dcm4che2.io.DicomInputStream;
 import org.dcm4che2.io.DicomOutputStream;
 import org.dcm4che2.util.TagUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.naming.OperationNotSupportedException;
 import java.io.*;
@@ -32,6 +34,8 @@ import java.util.zip.GZIPInputStream;
  * Created by drm on 4/11/16.
  */
 public class DicomObject implements DicomObjectI {
+
+    private final Logger logger = LoggerFactory.getLogger(DicomObject.class);
 
     private org.dcm4che2.data.DicomObject dobj;
 
@@ -92,9 +96,9 @@ public class DicomObject implements DicomObjectI {
         VR vr = vrmap.vrOf(tag);
 
         if( vr == VR.UN) {
-            System.out.println("Uh Oh. Assigning value to Dicom element with unknown VR.");
-            System.out.println("Using VR = LO for now but fix this.");
-            System.out.println("Add an entry in the data dictionary: " + TagUtils.toString(tag));
+            logger.debug("Uh Oh. Assigning value to Dicom element with unknown VR.");
+            logger.debug("Using VR = LO for now but fix this.");
+            logger.debug("Add an entry in the data dictionary: " + TagUtils.toString(tag));
             vr = VR.LO;
         }
         DicomElement dicomElement = dobj.putString(tag, vr, value.asString());
@@ -126,7 +130,7 @@ public class DicomObject implements DicomObjectI {
         }
         // TODO: Use the right VR.
         if( VR.UN == vr) {
-            System.out.println("Warning: VR for tag " + TagUtils.toString(tag) + " is unknown.");
+            logger.debug("Warning: VR for tag " + TagUtils.toString(tag) + " is unknown.");
         }
         tmpdobj.putString( tagPath[tagPath.length-1], vr, value.asString());
     }
@@ -139,15 +143,17 @@ public class DicomObject implements DicomObjectI {
             VR vr = vrmap.vrOf(tag);
 
             if( VR.UN == vr) {
-                System.out.println("Warning: VR for tag " + TagUtils.toString(tag) + " is unknown. Using VR = UN.");
+                logger.warn("Warning: VR for tag " + TagUtils.toString(tag) + " is unknown. Using VR = UN.");
                 vr = VR.UN;
             }
 //            dobj.putString( this.resolve(tagPath), vr, value);
-            dobj.putBytes( this.resolve(tagPath), vr, value.getBytes());
+            int[] ia = this.resolve(tagPath);
+            logger.debug("Assign: " + TagPath.toString(ia) + " = " + value);
+            dobj.putBytes( ia, vr, value.getBytes());
 
         }
         else {
-            System.out.println("You can't assign to a tagpath that maps to multiple tags.");
+            logger.warn("You can't assign to a tagpath that maps to multiple tags.");
         }
     }
 
@@ -219,7 +225,7 @@ public class DicomObject implements DicomObjectI {
             }
             else {
                 // TODO: Need good logging here.  Or die?
-                System.out.println("Error resolving tag of unimplemented type: " + t);
+                logger.debug("Error resolving tag of unimplemented type: " + t);
             }
         }
 
@@ -333,16 +339,16 @@ public class DicomObject implements DicomObjectI {
     @Override
     public void delete( final TagPath tagPathToDelete) {
         if( tagPathToDelete.isSingular()) {
-            System.out.println("Delete singular tagPath = " + tagPathToDelete);
+            logger.debug("Delete singular tagPath = " + tagPathToDelete);
             dobj.remove( this.resolve( tagPathToDelete));
         }
         else {
             DicomObjectVisitor deleteVisitor = new DicomObjectVisitor() {
                 @Override
                 public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
-//                    System.out.println("Testing " + tagPath + " against " + tagPathToDelete);
+//                    logger.debug();("Testing " + tagPath + " against " + tagPathToDelete);
                     if (tagPathToDelete.isMatch(tagPath)) {
-                        System.out.println("Delete tagPath = " + tagPath);
+                        logger.debug("Delete tagPath = " + tagPath);
                         dobj.remove( DicomObject.this.resolve(tagPath));
 //                        delete_( DicomObject.this.resolve(tagPath));
                     }
@@ -472,7 +478,7 @@ public class DicomObject implements DicomObjectI {
     public void write(OutputStream os) throws IOException {
         try (DicomOutputStream out = new DicomOutputStream( os)){
             out.writeDicomFile( dobj);
-            System.out.println( dobj);
+            logger.debug( dobj.toString());
         }
     }
 

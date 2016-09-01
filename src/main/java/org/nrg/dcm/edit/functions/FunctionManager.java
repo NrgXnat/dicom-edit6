@@ -2,6 +2,8 @@ package org.nrg.dcm.edit.functions;
 
 import org.nrg.dcm.edit.ScriptEvaluationException;
 import org.nrg.dcm.edit.Value;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.List;
@@ -11,6 +13,7 @@ import java.util.Map;
  * Created by drm on 4/20/16.
  */
 public class FunctionManager {
+    private final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
     private static FunctionManager functionManager;
     private static Map<String,Function> functions;
 
@@ -32,10 +35,10 @@ public class FunctionManager {
     public void add( Function f) {
         String fName = f.getName().toLowerCase();
         if( functions.containsKey( fName)) {
-            System.out.println( "Function with name " + fName + " already exists.");
+            logger.warn( "Function with name " + fName + " already exists.");
         }
         else {
-            System.out.println( "Registering function " + fName);
+            logger.debug( "Registering function " + fName);
             functions.put(fName, f);
         }
     }
@@ -52,7 +55,7 @@ public class FunctionManager {
         Function function = functions.get(functionName.toLowerCase());
 
         if( function == null) {
-            System.out.println( "Failed to find function: " + functionName);
+            logger.error( "Failed to find function: " + functionName);
 //            function = new DefaultFunction();
 //            return Value.VOID;
             throw new ScriptEvaluationException("Failed to find function: " + functionName);

@@ -211,226 +211,30 @@ public class TagPath {
         return getPath();
     }
 
-    private static boolean assertTrue(boolean b) {
-        return b;
-    }
+    /**
+     * Return a String representation of the specified integer tag array.
+     *
+     * The array is assumed to be tag1, itemnumber1, tag2, itemnumber2, tag3, ....
+     * and format is tag1[itemnumber1]/tag2[itemnumber2]/tag3
+     *
+     * @param ia the tagpath as int array.
+     * @return tagpath-formated string represention of int array.
+     */
+    public static String toString( int[] ia) {
+        StringBuilder sb = new StringBuilder();
 
-    private static boolean assertFalse(boolean b) {
-        return !b;
-    }
+        for( int i = 0; i < ia.length; i++) {
+            if( (i % 2) == 0) {
+                sb.append( Integer.toHexString(ia[i]));
+            }
+            else {
+                sb.append("[").append( Integer.toHexString(ia[i])).append("]");
+            }
+            sb.append("/");
+        }
+        sb.deleteCharAt( sb.length()-1);
 
-    private static String assertTrueOutcome(boolean b) {
-        return "assert true " + (assertTrue(b) ? "passes." : "fails.");
-    }
-
-    private static String assertFalseOutcome(boolean b) {
-        return "assert false " + (assertFalse(b) ? "passes." : "fails.");
-    }
-
-    public static void main(String[] args) {
-//        Tag[] foo = {new TagPublic("",""),new TagPublic("","")};
-//        List<Tag> tags = Arrays.asList( foo);
-//        String scriptPathString = "00100010";
-//        String testPathString = "00100010";
-//        TagPath path = new TagPath(scriptPathString);
-//        TagPath testPath = new TagPath(testPathString);
-//
-//        System.out.println("base: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//
-//        scriptPathString = "0010001x";
-//        testPathString = "00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "001000@0";
-//        testPathString = "00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertFalseOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "00100#10";
-//        testPathString = "00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertFalseOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "00801110[0]/00100010";
-//        testPathString = "00801110[0]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "00801110[0]/00080240[2]/00100010";
-//        testPathString = "00801110[0]/00080240[2]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "00801110[%]/00100010";
-//        testPathString = "00801110[666]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "*/00100010";
-//        testPathString = "00801110[666]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "*/00100010";
-//        testPathString = "00801110[666]/11111111[0]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "*/00100010";
-//        testPathString = "00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "+/00100010";
-//        testPathString = "00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertFalseOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "+/00100010";
-//        testPathString = "22223333[1]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "+/00100010";
-//        testPathString = "22223333[1]/22222222[0]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "./00100010";
-//        testPathString = "00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertFalseOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "./00100010";
-//        testPathString = "22223333[1]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "./00100010";
-//        testPathString = "22223333[1]/22222222[0]/00100010";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertFalseOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "0019\"SIEMENS MR HEADER\"14";
-//        testPathString = "0019\"SIEMENS MR HEADER\"14";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "0019\"SIEMENS MR\\=HEADER\"14";
-//        testPathString = "0019\"SIEMENS MR\\=HEADER\"14";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "0019\"SIEMENS.? MR\\=HEADER\"14";
-//        testPathString = "0019\"SIEMENS.? MR\\=HEADER\"14";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-//
-//        scriptPathString = "*/08401110[%]/0019\"SIEMENS MR HEADER\"xx";
-//        testPathString = "08401110[2]/08401110[100]/0019\"SIEMENS MR HEADER\"14";
-//        path = new TagPath(scriptPathString);
-//        testPath = new TagPath(testPathString);
-//
-//        System.out.println("\nbase: " + scriptPathString);
-//        System.out.println("regex: " + path.getRegex());
-//        System.out.println("test: " + testPathString);
-//        System.out.println("match = " + assertTrueOutcome(path.isMatch(testPath)));
-
+        return sb.toString();
     }
 
 }

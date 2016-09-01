@@ -3,6 +3,8 @@ package org.nrg.dcm.edit;
 import org.nrg.dcm.edit.dicomObject.DicomElementI;
 import org.nrg.dcm.edit.dicomObject.DicomObjectI;
 import org.nrg.dcm.edit.dicomObject.dcm4che2.DicomObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
@@ -63,6 +65,7 @@ public abstract class DicomObjectVisitor {
     public abstract void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject);
 
     public static void main(String[] args) {
+        final Logger logger = LoggerFactory.getLogger( DicomObjectVisitor.class);
         try {
             File fin = new File("/home/drm/projects/nrg/testdata/set0/900-00-5303/study1/series1/000000.dcm");
             DicomObjectI dobj = new DicomObject( fin);
@@ -70,12 +73,12 @@ public abstract class DicomObjectVisitor {
 
                 @Override
                 public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
-                    System.out.println( "Tag: " + tagPath.toString() + " Value = " + dicomObject.getString( tagPath.getLastTag().asInt()));
+                    logger.info( "Tag: " + tagPath.toString() + " Value = " + dicomObject.getString( tagPath.getLastTag().asInt()));
                 }
 
                 @Override
                 public void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
-                    System.out.println( "SequenceTag: " + tagPath.toString());
+                    logger.info( "SequenceTag: " + tagPath.toString());
                 }
             };
             visitor.visit( dobj);

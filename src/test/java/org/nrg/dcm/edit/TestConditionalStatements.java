@@ -61,7 +61,7 @@ public class TestConditionalStatements {
 
         // double escape the 'd' char because here, the regex is a string in a string.
         // this results in a DE processing the statement: (0008,0020)~"20\\d{6}":(0010,4000):="Session 20XX"
-        String statement = "(0008,0020) ~ \"20\\d{6}\" : (0010,4000) := \"Session 20XX\" \n";
+        String statement = "(0008,0020) ~ \"20\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\" : (0010,4000) := \"Session 20XX\" \n";
         int[] s = {0x00080020};
         src_dobj.putString( s, "20061214");
 
@@ -79,17 +79,17 @@ public class TestConditionalStatements {
         return new ByteArrayInputStream(s.getBytes());
     }
 
-    public static void main(String[] args) {
-
-        String s = "20061214";
-        String regex = "20[0-9]{6}";
-
-        boolean isMatch = s.matches(regex);
-        System.out.println( "\nString " + s + " matches " + regex + "?  " + isMatch);
-
-        regex = "20\\d{6}";
-        isMatch = s.matches(regex);
-
-        System.out.println( "\nString " + s + " matches " + regex + "?  " + isMatch);
-    }
+//    public static void main(String[] args) {
+//
+//        String s = "20061214";
+//        String regex = "20[0-9]{6}";
+//
+//        boolean isMatch = s.matches(regex);
+//        System.out.println( "\nString " + s + " matches " + regex + "?  " + isMatch);
+//
+//        regex = "20\\d{6}";
+//        isMatch = s.matches(regex);
+//
+//        System.out.println( "\nString " + s + " matches " + regex + "?  " + isMatch);
+//    }
 }
