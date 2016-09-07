@@ -11,7 +11,8 @@ public class TagSequence extends Tag {
 
     public TagSequence( Tag tag, String itemNumber) {
         this.tag = tag;
-        singular = (itemNumber != null) && tag.isSingular();
+//        singular = (itemNumber != null) && tag.isSingular();
+        singular = ( ! hasWildCard(itemNumber)) && tag.isSingular();
         this.itemNumber = (itemNumber != null)? itemNumber: String.valueOf(Tag.ITEMNUMBER_WILDCARD_CHAR);
     }
 

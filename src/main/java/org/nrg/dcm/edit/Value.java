@@ -6,7 +6,7 @@ import java.util.List;
  * Created by drm on 12/16/15.
  */
 public class Value {
-    public static Value VOID = new Value(new Object());
+    public static Value VOID = new Value("VOID");
 
     final Object value;
 
@@ -65,21 +65,16 @@ public class Value {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
 
-        if(value == o) {
-            return true;
-        }
+        Value value1 = (Value) o;
 
-        if(value == null || o == null || o.getClass() != value.getClass()) {
-            return false;
-        }
-
-        Value that = (Value)o;
-
-        return this.value.equals(that.value);
+        return value != null ? value.equals(value1.value) : value1.value == null;
     }
 
     @Override
     public String toString() {
         return String.valueOf(value);
-    }}
+    }
+}

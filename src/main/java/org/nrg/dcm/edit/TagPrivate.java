@@ -17,7 +17,7 @@ public class TagPrivate extends Tag {
         this.group = group;
         this.pvtCreatorID = pvtCreatorID;
         this.element = DEFAULT_ELEMENT_BLOCK + element;
-        this.singular = ! (hasWildCard( group) || hasWildCard( element));
+        this.singular = ! (hasWildCard( group) || hasWildCard( element) );
     }
 
     public TagPrivate( int tag, String pvtCreatorID) {
@@ -25,7 +25,7 @@ public class TagPrivate extends Tag {
         this.group = s.substring(0,4);
         this.element = DEFAULT_ELEMENT_BLOCK + s.substring(6,8);
         this.pvtCreatorID = pvtCreatorID;
-        this.singular = true;
+        this.singular = false;
     }
 
     public String getGroup() {
@@ -48,6 +48,14 @@ public class TagPrivate extends Tag {
     public String asString() {
         return group + Tag.VERBATIM_MODE_CHAR + pvtCreatorID + Tag.VERBATIM_MODE_CHAR + element;
     }
+
+//    @Override
+//    public String asString() {
+//        if( PRIVATE_CREATOR_ID_WILDCARD_CHAR.equals(pvtCreatorID))
+//            return group + pvtCreatorID + element;
+//        else
+//            return group + Tag.VERBATIM_MODE_CHAR + pvtCreatorID + Tag.VERBATIM_MODE_CHAR + element;
+//    }
 
     public String toString() {
         return asString();

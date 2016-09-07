@@ -23,7 +23,7 @@ import java.util.Map;
  */
 public class ScriptApplicator {
     private final Logger logger = LoggerFactory.getLogger( ScriptApplicator.class);
-    private MyParseTreeVisitor visitor;
+    private DicomEditParseTreeVisitor visitor;
     private ParseTree tree;
 
     /**
@@ -56,7 +56,7 @@ public class ScriptApplicator {
             }
         });
 
-        visitor = new MyParseTreeVisitor();
+        visitor = new DicomEditParseTreeVisitor();
         tree = parser.script();
         logger.info("Parse successful.");
     }
@@ -101,12 +101,22 @@ public class ScriptApplicator {
     }
 
     /**
-     * Return the value of the defined variable with the specified name.
+     * Return the {@link Variable} with the specified name.
      *
      * @param name The name of the variable.
-     * @return {@link Value} the value of the named variable.
+     * @return {@link Variable} the value of the named variable, null if it does not exist.
      */
-    public Value getVariable( String name) {
+    public Variable getVariable( String name) {
+        return visitor.getVariable( name);
+    }
+
+    /**
+     * Return the {@link Value} of the defined variable with the specified name.
+     *
+     * @param name The name of the variable.
+     * @return {@link Value} the value of the named variable, null if the variable is not defined.
+     */
+    public Value getValue( String name) {
         Variable variable = visitor.getVariable( name);
         return (variable == null)? null: variable.getValue();
     }

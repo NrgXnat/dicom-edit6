@@ -13,15 +13,15 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Implementation of the parser's tree visitor.
+ * Implementation of a DE6 grammar's parse-tree visitor, where in we add the semantics to the syntax.
  *
  */
-public class MyParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
+public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     private Map<String, Variable> variables = new HashMap<String, Variable>();
     private DicomObject dicomObject;
 
-    private final Logger logger = LoggerFactory.getLogger(MyParseTreeVisitor.class);
+    private final Logger logger = LoggerFactory.getLogger(DicomEditParseTreeVisitor.class);
 
     public void setDicomObject( DicomObject dicomObject) {
         this.dicomObject = dicomObject;
@@ -78,7 +78,7 @@ public class MyParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             variable = new ScriptReferencedVariable( name);
             variables.put( name, variable);
         }
-        String description = extractString(ctx.DESCRIBE().toString());
+        String description = extractString(ctx.STRING().toString());
         variable.setDescription( description);
         return new Value( description);
     }
@@ -113,25 +113,19 @@ public class MyParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     public Value visitAssignment(DE6Parser.AssignmentContext ctx) {
         logger.debug("Encountered assignment: " + ctx.getText());
         Value assignedValue = visit( ctx.value());
+        if( Value.VOID.equals( assignedValue)) {
+            throw new IllegalArgumentException("Assigned value is VOID.");
+        }
         String assignedString = assignedValue.asString();
 
         Value lvalue = visit(ctx.lvalue());
+        if( Value.VOID.equals( lvalue)) {
+            throw new IllegalArgumentException("Value assigned to can not be VOID.");
+        }
         TagPath tp = (TagPath) lvalue.asObject();
 
         logger.debug("Assigned: " + tp + " = " + assignedString);
         dicomObject.assign( tp, assignedString);
-
-//        if( ctx.lvalue() instanceof DE6Parser.TagpathLvalueContext) {
-//            DE6Parser.TagpathLvalueContext cx = (DE6Parser.TagpathLvalueContext) ctx.lvalue();
-//            DE6Parser.TagpathContext tagpathContext = cx.tagpath();
-//
-//            Value v = visit(tagpathContext);
-//
-//            StringBuilder sb = new StringBuilder();
-//        }
-//        else {
-//            logger.debug("Unimplemented assignment context: " + ctx);
-//        }
 
         return assignedValue;
     }
@@ -350,8 +344,10 @@ public class MyParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             v = new Value( dicomObject.getString(tp));
         }
         else {
-            logger.warn( "Path to multiple tags not allowed as term: " + tp.toString());
+            String msg = "Path matching multiple tags not allowed as term: " + tp.toString();
+            logger.warn( msg);
             v = Value.VOID;
+//            throw new ScriptEvaluationException( msg);
         }
         return v;
     }
@@ -370,6 +366,12 @@ public class MyParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
         dicomObject.delete( tp);
 
+        return Value.VOID;
+    }
+
+    @Override
+    public Value visitRemoveAllPrivateTags(DE6Parser.RemoveAllPrivateTagsContext ctx) {
+        dicomObject.deleteAllPrivateTags();
         return Value.VOID;
     }
 

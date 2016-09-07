@@ -10,6 +10,8 @@ public abstract class Tag {
     public static final char ITEMNUMBER_DELIMITER_START_CHAR = '[';
     public static final char ITEMNUMBER_DELIMITER_END_CHAR = ']';
     public static final char SEQUENCE_TAG_SEPARATOR = '/';
+    public static final char HEX_DIGIT_WILDCARD_CHAR1 = 'X';
+    public static final char HEX_DIGIT_WILDCARD_CHAR2 = 'x';
 
     public abstract String getGroup();
 
@@ -37,12 +39,22 @@ public abstract class Tag {
      */
     public abstract boolean isSingular();
 
+    /**
+     * Return true if wild card char is detected in string.
+     *
+     * TODO: let the parser do this work.
+     *
+     * @param s String containing the group or element portion of a tag.
+     * @return true if the component contains a wild card char.
+     */
     public boolean hasWildCard(String s) {
         boolean b = false;
         char[] chars = s.toCharArray();
         for( char c: chars) {
             switch (c) {
                 case ITEMNUMBER_WILDCARD_CHAR:
+                case HEX_DIGIT_WILDCARD_CHAR1:
+                case HEX_DIGIT_WILDCARD_CHAR2:
                     b = true;
                     break;
                 default:
@@ -52,7 +64,7 @@ public abstract class Tag {
         return b;
     }
 
-    public String padLeft( String s, int minWidth, char padChar) {
+    public static String padLeft( String s, int minWidth, char padChar) {
         if( s.length() >= minWidth) {
             return s;
         }

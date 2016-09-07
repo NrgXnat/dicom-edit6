@@ -1,6 +1,7 @@
 package org.nrg.dcm.edit;
 
 import org.dcm4che2.util.TagUtils;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dcm.edit.dicomObject.dcm4che2.DicomObject;
 
@@ -69,6 +70,7 @@ public class TestVRs {
      * @throws IOException
      */
     @Test
+    @Ignore
     public void testAssignToATFromString() throws IOException {
         assignFromString( TAG_AT, AT_VALUE);
     }
@@ -83,6 +85,7 @@ public class TestVRs {
      *  The length is padded to be of even length when written and reading doesn't know the real intended length.
      */
     @Test
+    @Ignore
     public void testAssignToUNFromString() throws IOException {
         assignFromString( TAG_UN, UN_VALUE);
     }

@@ -16,6 +16,7 @@ statement
 	|	initialization
 	|	description
 	|	export
+	|	removeAllPrivateTags
 	;
 
 action
@@ -95,6 +96,8 @@ description
 	;
 
 export : EXPORT ID STRING ;
+
+removeAllPrivateTags : REMOVE_ALL_PRIVATE_TAGS ;
 
 tag
     : public_tag

@@ -166,10 +166,10 @@ public class TestAssignmentStatement {
     public void testAssignToNotExistingPrivateTagInSequenceFromString() throws IOException {
         final DicomObject src_dobj = new DicomObject();
 
-        TagPath tp1 = new TagPath();
-        tp1.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT"), 0)).addTag( new TagPublic( 0x00100010));
-        TagPath tp2 = new TagPath();
-        tp2.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT"), 1)).addTag( new TagPublic( 0x00100010));
+//        TagPath tp1 = new TagPath();
+//        tp1.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT"), 0)).addTag( new TagPublic( 0x00100010));
+//        TagPath tp2 = new TagPath();
+//        tp2.addTag( new TagSequence( new TagPrivate( 0x00211001, "PVT"), 1)).addTag( new TagPublic( 0x00100010));
 //        src_dobj.assign( tp1, "s0");
 //        src_dobj.assign( tp2, "s1");
 
@@ -179,11 +179,12 @@ public class TestAssignmentStatement {
         assertNull( src_dobj.getString(s));
         assertNull( src_dobj.getString(s0));
         assertNull( src_dobj.getString(s1));
+//        public static final String ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING = "(0021,{PVT ID}01)[1]/(0010,0010) := \"Assigned string.\" \n";
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING));
         final DicomObject result_dobj = sa.apply(src_dobj);
 
-        assertEquals( result_dobj.getString(s), "PVT");
+        assertEquals( result_dobj.getString(s), "PVT ID");
         assertNull( result_dobj.getString(s0));
         assertEquals( result_dobj.getString(s1), "Assigned string.");
     }
@@ -212,7 +213,7 @@ public class TestAssignmentStatement {
 
         final DicomObject result_dobj = sa.apply(src_dobj);
 
-        assertEquals( sa.getVariable("foo").asString(), "Patient^Name");
+        assertEquals( sa.getValue("foo").asString(), "Patient^Name");
     }
 
 

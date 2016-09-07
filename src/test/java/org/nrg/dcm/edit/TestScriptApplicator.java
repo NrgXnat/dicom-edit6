@@ -1,5 +1,7 @@
 package org.nrg.dcm.edit;
 
+import org.dcm4che2.data.VR;
+import org.junit.Ignore;
 import org.nrg.dcm.edit.dicomObject.dcm4che2.DicomObject;
 import org.dcm4che2.data.Tag;
 import org.dcm4che2.util.UIDUtils;
@@ -7,12 +9,11 @@ import org.dcm4che2.util.UIDUtils;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 
 import org.junit.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.*;
 
 /**
  * Unit test for simple ScriptApplicator.
@@ -81,17 +82,18 @@ public class TestScriptApplicator {
 
     private static final String S_USE_FORMAT_FROM_VAR = "(0008,1030) := format[\"{0}_{1}\", (0008,1030), patientID]\n";
 
-    private static final String S_REMOVE_PRIVATE = "-(XXX#,XXXX)\n";
+//    private static final String S_REMOVE_PRIVATE = "-(XXX#,{*}XX)\n";
+    private static final String S_REMOVE_PRIVATE = "removeAllPrivateTags\n";
 
     private static final String S_RETAIN_SOME_PRIVATE = "(0029,0010) = \"SIEMENS CSA HEADER\" : (0029,0010) := (0029,0010)\n"
             + "(0029,0010) = \"SIEMENS CSA HEADER\" : (0029,1010) := (0029,1010)\n"
             + "-(XXX#,XXXX)\n";
 
-    private static final String S_REMOVE_SINGIDX_NESTED = "-(0008,1140)[1](0008,1155)\n";
+    private static final String S_REMOVE_SINGIDX_NESTED = "-(0008,1140)[1]/(0008,1155)\n";
 
-    private static final String S_REMOVE_MULTIDX_NESTED = "-(0008,1140)[X](0008,1155)\n";
+    private static final String S_REMOVE_MULTIDX_NESTED = "-(0008,1140)[%]/(0008,1155)\n";
 
-    private static final String S_REMOVE_NESTED = "-*(0008,1155)\n"; // "-*(0008,1155)\n";
+    private static final String S_REMOVE_NESTED = "-*/(0008,1155)\n"; // "-*(0008,1155)\n";
 
 
     private ByteArrayInputStream bytes(final String s) {
@@ -108,6 +110,7 @@ public class TestScriptApplicator {
         new ScriptApplicator(bais1);
     }
 
+    @Test
     public void testApplyFile() throws Exception {
         final DicomObject do4 = new DicomObject(f4);
         //	final DicomObject do5 = (DicomObject)loader.apply(f5);
@@ -195,31 +198,242 @@ public class TestScriptApplicator {
         final DicomObject do4_use_hashUID = s_use_hashUID.apply(f4);
         assertTrue(UIDUtils.isValidUID(do4_use_hashUID.getString(Tag.StudyInstanceUID)));
         assertFalse(do4.getString(Tag.StudyInstanceUID).equals(do4_use_hashUID.getString(Tag.StudyInstanceUID)));
+
     }
 
-//    /**
-//     * Create the test case
-//     *
-//     * @param testName name of the test case
-//     */
-//    public TestScriptApplicator(String testName )
-//    {
-//        super( testName );
+    @Test
+    public void testDescription() throws Exception {
+        final ScriptApplicator applicator = new ScriptApplicator(bytes(S_DESCRIPTION));
+        // Apply the script so the exported variable is created.
+        final DicomObject dobj = applicator.apply(f4);
+        final Variable foo = applicator.getVariable("foo");
+        assertEquals("Description", foo.getDescription());
+        final Variable bar = applicator.getVariable("bar");
+        assertNull(bar.getDescription());
+    }
+
+    @Test
+    public void testExportField() throws Exception {
+        final ScriptApplicator applicator = new ScriptApplicator(bytes(S_EXPORT_FIELD));
+        // Apply the script so the exported variable is created.
+        final DicomObject dobj = applicator.apply(f4);
+        final Variable foo = applicator.getVariable("foo");
+        assertEquals("baz:/my/export/path", foo.getExportField());
+        final Variable bar = applicator.getVariable("bar");
+        assertNull(bar.getExportField());
+    }
+
+    @Test
+    public void testHidden() throws Exception {
+        final ScriptApplicator applicator = new ScriptApplicator(bytes(S_HIDDEN));
+        // Apply the script so the variable is created.
+        final DicomObject dobj = applicator.apply(f4);
+        final Variable foo = applicator.getVariable("foo");
+        assertTrue(foo.isHidden());
+        final ScriptApplicator a2 = new ScriptApplicator(bytes(S_DESCRIPTION));
+        // Apply the script so the variable is created.
+        final DicomObject dobj2 = a2.apply(f4);
+        final Variable f2 = a2.getVariable("foo");
+        assertFalse(f2.isHidden());
+    }
+
+//    @Test
+//    public void testUnify() throws Exception {
+//        final ScriptApplicator a1 = new ScriptApplicator(bytes(S_INIT_VAR));
+//        final ScriptApplicator a2 = new ScriptApplicator(bytes(S_USE_VAR));
+//        final Variable a1StudyDesc = a1.getVariable("studyDescription");
+//        final Variable a2StudyDesc = a2.getVariable("studyDescription");
+//        assertNotSame(a2StudyDesc, a1StudyDesc);
+//        assertNull(a2StudyDesc.getInitialValue());
+//        a2.unify(a1StudyDesc);
+//        assertSame(a1.getVariable("studyDescription"), a2.getVariable("studyDescription"));
 //    }
+
+//    @Test
+//    public void testUnifyNestedValues() throws Exception {
+//        final ScriptApplicator a1 = new ScriptApplicator(bytes(S_INIT_VAR_FROM_TAG));
+//        final ScriptApplicator a2 = new ScriptApplicator(bytes(S_USE_FORMAT_FROM_VAR));
 //
-//    /**
-//     * @return the suite of tests being tested
-//     */
-//    public static Test suite()
-//    {
-//        return new TestSuite( TestScriptApplicator.class );
-//    }
+//        final org.dcm4che2.data.DicomObject do4 = loader.apply(f4);
+//        assertEquals("head^DHead", do4.getString(Tag.StudyDescription));
+//        assertEquals("head^DHead_null", a2.apply(f4).getString(Tag.StudyDescription));
 //
-//    /**
-//     * Rigourous Test :-)
-//     */
-//    public void testApp()
-//    {
-//        assertTrue( true );
+//        for (final Variable v : a1.getVariables().values()) {
+//            a2.unify(v);
+//        }
+//        assertEquals("head^DHead_Sample ID", a2.apply(f4).getString(Tag.StudyDescription));
 //    }
+
+    @Test
+    public void testRemovePrivate() throws Exception {
+        final ScriptApplicator a1 = new ScriptApplicator(bytes(S_REMOVE_PRIVATE));
+        final DicomObject do4 = new DicomObject(f4);
+        assertTrue(do4.contains(0x00185100));
+        assertTrue(do4.contains(0x00190010));
+        assertTrue(do4.contains(0x00191008));
+        assertTrue(do4.contains(0x00191009));
+        assertTrue(do4.contains(0x00290010));
+        final DicomObject do4a = a1.apply(f4);
+        assertTrue(do4a.contains(0x00185100));
+        assertFalse(do4a.contains(0x00190010));
+        assertFalse(do4a.contains(0x00191008));
+        assertFalse(do4a.contains(0x00191009));
+        assertFalse(do4a.contains(0x00290010));
+    }
+
+    @Test
+    public void testRemoveAllPrivateTags() throws Exception {
+        final DicomObject src_dobj = new DicomObject();
+
+        src_dobj.putString( 0x00100010, "PatientName");
+        src_dobj.putString( 0x00100020, "PatientID") ;
+        int ctp10 = 0x00131010;
+        src_dobj.putString( ctp10, "CTP", "CTP10");
+        src_dobj.putString( ctp10, "XYZ", "XYZ10");
+        int g17 = 0x00171010;
+        src_dobj.putString( g17, "CTP", "CTP10");
+        src_dobj.putString( g17, "XYZ", "XYZ10");
+
+        assertTrue(src_dobj.contains(0x00100010));
+        assertTrue(src_dobj.contains(0x00100020));
+        assertTrue(src_dobj.contains(0x00130010));
+        assertTrue(src_dobj.contains(0x00130011));
+        assertTrue(src_dobj.contains(0x00131010));
+        assertTrue(src_dobj.contains(0x00131110));
+        assertTrue(src_dobj.contains(0x00170010));
+        assertTrue(src_dobj.contains(0x00170011));
+        assertTrue(src_dobj.contains(0x00171010));
+        assertTrue(src_dobj.contains(0x00171110));
+
+        final ScriptApplicator a1 = new ScriptApplicator(bytes("removeAllPrivateTags"));
+        final DicomObject dst_obj = a1.apply(src_dobj);
+
+        assertTrue(dst_obj.contains(0x00100010));
+        assertTrue(dst_obj.contains(0x00100020));
+        assertFalse(dst_obj.contains(0x00130010));
+        assertFalse(dst_obj.contains(0x00130011));
+        assertFalse(dst_obj.contains(0x00131010));
+        assertFalse(dst_obj.contains(0x00131110));
+        assertFalse(dst_obj.contains(0x00170010));
+        assertFalse(dst_obj.contains(0x00170011));
+        assertFalse(dst_obj.contains(0x00171010));
+        assertFalse(dst_obj.contains(0x00171110));
+    }
+
+    @Test
+    public void testRemoveCertainPrivateTags() throws Exception {
+        final DicomObject src_dobj = new DicomObject();
+
+        src_dobj.putString( 0x00100010, "PatientName");
+        src_dobj.putString( 0x00100020, "PatientID") ;
+        int ctp10 = 0x00131010;
+        src_dobj.putString( ctp10, "CTP", "CTP10");
+        src_dobj.putString( ctp10, "XYZ", "XYZ10");
+        int g17 = 0x00171010;
+        src_dobj.putString( g17, "CTP", "CTP10");
+        src_dobj.putString( g17, "XYZ", "XYZ10");
+
+        assertTrue(src_dobj.contains(0x00100010));
+        assertTrue(src_dobj.contains(0x00100020));
+        assertTrue(src_dobj.contains(0x00130010));
+        assertTrue(src_dobj.contains(0x00130011));
+        assertTrue(src_dobj.contains(0x00131010));
+        assertTrue(src_dobj.contains(0x00131110));
+        assertTrue(src_dobj.contains(0x00170010));
+        assertTrue(src_dobj.contains(0x00170011));
+        assertTrue(src_dobj.contains(0x00171010));
+        assertTrue(src_dobj.contains(0x00171110));
+
+        final ScriptApplicator a1 = new ScriptApplicator(bytes(" - (0017,{XYZ}xx)"));
+        final DicomObject dst_obj = a1.apply(src_dobj);
+        dst_obj.deleteEmptyPrivateBlocks();
+
+        assertTrue(dst_obj.contains(0x00100010));
+        assertTrue(dst_obj.contains(0x00100020));
+        assertTrue(dst_obj.contains(0x00130010));
+        assertTrue(dst_obj.contains(0x00130011));
+        assertTrue(dst_obj.contains(0x00131010));
+        assertTrue(dst_obj.contains(0x00131110));
+        assertTrue(dst_obj.contains(0x00170010));
+        assertFalse(dst_obj.contains(0x00170011));
+        assertTrue(dst_obj.contains(0x00171010));
+        assertFalse(dst_obj.contains(0x00171110));
+    }
+
+    @Test
+    @Ignore
+    public void testRetainPrivate() throws Exception {
+        final ScriptApplicator a1 = new ScriptApplicator(bytes(S_RETAIN_SOME_PRIVATE));
+        final DicomObject do4 = new DicomObject(f4);
+        assertTrue(do4.contains(0x00185100));
+        assertTrue(do4.contains(0x00190010));
+        assertTrue(do4.contains(0x00290010));
+//        assertEquals(VR.LO, do4.get(0x00290010).vr());
+        assertTrue(do4.contains(0x00291008));
+        assertTrue(do4.contains(0x00291010));
+//        assertEquals(VR.OB, do4.get(0x00291010).vr());
+        final String creator = do4.getString(0x00290010);
+//        final byte[] obcontent = do4.getBytes(0x00291010);
+        assertTrue(do4.contains(0x00291160));
+        final DicomObject do4a = a1.apply(f4);
+        assertTrue(do4a.contains(0x00185100));
+        assertFalse(do4a.contains(0x00190010));
+        assertTrue(do4a.contains(0x00290010));
+//        assertEquals(VR.LO, do4a.get(0x00290010).vr());
+        assertEquals(creator, do4a.getString(0x00290010));
+        assertFalse(do4a.contains(0x00291008));
+        assertTrue(do4a.contains(0x00291010));
+//        assertEquals(VR.OB, do4a.get(0x00291010).vr());
+//        assertTrue(Arrays.equals(obcontent, do4a.getBytes(0x00291010)));
+        assertFalse(do4a.contains(0x00291160));
+    }
+
+    @Test
+    public void testRemoveNestedByIndex() throws Exception {
+        final ScriptApplicator a1 = new ScriptApplicator(bytes(S_REMOVE_SINGIDX_NESTED));
+        final DicomObject do4 = new DicomObject(f4);
+        assertNotNull(do4.getString(new int[]{0x00081140,0,0x00081155}));
+        assertNotNull(do4.getString(new int[]{0x00081140,1,0x00081155}));
+        assertNotNull(do4.getString(new int[]{0x00081140,2,0x00081155}));
+        assertNull(do4.getString(new int[]{0x00081140,3,0x00081155}));
+        final DicomObject do4a = a1.apply(f4);
+        assertNotNull(do4a.getString(new int[]{0x00081140,0,0x00081155})); // SQ item 0 untouched
+        assertNotNull(do4a.getString(new int[]{0x00081140,0,0x00081150})); // SQ item 1 still present
+        assertNull(do4a.getString(new int[]{0x00081140,1,0x00081155}));   // but matching elements removed
+        assertNotNull(do4a.getString(new int[]{0x00081140,2,0x00081155})); // SQ item 2 untouched
+        assertNull(do4a.getString(new int[]{0x00081140,3,0x00081155}));
+    }
+
+    @Test
+    public void testRemoveMultIndex() throws Exception {
+        final ScriptApplicator a1 = new ScriptApplicator(bytes(S_REMOVE_MULTIDX_NESTED));
+        final DicomObject do4 = new DicomObject(f4);
+        assertNotNull(do4.getString(new int[]{0x00081140,0,0x00081155}));
+        assertNotNull(do4.getString(new int[]{0x00081140,1,0x00081155}));
+        assertNotNull(do4.getString(new int[]{0x00081140,2,0x00081155}));
+        assertNull(do4.getString(new int[]{0x00081140,3,0x00081155}));
+        final DicomObject do4a = a1.apply(f4);
+        assertNotNull(do4a.getString(new int[]{0x00081140,0,0x00081150})); // SQ item 0 still present
+        assertNull(do4a.getString(new int[]{0x00081140,0,0x00081155}));   // but matching elements removed
+        assertNull(do4a.getString(new int[]{0x00081140,1,0x00081155}));
+        assertNull(do4a.getString(new int[]{0x00081140,2,0x00081155}));
+        assertNull(do4a.getString(new int[]{0x00081140,3,0x00081155}));
+    }
+
+    @Test
+    public void testRemoveNested() throws Exception {
+        final ScriptApplicator a1 = new ScriptApplicator(bytes(S_REMOVE_NESTED));
+        final DicomObject do4 = new DicomObject(f4);
+        assertNotNull(do4.getString(new int[]{0x00081140,0,0x00081155}));
+        assertNotNull(do4.getString(new int[]{0x00081140,1,0x00081155}));
+        assertNotNull(do4.getString(new int[]{0x00081140,2,0x00081155}));
+        assertNull(do4.getString(new int[]{0x00081140,3,0x00081155}));
+        final DicomObject do4a = a1.apply(f4);
+        assertNotNull(do4a.getString(new int[]{0x00081140,0,0x00081150})); // SQ item 0 still present
+        assertNull(do4a.getString(new int[]{0x00081140,0,0x00081155}));   // but matching elements removed
+        assertNull(do4a.getString(new int[]{0x00081140,1,0x00081155}));
+        assertNull(do4a.getString(new int[]{0x00081140,2,0x00081155}));
+        assertNull(do4a.getString(new int[]{0x00081140,3,0x00081155}));
+    }
+
 }
