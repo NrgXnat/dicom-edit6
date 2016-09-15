@@ -84,7 +84,7 @@ condition
 	:	value conditionOperator value ;
 
 conditionOperator
-    :   EQUALS | MATCHES ;
+    :   EQUALS | MATCHES | NOT_EQUALS | NOT_MATCHES;
 
 initialization
 	:	ID ASSIGN value

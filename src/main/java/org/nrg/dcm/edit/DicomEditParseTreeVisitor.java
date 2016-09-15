@@ -405,8 +405,14 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             case "=":
                 v = new Value( s1.equals(s2));
                 break;
+            case "!=":
+                v = new Value( ! s1.equals(s2));
+                break;
             case "~":
                 v = new Value( s1.matches(s2));
+                break;
+            case "!~":
+                v = new Value( ! s1.matches(s2));
                 break;
             default:
                 v = new Value(false);

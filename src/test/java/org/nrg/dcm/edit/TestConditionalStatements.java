@@ -22,7 +22,7 @@ import static org.junit.Assert.*;
 public class TestConditionalStatements {
 
     @Test
-    public void testLiteralRegex() throws IOException {
+    public void testMatchesLiteralRegex() throws IOException {
         final DicomObject src_dobj = new DicomObject();
 
         String statement = "(0008,0080) ~ \"Some Institution\" : (0008,0080) := \"New Institute\" \n";
@@ -31,6 +31,23 @@ public class TestConditionalStatements {
 
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some Institution");
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+        final DicomObject result_dobj = sa.apply(src_dobj);
+
+        assertEquals( result_dobj.getString(0x00080080), "New Institute");
+    }
+
+    @Test
+    public void testNotMatchesLiteralRegex() throws IOException {
+        final DicomObject src_dobj = new DicomObject();
+
+        String statement = "(0008,0080) !~ \"Some Institution\" : (0008,0080) := \"New Institute\" \n";
+        int[] s = {0x00080080};
+        src_dobj.putString( s, "Some FooFoo Institution");
+
+        assertTrue(src_dobj.contains(0x00080080));
+        assertEquals( src_dobj.getString(s), "Some FooFoo Institution");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
         final DicomObject result_dobj = sa.apply(src_dobj);

@@ -38,6 +38,16 @@ public class TestConstrainedActionStatementSyntax {
     }
 
     @Test
+    public void testVariableNotEqualVariableCondition_PublicTagAssignedString() throws IOException {
+        parse( bytes( "foo != bar : (0010,0010) := \"foobar\"\n"));
+    }
+
+    @Test
+    public void testVariableNotMatchesVariableCondition_PublicTagAssignedString() throws IOException {
+        parse( bytes( "foo !~ bar : (0010,0010) := \"foobar\"\n"));
+    }
+
+    @Test
     public void testPublicTagEqualPvtTagCondition_PvtTagAssignedFunction() throws IOException {
         parse( bytes( "(2222,1111) = (3333, {pvtCreatorID}22) : (0013, {CTP}22) := function[ (0020, 000D)]\n"));
     }

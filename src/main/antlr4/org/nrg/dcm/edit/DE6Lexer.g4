@@ -17,9 +17,11 @@ WS : [ \t]+ -> skip ; // skip spaces, tabs
 COMMA : ',' ;
 
 ECHO : 'echo' ;
-CONSTRAINS :	':';
-EQUALS	:	'=';
-MATCHES	:	'~';
+CONSTRAINS :   ':';
+EQUALS	:      '=';
+NOT_EQUALS :   '!=';
+MATCHES :       '~';
+NOT_MATCHES	:	'!~';
 ASSIGN	:	':=';
 DESCRIBE:	'describe';
 HIDDEN_TOKEN	:	'hidden';
