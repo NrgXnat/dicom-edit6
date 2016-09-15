@@ -1,2 +1,10 @@
 .idea
 /target
+*.iml
+*.log
+/.settings
+/bin/
+/ide-bin/
+.classpath
+.project
+
