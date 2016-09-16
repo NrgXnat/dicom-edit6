@@ -9,15 +9,12 @@ import java.io.IOException;
 import static org.junit.Assert.*;
 
 /**
- * Run tests of assignment/initialization statements.
+ * Run tests of conditional statements.
  *
- * Assignment/Initialization statements have syntax: lvalue := value
- * lvalue is a tagpath or a variable. Tagpaths are singular or plural-valued (have wildcards). Assigning to a
- * plural-valued tagpath is an error.
- * value is one of String, number, tagpath, function or variable. Tagpaths are singular or pluraled valued. Assigning
- * from a plural-valued tagpath is an error.
+ * Conditional statements have syntax: conditional ? action : action, where the 'else' clause is optional.
+ * Valid conditional operators are '=' equals, '~' matches, '!=' not-equals, '!~' not-matches.
+ * action are assignment, variable initialization, or deletion.
  *
- * Created by drm on 8/8/16.
  */
 public class TestConditionalStatements {
 
@@ -25,7 +22,7 @@ public class TestConditionalStatements {
     public void testMatchesLiteralRegex() throws IOException {
         final DicomObject src_dobj = new DicomObject();
 
-        String statement = "(0008,0080) ~ \"Some Institution\" : (0008,0080) := \"New Institute\" \n";
+        String statement = "(0008,0080) ~ \"Some Institution\" ? (0008,0080) := \"New Institute\" \n";
         int[] s = {0x00080080};
         src_dobj.putString( s, "Some Institution");
 
@@ -39,10 +36,44 @@ public class TestConditionalStatements {
     }
 
     @Test
+    public void testIfThenElseMatchesLiteralRegexTrue() throws IOException {
+        final DicomObject src_dobj = new DicomObject();
+
+        String statement = "(0008,0080) ~ \"Some Institution\" ? (0008,0080) := \"True Institute\" : (0008,0080) := \"False Institute\"\n";
+        int[] s = {0x00080080};
+        src_dobj.putString( s, "Some Institution");
+
+        assertTrue(src_dobj.contains(0x00080080));
+        assertEquals( src_dobj.getString(s), "Some Institution");
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+        final DicomObject result_dobj = sa.apply(src_dobj);
+
+        assertEquals( result_dobj.getString(0x00080080), "True Institute");
+    }
+
+    @Test
+    public void testIfThenElseMatchesLiteralRegexFalse() throws IOException {
+        final DicomObject src_dobj = new DicomObject();
+
+        String statement = "(0008,0080) ~ \"Wrong Institution\" ? (0008,0080) := \"True Institute\" : (0008,0080) := \"False Institute\"\n";
+        int[] s = {0x00080080};
+        src_dobj.putString( s, "Some Institution");
+
+        assertTrue(src_dobj.contains(0x00080080));
+        assertEquals( src_dobj.getString(s), "Some Institution");
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+        final DicomObject result_dobj = sa.apply(src_dobj);
+
+        assertEquals( result_dobj.getString(0x00080080), "False Institute");
+    }
+
+    @Test
     public void testNotMatchesLiteralRegex() throws IOException {
         final DicomObject src_dobj = new DicomObject();
 
-        String statement = "(0008,0080) !~ \"Some Institution\" : (0008,0080) := \"New Institute\" \n";
+        String statement = "(0008,0080) !~ \"Some Institution\" ? (0008,0080) := \"New Institute\" \n";
         int[] s = {0x00080080};
         src_dobj.putString( s, "Some FooFoo Institution");
 
@@ -59,7 +90,7 @@ public class TestConditionalStatements {
     public void testDigitClassRegex() throws IOException {
         final DicomObject src_dobj = new DicomObject();
 
-        String statement = "(0008,0020) ~ \"20[0-9]{6}\" : (0010,4000) := \"Session 20XX\" \n";
+        String statement = "(0008,0020) ~ \"20[0-9]{6}\" ? (0010,4000) := \"Session 20XX\" \n";
         int[] s = {0x00080020};
         src_dobj.putString( s, "20061214");
 
@@ -78,7 +109,7 @@ public class TestConditionalStatements {
 
         // double escape the 'd' char because here, the regex is a string in a string.
         // this results in a DE processing the statement: (0008,0020)~"20\\d{6}":(0010,4000):="Session 20XX"
-        String statement = "(0008,0020) ~ \"20\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\" : (0010,4000) := \"Session 20XX\" \n";
+        String statement = "(0008,0020) ~ \"20\\\\d\\\\d\\\\d\\\\d\\\\d\\\\d\" ? (0010,4000) := \"Session 20XX\" \n";
         int[] s = {0x00080020};
         src_dobj.putString( s, "20061214");
 

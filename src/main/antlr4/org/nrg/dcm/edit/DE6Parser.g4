@@ -12,7 +12,8 @@ separator
 
 statement
 	:	action
-	|	constraint action
+//	|	constraint action
+	|	conditional_statement
 	|	initialization
 	|	description
 	|	export
@@ -22,6 +23,7 @@ statement
 action
 	:	assignment
 	|	deletion
+	|	initialization
 	|	echo
     ;
 
@@ -47,8 +49,10 @@ term
     |	STRING      # stringTerm
 	|	tagpath     # tagPathTerm
 	|	function    # functionTerm
-	|	ID          # idTerm
+	|	variable    # idTerm
 	;
+
+variable : ID ;
 
 number : INTEGER # intvalue
        | FLOAT   # floatvalue;
@@ -71,14 +75,13 @@ echo
 	|	ECHO
 	;
 
-constraint
-	:	(condition CONSTRAINS)+
-	;
+conditional_statement :
+    (constraint action) | (constraint action TEST_SEPERATOR action);
+//    (constraint action) ;
 
-//condition
-//	:	value EQUALS value    # conditionEquals
-//	|	value MATCHES value   # conditionMatches
-//	;
+constraint
+	:	(condition TEST_SYMBOL)?
+	;
 
 condition
 	:	value conditionOperator value ;

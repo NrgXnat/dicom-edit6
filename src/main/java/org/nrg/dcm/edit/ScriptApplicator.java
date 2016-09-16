@@ -36,7 +36,7 @@ public class ScriptApplicator {
 
         DE6Lexer lexer;
 
-        logger.info("Creating ScriptApplicator.");
+        logger.info("Creating ScriptApplicator from stream.");
         try {
             ANTLRInputStream ais = new ANTLRInputStream(in);
             lexer = new DE6Lexer( ais);
@@ -82,6 +82,7 @@ public class ScriptApplicator {
      * @throws IOException
      */
     public DicomObject apply( InputStream is) throws IOException {
+        logger.debug("Applying script to stream.");
         DicomObject dicomObject = new DicomObject( is);
         return apply( dicomObject);
     }
@@ -97,6 +98,7 @@ public class ScriptApplicator {
         logger.trace("Applying script to Dicom object: " + dicomObject );
         visitor.setDicomObject( dicomObject);
         visitor.visit(tree);
+        logger.trace("Edited Dicom object: " + dicomObject );
         return dicomObject;
     }
 

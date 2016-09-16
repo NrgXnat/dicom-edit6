@@ -27,39 +27,38 @@ public class TestConstrainedActionStatementSyntax {
     private final Logger logger = LoggerFactory.getLogger(( TestConstrainedActionStatementSyntax.class));
 
     @Test
-    @Ignore
     public void testVariableEqualVariableCondition_VariableAssignedString() throws IOException {
-        parse( bytes( "foo = bar : foo:= \"foobar\"\n"));
+        parse( bytes( "foo = bar ? foo:= \"foobar\"\n"));
     }
 
     @Test
     public void testVariableEqualVariableCondition_PublicTagAssignedString() throws IOException {
-        parse( bytes( "foo = bar : (0010,0010) := \"foobar\"\n"));
+        parse( bytes( "foo = bar ? (0010,0010) := \"foobar\"\n"));
     }
 
     @Test
     public void testVariableNotEqualVariableCondition_PublicTagAssignedString() throws IOException {
-        parse( bytes( "foo != bar : (0010,0010) := \"foobar\"\n"));
+        parse( bytes( "foo != bar ? (0010,0010) := \"foobar\"\n"));
     }
 
     @Test
     public void testVariableNotMatchesVariableCondition_PublicTagAssignedString() throws IOException {
-        parse( bytes( "foo !~ bar : (0010,0010) := \"foobar\"\n"));
+        parse( bytes( "foo !~ bar ? (0010,0010) := \"foobar\"\n"));
     }
 
     @Test
     public void testPublicTagEqualPvtTagCondition_PvtTagAssignedFunction() throws IOException {
-        parse( bytes( "(2222,1111) = (3333, {pvtCreatorID}22) : (0013, {CTP}22) := function[ (0020, 000D)]\n"));
+        parse( bytes( "(2222,1111) = (3333, {pvtCreatorID}22) ? (0013, {CTP}22) := function[ (0020, 000D)]\n"));
     }
 
     @Test
     public void testFunctionMatchesVariableCondition_PublicTagSequenceDelete() throws IOException {
-        parse( bytes( "FUNC[(2222,1111)] ~ var : - (0080, 1034)/(0010,0010)\n"));
+        parse( bytes( "FUNC[(2222,1111)] ~ var ? - (0080, 1034)/(0010,0010)\n"));
     }
 
     @Test
     public void testTagSequenceMatchesTagSequenceCondition_TagSequenceDelete() throws IOException {
-        parse( bytes( "(1234,4321)[0]/(0019,{GE}22) ~ (0021,{pcid}00)[1]/(0010,0011) : - (0081, {foo}34)/(0010,0010)[1]/(8456,1111)\n"));
+        parse( bytes( "(1234,4321)[0]/(0019,{GE}22) ~ (0021,{pcid}00)[1]/(0010,0011) ? - (0081, {foo}34)/(0010,0010)[1]/(8456,1111)\n"));
     }
 
     public void parse( InputStream in) throws IOException {

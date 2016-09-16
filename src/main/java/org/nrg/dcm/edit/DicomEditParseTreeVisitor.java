@@ -321,7 +321,8 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     @Override
     public Value visitIdTerm(DE6Parser.IdTermContext ctx)  {
         logger.debug("Encountered idTerm.");
-        String id = ctx.ID().getText();
+//        String id = ctx.ID().getText();
+        String id = ctx.variable().getText();
         if( variables.containsKey(id)) {
             return variables.get( id).getValue();
         }
@@ -376,22 +377,38 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
-        List<DE6Parser.ConditionContext> conditions = ctx.condition();
-        boolean doAction = true;
-        for( DE6Parser.ConditionContext conditionContext: conditions) {
-            Value v = visit(conditionContext);
-            if( v.asBoolean() == false) {
-                doAction = false;
-                break;
+    public Value visitConditional_statement(DE6Parser.Conditional_statementContext ctx) {
+        Value condition = visit(ctx.constraint());
+        Value v = Value.VOID;
+        if( condition.asBoolean() == true) {
+            v = visit(ctx.action(0));
+        }
+        else {
+            if( ctx.action().size() == 2) {
+                v = visit( ctx.action(1));
             }
         }
+        return v;
+    }
 
-        Value value = Value.VOID;
-        if( doAction) {
-            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
-            value = visit( statementContext.action());
-        }
+    @Override
+    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
+        Value value = visit(ctx.condition());
+//        List<DE6Parser.ConditionContext> conditions = ctx.condition();
+//        boolean doAction = true;
+//        for( DE6Parser.ConditionContext conditionContext: conditions) {
+//            Value v = visit(conditionContext);
+//            if( v.asBoolean() == false) {
+//                doAction = false;
+//                break;
+//            }
+//        }
+
+//        Value value = Value.VOID;
+//        if( doAction) {
+//            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
+//            value = visit( statementContext.action());
+//        }
         return value;
     }
 

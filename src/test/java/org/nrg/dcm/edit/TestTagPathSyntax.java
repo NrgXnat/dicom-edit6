@@ -196,16 +196,19 @@ public class TestTagPathSyntax {
     }
 
     @Test
+    @Ignore
     public void testSeqTagWildcardOneAtStart() throws IOException {
         parse( bytes( SEQ_TAG_WILDCARD_ONE_AT_START));
     }
 
     @Test
+    @Ignore
     public void testSeqTagWildcardOneAtMiddle() throws IOException {
         parse( bytes( SEQ_TAG_WILDCARD_ONE_AT_MIDDLE));
     }
 
     @Test
+    @Ignore
     public void testSeqTagWildcardOneAtEnd() throws IOException {
         parse( bytes( SEQ_TAG_WILDCARD_ONE_AT_END));
     }

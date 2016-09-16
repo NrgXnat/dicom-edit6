@@ -30,9 +30,9 @@ public class TestScriptApplicator {
     private static final String S_ASSIGN_STRING_TO_PUBLIC_TAG = "(0008,0080) := \"" + NEW_INSTITUTION + "\"\n";
     private static final String S_DELETE = "- (0010,0020)\n";
 
-    private static final String S_COND_EQ = "(0020,0011) = \"5\" : (0008,103E) := \"Series Five\"\n"
-            + "lowercase[(0020,0011)] = \"6\" : (0008,103E) := \"Series Six\"\n"
-            + "(0020,0011) = \"4\" : - (0008,103E)\n";
+    private static final String S_COND_EQ = "(0020,0011) = \"5\" ? (0008,103E) := \"Series Five\"\n"
+            + "lowercase[(0020,0011)] = \"6\" ? (0008,103E) := \"Series Six\"\n"
+            + "(0020,0011) = \"4\" ? - (0008,103E)\n";
     private static final int[] S_COND_EQ_TAG_INTS = { 0x00200011, 0x0008103e };
 //    private static final Set<Integer> S_COND_EQ_TAGS = Sets.newTreeSet();
 //    static {
@@ -44,10 +44,10 @@ public class TestScriptApplicator {
     private static final String S_COND_RE_DEPRECATED = "(0020,0011) ~ \"[45]\" : (0008,103e) := \"Four or five: {0}\" (0020,0011)\n"
             + "(0020,0011) ~ \"[6-9]\" : (0008,103e) := \"Six through nine: {0}\" (0020,0011)\n";
 
-    private static final String S_COND_RE = "(0020,0011) ~ \"[45]\" : (0008,103e) := format[\"Four or five: {0}\", (0020,0011)]\n"
-            + "(0020,0011) ~ \"[6-9]\" : (0008,103e) := format[\"Six through nine: {0}\", (0020,0011)]\n";
+    private static final String S_COND_RE = "(0020,0011) ~ \"[45]\" ? (0008,103e) := format[\"Four or five: {0}\", (0020,0011)]\n"
+            + "(0020,0011) ~ \"[6-9]\" ? (0008,103e) := format[\"Six through nine: {0}\", (0020,0011)]\n";
 
-    private static final String S_PRECEDENCE = "(0020,0011) = \"4\" : (0008,103e) := \"Series Four\"\n"
+    private static final String S_PRECEDENCE = "(0020,0011) = \"4\" ? (0008,103e) := \"Series Four\"\n"
             + "(0008,103e) := \"Some other series\"\n";
 
     private static final String S_MULTILINE = "(0008,103e) :=\\\n\"foo\"\n";
