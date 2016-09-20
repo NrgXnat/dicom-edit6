@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  ~ DicomEdit: /home/rherrick/Development/Release/DICOM/dicom-edit/src/main/resources/data/242.xml
+  ~ XNAT http://www.xnat.org
+  ~ Copyright (c) 2016, Washington University School of Medicine
+  ~ All Rights Reserved
+  ~
+  ~ Released under the Simplified BSD.
+  -->
+
 <file-format>
 <meta-header xfer="1.2.840.10008.1.2.1" name="Little Endian Explicit">
 <element tag="0002,0000" vr="UL" vm="1" len="4" name="FileMetaInformationGroupLength">198</element>
