@@ -15,7 +15,7 @@
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
         <version>1.7.1-SNAPSHOT</version>
-        <relativePath></relativePath>
+        <relativePath/>
     </parent>
 
     <artifactId>DicomEdit</artifactId>
@@ -75,6 +75,11 @@
             <artifactId>slf4j-api</artifactId>
         </dependency>
         <dependency>
+            <groupId>org.nrg</groupId>
+            <artifactId>test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <scope>test</scope>
@@ -84,7 +89,7 @@
             <artifactId>slf4j-log4j12</artifactId>
             <scope>test</scope>
         </dependency>
-    </dependencies>
+        </dependencies>
 
     <repositories>
         <repository>

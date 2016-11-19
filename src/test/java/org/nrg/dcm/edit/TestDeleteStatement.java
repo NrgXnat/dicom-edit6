@@ -9,16 +9,16 @@
 
 package org.nrg.dcm.edit;
 
-import org.nrg.dcm.edit.dicomObject.dcm4che2.DicomObject;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.nrg.dcm.edit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.test.workers.resources.ResourceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.PrintStream;
-import java.net.URL;
 
 import static junit.framework.TestCase.assertFalse;
 import static junit.framework.TestCase.assertTrue;
@@ -37,10 +37,12 @@ import static junit.framework.TestCase.assertTrue;
  */
 public class TestDeleteStatement {
 
-    private final Logger logger = LoggerFactory.getLogger(TestDeleteStatement.class);
+    private static final Logger logger = LoggerFactory.getLogger(TestDeleteStatement.class);
 
-    private File f1;
-    private File f2;
+    private static final ResourceManager _resourceManager = ResourceManager.getInstance();
+
+    private static final File f1 = _resourceManager.getTestResourceFile("dicom/seq/000.dcm");
+    private static final File f2 = _resourceManager.getTestResourceFile("dicom/seq/111.dcm");
 
     private static final String S_DELETE = "-(0010,0020)\n";
     private static final String S_DELETE_PVT = "-(0013,{CTP}10)\n";
@@ -50,11 +52,6 @@ public class TestDeleteStatement {
     private static final String S_DELETE_ELEMENT_EVERYWHERE = "- * / (0010, 0010)\n";
     private static final String S_DELETE_ELEMENT_BELOW_FIRST_LEVEL = "- + / (0010, 0010)\n";
     private static final String S_DELETE_ELEMENT_ONLY_SECOND_LEVEL = "- . / (0010, 0010)\n";
-
-    public TestDeleteStatement() {
-        f1 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/000.dcm").getFile().replace("%20", " "));
-        f2 = new File(TestDeleteStatement.class.getClassLoader().getResource( "dicom/seq/111.dcm").getFile().replace("%20", " "));
-    }
 
     @Test
     public void testDeleteSingleTag() throws Exception {
