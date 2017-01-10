@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
-  ~ DicomEdit: /Users/rherrick/Development/XNAT/1.7/dicom/dicom-edit/src/test/resources/dicom/seq/000.xml
+  ~ DicomEdit: /Users/rherrick/Development/XNAT/1.7/libraries/dicom-edit/src/test/resources/dicom/seq/000.xml
   ~ XNAT http://www.xnat.org
-  ~ Copyright (c) 2016, Washington University School of Medicine
+  ~ Copyright (c) 2017, Washington University School of Medicine
   ~ All Rights Reserved
   ~
   ~ Released under the Simplified BSD.
