@@ -10,7 +10,9 @@
 package org.nrg.dcm.edit;
 
 /**
- * Created by drm on 5/26/16.
+ * Model Tags of type sequence (VR == SQ).
+ *
+ *
  */
 public class TagSequence extends Tag {
 

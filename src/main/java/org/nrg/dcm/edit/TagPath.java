@@ -9,6 +9,8 @@
 
 package org.nrg.dcm.edit;
 
+import org.nrg.dcm.edit.dicomObject.DicomObjectI;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -244,6 +246,10 @@ public class TagPath {
         sb.deleteCharAt( sb.length()-1);
 
         return sb.toString();
+    }
+
+    public Boolean isContainedIn(DicomObjectI dicomObjectI) {
+        return null;
     }
 
 }

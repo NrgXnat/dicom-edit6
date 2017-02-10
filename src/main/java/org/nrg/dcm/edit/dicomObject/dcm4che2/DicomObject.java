@@ -9,6 +9,7 @@
 
 package org.nrg.dcm.edit.dicomObject.dcm4che2;
 
+import org.dcm4che2.io.StopTagInputHandler;
 import org.nrg.dcm.edit.DicomObjectVisitor;
 import org.nrg.dcm.edit.Tag;
 import org.nrg.dcm.edit.TagPath;
@@ -30,7 +31,6 @@ import org.nrg.dcm.edit.dicomObject.PrivateBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.naming.OperationNotSupportedException;
 import java.io.*;
 import java.util.*;
 import java.util.zip.GZIPInputStream;
@@ -56,6 +56,7 @@ public class DicomObject implements DicomObjectI {
             fin = new GZIPInputStream(fin);
         }
         DicomInputStream dis = new DicomInputStream(fin);
+        dis.setHandler( new StopTagInputHandler( org.dcm4che2.data.Tag.PixelData));
         dobj = dis.readDicomObject();
     }
 
@@ -69,26 +70,78 @@ public class DicomObject implements DicomObjectI {
     }
 
 
+    /**
+     * Return the value(s) at the specified tagPath as a String.
+     *
+     * The values of tags with multiplicity > 1 are concatenated and separated with the DICOM value-separation character \.
+     *
+     * @param tagPath
+     * @return String representation of value(s) at specified tagPath. null if the tag does not exist, empty string if tag exists but is empty.
+     * @throws  NumberFormatException if tagPath contains wildcard chars and does not resolve to a unique tag.
+     */
     @Override
     public String getString(TagPath tagPath) {
-        String s;
-
-        s = dobj.getString( this.resolve( tagPath));
-//        s = dobj.getString( tagPath.getTagsAsArray(), vr);
-
-        return s;
+        int[] tagArray = this.resolve( tagPath, false);
+        return getString( tagArray);
     }
 
+    /**
+     * Return the value(s) at the specified tag as a String.
+     *
+     * The values of tags with multiplicity > 1 are concatenated and separated with the DICOM value-separation character \.
+     *
+     * @param tag
+     * @return String representation of value(s) at specified tag. null if the tag does not exist, empty string if tag exists but is empty.
+     */
     @Override
     public String getString(int tag) {
-        return dobj.getString( tag);
+        int[] tagArray = new int[1];
+        tagArray[0] = tag;
+        return getString( tagArray);
     }
 
+    /**
+     * Return the value(s) at the specified tag array as a String.
+     *
+     * The values of tags with multiplicity > 1 are concatenated and separated with the DICOM value-separation character \.
+     *
+     * @param tagArray
+     * @return String representation of value(s) at specified tag. null if the tag does not exist, empty string if tag exists but is empty.
+     */
     @Override
-    public String getString(int[] tag) {
-        return dobj.getString( tag);
+    public String getString( int[] tagArray) {
+        String[] strings;
+
+        // tags with VR == UN do not have an implementation of getStrings(). Are there other VRs that do this?
+        // Is there a better way to detect tags with multiplicity > 1?
+        // TODO Is there a cleaner way to handle tags with multiplicity > 1?
+        try {
+            strings = dobj.getStrings( tagArray);
+        }
+        catch( UnsupportedOperationException e) {
+            strings = new String[1];
+            strings[0] = dobj.getString( tagArray);
+        }
+        if( strings == null) return null;
+        StringBuilder sb = new StringBuilder();
+        for( String s: strings) {
+            sb.append(s).append("\\");
+        }
+        if( sb.length() > 0) sb.deleteCharAt(sb.length()-1);
+        return sb.toString();
     }
 
+    /**
+     * Return the resolved private tag in the context of this dicom object, optionally create the tag if it does not exist.
+     *
+     * Will create the associated private creator ID if the tag being created requires it.
+     *
+     * @param tag tag to be resolved, in range of 0xggggnnee where nn is ignored.
+     * @param pvtCreator value of private creator ID of the owner of this tag.
+     * @param create  create the resolved tag with empty value if the tag does not exist and this flag is true.
+     * @return the resolved private tag with value 0xggggbbee where bb is the block value reserved by the private creator.
+     * or -1 if there is no reserved block.
+     */
     @Override
     public int resolvePrivateTag(int tag, String pvtCreator, boolean create) {
         return dobj.resolveTag(tag, pvtCreator, create);
@@ -106,7 +159,7 @@ public class DicomObject implements DicomObjectI {
                 vr = VR.UN;
             }
 //            dobj.putString( this.resolve(tagPath), vr, value);
-            int[] ia = this.resolve(tagPath);
+            int[] ia = this.resolve(tagPath, true);
             logger.debug("Assign: " + TagPath.toString(ia) + " = " + value);
             dobj.putBytes( ia, vr, value.getBytes());
 
@@ -171,7 +224,7 @@ public class DicomObject implements DicomObjectI {
     public void delete( final TagPath tagPathToDelete) {
         if( tagPathToDelete.isSingular()) {
             logger.debug("Delete singular tagPath = " + tagPathToDelete);
-            dobj.remove( this.resolve( tagPathToDelete));
+            dobj.remove( this.resolve( tagPathToDelete, false));
         }
         else {
             DicomObjectVisitor deleteVisitor = new DicomObjectVisitor() {
@@ -180,7 +233,7 @@ public class DicomObject implements DicomObjectI {
                     logger.debug("Testing " + tagPath + " against " + tagPathToDelete + " with regex " + tagPathToDelete.getRegex());
                     if (tagPathToDelete.isMatch(tagPath)) {
                         logger.debug("Delete tagPath = " + tagPath);
-                        dobj.remove( DicomObject.this.resolve(tagPath));
+                        dobj.remove( DicomObject.this.resolve(tagPath, false));
 //                        delete_( DicomObject.this.resolve(tagPath));
                     }
                 }
@@ -307,7 +360,7 @@ public class DicomObject implements DicomObjectI {
         }
     }
 
-    public int[] resolve( TagPath tagPath) {
+    public int[] resolve( TagPath tagPath, boolean create) {
         List<Integer> tagArray = new ArrayList<>();
         org.dcm4che2.data.DicomObject tmpdobj = dobj;
 
@@ -317,7 +370,7 @@ public class DicomObject implements DicomObjectI {
                 Tag tag = ts.getTag();
                 if( tag instanceof TagPrivate) {
                     TagPrivate tagPrivate = (TagPrivate) tag;
-                    int resolvedTag = tmpdobj.resolveTag(tag.asInt(), tagPrivate.getPvtCreatorID(), true);
+                    int resolvedTag = tmpdobj.resolveTag(tag.asInt(), tagPrivate.getPvtCreatorID(), create);
                     if( resolvedTag == -1) {
                         DicomElement de = tmpdobj.putSequence( tag.asInt());
                         tmpdobj.putString( tagPrivate.getPvtCreatorIDTag(), VR.LO, tagPrivate.getPvtCreatorID());
@@ -365,6 +418,54 @@ public class DicomObject implements DicomObjectI {
 //        int[] array = tagArray.stream().mapToInt(i->i).toArray();
         int[] array = TagPath.copyListToArray( tagArray);
         return array;
+    }
+
+    public boolean contains( Tag tag) {
+        if( tag instanceof TagPublic) {
+            return contains( (TagPublic) tag);
+        }
+        else if( tag instanceof TagPrivate) {
+            return contains( (TagPrivate) tag);
+        }
+        else if( tag instanceof TagSequence) {
+            return contains( (TagSequence) tag);
+        }
+        return false;
+    }
+
+    public DicomObjectI getDicomObject( Tag tag) {
+        return null;
+    }
+
+    public DicomElementI get( Tag tag) {
+        return null;
+    }
+
+    private boolean contains( TagPublic tagPublic) {
+        return dobj.contains( tagPublic.asInt());
+    }
+
+    private boolean contains( TagPrivate tagPrivate) {
+        int tagInt =  dobj.resolveTag( tagPrivate.asInt(), tagPrivate.getPvtCreatorID(), false);
+        return dobj.contains( tagInt);
+    }
+
+    private boolean contains( TagSequence tagSequence) {
+        boolean b = false;
+        DicomElement dicomElement = dobj.get( tagSequence.getTag().asInt());
+        if( dicomElement != null) {
+            b = (dicomElement.getDicomObject( tagSequence.getItemNumberAsInt()) != null);
+        }
+        return b;
+    }
+
+    public boolean contains( TagPath tagPath) {
+        for( Tag t: tagPath.getTags()) {
+            if( ! contains(t)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**

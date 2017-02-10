@@ -9,7 +9,9 @@
 
 package org.nrg.dcm.edit.dicomObject;
 
+import org.nrg.dcm.edit.Tag;
 import org.nrg.dcm.edit.TagPath;
+import org.nrg.dcm.edit.TagPrivate;
 import org.nrg.dcm.edit.Value;
 
 import java.io.IOException;
@@ -76,5 +78,13 @@ public interface DicomObjectI {
 //    static boolean isPrivateCreatorDataElement(int tag) {
 //        return (tag & 0x00010000) != 0 && (tag & 0x0000ff00) == 0;
 //    }
+
+    boolean contains( Tag tag);
+
+    boolean contains( TagPath tagPath);
+
+    DicomObjectI getDicomObject( Tag tag);
+
+    DicomElementI get( Tag tag);
 
 }

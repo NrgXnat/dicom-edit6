@@ -9,6 +9,8 @@
 
 package org.nrg.dcm.edit;
 
+import org.nrg.dcm.edit.dicomObject.DicomObjectI;
+
 /**
  * Created by drm on 5/25/16.
  */
