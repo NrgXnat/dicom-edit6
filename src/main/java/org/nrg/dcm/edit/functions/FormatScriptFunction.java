@@ -17,15 +17,11 @@ import java.util.List;
 /**
  * Created by drm on 4/24/16.
  */
-public class FormatFunction implements Function {
+public class FormatScriptFunction extends ScriptFunction {
 
-    @Override
-    public String getName() {
-        return "format";
+    public FormatScriptFunction() {
+        super("format", "Usage: ");
     }
-
-    @Override
-    public String getUsage() { return "Usage";}
 
     @Override
     public Value execute(List<Value> values) {

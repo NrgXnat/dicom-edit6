@@ -56,7 +56,7 @@ public class DicomObject implements DicomObjectI {
             fin = new GZIPInputStream(fin);
         }
         DicomInputStream dis = new DicomInputStream(fin);
-        dis.setHandler( new StopTagInputHandler( org.dcm4che2.data.Tag.PixelData));
+//        dis.setHandler( new StopTagInputHandler( org.dcm4che2.data.Tag.PixelData));
         dobj = dis.readDicomObject();
     }
 

@@ -16,12 +16,12 @@ import java.util.List;
 /**
  * Created by drm on 4/20/16.
  */
-public class DefaultFunction implements Function {
+public class DefaultScriptFunction extends ScriptFunction {
 
     static String FUNCTION_NAME = "default";
 
-    public String getName() {
-        return FUNCTION_NAME;
+    public DefaultScriptFunction() {
+        super(FUNCTION_NAME, "Usage: ");
     }
 
     public Value execute( List<Value> args) {

@@ -24,24 +24,24 @@ import java.util.Map;
 public class FunctionManager {
     private final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
     private static FunctionManager functionManager;
-    private static Map<String,Function> functions;
+    private static Map<String,ScriptFunction> functions;
 
     private FunctionManager() {
         functions = new HashMap<>();
         functionManager = this;
 
-        add( new ConcatenateFunction());
-        add( new FormatFunction());
-        add( new LowercaseFunction());
-        add( new UppercaseFunction());
-        add( new SubstringFunction());
-        add( new ReplaceFunction());
-        add( new HashUIDFunction());
-        add( new NewUIDFunction());
-        add( new GetURLFunction());
+        add( new ConcatenateScriptFunction());
+        add( new FormatScriptFunction());
+        add( new LowercaseScriptFunction());
+        add( new UppercaseScriptFunction());
+        add( new SubstringScriptFunction());
+        add( new ReplaceScriptFunction());
+        add( new HashUIDScriptFunction());
+        add( new NewUIDScriptFunction());
+        add( new GetURLScriptFunction());
     }
 
-    public void add( Function f) {
+    public void add( ScriptFunction f) {
         String fName = f.getName().toLowerCase();
         if( functions.containsKey( fName)) {
             logger.warn( "Function with name " + fName + " already exists.");
@@ -61,14 +61,14 @@ public class FunctionManager {
 
     public Value execute(String functionName, List<Value> args) throws ScriptEvaluationException {
 
-        Function function = functions.get(functionName.toLowerCase());
+        ScriptFunction scriptFunction = functions.get(functionName.toLowerCase());
 
-        if( function == null) {
+        if( scriptFunction == null) {
             logger.error( "Failed to find function: " + functionName);
 //            function = new DefaultFunction();
 //            return Value.VOID;
             throw new ScriptEvaluationException("Failed to find function: " + functionName);
         }
-        return function.execute( args);
+        return scriptFunction.execute( args);
     }
 }

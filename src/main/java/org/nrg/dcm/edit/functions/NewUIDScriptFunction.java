@@ -1,5 +1,5 @@
 /*
- * DicomEdit: org.nrg.dcm.edit.functions.HashFunction
+ * DicomEdit: org.nrg.dcm.edit.functions.NewUIDFunction
  * XNAT http://www.xnat.org
  * Copyright (c) 2017, Washington University School of Medicine
  * All Rights Reserved
@@ -10,26 +10,21 @@
 package org.nrg.dcm.edit.functions;
 
 import org.nrg.dcm.edit.Value;
+import org.dcm4che2.util.UIDUtils;
 
 import java.util.List;
 
 /**
  * Created by drm on 4/20/16.
  */
-public class HashFunction implements Function {
+public class NewUIDScriptFunction extends ScriptFunction {
 
-    @Override
-    public String getName() {
-        return "hash";
-    }
-
-    @Override
-    public String getUsage() {
-        return "Usage";
+    public NewUIDScriptFunction() {
+        super("newUID", "Usage: ");
     }
 
     @Override
     public Value execute(List<Value> args) {
-        return null;
+        return new Value(UIDUtils.createUID());
     }
 }

@@ -16,6 +16,7 @@ import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -282,13 +283,14 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             List<Value> args = termListValue.asValueList();
             value = evaluateFunction(functionName, args);
             logger.debug("Function " + functionName + " = " + value.asString());
+            return value;
         }
         catch( ScriptEvaluationException e) {
-            logger.debug( "Error evaluating " + ("null".equals(functionName)? "unknown": functionName));
+            String msg = "Error evaluating " + ("null".equals(functionName)? "unknown": functionName);
+            logger.debug( msg);
             logger.debug( e.getMessage());
-            value = Value.VOID;
+            throw new ScriptEvaluationRuntimeException( msg, e);
         }
-        return value;
     }
 
     @Override

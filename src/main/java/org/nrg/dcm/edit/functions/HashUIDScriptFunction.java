@@ -27,16 +27,10 @@ import java.util.*;
  * @author Gunter Zeilinger gunterze@gmail.com { original dcm4che implementation of UUID-to-UID conversion }
  *
  */
-public class HashUIDFunction implements Function {
+public class HashUIDScriptFunction extends ScriptFunction {
 
-    @Override
-    public String getName() {
-        return "hashUID";
-    }
-
-    @Override
-    public String getUsage() {
-        return "Usage";
+    public HashUIDScriptFunction() {
+        super("hashUID", "Usage: ");
     }
 
     @Override

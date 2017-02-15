@@ -1,5 +1,5 @@
 /*
- * DicomEdit: org.nrg.dcm.edit.functions.SubstringFunction
+ * DicomEdit: org.nrg.dcm.edit.functions.ReplaceFunction
  * XNAT http://www.xnat.org
  * Copyright (c) 2017, Washington University School of Medicine
  * All Rights Reserved
@@ -16,22 +16,18 @@ import java.util.List;
 /**
  * Created by drm on 4/24/16.
  */
-public class SubstringFunction implements Function {
+public class ReplaceScriptFunction extends ScriptFunction {
 
-    @Override
-    public String getName() {
-        return "substring";
+    public ReplaceScriptFunction() {
+        super("replace", "Usage: ");
     }
-
-    @Override
-    public String getUsage() { return "Usage";}
 
     @Override
     public Value execute(List<Value> values) {
         String s = values.get(0).asString();
-        int beginIndex = values.get(1).asInteger();
-        int endIndex = values.get(2).asInteger();
+        String pre = values.get(1).asString();
+        String post = values.get(2).asString();
 
-        return new Value( s.substring(beginIndex, endIndex));
+        return new Value( s.replace( pre, post));
     }
 }

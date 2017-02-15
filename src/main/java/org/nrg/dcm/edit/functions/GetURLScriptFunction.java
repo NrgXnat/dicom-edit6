@@ -23,15 +23,11 @@ import java.util.List;
 /**
  * Created by drm on 4/24/16.
  */
-public class GetURLFunction implements Function {
+public class GetURLScriptFunction extends ScriptFunction {
 
-    @Override
-    public String getName() {
-        return "getURL";
+    public GetURLScriptFunction() {
+        super("getURL", "Usage: ");
     }
-
-    @Override
-    public String getUsage() { return "Usage";}
 
     @Override
     public Value execute(List<Value> values) throws ScriptEvaluationException {

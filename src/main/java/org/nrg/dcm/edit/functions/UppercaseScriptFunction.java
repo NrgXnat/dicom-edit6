@@ -16,15 +16,11 @@ import java.util.List;
 /**
  * Created by drm on 4/24/16.
  */
-public class UppercaseFunction implements Function {
+public class UppercaseScriptFunction extends ScriptFunction {
 
-    @Override
-    public String getName() {
-        return "uppercase";
+    public UppercaseScriptFunction() {
+        super("uppercase", "Usage: ");
     }
-
-    @Override
-    public String getUsage() { return "Usage";}
 
     @Override
     public Value execute(List<Value> values) {
