@@ -30,6 +30,7 @@ DESCRIBE:	'describe';
 HIDDEN_TOKEN	:	'hidden';
 EXPORT  :	'export';
 REMOVE_ALL_PRIVATE_TAGS  :	'removeAllPrivateTags';
+VERSION_WORD  :	'version';
 LEFT_BRACKET : '[' ;
 RIGHT_BRACKET: ']' ;
 SLASH   : '/' ;

@@ -18,6 +18,7 @@ statement
 	|	description
 	|	export
 	|	removeAllPrivateTags
+	|	version
 	;
 
 action
@@ -101,6 +102,8 @@ description
 export : EXPORT ID STRING ;
 
 removeAllPrivateTags : REMOVE_ALL_PRIVATE_TAGS ;
+
+version: VERSION_WORD STRING ;
 
 tag
     : public_tag
