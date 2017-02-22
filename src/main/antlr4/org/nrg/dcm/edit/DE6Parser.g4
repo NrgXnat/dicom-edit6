@@ -3,7 +3,8 @@ parser grammar DE6Parser;
 options { tokenVocab=DE6Lexer; }   //use tokens from DE6Lexer.g4
 
 script	:	separator? EOF
-	|	separator? version separator statement (separator statement)* separator? EOF
+//	|	separator? version separator statement (separator statement)* separator? EOF
+	|	separator? statement (separator statement)* separator? EOF
 	;
 
 separator
@@ -18,7 +19,7 @@ statement
 	|	description
 	|	export
 	|	removeAllPrivateTags
-//	|	version
+	|	version
 	;
 
 action
