@@ -4,6 +4,11 @@
 // Author: Kevin A. Archie <karchie@wustl.edu>
 // Author: David Maffitt <david.maffitt@wustl.edu>
 // NOTE: requires DicomEdit v6.0.0 or later
+version "7.0"
+project := "prj"
+subject := "sub"
+session := "session"
+
 (0012,0062) := "YES"                 // Patient Identity Removed
 (0008,0050) ~ ".+" ? (0008,0050) := ""  // Accession Number
 -(0018,4000)                         // Acquisition Comments

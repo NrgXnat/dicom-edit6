@@ -7,7 +7,7 @@ import java.lang.annotation.*;
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)  // why need this, why not just compile time?
-//@Inherited
+@Inherited
 public @interface DicomEditFunction {
     String FUNCTION_CLASS             = "class";
     String FUNCTION_ID                = "id";

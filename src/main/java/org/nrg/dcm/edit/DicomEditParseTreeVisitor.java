@@ -71,6 +71,18 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
+    public Value visitVersion(DE6Parser.VersionContext ctx) {
+        String versionString = ctx.STRING().toString();
+        VersionManager vm = VersionManager.getInstance();
+        if( ! vm.isKnownVersion( versionString)) {
+            String msg = MessageFormat.format("Unsupported version: {0}. Supported versions are {1}", versionString, vm.getSupportedVersionStrings());
+            logger.error(msg);
+            throw new ScriptEvaluationRuntimeException(msg);
+        }
+        return new Value(versionString);
+    }
+
+    @Override
     public Value visitInitialization(DE6Parser.InitializationContext ctx) {
         logger.debug("Encountered initialization: " + ctx.getText());
         String id = ctx.ID().getText();

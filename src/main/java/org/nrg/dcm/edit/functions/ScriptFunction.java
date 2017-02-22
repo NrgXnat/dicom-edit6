@@ -31,12 +31,12 @@ abstract public class ScriptFunction {
 
     private final Logger logger = LoggerFactory.getLogger(ScriptFunction.class);
 
-    protected ScriptFunction(String name, String usage) {
+    public ScriptFunction(String name, String usage) {
         this.name = name;
         this.usage = usage;
     }
 
-    protected ScriptFunction(Properties properties) {
+    public ScriptFunction(Properties properties) {
         name = properties.getProperty("name");
         if( name == null) {
             String msg = "Failed to create ScriptFunction. Required property \'name\' is missing.";
@@ -63,5 +63,5 @@ abstract public class ScriptFunction {
 
     public String getUsage() { return usage;}
 
-    abstract Value execute( List<Value> args) throws ScriptEvaluationException;
+    abstract public Value execute( List<Value> args) throws ScriptEvaluationException;
 }
