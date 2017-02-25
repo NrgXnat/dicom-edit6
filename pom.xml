@@ -7,20 +7,26 @@
   ~ Released under the Simplified BSD.
   -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.7.2</version>
+        <version>1.7.3-SNAPSHOT</version>
         <relativePath/>
     </parent>
 
-    <artifactId>DicomEdit</artifactId>
-    <version>6.0.2</version>
+    <groupId>org.nrg.dicom</groupId>
+    <artifactId>dicom-edit</artifactId>
+    <version>6.1-SNAPSHOT</version>
 
-    <name>DicomEdit</name>
+    <name>DicomEdit 6</name>
+    <description>
+        Provides the ability to parse and modify the values for DICOM headers, as well as execute DicomEdit scripts.
+    </description>
+
     <url>http://nrg.wustl.edu</url>
 
     <build>
@@ -35,13 +41,13 @@
             <plugin>
                 <artifactId>maven-source-plugin</artifactId>
             </plugin>
-            <!--<plugin>-->
-                <!--<artifactId>maven-javadoc-plugin</artifactId>-->
-                <!--<configuration>-->
-                    <!--<quiet>true</quiet>-->
-                    <!--<additionalparam>-Xdoclint:none</additionalparam>-->
-                <!--</configuration>-->
-            <!--</plugin>-->
+            <plugin>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <quiet>true</quiet>
+                    <additionalparam>-Xdoclint:none</additionalparam>
+                </configuration>
+            </plugin>
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
             </plugin>
@@ -88,7 +94,7 @@
             <artifactId>slf4j-log4j12</artifactId>
             <scope>test</scope>
         </dependency>
-        </dependencies>
+    </dependencies>
 
     <repositories>
         <repository>
@@ -114,5 +120,5 @@
             </snapshots>
         </repository>
     </repositories>
-    
+
 </project>
