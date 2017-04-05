@@ -12,7 +12,7 @@ import java.util.*;
  * DicomEditFunction annotation processor.
  *
  * This class extends NrgAbstractAnnotationProcessor to create a properties file at
- * META-INF/xnat/dicom-edit/<function's name>-function.properties
+ * META-INF/xnat/dicom-edit/&lt;function's name&gt;-function.properties
  *
  * The annotation provides strings for the function's name and namespace.
  * The properties file contains the fully qualified name of the class, the function's name, and the function's

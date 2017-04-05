@@ -72,9 +72,9 @@ public class DicomObject implements DicomObjectI {
     /**
      * Return the value(s) at the specified tagPath as a String.
      *
-     * The values of tags with multiplicity > 1 are concatenated and separated with the DICOM value-separation character \.
+     * The values of tags with multiplicity &gt; 1 are concatenated and separated with the DICOM value-separation character \.
      *
-     * @param tagPath
+     * @param tagPath The {@link TagPath tag path} to retrieve.
      * @return String representation of value(s) at specified tagPath. null if the tag does not exist, empty string if tag exists but is empty.
      * @throws  NumberFormatException if tagPath contains wildcard chars and does not resolve to a unique tag.
      */
@@ -87,9 +87,9 @@ public class DicomObject implements DicomObjectI {
     /**
      * Return the value(s) at the specified tag as a String.
      *
-     * The values of tags with multiplicity > 1 are concatenated and separated with the DICOM value-separation character \.
+     * The values of tags with multiplicity &gt; 1 are concatenated and separated with the DICOM value-separation character \.
      *
-     * @param tag
+     * @param tag The tag to retrieve.
      * @return String representation of value(s) at specified tag. null if the tag does not exist, empty string if tag exists but is empty.
      */
     @Override
@@ -102,9 +102,9 @@ public class DicomObject implements DicomObjectI {
     /**
      * Return the value(s) at the specified tag array as a String.
      *
-     * The values of tags with multiplicity > 1 are concatenated and separated with the DICOM value-separation character \.
+     * The values of tags with multiplicity &gt; 1 are concatenated and separated with the DICOM value-separation character \.
      *
-     * @param tagArray
+     * @param tagArray An array of tags to evaluate.
      * @return String representation of value(s) at specified tag. null if the tag does not exist, empty string if tag exists but is empty.
      */
     @Override
@@ -291,7 +291,7 @@ public class DicomObject implements DicomObjectI {
     /**
      * Return a map of all private blocks to all their tags.
      *
-     * @param dicomObject
+     * @param dicomObject The DICOM object to evaluate.
      * @return Return a map of private blocks to all their tags.
      */
     private Map<PrivateBlock, List<Integer>> listPrivateBlocks(org.dcm4che2.data.DicomObject dicomObject) {
@@ -317,11 +317,10 @@ public class DicomObject implements DicomObjectI {
 
     private void deleteEmptyPrivateBlocks( org.dcm4che2.data.DicomObject dicomObject) {
         Map<PrivateBlock, List<Integer>> privateBlockTagMap = listPrivateBlocks( dicomObject);
-        for( Iterator<PrivateBlock> it = privateBlockTagMap.keySet().iterator(); it.hasNext(); ) {
-            PrivateBlock pb = it.next();
-            if( privateBlockTagMap.get(pb).size() == 1 ) {
+        for (PrivateBlock pb : privateBlockTagMap.keySet()) {
+            if (privateBlockTagMap.get(pb).size() == 1) {
                 int tag = privateBlockTagMap.get(pb).get(0);
-                dicomObject.remove( tag);
+                dicomObject.remove(tag);
             }
         }
     }
@@ -415,8 +414,7 @@ public class DicomObject implements DicomObjectI {
         }
 
 //        int[] array = tagArray.stream().mapToInt(i->i).toArray();
-        int[] array = TagPath.copyListToArray( tagArray);
-        return array;
+        return TagPath.copyListToArray(tagArray);
     }
 
     public boolean contains( Tag tag) {
@@ -475,10 +473,10 @@ public class DicomObject implements DicomObjectI {
      *
      * Convenient for creating test DICOM objects.
      *
-     * @param tag
-     * @param pvtCreatorID
-     * @param value
-     * @return
+     * @param tag          The tag to write to.
+     * @param pvtCreatorID The ID of the private tag creator.
+     * @param value        The value to write to the tag.
+     * @return The ID of the resolved tag.
      */
     public int putString( int tag, String pvtCreatorID, String value) {
         int t = dobj.resolveTag( tag, pvtCreatorID, true);
@@ -525,11 +523,11 @@ public class DicomObject implements DicomObjectI {
      *
      * Handy for unit tests.
      *
-     * @param tagArray
-     * @return
+     * @param tagArray The tag path to evaluate.
+     * @return Whether the element exists at the submitted tag path.
      */
     public boolean contains( int[] tagArray) {
-        return (dobj.get(tagArray) == null)? false: true;
+        return dobj.get(tagArray) != null;
     }
 
     @Override

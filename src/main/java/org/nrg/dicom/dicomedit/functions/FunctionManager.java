@@ -18,8 +18,6 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URL;
-import java.net.URLClassLoader;
 import java.text.MessageFormat;
 import java.util.HashMap;
 import java.util.List;
@@ -68,7 +66,7 @@ public class FunctionManager {
     /**
      * register the function or skip it with logged warning if functions fqn is already registered.
      *
-     * @param function
+     * @param function The function to register.
      */
     protected void register( ScriptFunction function) {
         if( functions.containsKey( function.getFQN())) {
@@ -100,7 +98,7 @@ public class FunctionManager {
      * @param fqn The fully qualified name of the function. (As used in the script).
      * @param args The list of values passed as arguments to the function.
      * @return The value that results from function's execution
-     * @throws ScriptEvaluationException
+     * @throws ScriptEvaluationException When an error occurs evaluating the script.
      * @see Value
      */
     public Value execute(String fqn, List<Value> args) throws ScriptEvaluationException {
@@ -121,7 +119,7 @@ public class FunctionManager {
      * files have sufficient info to create new instances of the functions.
      * Uses Spring's resolver @see PathMatchingResourcePatternResolver
      *
-     * @throws IOException
+     * @throws IOException When an error occurs reading a resource.
      */
     protected void loadCustomFunctions() throws IOException {
 //        ClassLoader cl = ClassLoader.getSystemClassLoader();

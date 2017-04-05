@@ -10,32 +10,34 @@
 package org.nrg.dicom.dicomedit;
 
 /**
- * @author Kevin A. Archie karchie@npg.wustl.edu
- *
+ * An exception indicating an error within a script.
  */
 public class ScriptEvaluationException extends Exception {
-    private static final long serialVersionUID = 1L;
-
     /**
+     * Creates a new exception with the specified message.
      *
-     * @param message
+     * @param message The detailed exception message.
      */
     public ScriptEvaluationException(final String message) {
-	super(message);
+        super(message);
     }
 
     /**
-     * @param cause
+     * Creates a new exception with the specified root cause.
+     *
+     * @param cause The root cause of the exception.
      */
     public ScriptEvaluationException(final Throwable cause) {
-	super(cause);
+        super(cause);
     }
 
     /**
-     * @param message
-     * @param cause
+     * Creates a new exception with the specified message and root cause.
+     *
+     * @param message The detailed exception message.
+     * @param cause   The root cause of the exception.
      */
     public ScriptEvaluationException(String message, Throwable cause) {
-	super(message, cause);
+        super(message, cause);
     }
 }

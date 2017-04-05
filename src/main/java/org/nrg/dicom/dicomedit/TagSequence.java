@@ -44,7 +44,7 @@ public class TagSequence extends Tag {
     /**
      * Throws NumberFormat exception if the item number is a wild card and does not map to a unique integer.
      *
-     * @return
+     * @return Returns the item number as an integer.
      */
     public int getItemNumberAsInt() {
         return Integer.parseInt( itemNumber);
@@ -74,7 +74,7 @@ public class TagSequence extends Tag {
      *
      * Throws NumberFormatException if this tag has wild cards and does not map to a unique integer.
      *
-     * @return
+     * @return Returns the tag value as an integer.
      */
     public int asInt() { return Integer.parseInt( tag.getGroup() + tag.getElement(), 16);}
 

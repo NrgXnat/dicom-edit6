@@ -1,40 +1,43 @@
 /*
- * DicomEdit: ScriptEvaluationException
+ * DicomEdit: ScriptEvaluationRuntimeException
  * XNAT http://www.xnat.org
  * Copyright (c) 2016, Washington University School of Medicine
  * All Rights Reserved
  *
  * Released under the Simplified BSD.
  */
+
 package org.nrg.dicom.dicomedit;
 
 /**
- * @author Kevin A. Archie karchie@npg.wustl.edu
- *
+ * A run-time exception indicating an error within a script.
  */
 public class ScriptEvaluationRuntimeException extends RuntimeException {
-    private static final long serialVersionUID = 1L;
-
     /**
+     * Creates a new exception with the specified message.
      *
-     * @param message
+     * @param message The detailed exception message.
      */
     public ScriptEvaluationRuntimeException(final String message) {
-	super(message);
+        super(message);
     }
 
     /**
-     * @param cause
+     * Creates a new exception with the specified root cause.
+     *
+     * @param cause The root cause of the exception.
      */
     public ScriptEvaluationRuntimeException(final Throwable cause) {
-	super(cause);
+        super(cause);
     }
 
     /**
-     * @param message
-     * @param cause
+     * Creates a new exception with the specified message and root cause.
+     *
+     * @param message The detailed exception message.
+     * @param cause   The root cause of the exception.
      */
     public ScriptEvaluationRuntimeException(String message, Throwable cause) {
-	super(message, cause);
+        super(message, cause);
     }
 }

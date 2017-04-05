@@ -20,8 +20,8 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.PrintStream;
 
-import static junit.framework.TestCase.assertFalse;
-import static junit.framework.TestCase.assertTrue;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 /**
  * Run tests on Delete statements

@@ -10,7 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 /**
- * Created by drm on 5/26/16.
+ * Implements a container for public tags.
  */
 public class TagPublic extends Tag {
 
@@ -53,7 +53,7 @@ public class TagPublic extends Tag {
      *
      * Throws NumberFormatException if this tag has wild cards and does not map to a unique integer.
      *
-     * @return
+     * @return Returns the tag value as an integer.
      */
     public int asInt() { return Integer.parseInt( group + element, 16);}
 

@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * Created by drm on 5/17/16.
+ * Contains the path for a DICOM tag.
  */
 public class TagPath {
     private final List<Tag> tags;
@@ -104,7 +104,7 @@ public class TagPath {
      *     int[] array = integerList.stream().mapToInt(i->i).toArray();
      * }
      *
-     * @param integerList
+     * @param integerList The list of integer objects to convert.
      * @return  int array.
      */
     static public int[] copyListToArray( List<Integer> integerList) {

@@ -242,8 +242,8 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
      * TODO: figure out how to not need the grouping characters in the parser or how to grab those characters by
      * reference.
      *
-     * @param ctx
-     * @return
+     * @param ctx The context containing text.
+     * @return The value for the string terminator.
      */
     @Override
     public Value visitPvt_tag(DE6Parser.Pvt_tagContext ctx) {
@@ -328,8 +328,8 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
      *
      * Having problems when the string is a regex?  Look here first!
      *
-     * @param ctx
-     * @return
+     * @param ctx The context containing text.
+     * @return The value for the string terminator.
      */
     @Override
     public Value visitStringTerm(DE6Parser.StringTermContext ctx) {
