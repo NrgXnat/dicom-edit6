@@ -8,22 +8,31 @@ import javax.annotation.processing.SupportedAnnotationTypes;
 import javax.lang.model.element.TypeElement;
 import java.util.*;
 
+/**
+ * DicomEditFunction annotation processor.
+ *
+ * This class extends NrgAbstractAnnotationProcessor to create a properties file at
+ * META-INF/xnat/dicom-edit/<function's name>-function.properties
+ *
+ * The annotation provides strings for the function's name and namespace.
+ * The properties file contains the fully qualified name of the class, the function's name, and the function's
+ * namespace.
+ *
+ */
 @MetaInfServices(Processor.class)
 @SupportedAnnotationTypes("org.nrg.dicom.dicomedit.annotation.DicomEditFunction")
 public class DEFAnnotationProcessor extends NrgAbstractAnnotationProcessor<DicomEditFunction> {
     @Override
     protected Map<String, String> processAnnotation(final TypeElement element, final DicomEditFunction function) {
         final Map<String, String> properties = new LinkedHashMap<>();
-        properties.put(DicomEditFunction.FUNCTION_ID, function.value());
         properties.put(DicomEditFunction.FUNCTION_CLASS, element.getQualifiedName().toString());
         properties.put(DicomEditFunction.FUNCTION_NAME, function.name());
+        properties.put(DicomEditFunction.FUNCTION_NAMESPACE, function.namespace());
         return properties;
     }
 
     @Override
     protected String getPropertiesName(final TypeElement element, final DicomEditFunction function) {
-//        System.out.println( "Hello from getPropertiesName");
-//        return String.format("META-INF/dicom-edit/functions/%s-function.properties", function.name());
-        return String.format("META-INF/dicom-edit/%s-function.properties", function.name());
+        return String.format("dicom-edit/%s-function.properties", function.name());
     }
 }

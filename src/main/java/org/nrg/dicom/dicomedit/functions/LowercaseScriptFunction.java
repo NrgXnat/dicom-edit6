@@ -10,7 +10,10 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.dicomedit.ScriptEvaluationException;
+import org.nrg.dicom.dicomedit.Value;
 
+import java.text.MessageFormat;
 import java.util.List;
 
 /**
@@ -19,12 +22,18 @@ import java.util.List;
 public class LowercaseScriptFunction extends ScriptFunction {
 
     public LowercaseScriptFunction() {
-        super("lowercase", "Usage: ");
+        super("lowercase", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override
-    public Value execute(List<Value> values) {
+    public Value execute(List<Value> values) throws ScriptEvaluationException {
 
-        return new Value( values.get(0).asString().toLowerCase());
+        if( values.size() == 1 ) {
+            return new Value(values.get(0).asString().toLowerCase());
+        }
+        else {
+            String msg = MessageFormat.format("Illegal number of arguments in script function 'lowwercase'. Expect 1, has {0}", values.size());
+            throw new ScriptEvaluationException( msg);
+        }
     }
 }

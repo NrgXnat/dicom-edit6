@@ -13,45 +13,80 @@ import org.nrg.dicom.dicomedit.ScriptEvaluationException;
 import org.nrg.dicom.dicomedit.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.text.MessageFormat;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 
 /**
- * Created by drm on 4/20/16.
+ * Provide API to all built-in and custom script functions.
+ *
+ * Singleton class that builds all script functions and executes them. Functions are addressed by
+ * their fully qualified name (namespace and name).
+ *
  */
 public class FunctionManager {
     private final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
     private static FunctionManager functionManager;
+    // Map< fqn, ScriptFunction>
     private static Map<String,ScriptFunction> functions;
 
+    /**
+     * Construct the FunctionManager, instantiating built-in functions, then external custom ones.
+     *
+     * This is private constructor. Use <code>FunctionManager.getInstance()</code> to get the singleton instance.
+     */
     private FunctionManager() {
         functions = new HashMap<>();
         functionManager = this;
 
-        add( new ConcatenateScriptFunction());
-        add( new FormatScriptFunction());
-        add( new LowercaseScriptFunction());
-        add( new UppercaseScriptFunction());
-        add( new SubstringScriptFunction());
-        add( new ReplaceScriptFunction());
-        add( new HashUIDScriptFunction());
-        add( new NewUIDScriptFunction());
-        add( new GetURLScriptFunction());
+        register( new ConcatenateScriptFunction());
+        register( new FormatScriptFunction());
+        register( new LowercaseScriptFunction());
+        register( new UppercaseScriptFunction());
+        register( new SubstringScriptFunction());
+        register( new ReplaceScriptFunction());
+        register( new HashUIDScriptFunction());
+        register( new NewUIDScriptFunction());
+        register( new GetURLScriptFunction());
+
+        try {
+            loadCustomFunctions();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    public void add( ScriptFunction f) {
-        String fName = f.getName().toLowerCase();
-        if( functions.containsKey( fName)) {
-            logger.warn( "Function with name " + fName + " already exists.");
+    /**
+     * register the function or skip it with logged warning if functions fqn is already registered.
+     *
+     * @param function
+     */
+    protected void register( ScriptFunction function) {
+        if( functions.containsKey( function.getFQN())) {
+            String msg = MessageFormat.format("Skipping pre-existing function: {0}", function.getFQN());
+            logger.warn(msg);
         }
         else {
-            logger.debug( "Registering function " + fName);
-            functions.put(fName, f);
+            functions.put( function.getFQN(), function);
+            String msg = MessageFormat.format("Registering function: {0}", function.getFQN());
+            logger.info(msg);
         }
     }
 
+    /**
+     * Return the singleton instance of the FunctionManager.
+     *
+     * @return FunctionManager
+     */
     public static FunctionManager getInstance() {
         if( functionManager == null) {
             functionManager = new FunctionManager();
@@ -59,16 +94,53 @@ public class FunctionManager {
         return functionManager;
     }
 
-    public Value execute(String functionName, List<Value> args) throws ScriptEvaluationException {
+    /**
+     * Execute the function specified by the fqn using the provided values as arguments.
+     *
+     * @param fqn The fully qualified name of the function. (As used in the script).
+     * @param args The list of values passed as arguments to the function.
+     * @return The value that results from function's execution
+     * @throws ScriptEvaluationException
+     * @see Value
+     */
+    public Value execute(String fqn, List<Value> args) throws ScriptEvaluationException {
 
-        ScriptFunction scriptFunction = functions.get(functionName.toLowerCase());
+        ScriptFunction scriptFunction = functions.get(fqn);
 
         if( scriptFunction == null) {
-            logger.error( "Failed to find function: " + functionName);
-//            function = new DefaultFunction();
-//            return Value.VOID;
-            throw new ScriptEvaluationException("Failed to find function: " + functionName);
+            logger.error( "Failed to find function: " + fqn);
+            throw new ScriptEvaluationException("Failed to find function: " + fqn);
         }
         return scriptFunction.execute( args);
+    }
+
+    /**
+     * Discover custom script functions on the classpath and load them.
+     *
+     * Look for properties files with path mathcing 'classpath:META-INF/xnat/dicom-edit/*-function.properties'. These
+     * files have sufficient info to create new instances of the functions.
+     * Uses Spring's resolver @see PathMatchingResourcePatternResolver
+     *
+     * @throws IOException
+     */
+    protected void loadCustomFunctions() throws IOException {
+//        ClassLoader cl = ClassLoader.getSystemClassLoader();
+//        URL[] urls = ((URLClassLoader) cl).getURLs();
+
+        PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        Resource[] resources = resolver.getResources("classpath:META-INF/xnat/dicom-edit/*-function.properties");
+        for( Resource resource: resources) {
+            System.out.println(resource);
+            try (InputStream is = resource.getInputStream()) {
+                Properties properties = new Properties();
+                properties.load(is);
+                ScriptFunction function = (ScriptFunction.createInstance(properties));
+                register( function);
+            }
+            catch( Exception e) {
+                String msg = MessageFormat.format("Error creating script function from resource: {0}.\nError: {1}", resource, resource.getDescription());
+                logger.error(msg, e);
+            }
+        }
     }
 }

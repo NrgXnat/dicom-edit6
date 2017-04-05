@@ -19,7 +19,7 @@ import java.util.List;
 public class SubstringScriptFunction extends ScriptFunction {
 
     public SubstringScriptFunction() {
-        super("substring", "Usage: ");
+        super("substring", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override

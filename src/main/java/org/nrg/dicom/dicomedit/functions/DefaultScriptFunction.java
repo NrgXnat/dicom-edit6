@@ -21,7 +21,7 @@ public class DefaultScriptFunction extends ScriptFunction {
     static String FUNCTION_NAME = "default";
 
     public DefaultScriptFunction() {
-        super(FUNCTION_NAME, "Usage: ");
+        super(FUNCTION_NAME, ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     public Value execute( List<Value> args) {

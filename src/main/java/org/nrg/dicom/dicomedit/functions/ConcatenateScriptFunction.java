@@ -19,7 +19,7 @@ import java.util.List;
 public class ConcatenateScriptFunction extends ScriptFunction {
 
     public ConcatenateScriptFunction() {
-        super("concatenate", "Usage: ");
+        super("concatenate", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     public Value execute(List<Value> args) {

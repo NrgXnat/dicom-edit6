@@ -19,7 +19,7 @@ import java.util.List;
 public class ReplaceScriptFunction extends ScriptFunction {
 
     public ReplaceScriptFunction() {
-        super("replace", "Usage: ");
+        super("replace", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override

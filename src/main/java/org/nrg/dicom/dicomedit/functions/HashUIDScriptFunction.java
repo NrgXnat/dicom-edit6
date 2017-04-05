@@ -30,7 +30,7 @@ import java.util.*;
 public class HashUIDScriptFunction extends ScriptFunction {
 
     public HashUIDScriptFunction() {
-        super("hashUID", "Usage: ");
+        super("hashUID", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override

@@ -19,7 +19,7 @@ import java.util.List;
 public class HashScriptFunction extends ScriptFunction {
 
     public HashScriptFunction() {
-        super("hash", "Usage: ");
+        super("hash", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override
