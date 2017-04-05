@@ -9,11 +9,11 @@ import java.util.List;
 /**
  * Created by davidmaffitt on 2/10/17.
  */
-@DicomEditFunction(value="anontestvalue",name="anontest")
+@DicomEditFunction(name="annotatedTestScriptFunction", namespace = "org.nrg.dcm.edit")
 public class AnnotatedTestScriptFunction extends ScriptFunction {
 
     public AnnotatedTestScriptFunction() {
-        super("anontest", "Usage: ");
+        super("anontest", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override

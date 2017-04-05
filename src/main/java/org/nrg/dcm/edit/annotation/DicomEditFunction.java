@@ -3,11 +3,19 @@ package org.nrg.dcm.edit.annotation;
 import java.lang.annotation.*;
 
 /**
- * Created by davidmaffitt on 2/10/17.
+ * Definition of the DicomEditFunction annotation.
+ *
+ * This annotation marks implementations of ScriptFunction to make them easier to discover on the classpath and
+ * instantiate at run time.
+ *
+ * A properties file will be generated will be created that contains the fully qualified name of the implementing class,
+ * the name of the script function, and a namespace to further disambiguate names.
+ *
+ * @see DEFAnnotationProcessor
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)  // why need this, why not just compile time?
-@Inherited
+//@Inherited
 public @interface DicomEditFunction {
     String FUNCTION_CLASS             = "class";
     String FUNCTION_ID                = "id";
@@ -20,14 +28,14 @@ public @interface DicomEditFunction {
      *
      * @return The ID for the plugin.
      */
-    String value();
+//    String value();
 
     /**
-     * In combination with the {@link #value()} value, indicates the unique ID for this plugin.
+     * In combination with the {@link #name()} value, indicates the unique ID for this plugin.
      *
      * @return The namespace for the plugin.
      */
-    String namespace() default "";
+    String namespace();
 
     /**
      * The readable name for this plugin.
@@ -35,12 +43,5 @@ public @interface DicomEditFunction {
      * @return The name of the plugin.
      */
     String name();
-
-    /**
-     * A description for this plugin.
-     *
-     * @return The plugin description.
-     */
-    String description() default "";
 
 }

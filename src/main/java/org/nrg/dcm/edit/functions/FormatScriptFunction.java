@@ -20,7 +20,7 @@ import java.util.List;
 public class FormatScriptFunction extends ScriptFunction {
 
     public FormatScriptFunction() {
-        super("format", "Usage: ");
+        super("format", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override

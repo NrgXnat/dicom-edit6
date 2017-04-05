@@ -20,7 +20,7 @@ import java.util.List;
 public class NewUIDScriptFunction extends ScriptFunction {
 
     public NewUIDScriptFunction() {
-        super("newUID", "Usage: ");
+        super("newUID", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override

@@ -18,22 +18,30 @@ import org.slf4j.LoggerFactory;
 import java.lang.annotation.Inherited;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
+import java.text.MessageFormat;
 import java.util.List;
 import java.util.Properties;
 
 /**
  * Base class for all script functions
  */
-@DicomEditFunction(value="myvalue",name="foo")
+@DicomEditFunction(name="base_function", namespace="")
 abstract public class ScriptFunction {
+    protected static final String DEFAULT_NAMESPACE = "";
+    private String nameSpace;
     private String name;
     private String usage;
+    private String description;
+    private String fqn;
 
     private final Logger logger = LoggerFactory.getLogger(ScriptFunction.class);
 
-    public ScriptFunction(String name, String usage) {
+    public ScriptFunction(String name, String nameSpace, String usage, String description) {
         this.name = name;
+        this.nameSpace = nameSpace;
         this.usage = usage;
+        this.description = description;
+        this.fqn = (DEFAULT_NAMESPACE.equals(nameSpace))? name: nameSpace + "_" + name;
     }
 
     public ScriptFunction(Properties properties) {
@@ -43,16 +51,19 @@ abstract public class ScriptFunction {
             logger.error(msg);
             throw new IllegalArgumentException(msg);
         }
-        usage = properties.getProperty("name");
-        if( usage == null) {
-            String msg = "Failed to create ScriptFunction. Required property \'usage\' is missing.";
+        nameSpace = properties.getProperty("namespace");
+        if( nameSpace == null) {
+            String msg = "Failed to create ScriptFunction. Required property \'namespace\' is missing.";
             logger.error(msg);
             throw new IllegalArgumentException(msg);
         }
+        usage = "";
+        description = "";
+        this.fqn = (DEFAULT_NAMESPACE.equals(nameSpace))? name: nameSpace + "_" + name;
     }
 
     static public ScriptFunction createInstance( Properties properties) throws ClassNotFoundException, NoSuchMethodException, IllegalAccessException, InvocationTargetException, InstantiationException {
-        String fqn = properties.getProperty("fqn");
+        String fqn = properties.getProperty("class");
         Class functionClass = Class.forName(fqn);
         Constructor constructor = functionClass.getConstructor(Properties.class);
         ScriptFunction function = (ScriptFunction) constructor.newInstance(properties);
@@ -61,7 +72,13 @@ abstract public class ScriptFunction {
 
     public String getName() { return name;}
 
+    public String getNameSpace() { return nameSpace;}
+
     public String getUsage() { return usage;}
+
+    public String getDescription() { return description;}
+
+    public String getFQN() { return fqn;}
 
     abstract public Value execute( List<Value> args) throws ScriptEvaluationException;
 }

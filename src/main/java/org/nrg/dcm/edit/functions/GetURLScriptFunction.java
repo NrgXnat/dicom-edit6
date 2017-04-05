@@ -26,7 +26,7 @@ import java.util.List;
 public class GetURLScriptFunction extends ScriptFunction {
 
     public GetURLScriptFunction() {
-        super("getURL", "Usage: ");
+        super("getURL", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override

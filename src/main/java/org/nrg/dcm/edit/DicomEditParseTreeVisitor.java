@@ -73,6 +73,8 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     @Override
     public Value visitVersion(DE6Parser.VersionContext ctx) {
         String versionString = ctx.STRING().toString();
+        // remove the enclosing quotes on the string
+        versionString = versionString.replaceAll("\"", "");
         VersionManager vm = VersionManager.getInstance();
         if( ! vm.isKnownVersion( versionString)) {
             String msg = MessageFormat.format("Unsupported version: {0}. Supported versions are {1}", versionString, vm.getSupportedVersionStrings());

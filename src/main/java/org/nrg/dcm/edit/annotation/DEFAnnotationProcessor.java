@@ -14,7 +14,15 @@ import javax.lang.model.element.TypeElement;
 import java.util.*;
 
 /**
- * Created by davidmaffitt on 2/10/17.
+ * DicomEditFunction annotation processor.
+ *
+ * This class extends NrgAbstractAnnotationProcessor to create a properties file at
+ * META-INF/xnat/dicom-edit/<function's name>-function.properties
+ *
+ * The annotation provides strings for the function's name and namespace.
+ * The properties file contains the fully qualified name of the class, the function's name, and the function's
+ * namespace.
+ *
  */
 @MetaInfServices(Processor.class)
 @SupportedAnnotationTypes("org.nrg.dcm.edit.annotation.DicomEditFunction")
@@ -22,54 +30,15 @@ public class DEFAnnotationProcessor extends NrgAbstractAnnotationProcessor<Dicom
     @Override
     protected Map<String, String> processAnnotation(final TypeElement element, final DicomEditFunction function) {
         final Map<String, String> properties = new LinkedHashMap<>();
-        properties.put(DicomEditFunction.FUNCTION_ID, function.value());
         properties.put(DicomEditFunction.FUNCTION_CLASS, element.getQualifiedName().toString());
         properties.put(DicomEditFunction.FUNCTION_NAME, function.name());
-//        if (StringUtils.isNotBlank(function.namespace())) {
-//            properties.put(XnatPlugin.PLUGIN_NAMESPACE, function.namespace());
-//        }
-//        if (StringUtils.isNotBlank(function.description())) {
-//            properties.put(XnatPlugin.PLUGIN_DESCRIPTION, function.description());
-//        }
-//
-//        final String beanName;
-//        if (StringUtils.isNotBlank(function.beanName())) {
-//            beanName = function.beanName();
-//        } else {
-//            beanName = StringUtils.uncapitalize(element.getSimpleName().toString());
-//        }
-//        properties.put(XnatPlugin.PLUGIN_BEAN_NAME, beanName);
-
-//        final List<String> entityPackages = Arrays.asList(function.entityPackages());
-//        if (entityPackages.size() > 0) {
-//            properties.put(XnatPlugin.PLUGIN_ENTITY_PACKAGES, Joiner.on(", ").join(entityPackages));
-//        }
-//
-//        final List<XnatDataModel> dataModels = Arrays.asList(function.dataModels());
-//        for (final XnatDataModel dataModel : dataModels) {
-//            final String elementPrefix = getElementPrefix(dataModel);
-//            properties.put(elementPrefix + "secured", Boolean.toString(dataModel.secured()));
-//            final String singular = dataModel.singular();
-//            if (StringUtils.isNotBlank(singular)) {
-//                properties.put(elementPrefix + "singular", singular);
-//            }
-//            final String plural = dataModel.plural();
-//            if (StringUtils.isNotBlank(plural)) {
-//                properties.put(elementPrefix + "plural", plural);
-//            }
-//            final String code = dataModel.code();
-//            if (StringUtils.isNotBlank(code)) {
-//                properties.put(elementPrefix + "code", code);
-//            }
-//        }
+        properties.put(DicomEditFunction.FUNCTION_NAMESPACE, function.namespace());
 
         return properties;
     }
 
     @Override
     protected String getPropertiesName(final TypeElement element, final DicomEditFunction function) {
-//        System.out.println( "Hello from getPropertiesName");
-//        return String.format("META-INF/dicom-edit/functions/%s-function.properties", function.name());
-        return String.format("META-INF/dicom-edit/%s-function.properties", function.name());
+        return String.format("dicom-edit/%s-function.properties", function.name());
     }
 }

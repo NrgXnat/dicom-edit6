@@ -19,7 +19,7 @@ import java.util.List;
 public class UppercaseScriptFunction extends ScriptFunction {
 
     public UppercaseScriptFunction() {
-        super("uppercase", "Usage: ");
+        super("uppercase", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override
