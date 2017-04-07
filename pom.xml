@@ -7,27 +7,42 @@
   ~ Released under the Simplified BSD.
   -->
 
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.7.3-DE6-SNAPSHOT</version>
+        <version>1.7.3-SNAPSHOT</version>
         <relativePath/>
     </parent>
 
     <groupId>org.nrg.dicom</groupId>
-    <artifactId>dicom-edit</artifactId>
-    <version>6.1-SNAPSHOT</version>
+    <artifactId>dicom-edit6</artifactId>
+    <version>1.0-SNAPSHOT</version>
 
     <name>DicomEdit 6</name>
     <description>
         Provides the ability to parse and modify the values for DICOM headers, as well as execute DicomEdit scripts.
     </description>
 
-    <url>http://nrg.wustl.edu</url>
+    <url>http://www.xnat.org</url>
+
+    <organization>
+        <name>Washington University Neuroinformatics Research Group</name>
+        <url>http://nrg.wustl.edu</url>
+    </organization>
+
+    <issueManagement>
+        <system>JIRA</system>
+        <url>http://issues.xnat.org</url>
+    </issueManagement>
+
+    <scm>
+        <url>https://bitbucket.org/xnatdcm/dicom-edit6</url>
+        <connection>scm:git:git://bitbucket.org/xnatdcm/dicom-edit6.git</connection>
+        <developerConnection>scm:git:git@bitbucket.org:xnatdcm/dicom-edit6.git</developerConnection>
+    </scm>
 
     <build>
         <plugins>
@@ -45,7 +60,6 @@
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <configuration>
                     <quiet>true</quiet>
-                    <!--<additionalparam>-Xdoclint:none</additionalparam>-->
                 </configuration>
             </plugin>
             <plugin>
