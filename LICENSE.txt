@@ -1,4 +1,4 @@
-The NRG DICOM framework libraries are written and maintained by the Neuroinformatics
+The NRG DICOM Edit 6 library is written and maintained by the Neuroinformatics
 Research Group at the Washington University School of Medicine. They are made
 available for general use under the 2-clause or Simplified BSD license:
 
