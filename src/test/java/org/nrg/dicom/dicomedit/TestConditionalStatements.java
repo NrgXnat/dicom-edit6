@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
+import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
 import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
 
 import java.io.ByteArrayInputStream;
@@ -39,7 +40,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some Institution");
 
         final ScriptApplicator sa          = new ScriptApplicator(bytes(statement));
-        final DicomObject      result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
     }
@@ -56,7 +57,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some Institution");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00080080), "True Institute");
     }
@@ -73,7 +74,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some Institution");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00080080), "False Institute");
     }
@@ -90,7 +91,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some FooFoo Institution");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
     }
@@ -107,7 +108,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "20061214");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
     }
@@ -126,7 +127,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "20061214");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
     }

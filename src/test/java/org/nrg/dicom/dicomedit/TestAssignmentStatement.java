@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
 import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
 import org.junit.Test;
 
@@ -53,7 +54,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s), "Some Institution");
 
         final ScriptApplicator sa          = new ScriptApplicator(bytes(ASSIGN_TO_PUBLIC_TAG_FROM_STRING));
-        final DicomObject      result_dobj = sa.apply(src_dobj);
+        final DicomObjectI      result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
     }
@@ -67,7 +68,7 @@ public class TestAssignmentStatement {
         assertFalse(src_dobj.contains(0x00080080));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PUBLIC_TAG_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
     }
@@ -82,7 +83,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(tsm), "SIEMENS private string");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PVT_TAG_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(tge), "GE private string");
         assertEquals( result_dobj.getString(tsm), "Edited SIEMENS pvt tag");
@@ -100,7 +101,7 @@ public class TestAssignmentStatement {
         assertNull( src_dobj.getString(tp));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PVT_TAG_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(tge), "GE private string");
         assertEquals( result_dobj.getString(tp), "Edited SIEMENS pvt tag");
@@ -119,7 +120,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s1), "s1");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PUBLIC_TAG_IN_SEQ_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(s0), "s0");
         assertEquals( result_dobj.getString(s1), "Assigned string.");
@@ -138,7 +139,7 @@ public class TestAssignmentStatement {
         assertNull( src_dobj.getString(s1));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PUBLIC_TAG_IN_SEQ_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(s0), "s0");
         assertEquals( result_dobj.getString(s1), "Assigned string.");
@@ -163,7 +164,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s1), "s1");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(s), "PVT ID");
         assertEquals( result_dobj.getString(s0), "s0");
@@ -190,7 +191,7 @@ public class TestAssignmentStatement {
 //        public static final String ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING = "(0021,{PVT ID}01)[1]/(0010,0010) := \"Assigned string.\" \n";
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PVT_TAG_IN_SEQ_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(s), "PVT ID");
         assertNull( result_dobj.getString(s0));
@@ -202,7 +203,7 @@ public class TestAssignmentStatement {
         final DicomObject src_dobj = new DicomObject();
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PLURAL_TAG_FROM_STRING));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
     }
 
     @Test
@@ -219,7 +220,7 @@ public class TestAssignmentStatement {
 
         assertNull( sa.getVariable("foo"));
 
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( sa.getValue("foo").asString(), "Patient^Name");
     }
@@ -237,7 +238,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s), "Patient^Name");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_FROM_STRING_TO_PUBLIC_TAG));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00100010), "snafu");
     }
@@ -253,7 +254,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s), "Patient^Name");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_FROM_NUMBER_TO_PUBLIC_TAG));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00100010), Integer.toString(666));
     }
@@ -272,7 +273,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s2), "fubar");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_FROM_SINGULAR_TAGPATH_TO_PUBLIC_TAG));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00100010), "fubar");
         assertEquals( result_dobj.getString(0x00080020), "fubar");
@@ -289,7 +290,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s1), "Patient^Name");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_FROM_PLURAL_TAGPATH_TO_PUBLIC_TAG));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
     }
 
     @Test
@@ -306,7 +307,7 @@ public class TestAssignmentStatement {
         assertEquals( src_dobj.getString(s2), "all f*ed up.");
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_FROM_FUNCTION_TO_PUBLIC_TAG));
-        final DicomObject result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00100010), "situation normal all f*ed up.");
         assertEquals( result_dobj.getString(0x00080020), "all f*ed up.");

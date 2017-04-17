@@ -11,7 +11,7 @@ package org.nrg.dicom.dicomedit;
 
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
 import org.nrg.dicom.dicomedit.functions.FunctionManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,11 +29,11 @@ import java.util.Map;
 public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     private Map<String, Variable> variables = new HashMap<String, Variable>();
-    private DicomObject dicomObject;
+    private DicomObjectI dicomObject;
 
     private final Logger logger = LoggerFactory.getLogger(DicomEditParseTreeVisitor.class);
 
-    public void setDicomObject( DicomObject dicomObject) {
+    public void setDicomObject( DicomObjectI dicomObject) {
         this.dicomObject = dicomObject;
     }
 

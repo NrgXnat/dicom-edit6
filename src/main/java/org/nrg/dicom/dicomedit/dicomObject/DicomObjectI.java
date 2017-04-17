@@ -85,4 +85,14 @@ public interface DicomObjectI {
 
     DicomElementI get( Tag tag);
 
+    void deleteAllPrivateTags();
+
+    void deleteEmptyPrivateBlocks();
+
+    /**
+     * poke a hole for DicomEdit v4.
+     *
+     * @return Dcm4che2 instance of a Dicom Object.
+     */
+    org.dcm4che2.data.DicomObject getDcm4che2Object();
 }

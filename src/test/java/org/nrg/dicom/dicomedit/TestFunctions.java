@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
+import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
 import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
 
 import java.io.ByteArrayInputStream;
@@ -34,12 +35,12 @@ public class TestFunctions {
      */
     @Test
     public void testGetURLFunction() throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = new DicomObject();
 
         int[] s = {0x00080080};
 
-        final ScriptApplicator sa          = new ScriptApplicator(bytes(ASSIGN_TO_PUBLIC_TAG_FROM_GETURL_FUNCTION));
-        final DicomObject      result_dobj = sa.apply(src_dobj);
+        final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PUBLIC_TAG_FROM_GETURL_FUNCTION));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00080080), "text_from_URL");
     }

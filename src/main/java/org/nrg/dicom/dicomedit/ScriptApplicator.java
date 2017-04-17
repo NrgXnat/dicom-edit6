@@ -11,13 +11,16 @@ package org.nrg.dicom.dicomedit;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.dicomedit.dicomObject.DicomObjectFactory;
+import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -27,8 +30,11 @@ import java.util.Map;
  */
 public class ScriptApplicator {
     private final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
-    private DicomEditParseTreeVisitor visitor;
+    private final DiscoverVariablesTreeVisitor variablesVisitor;
+    private final DicomEditParseTreeVisitor visitor;
     private ParseTree                 tree;
+
+    private static final List<String> versions = Arrays.asList( new String[] {"6.0"});
 
     /**
      * Construct the applicator from the specified anon-script stream.
@@ -65,6 +71,9 @@ public class ScriptApplicator {
         visitor = new DicomEditParseTreeVisitor();
         tree = parser.script();
         logger.info("Parse successful.");
+
+        variablesVisitor = new DiscoverVariablesTreeVisitor();
+        variablesVisitor.visit( tree);
     }
 
     /**
@@ -72,13 +81,13 @@ public class ScriptApplicator {
      *
      * @param file {@link java.io.File}  The DICOM object file.
      *
-     * @return {@link DicomObject} the modified DicomObject.
+     * @return {@link DicomObjectI} the modified DicomObject.
      *
      * @throws IOException When an error occurs during an I/O operation.
      */
-    public DicomObject apply(File file) throws IOException {
+    public DicomObjectI apply(File file) throws IOException {
         logger.info("Applying script to file: " + file);
-        DicomObject dicomObject = new DicomObject(file);
+        DicomObjectI dicomObject = DicomObjectFactory.newInstance(file);
         return apply(dicomObject);
     }
 
@@ -87,13 +96,13 @@ public class ScriptApplicator {
      *
      * @param is {@link InputStream}  The DICOM object input stream.
      *
-     * @return {@link DicomObject} the modified DicomObject.
+     * @return {@link DicomObjectI} the modified DicomObject.
      *
      * @throws IOException When an error occurs during an I/O operation.
      */
-    public DicomObject apply(InputStream is) throws IOException {
+    public DicomObjectI apply(InputStream is) throws IOException {
         logger.debug("Applying script to stream.");
-        DicomObject dicomObject = new DicomObject(is);
+        DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
         return apply(dicomObject);
     }
 
@@ -102,15 +111,23 @@ public class ScriptApplicator {
      *
      * @param dicomObject The DICOM object.
      *
-     * @return {@link DicomObject} the modified DicomObject.
+     * @return {@link DicomObjectI} the modified DicomObject.
      */
-    public DicomObject apply(DicomObject dicomObject) {
+    public DicomObjectI apply(DicomObjectI dicomObject) {
 
         logger.trace("Applying script to Dicom object: " + dicomObject);
         visitor.setDicomObject(dicomObject);
         visitor.visit(tree);
         logger.trace("Edited Dicom object: " + dicomObject);
         return dicomObject;
+    }
+
+    public List<String> getVariableNames() {
+        return variablesVisitor.getVariables();
+    }
+
+    public List<String> getExternalVariableNames() {
+        return variablesVisitor.getExternalVariables();
     }
 
     /**
@@ -158,7 +175,7 @@ public class ScriptApplicator {
      * @throws IOException When an error occurs during an I/O operation.
      */
     public void apply(File matchFile, org.dcm4che2.data.DicomObject dicomObject) throws IOException {
-        DicomObject de_dobj = new DicomObject(dicomObject);
+        DicomObjectI de_dobj = DicomObjectFactory.newInstance( matchFile, dicomObject);
         apply(de_dobj);
     }
 
@@ -183,6 +200,15 @@ public class ScriptApplicator {
      */
     public void setVariable(String name, String value) {
         visitor.setVariable(name, new Value(value));
+    }
+
+    /**
+     * Return list of strings identifying DicomEdit script version supported.
+     *
+     * @return list of Dicom Edit script versions.
+     */
+    public List<String> getSupportedVersions() {
+        return versions;
     }
 
 }
