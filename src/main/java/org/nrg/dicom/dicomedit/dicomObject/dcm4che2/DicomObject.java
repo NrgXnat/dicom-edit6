@@ -325,8 +325,14 @@ public class DicomObject implements DicomObjectI {
         }
     }
 
+    @Override
     public void deleteEmptyPrivateBlocks() {
         deleteEmptyPrivateBlocks( dobj);
+    }
+
+    @Override
+    public org.dcm4che2.data.DicomObject getDcm4che2Object() {
+        return dobj;
     }
 
     public void addMetaHeader() {
@@ -565,6 +571,7 @@ public class DicomObject implements DicomObjectI {
         }
     }
 
+    @Override
     public void deleteAllPrivateTags() {
         deleteAllPrivateTags( dobj);
     }
