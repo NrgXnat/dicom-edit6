@@ -36,5 +36,9 @@ public class DicomObjectFactory {
         return new DicomObject( dicomObject);
     }
 
+    public static DicomObjectI newInstance( org.dcm4che2.data.DicomObject dicomObject) throws IOException {
+        return new DicomObject( dicomObject);
+    }
+
 
 }
