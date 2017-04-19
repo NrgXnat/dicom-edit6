@@ -128,7 +128,7 @@ public class FunctionManager {
         PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
         Resource[] resources = resolver.getResources("classpath:META-INF/xnat/dicom-edit/*-function.properties");
         for( Resource resource: resources) {
-            System.out.println(resource);
+            logger.debug("Resource: " + resource);
             try (InputStream is = resource.getInputStream()) {
                 Properties properties = new Properties();
                 properties.load(is);

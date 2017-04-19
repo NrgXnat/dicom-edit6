@@ -34,7 +34,7 @@ public class ScriptApplicator {
     private final DicomEditParseTreeVisitor visitor;
     private ParseTree                 tree;
 
-    private static final List<String> versions = Arrays.asList( new String[] {"6.0"});
+    private static final List<String> versions = Arrays.asList( new String[] {"6.0", "6.1"});
 
     /**
      * Construct the applicator from the specified anon-script stream.
