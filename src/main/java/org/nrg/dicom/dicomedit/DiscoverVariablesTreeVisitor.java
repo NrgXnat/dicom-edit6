@@ -12,8 +12,8 @@ package org.nrg.dicom.dicomedit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Walk the parse tree and discover all referenced variables.
@@ -25,16 +25,16 @@ import java.util.List;
  */
 public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
 
-    private List<String> variables = new ArrayList<>();
-    private List<String> externalVariables = new ArrayList<>();
+    private Set<String> variables = new HashSet<>();
+    private Set<String> externalVariables = new HashSet<>();
 
     private static final Logger logger = LoggerFactory.getLogger(DiscoverVariablesTreeVisitor.class);
 
-    public List<String> getVariables() {
+    public Set<String> getVariables() {
         return variables;
     }
 
-    public List<String> getExternalVariables() {
+    public Set<String> getExternalVariables() {
         return externalVariables;
     }
 

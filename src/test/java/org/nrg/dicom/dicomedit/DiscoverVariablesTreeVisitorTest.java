@@ -6,6 +6,7 @@ import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Created by davidmaffitt on 4/13/17.
@@ -43,8 +44,8 @@ public class DiscoverVariablesTreeVisitorTest {
 
         visitor.visit( tree);
 
-        List<String> uninitializedVariables = visitor.getExternalVariables();
-        List<String> variables = visitor.getVariables();
+        Set<String> uninitializedVariables = visitor.getExternalVariables();
+        Set<String> variables = visitor.getVariables();
 
         System.out.println("External Variables");
         for( String name: uninitializedVariables) {

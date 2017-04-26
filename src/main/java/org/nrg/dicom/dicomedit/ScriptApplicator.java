@@ -22,6 +22,7 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The entry point into the library.
@@ -30,9 +31,8 @@ import java.util.Map;
  */
 public class ScriptApplicator {
     private final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
-    private final DiscoverVariablesTreeVisitor variablesVisitor;
+    private final DEScript script;
     private final DicomEditParseTreeVisitor visitor;
-    private ParseTree                 tree;
 
     private static final List<String> versions = Arrays.asList( new String[] {"6.0", "6.1"});
 
@@ -44,36 +44,14 @@ public class ScriptApplicator {
      * @throws IOException When an error occurs during an I/O operation.
      */
     public ScriptApplicator(InputStream in) throws IOException {
-
-        DE6Lexer lexer;
-
-        logger.info("Creating ScriptApplicator from stream.");
         try {
-            ANTLRInputStream ais = new ANTLRInputStream(in);
-            lexer = new DE6Lexer(ais);
-        } finally {
-            if (in != null) {
-                in.close();
-            }
+            script = new DEScript(in);
+
+            visitor = new DicomEditParseTreeVisitor();
         }
-
-        TokenStream tokenStream = new CommonTokenStream(lexer);
-        DE6Parser   parser      = new DE6Parser(tokenStream);
-        parser.addErrorListener(new BaseErrorListener() {
-            @Override
-            public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
-                String s = "Failed to parse at line " + line + " due to " + msg;
-                logger.error(s, e);
-                throw new IllegalStateException(s, e);
-            }
-        });
-
-        visitor = new DicomEditParseTreeVisitor();
-        tree = parser.script();
-        logger.info("Parse successful.");
-
-        variablesVisitor = new DiscoverVariablesTreeVisitor();
-        variablesVisitor.visit( tree);
+        catch( AnonException e) {
+            throw new IOException(e);
+        }
     }
 
     /**
@@ -117,17 +95,17 @@ public class ScriptApplicator {
 
         logger.trace("Applying script to Dicom object: " + dicomObject);
         visitor.setDicomObject(dicomObject);
-        visitor.visit(tree);
+        visitor.visit( script.getParseTree());
         logger.trace("Edited Dicom object: " + dicomObject);
         return dicomObject;
     }
 
-    public List<String> getVariableNames() {
-        return variablesVisitor.getVariables();
+    public Set<String> getVariableNames() {
+        return script.getVariableNames();
     }
 
-    public List<String> getExternalVariableNames() {
-        return variablesVisitor.getExternalVariables();
+    public Set<String> getExternalVariableNames() {
+        return script.getExternalVariableNames();
     }
 
     /**
