@@ -6,59 +6,44 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.*;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 /**
- * Model of DicomEdit script.
+ * Model of DicomEdit version 6 script.
  *
- * It has properties that should be encapsulated, like version.
  * Currently stored as a list of String statements.
  *
+ * Uses the DE6Lexer and DE6Parser to create ParseTree of a script and used repeatedly by
+ * a {@link ScriptApplicator}
+ *
  */
-public class DEScript extends AnonScriptAbstractBase {
+public class DE6Script extends AnonScriptAbstractBase {
     private ParseTree tree;
     private Set<Integer> referencedTags;
     private Set<String> variableNames;
     private Set<String> externalVariableNames;
 
-    private final Logger logger = LoggerFactory.getLogger(DEScript.class);
+    private final Logger logger = LoggerFactory.getLogger(DE6Script.class);
 
-    public DEScript(String scriptAsString) throws AnonException {
+    public DE6Script(String scriptAsString) throws AnonException {
         this( new StringReader( scriptAsString));
     }
 
-    public DEScript(InputStream is) throws AnonException {
+    public DE6Script(InputStream is) throws AnonException {
         this( new InputStreamReader(is));
     }
 
-    public DEScript( Reader r) throws AnonException {
+    public DE6Script(Reader r) throws AnonException {
         super( r);
         tree = createParseTree();
         referencedTags = null;
     }
 
-    /**
-     * Parse the version string out of the script file.
-     *
-     * Assumes the script file contains a line with format 'version "some-string"'. The version string is some-string
-     * with the double-quotes removed.
-     *
-     * @return the version string or the empty string if it is not found.
-     */
-    @Override
-    protected String parseVersionString() {
-        String versionString = "";
-        for( String statement: statements) {
-            if( statement.startsWith("version")) {
-                String[] tokens = statement.split("\\s");
-                versionString = tokens[1];
-                versionString = versionString.replaceAll("\"", "");
-                break;
-            }
-        }
-        return versionString;
+    public DE6Script(List<String> statements) throws AnonException {
+        super( statements);
+        tree = createParseTree();
+        referencedTags = null;
     }
 
     @Override

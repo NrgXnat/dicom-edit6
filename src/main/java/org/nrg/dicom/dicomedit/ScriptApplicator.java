@@ -9,8 +9,6 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.antlr.v4.runtime.*;
-import org.antlr.v4.runtime.tree.ParseTree;
 import org.nrg.dicom.dicomedit.dicomObject.DicomObjectFactory;
 import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
 import org.slf4j.Logger;
@@ -31,7 +29,7 @@ import java.util.Set;
  */
 public class ScriptApplicator {
     private final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
-    private final DEScript script;
+    private final DE6Script script;
     private final DicomEditParseTreeVisitor visitor;
 
     private static final List<String> versions = Arrays.asList( new String[] {"6.0", "6.1"});
@@ -45,7 +43,7 @@ public class ScriptApplicator {
      */
     public ScriptApplicator(InputStream in) throws IOException {
         try {
-            script = new DEScript(in);
+            script = new DE6Script(in);
 
             visitor = new DicomEditParseTreeVisitor();
         }

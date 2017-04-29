@@ -5,10 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Model of DicomEdit script.
+ * Abstract base implementation of AnonScript.
  *
- * It has properties that should be encapsulated, like version.
- * Currently stored as a list of String statements.
+ * This implementation stores the script as a list of String statements.
  *
  */
 public abstract class AnonScriptAbstractBase implements AnonScript {
@@ -28,6 +27,10 @@ public abstract class AnonScriptAbstractBase implements AnonScript {
         this( new InputStreamReader(is));
     }
 
+    public AnonScriptAbstractBase(List<String> statements) throws AnonException {
+        this.statements = statements;
+    }
+
     public AnonScriptAbstractBase( Reader r) throws AnonException {
         try {
             this.statements = readScript(r);
@@ -37,14 +40,23 @@ public abstract class AnonScriptAbstractBase implements AnonScript {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String getVersionString() {
         if( versionString == null) {
-            versionString = parseVersionString();
+            versionString = parseVersionString(statements);
         }
         return this.versionString;
     }
 
+    /**
+     * Convert the list of script statements, provided by the {@link Reader}, into a List of Strings.
+     * @param r {@link Reader} to script
+     * @return List of Strings containing script statements.
+     * @throws IOException if shit hits the fan.
+     */
     protected List<String> readScript( Reader r) throws IOException {
         BufferedReader br = new BufferedReader(r);
         List<String> lines = new ArrayList<>();
@@ -56,17 +68,16 @@ public abstract class AnonScriptAbstractBase implements AnonScript {
     }
 
     /**
-     * Parse the version string out of the script file.
-     *
-     * @return the version string or empty string if it is not found.
+     * {@inheritDoc}
      */
-    abstract protected String parseVersionString() ;
-
     @Override
     public InputStream getInputStream() throws UnsupportedEncodingException {
         return new ByteArrayInputStream( asString().getBytes("UTF-8"));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String asString() {
         StringBuilder sb = new StringBuilder();
@@ -75,5 +86,28 @@ public abstract class AnonScriptAbstractBase implements AnonScript {
         }
         return sb.toString();
     }
+
+    /**
+     * Parse the version string out of the script file.
+     *
+     * This method is called on the List of string statements.
+     * Assumes the script file contains a line with format 'version "some-string"'. The version string is some-string
+     * with the double-quotes removed.
+     *
+     * @return the version string or the empty string if it is not found.
+     */
+    public static String parseVersionString(List<String> statements) {
+        String versionString = "";
+        for( String statement: statements) {
+            if( statement.startsWith("version")) {
+                String[] tokens = statement.split("\\s");
+                versionString = tokens[1];
+                versionString = versionString.replaceAll("\"", "");
+                break;
+            }
+        }
+        return versionString;
+    }
+
 
 }
