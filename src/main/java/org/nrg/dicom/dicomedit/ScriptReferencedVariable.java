@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
  *
  */
 public final class ScriptReferencedVariable implements Variable {
-    private final Logger logger = LoggerFactory.getLogger(ScriptReferencedVariable.class);
+    private static final Logger logger = LoggerFactory.getLogger(ScriptReferencedVariable.class);
     private final String name;
     private Value value = null;
     private Value initValue = null;

@@ -41,7 +41,7 @@ import java.util.zip.GZIPInputStream;
  */
 public class DicomObject implements DicomObjectI {
 
-    private final Logger logger = LoggerFactory.getLogger(DicomObject.class);
+    private static final Logger logger = LoggerFactory.getLogger(DicomObject.class);
 
     private org.dcm4che2.data.DicomObject dobj;
 
@@ -108,7 +108,7 @@ public class DicomObject implements DicomObjectI {
      * @return String representation of value(s) at specified tag. null if the tag does not exist, empty string if tag exists but is empty.
      */
     @Override
-    public String getString( int[] tagArray) {
+    public String getString(final int... tagArray) {
         String[] strings;
 
         // tags with VR == UN do not have an implementation of getStrings(). Are there other VRs that do this?
@@ -179,7 +179,7 @@ public class DicomObject implements DicomObjectI {
             logger.debug("Add an entry in the data dictionary: " + TagUtils.toString(tag));
             vr = VR.LO;
         }
-        DicomElement dicomElement = dobj.putString(tag, vr, value.asString());
+        dobj.putString(tag, vr, value.asString());
     }
 
     @Override

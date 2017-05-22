@@ -1,5 +1,7 @@
 package org.nrg.dicom.dicomedit;
 
+import com.google.common.io.CharStreams;
+
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,15 +29,14 @@ public abstract class AnonScriptAbstractBase implements AnonScript {
         this( new InputStreamReader(is));
     }
 
-    public AnonScriptAbstractBase(List<String> statements) throws AnonException {
+    public AnonScriptAbstractBase(final List<String> statements) throws AnonException {
         this.statements = statements;
     }
 
-    public AnonScriptAbstractBase( Reader r) throws AnonException {
+    public AnonScriptAbstractBase(final Reader reader) throws AnonException {
         try {
-            this.statements = readScript(r);
-        }
-        catch( IOException e) {
+            this.statements = CharStreams.readLines(reader);
+        } catch( IOException e) {
             throw new AnonException(e);
         }
     }
@@ -49,22 +50,6 @@ public abstract class AnonScriptAbstractBase implements AnonScript {
             versionString = parseVersionString(statements);
         }
         return this.versionString;
-    }
-
-    /**
-     * Convert the list of script statements, provided by the {@link Reader}, into a List of Strings.
-     * @param r {@link Reader} to script
-     * @return List of Strings containing script statements.
-     * @throws IOException if shit hits the fan.
-     */
-    protected List<String> readScript( Reader r) throws IOException {
-        BufferedReader br = new BufferedReader(r);
-        List<String> lines = new ArrayList<>();
-        String line;
-        while ((line = br.readLine()) != null) {
-            lines.add(line);
-        }
-        return lines;
     }
 
     /**

@@ -32,7 +32,7 @@ import java.util.Properties;
  *
  */
 public class FunctionManager {
-    private final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
+    private static final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
     private static FunctionManager functionManager;
     // Map< fqn, ScriptFunction>
     private static Map<String,ScriptFunction> functions;

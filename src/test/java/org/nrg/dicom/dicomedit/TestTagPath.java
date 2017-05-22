@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
  * TODO: this was cut/paste form TagPath to get it here where it belongs.  Fix this.
  */
 public class TestTagPath {
-    private final Logger logger = LoggerFactory.getLogger(TestTagPath.class);
+    private static final Logger logger = LoggerFactory.getLogger(TestTagPath.class);
 
     private static boolean assertTrue(boolean b) {
         return b;

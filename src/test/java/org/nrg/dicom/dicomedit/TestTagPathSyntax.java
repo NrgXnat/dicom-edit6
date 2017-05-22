@@ -73,7 +73,7 @@ public class TestTagPathSyntax {
     private static final String SEQ_TAG_WILDCARD_ONE_AT_MIDDLE = "(0008,1024)[%] / ? / (0010,0010)\n";
     private static final String SEQ_TAG_WILDCARD_ONE_AT_END = "(0008,1024)[%] / (0010,0010) / ?\n";
 
-    private final Logger logger = LoggerFactory.getLogger(TestTagPathSyntax.class);
+    private static final Logger logger = LoggerFactory.getLogger(TestTagPathSyntax.class);
 
     @Test
     public void testSimplePublicTag() throws IOException {

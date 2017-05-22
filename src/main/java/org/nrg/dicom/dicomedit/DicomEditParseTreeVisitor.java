@@ -31,7 +31,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     private Map<String, Variable> variables = new HashMap<String, Variable>();
     private DicomObjectI dicomObject;
 
-    private final Logger logger = LoggerFactory.getLogger(DicomEditParseTreeVisitor.class);
+    private static final Logger logger = LoggerFactory.getLogger(DicomEditParseTreeVisitor.class);
 
     public void setDicomObject( DicomObjectI dicomObject) {
         this.dicomObject = dicomObject;

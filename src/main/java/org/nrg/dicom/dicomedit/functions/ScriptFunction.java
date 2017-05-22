@@ -33,7 +33,7 @@ abstract public class ScriptFunction {
     private String description;
     private String fqn;
 
-    private final Logger logger = LoggerFactory.getLogger(ScriptFunction.class);
+    private static final Logger logger = LoggerFactory.getLogger(ScriptFunction.class);
 
     public ScriptFunction(String name, String nameSpace, String usage, String description) {
         this.name = name;

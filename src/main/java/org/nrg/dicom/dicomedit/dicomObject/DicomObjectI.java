@@ -39,7 +39,7 @@ public interface DicomObjectI {
 
     String getString(int tag);
 
-    String getString(int[] tag);
+    String getString(int... tag);
 
     int resolvePrivateTag(int tag, String pvtCreator, boolean create);
 

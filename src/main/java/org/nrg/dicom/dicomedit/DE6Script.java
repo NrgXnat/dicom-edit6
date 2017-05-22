@@ -24,7 +24,7 @@ public class DE6Script extends AnonScriptAbstractBase {
     private Set<String> variableNames;
     private Set<String> externalVariableNames;
 
-    private final Logger logger = LoggerFactory.getLogger(DE6Script.class);
+    private static final Logger logger = LoggerFactory.getLogger(DE6Script.class);
 
     public DE6Script(String scriptAsString) throws AnonException {
         this( new StringReader( scriptAsString));

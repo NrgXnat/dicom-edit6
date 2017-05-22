@@ -34,7 +34,7 @@ import java.io.InputStream;
  */
 public class TestConstrainedActionStatementSyntax {
 
-    private final Logger logger = LoggerFactory.getLogger(( TestConstrainedActionStatementSyntax.class));
+    private static final Logger logger = LoggerFactory.getLogger(( TestConstrainedActionStatementSyntax.class));
 
     @Test
     public void testVariableEqualVariableCondition_VariableAssignedString() throws IOException {

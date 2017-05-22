@@ -74,7 +74,6 @@ public abstract class DicomObjectVisitor {
     public abstract void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject);
 
     public static void main(String[] args) {
-        final Logger logger = LoggerFactory.getLogger( DicomObjectVisitor.class);
         try {
             File fin = new File("/home/drm/projects/nrg/testdata/set0/900-00-5303/study1/series1/000000.dcm");
             DicomObjectI dobj = new DicomObject( fin);
@@ -97,4 +96,6 @@ public abstract class DicomObjectVisitor {
         }
 
     }
+
+    private static final Logger logger = LoggerFactory.getLogger( DicomObjectVisitor.class);
 }

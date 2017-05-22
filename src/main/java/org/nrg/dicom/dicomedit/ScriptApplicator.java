@@ -28,7 +28,7 @@ import java.util.Set;
  * The applicator parses the script on creation. Dicom objects are modified by calling the applicator's apply methods.
  */
 public class ScriptApplicator {
-    private final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
+    private static final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
     private final DE6Script script;
     private final DicomEditParseTreeVisitor visitor;
 

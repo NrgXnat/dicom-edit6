@@ -36,7 +36,7 @@ import java.io.InputStream;
  */
 public class TestFunctionSyntax {
 
-    private final Logger logger = LoggerFactory.getLogger(( TestConstrainedActionStatementSyntax.class));
+    private static final Logger logger = LoggerFactory.getLogger(( TestConstrainedActionStatementSyntax.class));
 
     @Test
     public void testEmptyTerm() throws IOException {
