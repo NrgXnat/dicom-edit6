@@ -9,13 +9,19 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectFactory;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
+import org.dcm4che2.data.DicomObject;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.values.AbstractMizerValue;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
@@ -32,23 +38,22 @@ public class ScriptApplicator {
     private final DE6Script script;
     private final DicomEditParseTreeVisitor visitor;
 
-    private static final List<String> versions = Arrays.asList( new String[] {"6.0", "6.1"});
+    private static final List<String> versions = Arrays.asList("6.0", "6.1");
 
     /**
      * Construct the applicator from the specified anon-script stream.
      *
      * @param in {@link InputStream} to anon-script.
      *
-     * @throws IOException When an error occurs during an I/O operation.
+     * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
-    public ScriptApplicator(InputStream in) throws IOException {
+    public ScriptApplicator(InputStream in) throws MizerException {
         try {
             script = new DE6Script(in);
 
             visitor = new DicomEditParseTreeVisitor();
-        }
-        catch( AnonException e) {
-            throw new IOException(e);
+        } catch(ScriptEvaluationException e) {
+            throw new MizerException(e);
         }
     }
 
@@ -59,9 +64,9 @@ public class ScriptApplicator {
      *
      * @return {@link DicomObjectI} the modified DicomObject.
      *
-     * @throws IOException When an error occurs during an I/O operation.
+     * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
-    public DicomObjectI apply(File file) throws IOException {
+    public DicomObjectI apply(File file) throws MizerException {
         logger.info("Applying script to file: " + file);
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(file);
         return apply(dicomObject);
@@ -74,9 +79,9 @@ public class ScriptApplicator {
      *
      * @return {@link DicomObjectI} the modified DicomObject.
      *
-     * @throws IOException When an error occurs during an I/O operation.
+     * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
-    public DicomObjectI apply(InputStream is) throws IOException {
+    public DicomObjectI apply(InputStream is) throws MizerException {
         logger.debug("Applying script to stream.");
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
         return apply(dicomObject);
@@ -99,11 +104,11 @@ public class ScriptApplicator {
     }
 
     public Set<String> getVariableNames() {
-        return script.getVariableNames();
+        return script.getVariables().keySet();
     }
 
     public Set<String> getExternalVariableNames() {
-        return script.getExternalVariableNames();
+        return script.getExternalVariables().keySet();
     }
 
     /**
@@ -118,14 +123,14 @@ public class ScriptApplicator {
     }
 
     /**
-     * Return the {@link Value} of the defined variable with the specified name.
+     * Return the {@link AbstractMizerValue} of the defined variable with the specified name.
      *
      * @param name The name of the variable.
      *
-     * @return {@link Value} the value of the named variable, null if the variable is not defined.
+     * @return {@link AbstractMizerValue} the value of the named variable, null if the variable is not defined.
      */
-    public Value getValue(String name) {
-        Variable variable = visitor.getVariable(name);
+    public Value getValue(final String name) {
+        final Variable variable = visitor.getVariable(name);
         return (variable == null) ? null : variable.getValue();
     }
 
@@ -148,9 +153,9 @@ public class ScriptApplicator {
      * @param matchFile   TODO:  What is this? Ignored for now.
      * @param dicomObject The DICOM object to be processed.
      *
-     * @throws IOException When an error occurs during an I/O operation.
+     * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
-    public void apply(File matchFile, org.dcm4che2.data.DicomObject dicomObject) throws IOException {
+    public void apply(final File matchFile, final DicomObject dicomObject) throws MizerException {
         DicomObjectI de_dobj = DicomObjectFactory.newInstance( matchFile, dicomObject);
         apply(de_dobj);
     }
@@ -174,8 +179,8 @@ public class ScriptApplicator {
      * @param name  The name of the variable to set.
      * @param value The value to set for the variable.
      */
-    public void setVariable(String name, String value) {
-        visitor.setVariable(name, new Value(value));
+    public void setVariable(final String name, final String value) {
+        visitor.setVariable(name, new ConstantValue(value));
     }
 
     /**

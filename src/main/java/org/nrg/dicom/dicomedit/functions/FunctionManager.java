@@ -9,8 +9,9 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.values.AbstractMizerValue;
+import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.Resource;
@@ -33,9 +34,8 @@ import java.util.Properties;
  */
 public class FunctionManager {
     private static final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
-    private static FunctionManager functionManager;
-    // Map< fqn, ScriptFunction>
-    private static Map<String,ScriptFunction> functions;
+    private static FunctionManager                    functionManager;
+    private static Map<String,AbstractScriptFunction> functions;
 
     /**
      * Construct the FunctionManager, instantiating built-in functions, then external custom ones.
@@ -68,7 +68,7 @@ public class FunctionManager {
      *
      * @param function The function to register.
      */
-    protected void register( ScriptFunction function) {
+    protected void register( AbstractScriptFunction function) {
         if( functions.containsKey( function.getFQN())) {
             String msg = MessageFormat.format("Skipping pre-existing function: {0}", function.getFQN());
             logger.warn(msg);
@@ -99,40 +99,36 @@ public class FunctionManager {
      * @param args The list of values passed as arguments to the function.
      * @return The value that results from function's execution
      * @throws ScriptEvaluationException When an error occurs evaluating the script.
-     * @see Value
+     * @see AbstractMizerValue
      */
     public Value execute(String fqn, List<Value> args) throws ScriptEvaluationException {
 
-        ScriptFunction scriptFunction = functions.get(fqn);
+        AbstractScriptFunction scriptFunction = functions.get(fqn);
 
         if( scriptFunction == null) {
             logger.error( "Failed to find function: " + fqn);
             throw new ScriptEvaluationException("Failed to find function: " + fqn);
         }
-        return scriptFunction.execute( args);
+        return scriptFunction.apply(args);
     }
 
     /**
      * Discover custom script functions on the classpath and load them.
      *
-     * Look for properties files with path mathcing 'classpath:META-INF/xnat/dicom-edit/*-function.properties'. These
+     * Look for properties files with path matching 'classpath:META-INF/xnat/dicom-edit/*-function.properties'. These
      * files have sufficient info to create new instances of the functions.
      * Uses Spring's resolver @see PathMatchingResourcePatternResolver
      *
      * @throws IOException When an error occurs reading a resource.
      */
     protected void loadCustomFunctions() throws IOException {
-//        ClassLoader cl = ClassLoader.getSystemClassLoader();
-//        URL[] urls = ((URLClassLoader) cl).getURLs();
-
-        PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
-        Resource[] resources = resolver.getResources("classpath:META-INF/xnat/dicom-edit/*-function.properties");
-        for( Resource resource: resources) {
+        final PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        for(final Resource resource : resolver.getResources("classpath*:META-INF/xnat/dicom-edit/*-function.properties")) {
             logger.debug("Resource: " + resource);
             try (InputStream is = resource.getInputStream()) {
                 Properties properties = new Properties();
                 properties.load(is);
-                ScriptFunction function = (ScriptFunction.createInstance(properties));
+                AbstractScriptFunction function = (AbstractScriptFunction.createInstance(properties));
                 register( function);
             }
             catch( Exception e) {

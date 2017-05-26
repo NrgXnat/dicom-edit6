@@ -9,32 +9,25 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.Value;
+import com.google.common.base.Joiner;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
 /**
  * Created by drm on 4/20/16.
  */
-public class DefaultScriptFunction extends ScriptFunction {
+public class DefaultScriptFunction extends AbstractScriptFunction {
 
     static String FUNCTION_NAME = "default";
 
     public DefaultScriptFunction() {
-        super(FUNCTION_NAME, ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super(FUNCTION_NAME, AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
-    public Value execute( List<Value> args) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[");
-        sb.append( FUNCTION_NAME);
-        for (Value arg : args) {
-            sb.append(",");
-            sb.append(arg.asString());
-        }
-        sb.append("]");
-
-        return new Value( sb.toString());
+    public Value apply(final List<Value> args) {
+        return new ConstantValue("[" + FUNCTION_NAME + "(" + Joiner.on(", ").join(args) + "]");
     }
 
     @Override

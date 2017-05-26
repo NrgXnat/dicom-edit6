@@ -9,25 +9,26 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
 /**
  * Created by drm on 4/24/16.
  */
-public class SubstringScriptFunction extends ScriptFunction {
+public class SubstringScriptFunction extends AbstractScriptFunction {
 
     public SubstringScriptFunction() {
-        super("substring", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super("substring", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
     @Override
-    public Value execute(List<Value> values) {
-        String s = values.get(0).asString();
-        int beginIndex = values.get(1).asInteger();
-        int endIndex = values.get(2).asInteger();
+    public Value apply(List<Value> values) {
+        final String string = values.get(0).asString();
+        final int beginIndex = values.get(1).asInteger();
+        final int endIndex = values.get(2).asInteger();
 
-        return new Value( s.substring(beginIndex, endIndex));
+        return new ConstantValue(string.substring(beginIndex, endIndex));
     }
 }

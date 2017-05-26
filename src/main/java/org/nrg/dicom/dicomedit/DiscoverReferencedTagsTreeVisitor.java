@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.dicom.mizer.tags.TagPublic;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,7 +42,7 @@ public class DiscoverReferencedTagsTreeVisitor extends DE6ParserBaseVisitor<Void
         String element = ctx.PUBLIC_ELEMENT().getText();
         element = element.substring(0, element.length()-1);  // strip trailing ')'
 
-        TagPublic t = new TagPublic( group, element);
+        TagPublic t = new TagPublic(group, element);
         tags.add( t.asInt());
         return null;
     }

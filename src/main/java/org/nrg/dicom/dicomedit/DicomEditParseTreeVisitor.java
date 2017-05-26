@@ -11,8 +11,16 @@ package org.nrg.dicom.dicomedit;
 
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.dicomedit.functions.FunctionManager;
+import org.nrg.dicom.mizer.tags.*;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.IntegerValue;
+import org.nrg.dicom.mizer.values.Value;
+import org.nrg.dicom.mizer.variables.BasicVariable;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,6 +29,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static org.nrg.dicom.mizer.values.AbstractMizerValue.VOID;
 
 /**
  * Implementation of a DE6 grammar's parse-tree visitor, where in we add the semantics to the syntax.
@@ -41,16 +51,18 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return variables;
     }
 
-    public void setVariable( String name, Value value) {
-        Variable variable = getVariable( name);
-        if( variable == null) {
-            variable = new ScriptReferencedVariable( name);
+    public void setVariable(final String name, final Value value) {
+        final Variable variable;
+        if (getVariables().containsKey(name)) {
+            variable = getVariable(name);
+        } else {
+            variable = new BasicVariable(name);
         }
-        variable.setValue( value);
+        variable.setValue(value);
         variables.put( name, variable);
     }
 
-    public Variable getVariable( String name) {
+    public Variable getVariable(String name) {
         return variables.get( name);
     }
 
@@ -61,13 +73,13 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             logger.debug("visit statement " + i + ": " + ctx.statement(i).getText());
             this.visit(ctx.statement(i));
         }
-        return new Value(null);
+        return new ConstantValue(null);
     }
 
     @Override
     public Value visitStatement(DE6Parser.StatementContext ctx) {
         this.visit(ctx.getChild(0));
-        return new Value(null);
+        return new ConstantValue(null);
     }
 
     @Override
@@ -81,7 +93,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             logger.error(msg);
             throw new ScriptEvaluationRuntimeException(msg);
         }
-        return new Value(versionString);
+        return new ConstantValue(versionString);
     }
 
     @Override
@@ -90,7 +102,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String id = ctx.ID().getText();
         Value value = visit(ctx.getChild(2));
         logger.debug(String.format("Set variable: name= %s, value= %s", id, value));
-        variables.put(id, new ScriptReferencedVariable(id, value));
+        variables.put(id, new BasicVariable(id, value));
         return value;
     }
 
@@ -99,12 +111,12 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
-            variable = new ScriptReferencedVariable( name);
+            variable = new BasicVariable( name);
             variables.put( name, variable);
         }
         String description = extractString(ctx.STRING().toString());
         variable.setDescription( description);
-        return new Value( description);
+        return new ConstantValue(description);
     }
 
     @Override
@@ -112,12 +124,12 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
-            variable = new ScriptReferencedVariable( name);
+            variable = new BasicVariable( name);
             variables.put( name, variable);
         }
-        String hiddenToken = extractString(ctx.HIDDEN_TOKEN().toString());
+        final String hiddenToken = extractString(ctx.HIDDEN_TOKEN().toString());
         variable.setIsHidden( true);
-        return new Value( true);
+        return new ConstantValue(hiddenToken);
     }
 
     @Override
@@ -125,25 +137,25 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
-            variable = new ScriptReferencedVariable( name);
+            variable = new BasicVariable( name);
             variables.put( name, variable);
         }
         String exportString = extractString(ctx.STRING().toString());
         variable.setExportField( exportString);
-        return new Value( exportString);
+        return new ConstantValue(exportString);
     }
 
     @Override
     public Value visitAssignment(DE6Parser.AssignmentContext ctx) {
         logger.debug("Encountered assignment: " + ctx.getText());
         Value assignedValue = visit( ctx.value());
-        if( Value.VOID.equals( assignedValue)) {
+        if( VOID.equals(assignedValue)) {
             throw new IllegalArgumentException("Assigned value is VOID.");
         }
         String assignedString = assignedValue.asString();
 
         Value lvalue = visit(ctx.lvalue());
-        if( Value.VOID.equals( lvalue)) {
+        if( VOID.equals(lvalue)) {
             throw new IllegalArgumentException("Value assigned to can not be VOID.");
         }
         TagPath tp = (TagPath) lvalue.asObject();
@@ -161,20 +173,20 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     @Override
     public Value visitTagpath(DE6Parser.TagpathContext ctx) {
-        TagPath tp = new TagPath();
+        TagPath tagPath = new TagPath();
         List<DE6Parser.Seq_elementContext> seq_elementContexts = ctx.seq_element();
         for(DE6Parser.Seq_elementContext sctx: seq_elementContexts) {
             Value v = visit(sctx);
-            tp.addTag( (Tag) v.asObject());
+            tagPath.addTag( (Tag) v.asObject());
         }
         if( ctx.element() != null) {
             Value v = visit( ctx.element());
-            tp.addTag( (Tag) v.asObject());
+            tagPath.addTag( (Tag) v.asObject());
         }
         else {
             logger.debug("TagPath must include an element");
         }
-        return new Value( tp);
+        return new ConstantValue(tagPath);
     }
 
     @Override
@@ -191,26 +203,26 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         else {
             tag = (Tag) visit(ctx.seq_wildcard()).asObject();
         }
-        return new Value( tag);
+        return new ConstantValue(tag);
     }
 
     @Override
     public Value visitSeq_wildcard(DE6Parser.Seq_wildcardContext ctx) {
         String s = ctx.getText();
-        return new Value( new TagSequenceWildcard( s));
+        return new ConstantValue(new TagSequenceWildcard(s));
     }
 
     @Override
     public Value visitItemnumber(DE6Parser.ItemnumberContext ctx) {
         Value value;
         if( ctx.INTEGER() != null) {
-            value = new Value( ctx.INTEGER().getText());
+            value = new IntegerValue(ctx.INTEGER().getText());
         }
         else if( ctx.ITEM_WILDCARD() != null) {
-            value = new Value( ctx.ITEM_WILDCARD().getText());
+            value = new ConstantValue(ctx.ITEM_WILDCARD().getText());
         }
         else {
-            value = new Value();
+            value = new ConstantValue();
         }
         return value;
     }
@@ -233,8 +245,8 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String element = ctx.PUBLIC_ELEMENT().getText();
         element = element.substring(0, element.length()-1);  // strip trailing ')'
 
-        TagPublic t = new TagPublic( group, element);
-        return new Value( t);
+        TagPublic tag = new TagPublic(group, element);
+        return new ConstantValue(tag);
     }
 
     /**
@@ -254,8 +266,8 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String pvtCreatorID = element.substring(1, element.indexOf("}"));
         String subindex = element.substring(element.indexOf("}")+1);
 
-        TagPrivate t = new TagPrivate(group, pvtCreatorID, subindex);
-        return new Value( t);
+        TagPrivate tag = new TagPrivate(group, pvtCreatorID, subindex);
+        return new ConstantValue(tag);
     }
 
     /**
@@ -273,8 +285,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
         String subindex = element.substring(element.indexOf("]")+1);
 
-        int tag = Integer.parseInt( group + "00" + subindex, 16);
-        return tag;
+        return Integer.parseInt(group + "00" + subindex, 16);
     }
 
     private String getPrivateTagCreatorID( DE6Parser.Pvt_tagContext ctx) {
@@ -293,17 +304,16 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             logger.debug("Encountered function term: " + ctx.getText());
             functionName = ctx.function().ID().getText();
             DE6Parser.TermlistContext c = ctx.function().termlist();
-            Value termListValue = (c == null)? new Value( new ArrayList<Value>()): visit( ctx.function().termlist());
+            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.function().termlist());
             List<Value> args = termListValue.asValueList();
             value = evaluateFunction(functionName, args);
             logger.debug("Function " + functionName + " = " + value.asString());
             return value;
-        }
-        catch( ScriptEvaluationException e) {
+        } catch( ScriptEvaluationException e) {
             String msg = "Error evaluating " + ("null".equals(functionName)? "unknown": functionName);
             logger.debug( msg);
             logger.debug( e.getMessage());
-            throw new ScriptEvaluationRuntimeException( msg, e);
+            throw new ScriptEvaluationRuntimeException(msg, e);
         }
     }
 
@@ -315,7 +325,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         for (int i = 0; i < termCount; i++) {
             values.add(visit(ctx.term().get(i)));
         }
-        return new Value( values);
+        return new ConstantValue(values);
     }
 
     @Override
@@ -340,7 +350,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         // User has to write the string with backslashes (likely in regexs) escaped but antlr seems to provide the
         // string with both the escaping and the escaped \.  Remove the escaping \
         str = str.replace( "\\\\", "\\");
-        return new Value(str);
+        return new ConstantValue(str);
     }
 
     @Override
@@ -358,7 +368,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     @Override
     public Value visitNumberTerm(DE6Parser.NumberTermContext ctx) {
-        return new Value( ctx.getText());
+        return new ConstantValue(ctx.getText());
     }
 
     @Override
@@ -367,12 +377,12 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         TagPath tp = (TagPath) vtp.asObject();
         Value v;
         if( tp.isSingular()) {
-            v = new Value( dicomObject.getString(tp));
+            v = new ConstantValue(dicomObject.getString(tp));
         }
         else {
             String msg = "Path matching multiple tags not allowed as term: " + tp.toString();
             logger.warn( msg);
-            v = Value.VOID;
+            v = VOID;
 //            throw new ScriptEvaluationException( msg);
         }
         return v;
@@ -392,19 +402,19 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
         dicomObject.delete( tp);
 
-        return Value.VOID;
+        return VOID;
     }
 
     @Override
     public Value visitRemoveAllPrivateTags(DE6Parser.RemoveAllPrivateTagsContext ctx) {
         dicomObject.deleteAllPrivateTags();
-        return Value.VOID;
+        return VOID;
     }
 
     @Override
     public Value visitConditional_statement(DE6Parser.Conditional_statementContext ctx) {
         Value condition = visit(ctx.constraint());
-        Value v = Value.VOID;
+        Value v = VOID;
         if( condition.asBoolean() == true) {
             v = visit(ctx.action(0));
         }
@@ -442,25 +452,25 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String op = ctx.conditionOperator().getText();
         String s1 = visit(ctx.value(0)).asString();
         String s2 = visit(ctx.value(1)).asString();
-        Value v;
+        final boolean equals;
         switch (op) {
             case "=":
-                v = new Value( s1.equals(s2));
+                equals = s1.equals(s2);
                 break;
             case "!=":
-                v = new Value( ! s1.equals(s2));
+                equals = ! s1.equals(s2);
                 break;
             case "~":
-                v = new Value( s1.matches(s2));
+                equals = s1.matches(s2);
                 break;
             case "!~":
-                v = new Value( ! s1.matches(s2));
+                equals = ! s1.matches(s2);
                 break;
             default:
-                v = new Value(false);
+                equals = false;
                 logger.warn("Unknown conditional operator: " + op);
         }
-        return v;
+        return new ConstantValue(equals);
     }
 
     /**

@@ -9,12 +9,16 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.apache.commons.lang3.StringUtils;
-import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.values.MizerValueShim;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -22,7 +26,7 @@ import java.util.regex.Pattern;
 /**
  * Provides the base functionality for DicomEdit functions that generate indexed labels.
  */
-public abstract class AbstractIndexedLabelFunction extends ScriptFunction {
+public abstract class AbstractIndexedLabelFunction extends AbstractScriptFunction {
     public AbstractIndexedLabelFunction(String name, String nameSpace, String usage, String description) {
         super(name, nameSpace, usage, description);
     }
@@ -33,56 +37,34 @@ public abstract class AbstractIndexedLabelFunction extends ScriptFunction {
     }
 
     @Override
-    public Value execute(final List<Value> args) throws ScriptEvaluationException {
-        final Value format = getFormat(args);
-        return new Value() {
+    public Value apply(final List<Value> args) throws ScriptEvaluationException{
+        return new MizerValueShim(getFormat(args)) {
+            @Override
+            public String on(final DicomObjectI dicomObject) throws ScriptEvaluationException {
+                return getValue().on(dicomObject);
+            }
+
+            @Override
+            public String on(final Map<Integer, String> map) throws ScriptEvaluationException {
+                return getValue().on(map);
+            }
+
             public Object asObject() {
-                try {
-                    return valueFor(format.asString());
-                } catch (ScriptEvaluationException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-
-            public Boolean asBoolean() {
-                return null;
-            }
-
-            public Integer asInteger() {
-                return null;
-            }
-
-            public Double asDouble() {
-                return null;
+                return asString();
             }
 
             public String asString() {
-                try {
-                    return valueFor(format.asString());
-                } catch (ScriptEvaluationException e) {
-                    throw new RuntimeException(e);
-                }
+                return valueFor(getValue().asString());
             }
 
-            public List<Value> asValueList() {
-                return null;
-            }
-
-            public boolean isDouble() {
-                return false;
-            }
-
-            public boolean isScalar() {
-                return true;
-            }
-
-            private String valueFor(final String format) throws ScriptEvaluationException {
+            private String valueFor(final String format) throws ScriptEvaluationRuntimeException {
                 if (StringUtils.isBlank(format) || !format.contains("#")) {
                     return "";
                 }
+
                 final Matcher matcher = FORMAT_PATTERN.matcher(format);
                 if (!matcher.matches()) {
-                    throw new ScriptEvaluationException("An indexed pattern was specified but doesn't match the appropriate regular expression: " + format + " doesn't match " + FORMAT_REGEX);
+                    throw new ScriptEvaluationRuntimeException("An indexed pattern was specified but doesn't match the appropriate regular expression: " + format + " doesn't match " + FORMAT_REGEX);
                 }
 
                 final int indexLength = matcher.group("index").length();
@@ -98,15 +80,14 @@ public abstract class AbstractIndexedLabelFunction extends ScriptFunction {
         };
     }
 
-    protected abstract boolean isAvailable(final String label, final List<Value> args) throws ScriptEvaluationException;
+    protected abstract boolean isAvailable(final String label, final List<Value> args) throws ScriptEvaluationRuntimeException;
 
     private Value getFormat(final List<? extends Value> values) throws ScriptEvaluationException {
         try {
             return values.get(0);
         } catch (IndexOutOfBoundsException e) {
             try {
-                throw new ScriptEvaluationException(getClass().getField("name").get(null)
-                                                    + " requires format argument");
+                throw new ScriptEvaluationException(getClass().getField("name").get(null) + " requires format argument");
             } catch (IllegalArgumentException | SecurityException | IllegalAccessException | NoSuchFieldException e1) {
                 throw new RuntimeException(e1);
             }

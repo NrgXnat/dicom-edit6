@@ -9,22 +9,23 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.Value;
 import org.dcm4che2.util.UIDUtils;
+import org.nrg.dicom.mizer.values.UIDValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
 /**
  * Created by drm on 4/20/16.
  */
-public class NewUIDScriptFunction extends ScriptFunction {
+public class NewUIDScriptFunction extends AbstractScriptFunction {
 
     public NewUIDScriptFunction() {
-        super("newUID", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super("newUID", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
     @Override
-    public Value execute(List<Value> args) {
-        return new Value(UIDUtils.createUID());
+    public Value apply(final List<Value> args) {
+        return new UIDValue(UIDUtils.createUID());
     }
 }

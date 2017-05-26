@@ -9,21 +9,21 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
 /**
  * Created by drm on 4/20/16.
  */
-public class HashScriptFunction extends ScriptFunction {
+public class HashScriptFunction extends AbstractScriptFunction {
 
     public HashScriptFunction() {
-        super("hash", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super("hash", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
     @Override
-    public Value execute(List<Value> args) {
+    public Value apply(List<Value> args) {
         return null;
     }
 }

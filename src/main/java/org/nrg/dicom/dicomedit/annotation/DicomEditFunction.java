@@ -5,7 +5,7 @@ import java.lang.annotation.*;
 /**
  * Definition of the DicomEditFunction annotation.
  *
- * This annotation marks implementations of ScriptFunction to make them easier to discover on the classpath and
+ * This annotation marks implementations of AbstractScriptFunction to make them easier to discover on the classpath and
  * instantiate at run time.
  *
  * A properties file will be generated will be created that contains the fully qualified name of the implementing class,

@@ -9,12 +9,11 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import com.fasterxml.uuid.Generators;
-import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.values.UIDValue;
+import org.nrg.dicom.mizer.values.Value;
 
-import java.math.BigInteger;
-import java.util.*;
+import java.util.List;
 
 /**
  * Creates a one-way hash UID by first creating a Version 5 UUID (SHA-1 hash) from the provided string,
@@ -27,53 +26,18 @@ import java.util.*;
  * @author Gunter Zeilinger gunterze@gmail.com { original dcm4che implementation of UUID-to-UID conversion }
  *
  */
-public class HashUIDScriptFunction extends ScriptFunction {
-
+public class HashUIDScriptFunction extends AbstractScriptFunction {
     public HashUIDScriptFunction() {
-        super("hashUID", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super("hashUID", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
     @Override
-    public Value execute(List<Value> values) throws ScriptEvaluationException {
-        if( values.isEmpty()) {
+    public Value apply(final List<Value> values) throws ScriptEvaluationException {
+        if (values.isEmpty()) {
             throw new ScriptEvaluationException("usage: hashUID[string-to-hash {, optional algorithm-name} ]");
         }
-        return new Value( toUID(toUUID( values.get(0).asString())));
-    }
 
-    /**
-     * UID root for UUIDs (Universally Unique Identifiers) generated as per Rec. ITU-T X.667 | ISO/IEC 9834-8.
-     * @see <a href="http://www.oid-info.com/get/2.25">OID repository {joint-iso-itu-t(2) uuid(25)}</a>
-     */
-    public static final String UUID_ROOT = "2.25";
-
-    /* (non-Javadoc)
-     * @see org.dcm4che2.util.UIDUtils#doCreateUID(java.util.String)
-     * @param uuid
-     * @return UID derived from the provided UUID
-     */
-    private static String toUID(final UUID uuid) {
-        final byte[] b17 = new byte[17];
-        fill(b17, 1, uuid.getMostSignificantBits());
-        fill(b17, 9, uuid.getLeastSignificantBits());
-        return new StringBuilder(64).append(UUID_ROOT).append('.')
-                .append(new BigInteger(b17)).toString();
-    }
-
-    /* (non-Javadoc)
-     * @see org.dcm4che2.util.UIDUtils#fill(byte[], int, long)
-     */
-    private static void fill(byte[] bb, int off, long val) {
-        for (int i = off, shift = 56; shift >= 0; i++, shift -= 8)
-            bb[i] = (byte) (val >>> shift);
-    }
-
-    /**
-     * Generates a Version 5 UUID from the provided string
-     * @param s source string
-     * @return Version 5 UUID
-     */
-    private static UUID toUUID(final String s) {
-        return Generators.nameBasedGenerator().generate(s.getBytes());
+        final Value value = values.get(0);
+        return value instanceof UIDValue ? ((UIDValue) value).hashUIDValue() : UIDValue.getHashedUIDValue(value);
     }
 }

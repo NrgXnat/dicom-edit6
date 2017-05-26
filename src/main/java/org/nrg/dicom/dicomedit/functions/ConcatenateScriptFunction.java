@@ -9,26 +9,23 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.Value;
+
+import com.google.common.base.Joiner;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
 /**
  * Created by drm on 4/20/16.
  */
-public class ConcatenateScriptFunction extends ScriptFunction {
+public class ConcatenateScriptFunction extends AbstractScriptFunction {
 
     public ConcatenateScriptFunction() {
-        super("concatenate", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super("concatenate", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
-    public Value execute(List<Value> args) {
-        StringBuilder sb = new StringBuilder();
-        for (Value arg : args) {
-            sb.append(arg.asString());
-        }
-
-        return new Value( sb.toString());
+    public Value apply(final List<Value> args) {
+        return new ConstantValue(Joiner.on("").join(args));
     }
-
 }

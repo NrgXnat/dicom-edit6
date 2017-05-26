@@ -9,11 +9,11 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
-
-import org.nrg.dicom.dicomedit.functions.utils.IHttpClient;
-import org.nrg.dicom.dicomedit.functions.utils.HttpClient;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.service.http.HttpClient;
+import org.nrg.dicom.mizer.service.http.IHttpClient;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -23,21 +23,21 @@ import java.util.List;
 /**
  * Created by drm on 4/24/16.
  */
-public class GetURLScriptFunction extends ScriptFunction {
+public class GetURLScriptFunction extends AbstractScriptFunction {
 
     public GetURLScriptFunction() {
-        super("getURL", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super("getURL", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
     @Override
-    public Value execute(List<Value> values) throws ScriptEvaluationException {
+    public Value apply(List<Value> values) throws ScriptEvaluationException {
         String url = values.get(0).asString();
         try {
             final String response = getHttpClient().request(new URL(url));
             if (response == null) {
                 throw new ScriptEvaluationException("Empty response from external webservice: " + url);
             }
-            return new Value( response.trim());
+            return new ConstantValue(response.trim());
         } catch (MalformedURLException e) {
             throw new ScriptEvaluationException("Improper URL: " + url);
         } catch (IOException e) {

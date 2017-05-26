@@ -11,14 +11,16 @@ package org.nrg.dicom.dicomedit;
 
 import org.dcm4che2.data.Tag;
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
+import org.nrg.dicom.mizer.tags.TagPublic;
+import org.nrg.dicom.mizer.values.ConstantValue;
 
-import java.io.*;
+import java.io.File;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 /**
  * Run tests on dcm4che2 implementation of DicomObjectI interface.
@@ -27,20 +29,20 @@ import static org.junit.Assert.assertTrue;
 public class TestDicomObject {
 
     @Test
-    public void testEmptyConstructor() throws IOException {
-        DicomObjectI dicomObjectI = new DicomObject();
+    public void testEmptyConstructor() throws MizerException {
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance();
     }
 
     @Test
-    public void testFileConstructor() throws IOException {
+    public void testFileConstructor() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
     }
 
     @Test
-    public void testGetUIDfromIntTag() throws IOException {
+    public void testGetUIDfromIntTag() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         String s = dicomObjectI.getString( org.dcm4che2.data.Tag.StudyInstanceUID);
 
@@ -48,9 +50,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testGetFloatFromTagPath() throws IOException {
+    public void testGetFloatFromTagPath() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         TagPath tp = new TagPath();
         tp.addTag( new TagPublic(Tag.SAR));
@@ -60,9 +62,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testGetMultivaluedFloatFromTagPath() throws IOException {
+    public void testGetMultivaluedFloatFromTagPath() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         TagPath tp = new TagPath();
         tp.addTag( new TagPublic( Tag.ImagePositionPatient));
@@ -72,9 +74,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testGetMissingValueFromTagPath() throws IOException {
+    public void testGetMissingValueFromTagPath() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         TagPath tp = new TagPath();
         tp.addTag( new TagPublic( Tag.PatientAddress));
@@ -84,9 +86,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testGetEmptyValueFromTagPath() throws IOException {
+    public void testGetEmptyValueFromTagPath() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         TagPath tp = new TagPath();
         tp.addTag( new TagPublic( Tag.ReferringPhysicianName));
@@ -96,9 +98,9 @@ public class TestDicomObject {
     }
 
     @Test(expected = NumberFormatException.class)
-    public void testGetValueFromNonSingularTagPath() throws IOException {
+    public void testGetValueFromNonSingularTagPath() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         TagPath tp = new TagPath();
         tp.addTag( new TagPublic( "0010", "00xx" ));
@@ -106,9 +108,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testResolvePrivateTag_Normal() throws IOException {
+    public void testResolvePrivateTag_Normal() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         int tag = 0x00190008;
         int rt = dicomObjectI.resolvePrivateTag(tag, "SIEMENS MR HEADER", false);
@@ -117,9 +119,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testResolvePrivateTag_NoPvtCreatorID() throws IOException {
+    public void testResolvePrivateTag_NoPvtCreatorID() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         int tag = 0x00190008;
         int rt = dicomObjectI.resolvePrivateTag(tag, "FAKE", false);
@@ -128,9 +130,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testResolvePrivateTag_createPreexistingTag() throws IOException {
+    public void testResolvePrivateTag_createPreexistingTag() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         int tag = 0x00191008;
         String s = dicomObjectI.getString( tag);
@@ -142,9 +144,9 @@ public class TestDicomObject {
     }
 
     @Test
-    public void testResolvePrivateTag_createMissingTag() throws IOException {
+    public void testResolvePrivateTag_createMissingTag() throws MizerException {
         File f = new File("src/test/resources/dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");
-        DicomObjectI dicomObjectI = new DicomObject(f);
+        final DicomObjectI dicomObjectI = DicomObjectFactory.newInstance(f);
 
         int tag = 0x00191007;
         String s = dicomObjectI.getString( tag);
@@ -155,7 +157,7 @@ public class TestDicomObject {
 
         assertNull( s);
 
-        dicomObjectI.assign( rt, new Value(""));
+        dicomObjectI.assign( rt, new ConstantValue(""));
         s = dicomObjectI.getString( rt);
         assertEquals( s, "");
     }
