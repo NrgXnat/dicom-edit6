@@ -12,11 +12,12 @@ package org.nrg.dicom.dicomedit;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.service.MizerException;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 /**
  * Run tests of conditional statements.
@@ -29,7 +30,7 @@ import static org.junit.Assert.*;
 public class TestConditionalStatements {
 
     @Test
-    public void testMatchesLiteralRegex() throws IOException {
+    public void testMatchesLiteralRegex() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) ~ \"Some Institution\" ? (0008,0080) := \"New Institute\" \n";
@@ -46,7 +47,7 @@ public class TestConditionalStatements {
     }
 
     @Test
-    public void testIfThenElseMatchesLiteralRegexTrue() throws IOException {
+    public void testIfThenElseMatchesLiteralRegexTrue() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) ~ \"Some Institution\" ? (0008,0080) := \"True Institute\" : (0008,0080) := \"False Institute\"\n";
@@ -63,7 +64,7 @@ public class TestConditionalStatements {
     }
 
     @Test
-    public void testIfThenElseMatchesLiteralRegexFalse() throws IOException {
+    public void testIfThenElseMatchesLiteralRegexFalse() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) ~ \"Wrong Institution\" ? (0008,0080) := \"True Institute\" : (0008,0080) := \"False Institute\"\n";
@@ -80,7 +81,7 @@ public class TestConditionalStatements {
     }
 
     @Test
-    public void testNotMatchesLiteralRegex() throws IOException {
+    public void testNotMatchesLiteralRegex() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) !~ \"Some Institution\" ? (0008,0080) := \"New Institute\" \n";
@@ -97,7 +98,7 @@ public class TestConditionalStatements {
     }
 
     @Test
-    public void testDigitClassRegex() throws IOException {
+    public void testDigitClassRegex() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0020) ~ \"20[0-9]{6}\" ? (0010,4000) := \"Session 20XX\" \n";
@@ -114,7 +115,7 @@ public class TestConditionalStatements {
     }
 
     @Test
-    public void testDigitPredefinedClassRegex() throws IOException {
+    public void testDigitPredefinedClassRegex() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         // double escape the 'd' char because here, the regex is a string in a string.

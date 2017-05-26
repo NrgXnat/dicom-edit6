@@ -10,13 +10,10 @@
 package org.nrg.dicom.dicomedit;
 
 import org.nrg.dicom.mizer.objects.DicomElementI;
-import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.objects.DicomObjectVisitor;
 import org.nrg.dicom.mizer.tags.TagPath;
 
-import java.io.File;
-import java.io.IOException;
 import java.io.PrintStream;
 
 /**
@@ -37,17 +34,5 @@ public class DumpVisitor extends DicomObjectVisitor {
 
     public void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
         ps.println( tagPath.toString());
-    }
-
-    public static void main(String[] args) {
-        try {
-            File fin = new File("/home/drm/projects/nrg/testdata/set0/900-00-5303/study1/series1/000000.dcm");
-            DicomObjectI dobj = DicomObjectFactory.newInstance(fin);
-            DumpVisitor visitor = new DumpVisitor(dobj, System.out);
-            visitor.visit( dobj);
-        }
-        catch( IOException e) {
-            e.printStackTrace();
-        }
     }
 }

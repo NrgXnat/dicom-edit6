@@ -14,10 +14,11 @@ import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.service.MizerException;
 
 import java.io.*;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 /**
  * Run tests of assignments to all the different VRs.
@@ -59,12 +60,12 @@ public class TestVRs {
     }
 
     @Test
-    public void testAssignToAEFromString() throws IOException {
+    public void testAssignToAEFromString() throws MizerException {
         assignFromString( TAG_AE, AE_VALUE);
     }
 
     @Test
-    public void testAssignToASFromString() throws IOException {
+    public void testAssignToASFromString() throws MizerException {
         assignFromString( TAG_AS, AS_VALUE);
    }
 
@@ -77,11 +78,11 @@ public class TestVRs {
      * Expected :30303031
      * Actual   :00100010
      *
-     * @throws IOException
+     * @throws MizerException When an error occurs processing the DICOM object.
      */
     @Test
     @Ignore
-    public void testAssignToATFromString() throws IOException {
+    public void testAssignToATFromString() throws MizerException {
         assignFromString( TAG_AT, AT_VALUE);
     }
 
@@ -96,26 +97,29 @@ public class TestVRs {
      */
     @Test
     @Ignore
-    public void testAssignToUNFromString() throws IOException {
+    public void testAssignToUNFromString() throws MizerException {
         assignFromString( TAG_UN, UN_VALUE);
     }
 
-
-    public void assignFromString(int tag, String value) throws IOException {
+    public void assignFromString(int tag, String value) throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         final ScriptApplicator sa          = new ScriptApplicator(bytes(assignmentStatement(tag, value)));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         result_dobj.addMetaHeader();
-        final File file = File.createTempFile("dcmTest", "dcm");
-        try (OutputStream os = new FileOutputStream(file)) {
-            result_dobj.write(os);
-        }
+        try {
+            final File file = File.createTempFile("dcmTest", "dcm");
+            try (final OutputStream os = new FileOutputStream(file)) {
+                result_dobj.write(os);
+            }
 
-        try ( FileInputStream is = new FileInputStream( file)) {
-            final DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
-            assertEquals( dicomObject.getString(tag), value);
+            try ( FileInputStream is = new FileInputStream( file)) {
+                final DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
+                assertEquals( dicomObject.getString(tag), value);
+            }
+        } catch (IOException e) {
+            throw new MizerException(e);
         }
     }
 

@@ -12,11 +12,11 @@ package org.nrg.dicom.dicomedit;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.service.MizerException;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
 
 /**
  * Run tests of functions.
@@ -31,10 +31,10 @@ public class TestFunctions {
      * Charlie has set up a simple rest call at http://www.mocky.io/v2/577eb33e100000c217f261ce
      * that returns "text_from_URL" string.  We'll see how long mocky provides this service...
      *
-     * @throws IOException
+     * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Test
-    public void testGetURLFunction() throws IOException {
+    public void testGetURLFunction() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s = {0x00080080};

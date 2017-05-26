@@ -9,9 +9,10 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.junit.Test;
+import org.nrg.dicom.mizer.service.MizerException;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.tags.TagPrivate;
 import org.nrg.dicom.mizer.tags.TagPublic;
@@ -19,7 +20,6 @@ import org.nrg.dicom.mizer.tags.TagSequence;
 import org.nrg.dicom.mizer.variables.Variable;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 
 import static org.junit.Assert.*;
 
@@ -49,7 +49,7 @@ public class TestAssignmentStatement {
 
     // 'To' tests.  Test storing the value in all permutations of the left side of the assignment operator.
     @Test
-    public void testAssignToExistingPublicTagFromString() throws IOException {
+    public void testAssignToExistingPublicTagFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s = {0x00080080};
@@ -65,10 +65,8 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToNotExistingPublicTagFromString() throws IOException {
+    public void testAssignToNotExistingPublicTagFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
-
-        int[] s = {0x00080080};
 
         assertFalse(src_dobj.contains(0x00080080));
 
@@ -79,7 +77,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToExistingPrivateTagFromString() throws IOException {
+    public void testAssignToExistingPrivateTagFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int tge = src_dobj.putString( 0x00191010, "GE", "GE private string");
@@ -95,7 +93,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToNotExistingPrivateTagFromString() throws IOException {
+    public void testAssignToNotExistingPrivateTagFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int tge = src_dobj.putString( 0x00191010, "GE", "GE private string");
@@ -113,7 +111,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToExistingPublicTagInSequenceFromString() throws IOException {
+    public void testAssignToExistingPublicTagInSequenceFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s0 = {0x00081032,0,0x00100010};
@@ -132,7 +130,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToNotExistingPublicTagInSequenceFromString() throws IOException {
+    public void testAssignToNotExistingPublicTagInSequenceFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s0 = {0x00081032,0,0x00100010};
@@ -140,7 +138,6 @@ public class TestAssignmentStatement {
         src_dobj.putString( s0, "s0");
 
         assertEquals( src_dobj.getString(s0), "s0");
-        String s = src_dobj.getString(s1);
         assertNull( src_dobj.getString(s1));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PUBLIC_TAG_IN_SEQ_FROM_STRING));
@@ -151,7 +148,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToExistingPrivateTagInSequenceFromString() throws IOException {
+    public void testAssignToExistingPrivateTagInSequenceFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         TagPath tp1 = new TagPath();
@@ -177,7 +174,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToNotExistingPrivateTagInSequenceFromString() throws IOException {
+    public void testAssignToNotExistingPrivateTagInSequenceFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
 //        TagPath tp1 = new TagPath();
@@ -204,7 +201,7 @@ public class TestAssignmentStatement {
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testAssignToNonSingularPublicTagPathFromString() throws IOException {
+    public void testAssignToNonSingularPublicTagPathFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(ASSIGN_TO_PLURAL_TAG_FROM_STRING));
@@ -212,7 +209,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignToVariableFromPublicTag() throws IOException {
+    public void testAssignToVariableFromPublicTag() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s = {0x00100010};
@@ -234,7 +231,7 @@ public class TestAssignmentStatement {
 
     // 'From' tests. Test getting the correct values from the right side of the assignment op.
     @Test
-    public void testAssignFromStringToPublicTag() throws IOException {
+    public void testAssignFromStringToPublicTag() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s = {0x00100010};
@@ -250,7 +247,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignFromNumberToPublicTag() throws IOException {
+    public void testAssignFromNumberToPublicTag() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s = {0x00100010};
@@ -266,7 +263,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignFromSingularTagPathToPublicTag() throws IOException {
+    public void testAssignFromSingularTagPathToPublicTag() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s1 = {0x00100010};
@@ -286,7 +283,7 @@ public class TestAssignmentStatement {
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testAssignFromPluralTagPathToPublicTag() throws IOException {
+    public void testAssignFromPluralTagPathToPublicTag() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s1 = {0x00100010};
@@ -300,7 +297,7 @@ public class TestAssignmentStatement {
     }
 
     @Test
-    public void testAssignFromFunctionToPublicTag() throws IOException {
+    public void testAssignFromFunctionToPublicTag() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s1 = {0x00100010};
