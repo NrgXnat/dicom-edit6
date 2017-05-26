@@ -11,8 +11,8 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Ignore;
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,7 +43,6 @@ public class TestDeleteStatement {
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
 
     private static final File f1 = _resourceManager.getTestResourceFile("dicom/seq/000.dcm");
-    private static final File f2 = _resourceManager.getTestResourceFile("dicom/seq/111.dcm");
 
     private static final String S_DELETE = "-(0010,0020)\n";
     private static final String S_DELETE_PVT = "-(0013,{CTP}10)\n";
@@ -56,7 +55,7 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteSingleTag() throws Exception {
-        final DicomObject src_dobj = new DicomObject(f1);
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         assertTrue(src_dobj.contains(0x00100020));
         final ScriptApplicator s_delete    = new ScriptApplicator(bytes(S_DELETE));
         final DicomObjectI result_dobj = s_delete.apply(src_dobj);
@@ -65,7 +64,7 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteSinglePvtTag() throws Exception {
-        final DicomObject src_dobj = new DicomObject(f1);
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         assertTrue(src_dobj.contains(0x00131010));
         final ScriptApplicator s_delete = new ScriptApplicator(bytes(S_DELETE_PVT));
         final DicomObjectI result_dobj = s_delete.apply(src_dobj);
@@ -74,7 +73,7 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteSeqAtRoot() throws Exception {
-        final DicomObject src_dobj = new DicomObject(f1);
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         logger.info( src_dobj.toString());
         assertTrue(src_dobj.contains(0x00120064));
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ENTIRE_SEQ));
@@ -86,7 +85,7 @@ public class TestDeleteStatement {
     @Test
     @Ignore
     public void testDeleteSeqItem() throws Exception {
-        final DicomObject src_dobj = new DicomObject(f1);
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         logger.info( src_dobj.toString());
         assertTrue(src_dobj.contains(0x00120064));
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_SEQ_ITEM));
@@ -97,7 +96,7 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteSeqItemElement() throws Exception {
-        final DicomObject src_dobj = new DicomObject(f1);
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         logger.info(src_dobj.toString());
         int[] s = {0x00120064};
         assertTrue( src_dobj.contains(s));
@@ -119,7 +118,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s13));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_IN_SEQ_ITEM));
-        final DicomObject result_dobj = (DicomObject) sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));
         assertTrue( result_dobj.contains(s00));
@@ -135,8 +134,8 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteElementEverywhere() throws Exception {
-//        final DicomObject src_dobj = new DicomObject(f2);
-        final DicomObject src_dobj = createSeqTestObject();
+//        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f2);
+        final DicomObjectI src_dobj = createSeqTestObject();
 
         logger.info(src_dobj.toString());
 
@@ -160,7 +159,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s111));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_EVERYWHERE));
-        final DicomObject result_dobj = (DicomObject) sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(s));
 
@@ -188,7 +187,7 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteElementEverywhereBelowFirstLevel() throws Exception {
-        final DicomObject src_dobj = createSeqTestObject();
+        final DicomObjectI src_dobj = createSeqTestObject();
 
         logger.info(src_dobj.toString());
 
@@ -212,7 +211,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s111));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_BELOW_FIRST_LEVEL));
-        final DicomObject result_dobj = (DicomObject) sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));
 
@@ -240,7 +239,7 @@ public class TestDeleteStatement {
 
     @Test
     public void testDeleteElementSecondLevelOnly() throws Exception {
-        final DicomObject src_dobj = createSeqTestObject();
+        final DicomObjectI src_dobj = createSeqTestObject();
 
         logger.info(src_dobj.toString());
 
@@ -264,7 +263,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s111));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_ONLY_SECOND_LEVEL));
-        final DicomObject result_dobj = (DicomObject) sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));
 
@@ -294,8 +293,8 @@ public class TestDeleteStatement {
         return new ByteArrayInputStream(s.getBytes());
     }
 
-    private DicomObject createSeqTestObject() {
-        final DicomObject src_dobj = new DicomObject();
+    private DicomObjectI createSeqTestObject() {
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         src_dobj.putString( s, "PatientName");
         int[] foo = {0x00200010};

@@ -11,8 +11,11 @@ package org.nrg.dicom.dicomedit;
 
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.dicomedit.functions.FunctionManager;
+import org.nrg.dicom.mizer.tags.*;
+import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,7 +53,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         variables.put( name, variable);
     }
 
-    public Variable getVariable( String name) {
+    public Variable getVariable(String name) {
         return variables.get( name);
     }
 
@@ -197,7 +200,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     @Override
     public Value visitSeq_wildcard(DE6Parser.Seq_wildcardContext ctx) {
         String s = ctx.getText();
-        return new Value( new TagSequenceWildcard( s));
+        return new Value( new TagSequenceWildcard(s));
     }
 
     @Override
@@ -233,7 +236,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String element = ctx.PUBLIC_ELEMENT().getText();
         element = element.substring(0, element.length()-1);  // strip trailing ')'
 
-        TagPublic t = new TagPublic( group, element);
+        TagPublic t = new TagPublic(group, element);
         return new Value( t);
     }
 

@@ -13,8 +13,9 @@ import org.dcm4che2.data.Tag;
 import org.dcm4che2.util.UIDUtils;
 import org.junit.Ignore;
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.nrg.test.workers.resources.ResourceManager;
 
 import java.io.ByteArrayInputStream;
@@ -99,9 +100,9 @@ public class TestScriptApplicator {
 
     @Test
     public void testApplyFile() throws Exception {
-        final DicomObject do4 = new DicomObject(FILE4);
+        final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         //	final DicomObject do5 = (DicomObject)loader.apply(f5);
-        final DicomObject do6 = new DicomObject(FILE6);
+        final DicomObjectI do6 = DicomObjectFactory.newInstance(FILE6);
 
         final ScriptApplicator s_assign   = new ScriptApplicator(bytes(S_ASSIGN_STRING_TO_PUBLIC_TAG));
         final DicomObjectI do6_assign = s_assign.apply(FILE6);
@@ -193,7 +194,7 @@ public class TestScriptApplicator {
         final ScriptApplicator applicator = new ScriptApplicator(bytes(S_DESCRIPTION));
         // Apply the script so the exported variable is created.
         final DicomObjectI dobj = applicator.apply(FILE4);
-        final Variable    foo  = applicator.getVariable("foo");
+        final Variable foo  = applicator.getVariable("foo");
         assertEquals("Description", foo.getDescription());
         final Variable bar = applicator.getVariable("bar");
         assertNull(bar.getDescription());
@@ -254,7 +255,7 @@ public class TestScriptApplicator {
     @Test
     public void testRemovePrivate() throws Exception {
         final ScriptApplicator a1  = new ScriptApplicator(bytes(S_REMOVE_PRIVATE));
-        final DicomObject      do4 = new DicomObject(FILE4);
+        final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertTrue(do4.contains(0x00185100));
         assertTrue(do4.contains(0x00190010));
         assertTrue(do4.contains(0x00191008));
@@ -270,7 +271,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testRemoveAllPrivateTags() throws Exception {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         src_dobj.putString(0x00100010, "PatientName");
         src_dobj.putString(0x00100020, "PatientID");
@@ -309,7 +310,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testRemoveCertainPrivateTags() throws Exception {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         src_dobj.putString(0x00100010, "PatientName");
         src_dobj.putString(0x00100020, "PatientID");
@@ -351,7 +352,7 @@ public class TestScriptApplicator {
     @Ignore
     public void testRetainPrivate() throws Exception {
         final ScriptApplicator a1  = new ScriptApplicator(bytes(S_RETAIN_SOME_PRIVATE));
-        final DicomObject      do4 = new DicomObject(FILE4);
+        final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertTrue(do4.contains(0x00185100));
         assertTrue(do4.contains(0x00190010));
         assertTrue(do4.contains(0x00290010));
@@ -378,7 +379,7 @@ public class TestScriptApplicator {
     @Test
     public void testRemoveNestedByIndex() throws Exception {
         final ScriptApplicator a1  = new ScriptApplicator(bytes(S_REMOVE_SINGIDX_NESTED));
-        final DicomObject      do4 = new DicomObject(FILE4);
+        final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertNotNull(do4.getString(new int[]{0x00081140, 0, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 1, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 2, 0x00081155}));
@@ -394,7 +395,7 @@ public class TestScriptApplicator {
     @Test
     public void testRemoveMultIndex() throws Exception {
         final ScriptApplicator a1  = new ScriptApplicator(bytes(S_REMOVE_MULTIDX_NESTED));
-        final DicomObject      do4 = new DicomObject(FILE4);
+        final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertNotNull(do4.getString(new int[]{0x00081140, 0, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 1, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 2, 0x00081155}));
@@ -410,7 +411,7 @@ public class TestScriptApplicator {
     @Test
     public void testRemoveNested() throws Exception {
         final ScriptApplicator a1  = new ScriptApplicator(bytes(S_REMOVE_NESTED));
-        final DicomObject      do4 = new DicomObject(FILE4);
+        final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertNotNull(do4.getString(new int[]{0x00081140, 0, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 1, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 2, 0x00081155}));

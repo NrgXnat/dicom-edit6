@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -53,7 +54,7 @@ public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
         logger.debug("Encountered idTerm.");
         String id = ctx.variable().getText();
         if( ! variables.contains(id)) {
-            Variable var = new ScriptReferencedVariable( id);
+            Variable var = new ScriptReferencedVariable(id);
             externalVariables.add(id);
             variables.add(id);
         }

@@ -12,8 +12,8 @@ package org.nrg.dicom.dicomedit;
 import org.dcm4che2.util.TagUtils;
 import org.junit.Ignore;
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import java.io.*;
 
@@ -102,19 +102,19 @@ public class TestVRs {
 
 
     public void assignFromString(int tag, String value) throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         final ScriptApplicator sa          = new ScriptApplicator(bytes(assignmentStatement(tag, value)));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
-        ((DicomObject) result_dobj).addMetaHeader();
-        File file = File.createTempFile("dcmTest", "dcm");
+        result_dobj.addMetaHeader();
+        final File file = File.createTempFile("dcmTest", "dcm");
         try (OutputStream os = new FileOutputStream(file)) {
             result_dobj.write(os);
         }
 
         try ( FileInputStream is = new FileInputStream( file)) {
-            DicomObject dicomObject = new DicomObject(is);
+            final DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
             assertEquals( dicomObject.getString(tag), value);
         }
     }

@@ -10,7 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.variables.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.Resource;

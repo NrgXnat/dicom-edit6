@@ -10,8 +10,8 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -30,7 +30,7 @@ public class TestConditionalStatements {
 
     @Test
     public void testMatchesLiteralRegex() throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) ~ \"Some Institution\" ? (0008,0080) := \"New Institute\" \n";
         int[] s = {0x00080080};
@@ -47,7 +47,7 @@ public class TestConditionalStatements {
 
     @Test
     public void testIfThenElseMatchesLiteralRegexTrue() throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) ~ \"Some Institution\" ? (0008,0080) := \"True Institute\" : (0008,0080) := \"False Institute\"\n";
         int[] s = {0x00080080};
@@ -64,7 +64,7 @@ public class TestConditionalStatements {
 
     @Test
     public void testIfThenElseMatchesLiteralRegexFalse() throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) ~ \"Wrong Institution\" ? (0008,0080) := \"True Institute\" : (0008,0080) := \"False Institute\"\n";
         int[] s = {0x00080080};
@@ -81,7 +81,7 @@ public class TestConditionalStatements {
 
     @Test
     public void testNotMatchesLiteralRegex() throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0080) !~ \"Some Institution\" ? (0008,0080) := \"New Institute\" \n";
         int[] s = {0x00080080};
@@ -98,7 +98,7 @@ public class TestConditionalStatements {
 
     @Test
     public void testDigitClassRegex() throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         String statement = "(0008,0020) ~ \"20[0-9]{6}\" ? (0010,4000) := \"Session 20XX\" \n";
         int[] s = {0x00080020};
@@ -115,7 +115,7 @@ public class TestConditionalStatements {
 
     @Test
     public void testDigitPredefinedClassRegex() throws IOException {
-        final DicomObject src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         // double escape the 'd' char because here, the regex is a string in a string.
         // this results in a DE processing the statement: (0008,0020)~"20\\d{6}":(0010,4000):="Session 20XX"

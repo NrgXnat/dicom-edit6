@@ -10,8 +10,8 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
-import org.nrg.dicom.dicomedit.dicomObject.dcm4che2.DicomObject;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -35,7 +35,7 @@ public class TestFunctions {
      */
     @Test
     public void testGetURLFunction() throws IOException {
-        final DicomObjectI src_dobj = new DicomObject();
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         int[] s = {0x00080080};
 

@@ -9,8 +9,11 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectFactory;
-import org.nrg.dicom.dicomedit.dicomObject.DicomObjectI;
+import org.dcm4che2.data.DicomObject;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -32,7 +35,7 @@ public class ScriptApplicator {
     private final DE6Script script;
     private final DicomEditParseTreeVisitor visitor;
 
-    private static final List<String> versions = Arrays.asList( new String[] {"6.0", "6.1"});
+    private static final List<String> versions = Arrays.asList("6.0", "6.1");
 
     /**
      * Construct the applicator from the specified anon-script stream.
@@ -150,7 +153,7 @@ public class ScriptApplicator {
      *
      * @throws IOException When an error occurs during an I/O operation.
      */
-    public void apply(File matchFile, org.dcm4che2.data.DicomObject dicomObject) throws IOException {
+    public void apply(File matchFile, final DicomObject dicomObject) throws IOException {
         DicomObjectI de_dobj = DicomObjectFactory.newInstance( matchFile, dicomObject);
         apply(de_dobj);
     }

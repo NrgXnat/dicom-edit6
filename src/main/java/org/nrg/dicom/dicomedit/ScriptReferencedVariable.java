@@ -9,9 +9,11 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.dicom.mizer.exceptions.MultipleInitializationException;
+import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 
 /**
  * @author Kevin A. Archie &lt;karchie@wustl.edu&gt;
@@ -20,11 +22,11 @@ import org.slf4j.LoggerFactory;
 public final class ScriptReferencedVariable implements Variable {
     private static final Logger logger = LoggerFactory.getLogger(ScriptReferencedVariable.class);
     private final String name;
-    private Value value = null;
-    private Value initValue = null;
-    private boolean isHidden = false;
-    private String description = null;
-    private String exportField = null;
+    private Value   value       = null;
+    private Value   initValue   = null;
+    private boolean isHidden    = false;
+    private String  description = null;
+    private String  exportField = null;
 
     public ScriptReferencedVariable(final String name) {
         this.name = name;
@@ -89,7 +91,7 @@ public final class ScriptReferencedVariable implements Variable {
      * @see Variable#setInitialValue(Value)
      */
     public void setInitialValue(final Value value)
-    throws MultipleInitializationException {
+            throws MultipleInitializationException {
         if (null == initValue) {
             initValue = value;
         } else {
@@ -133,6 +135,6 @@ public final class ScriptReferencedVariable implements Variable {
      * @see java.lang.Object#toString()
      */
     public String toString() {
-        return new StringBuffer(super.toString()).append(" (").append(name).append(")").toString();
+        return super.toString() + " (" + name + ")";
     }
 }

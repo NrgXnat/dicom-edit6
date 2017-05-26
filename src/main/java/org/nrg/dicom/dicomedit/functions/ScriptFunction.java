@@ -10,14 +10,13 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
 import org.nrg.dicom.dicomedit.annotation.DicomEditFunction;
+import org.nrg.dicom.mizer.variables.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
-import java.text.MessageFormat;
 import java.util.List;
 import java.util.Properties;
 
@@ -62,11 +61,10 @@ abstract public class ScriptFunction {
     }
 
     static public ScriptFunction createInstance( Properties properties) throws ClassNotFoundException, NoSuchMethodException, IllegalAccessException, InvocationTargetException, InstantiationException {
-        String fqn = properties.getProperty("class");
-        Class functionClass = Class.forName(fqn);
-        Constructor constructor = functionClass.getConstructor(Properties.class);
-        ScriptFunction function = (ScriptFunction) constructor.newInstance(properties);
-        return function;
+        final String fqn = properties.getProperty("class");
+        final Class<? extends ScriptFunction> functionClass = Class.forName(fqn).asSubclass(ScriptFunction.class);
+        final Constructor<? extends ScriptFunction> constructor = functionClass.getConstructor(Properties.class);
+        return constructor.newInstance(properties);
     }
 
     public String getName() { return name;}
@@ -79,5 +77,5 @@ abstract public class ScriptFunction {
 
     public String getFQN() { return fqn;}
 
-    abstract public Value execute( List<Value> args) throws ScriptEvaluationException;
+    abstract public Value execute(List<Value> args) throws ScriptEvaluationException;
 }

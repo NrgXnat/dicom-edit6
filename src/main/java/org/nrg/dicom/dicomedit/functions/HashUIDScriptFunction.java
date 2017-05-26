@@ -11,7 +11,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 import com.fasterxml.uuid.Generators;
 import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.variables.Value;
 
 import java.math.BigInteger;
 import java.util.*;

@@ -74,16 +74,20 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.nrg.dicom</groupId>
+            <artifactId>mizer</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.nrg</groupId>
+            <artifactId>dicomtools</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.antlr</groupId>
             <artifactId>antlr4-runtime</artifactId>
         </dependency>
         <dependency>
             <groupId>dcm4che</groupId>
             <artifactId>dcm4che-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.nrg</groupId>
-            <artifactId>dicomtools</artifactId>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.uuid</groupId>

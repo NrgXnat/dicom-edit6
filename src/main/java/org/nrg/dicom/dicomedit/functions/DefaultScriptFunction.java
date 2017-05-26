@@ -9,7 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.variables.Value;
 
 import java.util.List;
 
@@ -24,7 +24,7 @@ public class DefaultScriptFunction extends ScriptFunction {
         super(FUNCTION_NAME, ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
-    public Value execute( List<Value> args) {
+    public Value execute(List<Value> args) {
         StringBuilder sb = new StringBuilder();
         sb.append("[");
         sb.append( FUNCTION_NAME);

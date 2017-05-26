@@ -10,10 +10,10 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
 
-import org.nrg.dicom.dicomedit.functions.utils.IHttpClient;
-import org.nrg.dicom.dicomedit.functions.utils.HttpClient;
+import org.nrg.dicom.mizer.service.http.HttpClient;
+import org.nrg.dicom.mizer.service.http.IHttpClient;
+import org.nrg.dicom.mizer.variables.Value;
 
 import java.io.IOException;
 import java.net.MalformedURLException;

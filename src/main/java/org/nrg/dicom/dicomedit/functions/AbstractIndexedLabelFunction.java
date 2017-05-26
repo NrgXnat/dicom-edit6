@@ -10,7 +10,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.dicomedit.Value;
+import org.nrg.dicom.mizer.variables.Value;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
