@@ -14,7 +14,7 @@ import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.nrg.dicom.mizer.service.MizerException;
+import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.io.*;
 

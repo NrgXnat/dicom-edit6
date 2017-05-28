@@ -10,17 +10,18 @@
 package org.nrg.dicom.dicomedit;
 
 import org.dcm4che2.data.DicomObject;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.nrg.dicom.mizer.service.Mizer;
-import org.nrg.dicom.mizer.service.MizerException;
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.values.AbstractMizerValue;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
@@ -51,8 +52,7 @@ public class ScriptApplicator {
             script = new DE6Script(in);
 
             visitor = new DicomEditParseTreeVisitor();
-        }
-        catch(AnonException e) {
+        } catch(ScriptEvaluationException e) {
             throw new MizerException(e);
         }
     }
@@ -104,11 +104,11 @@ public class ScriptApplicator {
     }
 
     public Set<String> getVariableNames() {
-        return script.getVariableNames();
+        return script.getVariables().keySet();
     }
 
     public Set<String> getExternalVariableNames() {
-        return script.getExternalVariableNames();
+        return script.getExternalVariables().keySet();
     }
 
     /**
@@ -123,11 +123,11 @@ public class ScriptApplicator {
     }
 
     /**
-     * Return the {@link Value} of the defined variable with the specified name.
+     * Return the {@link AbstractMizerValue} of the defined variable with the specified name.
      *
      * @param name The name of the variable.
      *
-     * @return {@link Value} the value of the named variable, null if the variable is not defined.
+     * @return {@link AbstractMizerValue} the value of the named variable, null if the variable is not defined.
      */
     public Value getValue(final String name) {
         final Variable variable = visitor.getVariable(name);
@@ -180,7 +180,7 @@ public class ScriptApplicator {
      * @param value The value to set for the variable.
      */
     public void setVariable(final String name, final String value) {
-        visitor.setVariable(name, new Value(value));
+        visitor.setVariable(name, new ConstantValue(value));
     }
 
     /**

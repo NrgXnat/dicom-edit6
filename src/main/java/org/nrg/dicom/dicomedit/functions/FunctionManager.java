@@ -9,8 +9,9 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.values.AbstractMizerValue;
+import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.Resource;
@@ -99,7 +100,7 @@ public class FunctionManager {
      * @param args The list of values passed as arguments to the function.
      * @return The value that results from function's execution
      * @throws ScriptEvaluationException When an error occurs evaluating the script.
-     * @see Value
+     * @see AbstractMizerValue
      */
     public Value execute(String fqn, List<Value> args) throws ScriptEvaluationException {
 
@@ -115,16 +116,13 @@ public class FunctionManager {
     /**
      * Discover custom script functions on the classpath and load them.
      *
-     * Look for properties files with path mathcing 'classpath:META-INF/xnat/dicom-edit/*-function.properties'. These
+     * Look for properties files with path matching 'classpath:META-INF/xnat/dicom-edit/*-function.properties'. These
      * files have sufficient info to create new instances of the functions.
      * Uses Spring's resolver @see PathMatchingResourcePatternResolver
      *
      * @throws IOException When an error occurs reading a resource.
      */
     protected void loadCustomFunctions() throws IOException {
-//        ClassLoader cl = ClassLoader.getSystemClassLoader();
-//        URL[] urls = ((URLClassLoader) cl).getURLs();
-
         PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
         Resource[] resources = resolver.getResources("classpath:META-INF/xnat/dicom-edit/*-function.properties");
         for( Resource resource: resources) {

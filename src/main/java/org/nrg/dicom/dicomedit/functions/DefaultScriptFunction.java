@@ -9,7 +9,9 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.mizer.variables.Value;
+import com.google.common.base.Joiner;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
@@ -24,17 +26,8 @@ public class DefaultScriptFunction extends ScriptFunction {
         super(FUNCTION_NAME, ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
-    public Value execute(List<Value> args) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[");
-        sb.append( FUNCTION_NAME);
-        for (Value arg : args) {
-            sb.append(",");
-            sb.append(arg.asString());
-        }
-        sb.append("]");
-
-        return new Value( sb.toString());
+    public Value execute(final List<Value> args) {
+        return new ConstantValue("[" + FUNCTION_NAME + "(" + Joiner.on(", ").join(args) + "]");
     }
 
     @Override

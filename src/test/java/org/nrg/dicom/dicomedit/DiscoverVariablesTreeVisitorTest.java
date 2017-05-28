@@ -40,20 +40,17 @@ public class DiscoverVariablesTreeVisitorTest {
         });
 
         DiscoverVariablesTreeVisitor visitor = new DiscoverVariablesTreeVisitor();
-        ParseTree tree = parser.script();
+        ParseTree                    tree    = parser.script();
 
-        visitor.visit( tree);
-
-        Set<String> uninitializedVariables = visitor.getExternalVariables();
-        Set<String> variables = visitor.getVariables();
+        visitor.visit(tree);
 
         System.out.println("External Variables");
-        for( String name: uninitializedVariables) {
-            System.out.println( name);
+        for (String name : visitor.getExternalVariables().keySet()) {
+            System.out.println(name);
         }
         System.out.println("All Variables");
-        for( String name: variables) {
-            System.out.println( name);
+        for (String name : visitor.getVariables().keySet()) {
+            System.out.println(name);
         }
 
     }

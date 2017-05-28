@@ -9,7 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 

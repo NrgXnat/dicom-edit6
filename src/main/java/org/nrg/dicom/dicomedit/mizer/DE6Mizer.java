@@ -1,21 +1,26 @@
 package org.nrg.dicom.dicomedit.mizer;
 
-import org.nrg.dicom.dicomedit.AnonException;
 import org.nrg.dicom.dicomedit.DE6Script;
 import org.nrg.dicom.dicomedit.ScriptApplicator;
+import org.nrg.dicom.mizer.exceptions.MizerContextException;
+import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.service.MizerContext;
-import org.nrg.dicom.mizer.service.MizerException;
 import org.nrg.dicom.mizer.service.VersionString;
 import org.nrg.dicom.mizer.service.impl.AbstractMizer;
 import org.nrg.dicom.mizer.service.impl.MizerContextWithScript;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.InputStream;
 import java.text.MessageFormat;
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * Handle anonymization with DicomEdit v6 scripts.
@@ -49,7 +54,7 @@ public class DE6Mizer extends AbstractMizer {
             try {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
                 tags.addAll(script.getReferencedTags());
-            } catch (AnonException e) {
+            } catch (MizerException e) {
                 logger.warn("Error looking for referenced tags in script:\n" + scriptContext.getScriptAsString(), e);
             }
         }
@@ -60,8 +65,8 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
-    public Set<String> getReferencedVariables(final List<MizerContext> contexts) throws MizerException {
-        return new HashSet<String>() {{
+    public Set<Variable> getReferencedVariables(final List<MizerContext> contexts) throws MizerContextException {
+        return new HashSet<Variable>() {{
             for (final MizerContext context : contexts) {
                 addAll(getReferencedVariables(context));
             }
@@ -72,18 +77,21 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
-    public Set<String> getReferencedVariables(final MizerContext context) throws MizerException {
-        final Set<String> variables = new HashSet<>();
+    public Set<Variable> getReferencedVariables(final MizerContext context) throws MizerContextException {
         if (context instanceof MizerContextWithScript) {
             final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
             try {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
-                variables.addAll(script.getVariableNames());
-            } catch (AnonException e) {
+                return new HashSet<>(script.getVariables().values());
+            } catch (MizerException e) {
                 logger.warn("Error looking for referenced variables in script:\n" + scriptContext.getScriptAsString(), e);
+                if (e instanceof MizerContextException) {
+                    throw (MizerContextException) e;
+                }
+                throw new MizerContextException(scriptContext, e);
             }
         }
-        return variables;
+        return null;
     }
 
     @Override
@@ -105,7 +113,7 @@ public class DE6Mizer extends AbstractMizer {
 
                 applicator.apply(dicomObject);
             }
-        } catch (IOException | AnonException e) {
+        } catch (IOException e) {
             throw new MizerException(e);
         }
     }

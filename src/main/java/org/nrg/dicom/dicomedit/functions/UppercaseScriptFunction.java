@@ -9,7 +9,8 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
@@ -25,6 +26,6 @@ public class UppercaseScriptFunction extends ScriptFunction {
     @Override
     public Value execute(List<Value> values) {
 
-        return new Value( values.get(0).asString().toUpperCase());
+        return new ConstantValue(values.get(0).asString().toUpperCase());
     }
 }

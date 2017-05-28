@@ -10,7 +10,8 @@
 package org.nrg.dicom.dicomedit.functions;
 
 
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
@@ -20,15 +21,15 @@ import java.util.List;
 public class ReplaceScriptFunction extends ScriptFunction {
 
     public ReplaceScriptFunction() {
-        super("replace", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
+        super("replace", ScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
     @Override
     public Value execute(List<Value> values) {
-        String s = values.get(0).asString();
-        String pre = values.get(1).asString();
-        String post = values.get(2).asString();
+        final String string  = values.get(0).asString();
+        final String find    = values.get(1).asString();
+        final String replace = values.get(2).asString();
 
-        return new Value( s.replace( pre, post));
+        return new ConstantValue(string.replace(find, replace));
     }
 }

@@ -1,7 +1,9 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.dicomedit.annotation.DicomEditFunction;
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.text.MessageFormat;
 import java.util.List;
@@ -11,39 +13,16 @@ import java.util.List;
  */
 @DicomEditFunction(name="annotatedTestScriptFunction", namespace = "org.nrg.dcm.edit")
 public class AnnotatedTestScriptFunction extends ScriptFunction {
-
     public AnnotatedTestScriptFunction() {
         super("anontest", ScriptFunction.DEFAULT_NAMESPACE,"Usage: ", "Description: ");
     }
 
     @Override
     public Value execute(List<Value> values) {
-        Value value = null;
-
         try {
-            if (values.size() > 0) {
-                String pattern = values.get(0).asString();
-                Object[] objects = values.subList(1, values.size()).toArray();
-                StringBuffer sb = new StringBuffer();
-
-                MessageFormat messageFormat = new MessageFormat( pattern);
-                sb = messageFormat.format(objects, sb, null);
-                value = new Value(sb.toString());
-            }
+            return values.size() > 0 ? new ConstantValue(MessageFormat.format(values.get(0).asString(), values.subList(1, values.size()).toArray())) : null;
+        } catch(IllegalArgumentException e) {
+            throw new ScriptEvaluationRuntimeException(getFormattedErrorMessage(values));
         }
-        catch( IllegalArgumentException e) {
-            StringBuffer msg = new StringBuffer();
-            msg.append("Error executing function " + getName());
-            msg.append("\nArguments: ");
-            for( Value v: values) {
-                msg.append(" " + v.toString() + ",");
-            }
-            if( msg.lastIndexOf(",") == msg.length()-1) {
-                msg.deleteCharAt(msg.length() - 1);
-            }
-            msg.append("\n" + getUsage());
-        }
-
-        return value;
     }
 }

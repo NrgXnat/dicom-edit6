@@ -9,11 +9,11 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.ScriptEvaluationException;
-
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.service.http.HttpClient;
 import org.nrg.dicom.mizer.service.http.IHttpClient;
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -37,7 +37,7 @@ public class GetURLScriptFunction extends ScriptFunction {
             if (response == null) {
                 throw new ScriptEvaluationException("Empty response from external webservice: " + url);
             }
-            return new Value( response.trim());
+            return new ConstantValue(response.trim());
         } catch (MalformedURLException e) {
             throw new ScriptEvaluationException("Improper URL: " + url);
         } catch (IOException e) {

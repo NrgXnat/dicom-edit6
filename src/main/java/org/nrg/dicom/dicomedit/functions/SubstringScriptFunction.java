@@ -9,8 +9,8 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
@@ -25,10 +25,10 @@ public class SubstringScriptFunction extends ScriptFunction {
 
     @Override
     public Value execute(List<Value> values) {
-        String s = values.get(0).asString();
-        int beginIndex = values.get(1).asInteger();
-        int endIndex = values.get(2).asInteger();
+        final String string = values.get(0).asString();
+        final int beginIndex = values.get(1).asInteger();
+        final int endIndex = values.get(2).asInteger();
 
-        return new Value( s.substring(beginIndex, endIndex));
+        return new ConstantValue(string.substring(beginIndex, endIndex));
     }
 }

@@ -9,9 +9,10 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.ScriptEvaluationException;
+import com.google.common.base.Joiner;
 import org.nrg.dicom.dicomedit.annotation.DicomEditFunction;
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -78,4 +79,8 @@ abstract public class ScriptFunction {
     public String getFQN() { return fqn;}
 
     abstract public Value execute(List<Value> args) throws ScriptEvaluationException;
+
+    protected String getFormattedErrorMessage(final List<Value> values) {
+        return "Error executing function " + getName() + "\nArguments: " + Joiner.on(", ").join(values) + "\n" + getUsage();
+    }
 }

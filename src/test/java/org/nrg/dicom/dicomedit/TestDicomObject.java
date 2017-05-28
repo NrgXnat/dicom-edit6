@@ -11,18 +11,16 @@ package org.nrg.dicom.dicomedit;
 
 import org.dcm4che2.data.Tag;
 import org.junit.Test;
+import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.nrg.dicom.mizer.service.MizerException;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.tags.TagPublic;
-import org.nrg.dicom.mizer.variables.Value;
+import org.nrg.dicom.mizer.values.ConstantValue;
 
-import java.io.*;
+import java.io.File;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 /**
  * Run tests on dcm4che2 implementation of DicomObjectI interface.
@@ -159,7 +157,7 @@ public class TestDicomObject {
 
         assertNull( s);
 
-        dicomObjectI.assign( rt, new Value(""));
+        dicomObjectI.assign( rt, new ConstantValue(""));
         s = dicomObjectI.getString( rt);
         assertEquals( s, "");
     }

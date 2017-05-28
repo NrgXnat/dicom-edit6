@@ -10,7 +10,9 @@
 package org.nrg.dicom.dicomedit.functions;
 
 
-import org.nrg.dicom.mizer.variables.Value;
+import com.google.common.base.Joiner;
+import org.nrg.dicom.mizer.values.ConstantValue;
+import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
@@ -24,12 +26,7 @@ public class ConcatenateScriptFunction extends ScriptFunction {
     }
 
     public Value execute(List<Value> args) {
-        StringBuilder sb = new StringBuilder();
-        for (Value arg : args) {
-            sb.append(arg.asString());
-        }
-
-        return new Value( sb.toString());
+        return new ConstantValue(Joiner.on("").join(args));
     }
 
 }
