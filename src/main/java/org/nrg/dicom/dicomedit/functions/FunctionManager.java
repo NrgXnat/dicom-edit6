@@ -123,9 +123,8 @@ public class FunctionManager {
      * @throws IOException When an error occurs reading a resource.
      */
     protected void loadCustomFunctions() throws IOException {
-        PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
-        Resource[] resources = resolver.getResources("classpath:META-INF/xnat/dicom-edit/*-function.properties");
-        for( Resource resource: resources) {
+        final PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+        for(final Resource resource : resolver.getResources("classpath*:META-INF/xnat/dicom-edit/*-function.properties")) {
             logger.debug("Resource: " + resource);
             try (InputStream is = resource.getInputStream()) {
                 Properties properties = new Properties();

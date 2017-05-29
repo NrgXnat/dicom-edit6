@@ -33,10 +33,11 @@ public class HashUIDScriptFunction extends ScriptFunction {
 
     @Override
     public Value execute(final List<Value> values) throws ScriptEvaluationException {
-        if( values.isEmpty()) {
+        if (values.isEmpty()) {
             throw new ScriptEvaluationException("usage: hashUID[string-to-hash {, optional algorithm-name} ]");
         }
 
-        return new UIDValue(values.get(0));
+        final Value value = values.get(0);
+        return value instanceof UIDValue ? ((UIDValue) value).hashUIDValue() : UIDValue.getHashedUIDValue(value);
     }
 }

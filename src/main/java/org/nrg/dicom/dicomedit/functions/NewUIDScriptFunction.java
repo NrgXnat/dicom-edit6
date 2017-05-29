@@ -10,7 +10,6 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.dcm4che2.util.UIDUtils;
-import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.UIDValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -26,7 +25,7 @@ public class NewUIDScriptFunction extends ScriptFunction {
     }
 
     @Override
-    public Value execute(List<Value> args) {
+    public Value execute(final List<Value> args) {
         return new UIDValue(UIDUtils.createUID());
     }
 }
