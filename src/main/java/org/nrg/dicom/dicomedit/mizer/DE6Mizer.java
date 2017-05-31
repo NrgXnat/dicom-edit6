@@ -35,6 +35,16 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
+    public void aggregate(final MizerContext context, final Set<Variable> variables) {
+        for (final Variable variable : variables) {
+            context.setElement(variable.getName(), variable);
+        }
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public Set<Integer> getScriptTags(final List<MizerContext> contexts) {
         return new HashSet<Integer>() {{
             for (final MizerContext context : contexts) {
@@ -65,24 +75,12 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
-    public Set<Variable> getReferencedVariables(final List<MizerContext> contexts) throws MizerContextException {
-        return new HashSet<Variable>() {{
-            for (final MizerContext context : contexts) {
-                addAll(getReferencedVariables(context));
-            }
-        }};
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public Set<Variable> getReferencedVariables(final MizerContext context) throws MizerContextException {
+    public void getReferencedVariables(final MizerContext context, final Set<Variable> variables) throws MizerContextException {
         if (context instanceof MizerContextWithScript) {
             final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
             try {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
-                return new HashSet<>(script.getVariables().values());
+                variables.addAll(script.getVariables().values());
             } catch (MizerException e) {
                 logger.warn("Error looking for referenced variables in script:\n" + scriptContext.getScriptAsString(), e);
                 if (e instanceof MizerContextException) {
@@ -91,11 +89,10 @@ public class DE6Mizer extends AbstractMizer {
                 throw new MizerContextException(scriptContext, e);
             }
         }
-        return null;
     }
 
     @Override
-    protected void anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context, final long scriptId) throws MizerException {
+    protected void anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context) throws MizerException {
         final List<String> statements = context.getScript();
         try {
             final DE6Script script = new DE6Script(statements);
