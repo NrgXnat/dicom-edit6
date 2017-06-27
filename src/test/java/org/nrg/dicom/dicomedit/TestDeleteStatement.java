@@ -45,6 +45,8 @@ public class TestDeleteStatement {
     private static final File f1 = _resourceManager.getTestResourceFile("dicom/seq/000.dcm");
 
     private static final String S_DELETE = "-(0010,0020)\n";
+    private static final String S_DELETE_W_INLINE_COMMENT = "-(0010,0020) // inline comment\n";
+    private static final String S_DELETE_W_TERMINAL_COMMENT = "-(0010,0020)\n// inline comment\n";
     private static final String S_DELETE_PVT = "-(0013,{CTP}10)\n";
     private static final String S_DELETE_ENTIRE_SEQ = "-(0012,0064)\n";
     private static final String S_DELETE_SEQ_ITEM = "-(0012,0064)[0]\n";
@@ -60,6 +62,21 @@ public class TestDeleteStatement {
         final ScriptApplicator s_delete    = new ScriptApplicator(bytes(S_DELETE));
         final DicomObjectI result_dobj = s_delete.apply(src_dobj);
         assertFalse(result_dobj.contains(0x00100020));
+    }
+
+    @Test
+    public void testDeleteSingleTagWithInlineComment() throws Exception {
+        final DicomObjectI source = DicomObjectFactory.newInstance(f1);
+        assertTrue(source.contains(0x00100020));
+
+        final ScriptApplicator deleteWithInline    = new ScriptApplicator(bytes(S_DELETE_W_INLINE_COMMENT));
+        final DicomObjectI inlineResult = deleteWithInline.apply(f1);
+
+        final ScriptApplicator deleteWithTerminal = new ScriptApplicator(bytes(S_DELETE_W_TERMINAL_COMMENT));
+        final DicomObjectI terminalResult = deleteWithTerminal.apply(f1);
+
+        assertFalse(inlineResult.contains(0x00100020));
+        assertFalse(terminalResult.contains(0x00100020));
     }
 
     @Test
