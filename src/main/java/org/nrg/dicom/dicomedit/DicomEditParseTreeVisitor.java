@@ -447,6 +447,13 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return value;
     }
 
+    /**
+     * Return result of condition evaluation.
+     * A value of 'null' will not match anything.
+     *
+     * @param ctx
+     * @return boolean result of condition evaluation.
+     */
     @Override
     public Value visitCondition(DE6Parser.ConditionContext ctx) {
         String op = ctx.conditionOperator().getText();
@@ -455,16 +462,16 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         final boolean equals;
         switch (op) {
             case "=":
-                equals = s1.equals(s2);
+                equals = (s1 != null)? s1.equals(s2): false;
                 break;
             case "!=":
-                equals = ! s1.equals(s2);
+                equals = (s1 != null)? ! s1.equals(s2): true;
                 break;
             case "~":
-                equals = s1.matches(s2);
+                equals = (s1 != null)? s1.matches(s2): false;
                 break;
             case "!~":
-                equals = ! s1.matches(s2);
+                equals = (s1 != null)? ! s1.matches(s2): true;
                 break;
             default:
                 equals = false;
