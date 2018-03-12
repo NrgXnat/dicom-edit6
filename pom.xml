@@ -18,7 +18,7 @@
 
     <groupId>org.nrg.dicom</groupId>
     <artifactId>dicom-edit6</artifactId>
-    <version>1.0.2-SNAPSHOT</version>
+    <version>1.0.3-SNAPSHOT</version>
 
     <name>DicomEdit 6</name>
     <description>
@@ -75,6 +75,7 @@
         <dependency>
             <groupId>org.nrg.dicom</groupId>
             <artifactId>mizer</artifactId>
+            <version>1.0.3-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>org.nrg</groupId>

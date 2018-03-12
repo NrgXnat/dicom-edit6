@@ -100,14 +100,40 @@ public class TestDeleteStatement {
     }
 
     @Test
-    @Ignore
     public void testDeleteSeqItem() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         logger.info( src_dobj.toString());
-        assertTrue(src_dobj.contains(0x00120064));
+        int[] s = {0x00120064};
+        assertTrue( src_dobj.contains(s));
+        int[] s00 = {0x00120064,0,0x00080100};
+        assertTrue( src_dobj.contains(s00));
+        int[] s01 = {0x00120064,0,0x00080102};
+        assertTrue( src_dobj.contains(s01));
+        int[] s02 = {0x00120064,0,0x00080103};
+        assertTrue( src_dobj.contains(s02));
+        int[] s03 = {0x00120064,0,0x00080104};
+        assertTrue( src_dobj.contains(s03));
+        int[] s10 = {0x00120064,1,0x00080100};
+        assertTrue( src_dobj.contains(s10));
+        int[] s11 = {0x00120064,1,0x00080102};
+        assertTrue( src_dobj.contains(s11));
+        int[] s12 = {0x00120064,1,0x00080103};
+        assertTrue( src_dobj.contains(s12));
+        int[] s13 = {0x00120064,1,0x00080104};
+        assertTrue( src_dobj.contains(s13));
+
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_SEQ_ITEM));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
-        assertFalse(result_dobj.contains(0x00120064));
+
+        assertTrue( result_dobj.contains(s));
+        assertTrue( result_dobj.contains(s00));
+        assertTrue( result_dobj.contains(s01));
+        assertTrue( result_dobj.contains(s02));
+        assertTrue( result_dobj.contains(s03));
+        assertFalse( result_dobj.contains(s10));
+        assertFalse( result_dobj.contains(s11));
+        assertFalse( result_dobj.contains(s12));
+        assertFalse( result_dobj.contains(s13));
         logger.info( result_dobj.toString());
     }
 
@@ -346,16 +372,16 @@ public class TestDeleteStatement {
 
     private static int[] s00 = {0x00081032,0,0x00201032,0,0x00100010};
     private static int[] s01 = {0x00081032,0,0x00201032,1,0x00100010};
-    private static int[] s10 = {0x00081032,1,0x00201032,0,0x00100010};
-    private static int[] s11 = {0x00081032,1,0x00201032,1,0x00100010};
+    private static int[] s10 = {0x00081032,1,0x00201033,0,0x00100010};
+    private static int[] s11 = {0x00081032,1,0x00201033,1,0x00100010};
 
-    private static int[] s000 = {0x00081032,0,0x00201032,0,0x00201032,0,0x00100010};
-    private static int[] s001 = {0x00081032,0,0x00201032,0,0x00201032,1,0x00100010};
-    private static int[] s010 = {0x00081032,0,0x00201032,1,0x00201032,0,0x00100010};
-    private static int[] s011 = {0x00081032,0,0x00201032,1,0x00201032,1,0x00100010};
-    private static int[] s100 = {0x00081032,1,0x00201032,0,0x00201032,0,0x00100010};
-    private static int[] s101 = {0x00081032,1,0x00201032,0,0x00201032,1,0x00100010};
-    private static int[] s110 = {0x00081032,1,0x00201032,1,0x00201032,0,0x00100010};
-    private static int[] s111 = {0x00081032,1,0x00201032,1,0x00201032,1,0x00100010};
+    private static int[] s000 = {0x00081032,0,0x00201032,0,0x00201034,0,0x00100010};
+    private static int[] s001 = {0x00081032,0,0x00201032,0,0x00201034,1,0x00100010};
+    private static int[] s010 = {0x00081032,0,0x00201032,1,0x00201036,0,0x00100010};
+    private static int[] s011 = {0x00081032,0,0x00201032,1,0x00201036,1,0x00100010};
+    private static int[] s100 = {0x00081032,1,0x00201033,0,0x00201035,0,0x00100010};
+    private static int[] s101 = {0x00081032,1,0x00201033,0,0x00201035,1,0x00100010};
+    private static int[] s110 = {0x00081032,1,0x00201033,1,0x00201037,0,0x00100010};
+    private static int[] s111 = {0x00081032,1,0x00201033,1,0x00201037,1,0x00100010};
 
 }

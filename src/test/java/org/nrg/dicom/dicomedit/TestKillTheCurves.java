@@ -38,14 +38,17 @@ public class TestKillTheCurves {
         src_dobj.putString(s3, "data");
         int[] s4 = {0x50126767 };
         src_dobj.putString(s4, "data");
-        int[] s5 = {0x50030003};
-        src_dobj.putString(s5, "pvt data");
+        int[] s5 = {0x50030010};
+        src_dobj.putString(s5, "test creator id");
+        int[] s6 = {0x50031003};
+        src_dobj.putString(s6, "private data");
 
         assertTrue(src_dobj.contains(0x50001000));
         assertTrue(src_dobj.contains(0x50002000));
         assertTrue(src_dobj.contains(0x50122000));
         assertTrue(src_dobj.contains(0x50126767));
-        assertTrue(src_dobj.contains(0x50030003));
+        assertTrue(src_dobj.contains(0x50030010));
+        assertTrue(src_dobj.contains(0x50031003));
 
         final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
@@ -54,7 +57,8 @@ public class TestKillTheCurves {
         assertFalse(src_dobj.contains(0x50002000));
         assertFalse(src_dobj.contains(0x50122000));
         assertFalse(src_dobj.contains(0x50126767));
-        assertTrue(src_dobj.contains(0x50030003));
+        assertTrue(src_dobj.contains(0x50030010));
+        assertTrue(src_dobj.contains(0x50031003));
     }
 
 

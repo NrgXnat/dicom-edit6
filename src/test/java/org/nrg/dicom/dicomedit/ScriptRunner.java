@@ -9,18 +9,18 @@
 
 package org.nrg.dicom.dicomedit;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
+import org.nrg.dicom.mizer.exceptions.MizerException;
+
+import java.io.*;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 /**
  * An app to quickly apply specified scripts to specified data.
  *
  * First argument is path to the anon script.
- * Second and later arguments are paths to DICOM objects to which the script will be applied.
- *
- * Modified DICOM objects will be written next to the input object with a modified file name.
+ * Second argument is path to file or directory to recurse and apply transformation.
+ * Third argument is root path to output directory.
  *
  */
 public class ScriptRunner {
@@ -37,14 +37,62 @@ public class ScriptRunner {
                 applicator = new ScriptApplicator(is);
             }
 
-            for (int i = 1; i < args.length; i++) {
-                final File f = new File(args[i]);
-                try (FileOutputStream out = new FileOutputStream(mapFileName(f))) {
-                    applicator.apply( f).write(out);
-                }
+            File inputFile = new File( args[1]);
+            Path outRootPath = Paths.get( args[2]);
+            Path inRootPath  = null;
+            if( inputFile.isDirectory()) {
+                inRootPath = Paths.get(inputFile.getAbsolutePath());
             }
+            else {
+                inRootPath = Paths.get( inputFile.getParentFile().getAbsolutePath());
+            }
+            FileMapperI fileMapper = new RootMapper( inRootPath, outRootPath);
+
+            processFile(inputFile, applicator, fileMapper);
+
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    private static void processFile( File f, ScriptApplicator applicator, FileMapperI fileMapper) throws MizerException, IOException {
+        if( f.isDirectory()) {
+            for( File ff: f.listFiles()) {
+                processFile( ff, applicator, fileMapper);
+            }
+        }
+        else {
+            if( f.getName().endsWith(".dcm")) {
+                File outFile = fileMapper.map(f);
+                if (!outFile.getParentFile().exists()) {
+                    outFile.getParentFile().mkdirs();
+                }
+                try (FileOutputStream out = new FileOutputStream( outFile)) {
+                    applicator.apply(f).write(out);
+                }
+            }
+        }
+    }
+
+    private interface FileMapperI {
+        Path map( Path inputPath);
+        File map( File file);
+    }
+
+    private static class RootMapper implements FileMapperI {
+        private final Path inRootPath;
+        private final Path outRootPath;
+
+        public RootMapper( Path inRootPath, Path outRootPath) {
+            this.inRootPath = inRootPath;
+            this.outRootPath = outRootPath;
+        }
+
+        public Path map( Path inputPath) {
+            return outRootPath.resolve( inRootPath.relativize( inputPath));
+        }
+        public File map( File inFile) {
+            return map( Paths.get( inFile.getAbsolutePath())).toFile();
         }
     }
 
