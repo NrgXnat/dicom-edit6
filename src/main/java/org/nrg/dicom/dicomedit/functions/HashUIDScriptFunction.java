@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.UIDValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -32,7 +33,7 @@ public class HashUIDScriptFunction extends AbstractScriptFunction {
     }
 
     @Override
-    public Value apply(final List<Value> values) throws ScriptEvaluationException {
+    public Value apply(final List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
         if (values.isEmpty()) {
             throw new ScriptEvaluationException("usage: hashUID[string-to-hash {, optional algorithm-name} ]");
         }

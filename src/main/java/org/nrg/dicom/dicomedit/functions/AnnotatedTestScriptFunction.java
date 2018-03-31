@@ -2,6 +2,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.dicomedit.annotation.DicomEditFunction;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -18,7 +19,7 @@ public class AnnotatedTestScriptFunction extends AbstractScriptFunction {
     }
 
     @Override
-    public Value apply(List<Value> values) {
+    public Value apply(List<Value> values, DicomObjectI dicomObject) {
         try {
             return values.size() > 0 ? new ConstantValue(MessageFormat.format(values.get(0).asString(), values.subList(1, values.size()).toArray())) : null;
         } catch(IllegalArgumentException e) {

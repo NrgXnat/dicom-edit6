@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class HashScriptFunction extends AbstractScriptFunction {
     }
 
     @Override
-    public Value apply(List<Value> args) {
+    public Value apply(List<Value> args, DicomObjectI dicomObject) {
         return null;
     }
 }

@@ -12,6 +12,7 @@ package org.nrg.dicom.dicomedit.functions;
 import com.google.common.base.Joiner;
 import org.nrg.dicom.dicomedit.annotation.DicomEditFunction;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,7 +60,7 @@ public abstract class AbstractScriptFunction {
         this.fqn = (DEFAULT_NAMESPACE.equals(nameSpace)) ? name : nameSpace + "_" + name;
     }
 
-    abstract public Value apply(List<Value> args) throws ScriptEvaluationException;
+    abstract public Value apply(List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException;
 
     public String getName() {
         return name;

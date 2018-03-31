@@ -297,6 +297,27 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
+    public Value visitMethod( DE6Parser.MethodContext ctx) {
+        Value value;
+        String functionName = null;
+        try {
+            logger.debug("Encountered method term: " + ctx.getText());
+            functionName = ctx.ID().getText();
+            DE6Parser.TermlistContext c = ctx.termlist();
+            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.termlist());
+            List<Value> args = termListValue.asValueList();
+            value = evaluateFunction(functionName, args, dicomObject);
+            logger.debug("Function " + functionName + " = " + value.asString());
+            return value;
+        } catch( ScriptEvaluationException e) {
+            String msg = "Error evaluating " + ("null".equals(functionName)? "unknown": functionName);
+            logger.debug( msg);
+            logger.debug( e.getMessage());
+            throw new ScriptEvaluationRuntimeException(msg, e);
+        }
+    }
+
+    @Override
     public Value visitFunctionTerm(DE6Parser.FunctionTermContext ctx) {
         Value value;
         String functionName = null;
@@ -306,7 +327,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             DE6Parser.TermlistContext c = ctx.function().termlist();
             Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.function().termlist());
             List<Value> args = termListValue.asValueList();
-            value = evaluateFunction(functionName, args);
+            value = evaluateFunction(functionName, args, dicomObject);
             logger.debug("Function " + functionName + " = " + value.asString());
             return value;
         } catch( ScriptEvaluationException e) {
@@ -388,9 +409,9 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return v;
     }
 
-    private Value evaluateFunction(String functionName, List<Value> args) throws ScriptEvaluationException {
+    private Value evaluateFunction(String functionName, List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException {
         FunctionManager functionManager = FunctionManager.getInstance();
-        Value v = functionManager.execute( functionName, args);
+        Value v = functionManager.execute( functionName, args, dicomObject);
         return v;
     }
 

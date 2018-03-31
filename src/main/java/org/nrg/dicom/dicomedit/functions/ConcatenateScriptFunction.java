@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 
 import com.google.common.base.Joiner;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -25,7 +26,7 @@ public class ConcatenateScriptFunction extends AbstractScriptFunction {
         super("concatenate", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
-    public Value apply(final List<Value> args) {
+    public Value apply(final List<Value> args, DicomObjectI dicomObject) {
         return new ConstantValue(Joiner.on("").join(args));
     }
 }

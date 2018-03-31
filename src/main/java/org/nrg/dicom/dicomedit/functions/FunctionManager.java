@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
@@ -55,6 +56,7 @@ public class FunctionManager {
         register( new HashUIDScriptFunction());
         register( new NewUIDScriptFunction());
         register( new GetURLScriptFunction());
+        register( new RetainPrivateTagsScriptFunction());
 
         try {
             loadCustomFunctions();
@@ -101,7 +103,7 @@ public class FunctionManager {
      * @throws ScriptEvaluationException When an error occurs evaluating the script.
      * @see AbstractMizerValue
      */
-    public Value execute(String fqn, List<Value> args) throws ScriptEvaluationException {
+    public Value execute(String fqn, List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException {
 
         AbstractScriptFunction scriptFunction = functions.get(fqn);
 
@@ -109,7 +111,7 @@ public class FunctionManager {
             logger.error( "Failed to find function: " + fqn);
             throw new ScriptEvaluationException("Failed to find function: " + fqn);
         }
-        return scriptFunction.apply(args);
+        return scriptFunction.apply(args, dicomObject);
     }
 
     /**

@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.service.http.HttpClient;
 import org.nrg.dicom.mizer.service.http.IHttpClient;
 import org.nrg.dicom.mizer.values.ConstantValue;
@@ -30,7 +31,7 @@ public class GetURLScriptFunction extends AbstractScriptFunction {
     }
 
     @Override
-    public Value apply(List<Value> values) throws ScriptEvaluationException {
+    public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
         String url = values.get(0).asString();
         try {
             final String response = getHttpClient().request(new URL(url));

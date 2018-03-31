@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -26,7 +27,7 @@ public class LowercaseScriptFunction extends AbstractScriptFunction {
     }
 
     @Override
-    public Value apply(List<Value> values) throws ScriptEvaluationException {
+    public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
         if( values.size() == 1 ) {
             return new ConstantValue(values.get(0).asString().toLowerCase());
         }

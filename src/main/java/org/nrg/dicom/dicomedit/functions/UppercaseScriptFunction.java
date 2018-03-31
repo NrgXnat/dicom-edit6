@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -24,7 +25,7 @@ public class UppercaseScriptFunction extends AbstractScriptFunction {
     }
 
     @Override
-    public Value apply(List<Value> values) {
+    public Value apply(List<Value> values, DicomObjectI dicomObject) {
 
         return new ConstantValue(values.get(0).asString().toUpperCase());
     }

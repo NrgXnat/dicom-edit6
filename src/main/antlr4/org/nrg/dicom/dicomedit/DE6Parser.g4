@@ -15,6 +15,7 @@ statement
 	:	action
 //	|	constraint action
 	|	conditional_statement
+	|   method
 	|	initialization
 	|	description
 	|	export
@@ -63,6 +64,10 @@ number : INTEGER # intvalue
 termlist
 	:	term (COMMA term)*
 	;
+
+method
+    : ID '[' termlist? ']'
+    ;
 
 function
     : ID '[' termlist? ']'

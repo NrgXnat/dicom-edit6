@@ -37,7 +37,7 @@ public abstract class AbstractIndexedLabelFunction extends AbstractScriptFunctio
     }
 
     @Override
-    public Value apply(final List<Value> args) throws ScriptEvaluationException{
+    public Value apply(final List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException{
         return new MizerValueShim(getFormat(args)) {
             @Override
             public String on(final DicomObjectI dicomObject) throws ScriptEvaluationException {
