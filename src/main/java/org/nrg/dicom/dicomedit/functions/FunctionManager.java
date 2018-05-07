@@ -57,6 +57,7 @@ public class FunctionManager {
         register( new NewUIDScriptFunction());
         register( new GetURLScriptFunction());
         register( new RetainPrivateTagsScriptFunction());
+        register( new HashReferencedUIDsFunction());
 
         try {
             loadCustomFunctions();
