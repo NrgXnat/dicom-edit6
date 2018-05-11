@@ -90,7 +90,7 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
      */
     protected String getHashedUID( String prefix, String value) throws ScriptEvaluationException {
         String hash = UIDValue.getHashedUIDValue( value).asString();
-        hash = (hash.startsWith("2.35."))? hash.substring( "2.35.".length()): hash;
+        hash = (hash.startsWith("2.25."))? hash.substring( "2.25.".length()): hash;
         String newUID;
         if( prefix.endsWith(".")) {
             newUID = prefix + hash;
