@@ -10,7 +10,8 @@
 package org.nrg.dicom.dicomedit;
 
 import org.nrg.dicom.dicomedit.functions.LookupManager;
-import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -35,12 +36,14 @@ public class Anonymizer {
     private String outRootFileString;
     private PathMapper mapper;
 
-    public Anonymizer( String anonScriptFileString, String lookupTablePathString, String inRootFileString, String outRootFileString) {
+    private static final Logger logger = LoggerFactory.getLogger(Anonymizer.class);
+
+    public Anonymizer( String anonScriptFileString, String inRootFileString, String outRootFileString, String lookupTablePathString) {
         this.anonScriptFileString = anonScriptFileString;
         this.lookupTablePathString = lookupTablePathString;
         this.inRootFileString = inRootFileString;
         this.outRootFileString = outRootFileString;
-        this.mapper = new PathMapper( Paths.get(inRootFileString), Paths.get(outRootFileString));
+        this.mapper = new PathMapper( Paths.get(inRootFileString).toFile(), Paths.get(outRootFileString).toFile());
     }
 
     public static void main(String[] args) {
@@ -65,18 +68,17 @@ public class Anonymizer {
                 applicator = new ScriptApplicator(is);
             }
 
-            Path inPath = Paths.get( inRootFileString);
-            Path outPath = Paths.get( outRootFileString);
+            File inFile = new File( inRootFileString);
+            File outFile = new File( outRootFileString);
             if( lookupTablePathString != null) {
                 LookupManager.getInstance().load( Paths.get( lookupTablePathString).toFile());
             }
-            PathMapper mapper = new PathMapper( inPath, outPath);
-            anonymize( applicator, inPath.toFile(), mapper.map( inPath));
+            mapper = new PathMapper( inFile, outFile);
+            anonymize( applicator, inFile, mapper.map( inFile));
 
         } catch (Exception e) {
             String format = "Error processing \nscript = {0}, \ninputRoot = {1}, \noutputRoot = {2}\n";
-            System.out.println( MessageFormat.format(format, anonScriptFileString, inRootFileString, outRootFileString));
-            e.printStackTrace();
+            logger.error( MessageFormat.format(format, anonScriptFileString, inRootFileString, outRootFileString), e);
         }
     }
 
@@ -84,7 +86,7 @@ public class Anonymizer {
         try {
             if (inFile.isDirectory()) {
                 for (File f : inFile.listFiles()) {
-                    anonymize(applicator, f, mapper.map(f.toPath()));
+                    anonymize(applicator, f, mapper.map(f));
                 }
             } else {
                 try (FileOutputStream out = new FileOutputStream(outFile)) {
@@ -94,8 +96,7 @@ public class Anonymizer {
         }
         catch( Exception e) {
             String format = "Error processing \nscript = {0}, \ninput = {1}, \noutput = {2}\n";
-            System.out.println( MessageFormat.format(format, anonScriptFileString, inFile.getAbsolutePath(), outFile.getAbsolutePath()));
-            e.printStackTrace();
+            logger.error( MessageFormat.format(format, anonScriptFileString, inFile.getAbsolutePath(), outFile.getAbsolutePath()), e);
         }
     }
 
@@ -103,14 +104,30 @@ public class Anonymizer {
         Path inRootPath;
         Path outRootPath;
 
-        public PathMapper( Path inRoot, Path outRoot) {
-            this.inRootPath = inRoot;
-            this.outRootPath = outRoot;
+        public PathMapper( File inFile, File outFile) {
+            if( inFile.isDirectory() && outFile.isFile()) {
+                throw new IllegalArgumentException( MessageFormat.format("Can not map input directory '{0}' to file '{1}'.", inFile, outFile));
+            }
+            if( inFile.isDirectory()) {
+                inRootPath = inFile.getAbsoluteFile().toPath().toAbsolutePath();
+            }
+            else {
+                inRootPath = inFile.getAbsoluteFile().getParentFile().toPath().toAbsolutePath();
+            }
+            if( (! outFile.exists()) || outFile.isDirectory()) {
+                outRootPath = outFile.getAbsoluteFile().toPath().toAbsolutePath();
+            }
+            else {
+                outRootPath = outFile.getAbsoluteFile().getParentFile().toPath().toAbsolutePath();
+            }
         }
 
-        public File map( Path inFilePath) throws IOException {
+        public File map( File inFile) throws IOException {
+            Path inFilePath = inFile.toPath().toAbsolutePath();
+            logger.debug( "inRootPath: " + inRootPath.toString());
+            logger.debug( "inFilePath: " + inFilePath.toString());
             File outFile = outRootPath.resolve( inRootPath.relativize( inFilePath)).toFile();
-            File parent = outFile.getParentFile();
+            File parent = outFile.getAbsoluteFile().getParentFile();
             if( ! parent.exists()) {
                 Files.createDirectories( parent.toPath());
             }

@@ -59,6 +59,7 @@ public class FunctionManager {
         register( new RetainPrivateTagsScriptFunction());
         register( new HashReferencedUIDsFunction());
         register( new LookupFunction());
+        register( new ShiftDateByIncrementFunction());
 
         try {
             loadCustomFunctions();
