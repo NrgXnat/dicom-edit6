@@ -60,6 +60,8 @@ public class FunctionManager {
         register( new HashReferencedUIDsFunction());
         register( new LookupFunction());
         register( new ShiftDateByIncrementFunction());
+        register( new ShiftDateTimeByIncrementFunction());
+        register( new ShiftDateTimeByIncrementMethod());
 
         try {
             loadCustomFunctions();
