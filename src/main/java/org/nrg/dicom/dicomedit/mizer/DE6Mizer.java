@@ -130,6 +130,16 @@ public class DE6Mizer extends AbstractMizer {
         return "1.0";
     }
 
+    @Override
+    public void setContext(MizerContextWithScript script) throws MizerException {
+
+    }
+
+    @Override
+    public void removeContext(MizerContextWithScript script) {
+
+    }
+
     private static final List<VersionString> supportedVersions = Arrays.asList(new VersionString("6.0"), new VersionString("6.1"));
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
 }
