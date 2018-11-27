@@ -13,7 +13,7 @@
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.7.5-SNAPSHOT</version>
+        <version>1.7.5</version>
     </parent>
 
     <groupId>org.nrg.dicom</groupId>
@@ -88,7 +88,6 @@
         <dependency>
             <groupId>org.nrg.dicom</groupId>
             <artifactId>mizer</artifactId>
-            <version>1.0.5-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>org.nrg</groupId>
