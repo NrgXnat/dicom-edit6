@@ -57,11 +57,12 @@ public class FunctionManager {
         register( new NewUIDScriptFunction());
         register( new GetURLScriptFunction());
         register( new RetainPrivateTagsScriptFunction());
-        register( new HashReferencedUIDsFunction());
         register( new LookupFunction());
         register( new ShiftDateByIncrementFunction());
         register( new ShiftDateTimeByIncrementFunction());
         register( new ShiftDateTimeByIncrementMethod());
+        register( new MapUIDFunction());
+        register( new MapReferencedUIDsMethod());
 
         try {
             loadCustomFunctions();

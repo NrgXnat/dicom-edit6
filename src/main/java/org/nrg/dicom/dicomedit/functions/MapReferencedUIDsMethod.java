@@ -18,24 +18,26 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.objects.DicomObjectVisitor;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
-import org.nrg.dicom.mizer.values.UIDValue;
 import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.text.MessageFormat;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * Hash the referenced uids and prepend the prefix.
+ * Map the referenced uids and prepend the prefix.
  *
  */
-public class HashReferencedUIDsFunction extends AbstractScriptFunction {
+public class MapReferencedUIDsMethod extends AbstractScriptFunction {
 
-    private static final Logger logger = LoggerFactory.getLogger(HashReferencedUIDsFunction.class);
+    private static final Logger logger = LoggerFactory.getLogger(MapReferencedUIDsMethod.class);
+    private Map<String, String> uidMap = new HashMap<>();
 
-    public HashReferencedUIDsFunction() {
-        super("hashReferencedUIDs", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
+    public MapReferencedUIDsMethod() {
+        super("mapReferencedUIDs", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
     }
 
     @Override
@@ -55,8 +57,11 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
                             TagPath tp = TagPathFactory.createInstance(v.asString());
                             if (tp.isMatch(tagPath)) {
                                 String uid = dicomObject.getString( dicomElement.tag());
-                                String newUID = getHashedUID( prefix, uid);
-                                dicomObject.putString( dicomElement.tag(), newUID);
+                                if( ! uidMap.containsKey( uid)) {
+                                    String newUID = UIDUtils.createUID( prefix);
+                                    uidMap.put( uid, newUID);
+                                }
+                                dicomObject.putString( dicomElement.tag(), uidMap.get( uid));
                                 return;
                             }
                         } catch (MizerException e) {
@@ -80,27 +85,6 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
         return AbstractMizerValue.VOID;
     }
 
-    /**
-     * Generate a new UID by appending the hash of the provided value to the prefix.
-     *
-     * @param prefix The prefix of the new UID.  (Handles trailing "." appropriately)
-     * @param value The value to be hashed.
-     * @return the new UID.
-     * @throws ScriptEvaluationException
-     */
-    protected String getHashedUID( String prefix, String value) throws ScriptEvaluationException {
-        String hash = UIDValue.getHashedUIDValue( value).asString();
-        hash = (hash.startsWith("2.25."))? hash.substring( "2.25.".length()): hash;
-        String newUID;
-        if( prefix.endsWith(".")) {
-            newUID = prefix + hash;
-        }
-        else {
-            newUID = prefix + "." + hash;
-        }
-        return newUID;
-    }
-
     protected void tooFewArguments(List<Value> values) {
 
         String arguments;
@@ -115,7 +99,7 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
                 arguments = null;
         }
 
-        MessageFormat message = new MessageFormat("hashReferencedUIDs illegal arguments: '{0}'. Expect uid-prefix-string, tagpath-string");
+        MessageFormat message = new MessageFormat("mapReferencedUIDs illegal arguments: '{0}'. Expect uid-prefix-string, tagpath-string");
         throw new ScriptEvaluationRuntimeException(message.format(arguments));
     }
 
