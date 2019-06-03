@@ -21,6 +21,7 @@ import java.io.PrintStream;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  * Run test to delete from multiple blocks in the same private group.
@@ -33,12 +34,140 @@ public class TestTagDigitWildCards {
 
     private static final Logger logger = LoggerFactory.getLogger(TestTagDigitWildCards.class);
 
-    private static final String S_ASSIGN_TO_WILDCARD = "version \"6.1\"\n(0018,901@) := \"NO\"\n";
+    private static final String S_ASSIGN_TO_WILDCARD = "version \"6.1\"\n(0018,901X) := \"NO\"\n";
+    private static final String S_ASSIGN_TO_ODD_WILDCARD = "version \"6.1\"\n(0018,901#) := \"NO\"\n";
+    private static final String S_ASSIGN_TO_EVEN_WILDCARD = "version \"6.1\"\n(0018,901@) := \"NO\"\n";
+    private static final String S_DELETE_EVEN_WILDCARD = "version \"6.1\"\n-(0018,900@)\n";
+    private static final String S_DELETE_ODD_WILDCARD = "version \"6.1\"\n-(0018,900#)\n";
     private static final String S_DELETE_WILDCARD = "version \"6.1\"\n-(0018,900X)\n";
 
 
     @Test
-    public void testDeleteFuji31() throws Exception {
+    public void testAssignEvenDigit() throws Exception {
+        final DicomObjectI src_dobj = createTestObject();
+
+        try {
+            final ScriptApplicator sa = new ScriptApplicator(bytes(S_ASSIGN_TO_WILDCARD));
+            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            fail("Expected an Exception to be thrown");
+        }
+        catch( Exception e) {
+            System.out.println(e);
+            logger.info("Expected exception. Can not assign to wild card (multiple values):  " + e.getMessage());
+        }
+
+    }
+
+//    @Test
+//    public void testAssignOddDigit() throws Exception {
+//        final DicomObjectI src_dobj = createTestObject();
+//
+//        try {
+//            final ScriptApplicator sa = new ScriptApplicator(bytes(S_ASSIGN_TO_ODD_WILDCARD));
+//            final DicomObjectI result_dobj = sa.apply(src_dobj);
+//            fail("Expected an Exception to be thrown");
+//        }
+//        catch( Exception e) {
+//            logger.info("Expected exception. Can not assign to wild card (multiple values):  " + e.getMessage());
+//        }
+//
+//    }
+
+    @Test
+    public void testDeleteEvenDigit() throws Exception {
+        final DicomObjectI src_dobj = createTestObject();
+
+        assertTrue( src_dobj.contains(t9000));
+        assertTrue( src_dobj.contains(t9001));
+        assertTrue( src_dobj.contains(t9002));
+        assertTrue( src_dobj.contains(t9003));
+        assertTrue( src_dobj.contains(t9004));
+        assertTrue( src_dobj.contains(t9005));
+        assertTrue( src_dobj.contains(t9006));
+        assertTrue( src_dobj.contains(t9007));
+        assertTrue( src_dobj.contains(t9008));
+        assertTrue( src_dobj.contains(t9009));
+        assertTrue( src_dobj.contains(t900a));
+        assertTrue( src_dobj.contains(t900b));
+        assertTrue( src_dobj.contains(t900c));
+        assertTrue( src_dobj.contains(t900d));
+        assertTrue( src_dobj.contains(t900e));
+        assertTrue( src_dobj.contains(t900f));
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_EVEN_WILDCARD));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertFalse( result_dobj.contains(t9000));
+        assertTrue( result_dobj.contains(t9001));
+        assertFalse( result_dobj.contains(t9002));
+        assertTrue( result_dobj.contains(t9003));
+        assertFalse( result_dobj.contains(t9004));
+        assertTrue( result_dobj.contains(t9005));
+        assertFalse( result_dobj.contains(t9006));
+        assertTrue( result_dobj.contains(t9007));
+        assertFalse( result_dobj.contains(t9008));
+        assertTrue( result_dobj.contains(t9009));
+        assertFalse( result_dobj.contains(t900a));
+        assertTrue( result_dobj.contains(t900b));
+        assertFalse( result_dobj.contains(t900c));
+        assertTrue( result_dobj.contains(t900d));
+        assertFalse( result_dobj.contains(t900e));
+        assertTrue( result_dobj.contains(t900f));
+
+        logger.info(result_dobj.toString());
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
+    }
+
+    @Test
+    public void testDeleteOddDigit() throws Exception {
+        final DicomObjectI src_dobj = createTestObject();
+
+        assertTrue( src_dobj.contains(t9000));
+        assertTrue( src_dobj.contains(t9001));
+        assertTrue( src_dobj.contains(t9002));
+        assertTrue( src_dobj.contains(t9003));
+        assertTrue( src_dobj.contains(t9004));
+        assertTrue( src_dobj.contains(t9005));
+        assertTrue( src_dobj.contains(t9006));
+        assertTrue( src_dobj.contains(t9007));
+        assertTrue( src_dobj.contains(t9008));
+        assertTrue( src_dobj.contains(t9009));
+        assertTrue( src_dobj.contains(t900a));
+        assertTrue( src_dobj.contains(t900b));
+        assertTrue( src_dobj.contains(t900c));
+        assertTrue( src_dobj.contains(t900d));
+        assertTrue( src_dobj.contains(t900e));
+        assertTrue( src_dobj.contains(t900f));
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ODD_WILDCARD));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertTrue( result_dobj.contains(t9000));
+        assertFalse( result_dobj.contains(t9001));
+        assertTrue( result_dobj.contains(t9002));
+        assertFalse( result_dobj.contains(t9003));
+        assertTrue( result_dobj.contains(t9004));
+        assertFalse( result_dobj.contains(t9005));
+        assertTrue( result_dobj.contains(t9006));
+        assertFalse( result_dobj.contains(t9007));
+        assertTrue( result_dobj.contains(t9008));
+        assertFalse( result_dobj.contains(t9009));
+        assertTrue( result_dobj.contains(t900a));
+        assertFalse( result_dobj.contains(t900b));
+        assertTrue( result_dobj.contains(t900c));
+        assertFalse( result_dobj.contains(t900d));
+        assertTrue( result_dobj.contains(t900e));
+        assertFalse( result_dobj.contains(t900f));
+
+        logger.info(result_dobj.toString());
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
+    }
+
+
+    @Test
+    public void testDeleteAnyDigit() throws Exception {
         final DicomObjectI src_dobj = createTestObject();
 
         logger.info(src_dobj.toString());
@@ -81,8 +210,8 @@ public class TestTagDigitWildCards {
         assertFalse( result_dobj.contains(t900f));
 
         logger.info(result_dobj.toString());
-        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-        dv.visit( result_dobj);
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
     }
 
 

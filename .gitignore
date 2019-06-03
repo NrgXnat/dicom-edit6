@@ -7,3 +7,4 @@
 /ide-bin/
 .classpath
 .project
+/src/main/antlr4/org/nrg/dicom/dicomedit/DE6Lexer.tokens

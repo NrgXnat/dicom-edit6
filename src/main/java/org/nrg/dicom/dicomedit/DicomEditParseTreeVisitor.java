@@ -120,7 +120,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitDescibeHiddenVariable(DE6Parser.DescibeHiddenVariableContext ctx) {
+    public Value visitDescribeHiddenVariable(DE6Parser.DescribeHiddenVariableContext ctx) {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {

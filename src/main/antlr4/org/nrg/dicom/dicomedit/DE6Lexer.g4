@@ -27,7 +27,9 @@ MATCHES :       '~';
 NOT_MATCHES	:	'!~';
 ASSIGN	:	':=';
 DESCRIBE:	'describe';
-HIDDEN_TOKEN	:	'hidden';
+HIDDEN_TOKEN:	'hidden';
+CONST_TOKEN:	'const';
+IMMUTABLE_TOKEN	:	'immutable';
 EXPORT  :	'export';
 REMOVE_ALL_PRIVATE_TAGS  :	'removeAllPrivateTags';
 VERSION_WORD  :	'version';
@@ -91,5 +93,5 @@ fragment UNICODE_ESC
 OPEN: '{'  -> mode(PVT_CREATOR_MODE) ;
 
 mode PVT_CREATOR_MODE ;
-PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ')* ;
+PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '_')* ;
 CLOSE : '}'  -> mode(DEFAULT_MODE) ;

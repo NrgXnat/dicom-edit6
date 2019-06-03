@@ -18,6 +18,7 @@ import java.io.ByteArrayInputStream;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 /**
  * Run tests for issue DE-11 (not removing elements in sequences: '*' wild card).
@@ -39,6 +40,8 @@ public class TestDeleteEverywhere {
 
         final DicomObjectI src_dobj = createTestObject();
 
+        assertTrue( src_dobj.contains(0x00080100));
+        assertTrue( src_dobj.contains(s00));
         assertEquals( "MR", src_dobj.getString(0x00080060));
         assertEquals( "toplevel", src_dobj.getString(0x00080100));
         assertEquals( "value0", src_dobj.getString(s00));
