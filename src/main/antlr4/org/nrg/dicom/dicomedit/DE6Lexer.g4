@@ -26,6 +26,7 @@ NOT_EQUALS :   '!=';
 MATCHES :       '~';
 NOT_MATCHES	:	'!~';
 ASSIGN	:	':=';
+ASSIGN_IF_EXISTS	:	'?=';
 DESCRIBE:	'describe';
 HIDDEN_TOKEN:	'hidden';
 CONST_TOKEN:	'const';

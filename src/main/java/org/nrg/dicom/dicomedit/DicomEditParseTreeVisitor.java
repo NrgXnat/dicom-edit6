@@ -167,6 +167,32 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
+    public Value visitAssign_if_exists(DE6Parser.Assign_if_existsContext ctx) {
+        logger.debug("Encountered assign_if_exists: " + ctx.getText());
+        Value assignedValue = visit( ctx.value());
+        if( VOID.equals(assignedValue)) {
+            throw new IllegalArgumentException("Assigned value is VOID.");
+        }
+        String assignedString = assignedValue.asString();
+
+        Value lvalue = visit(ctx.lvalue());
+        if( VOID.equals(lvalue)) {
+            throw new IllegalArgumentException("Value assigned to can not be VOID.");
+        }
+        TagPath tp = (TagPath) lvalue.asObject();
+
+        if( dicomObject.contains(tp)) {
+            logger.debug("Assigned: " + tp + " = " + assignedString);
+            dicomObject.assign(tp, assignedString);
+        }
+        else {
+            logger.debug("Skip assignment to non-existant tag: " + tp + " ?= " + assignedString);
+        }
+
+        return assignedValue;
+    }
+
+    @Override
     public Value visitTag(DE6Parser.TagContext ctx) {
         return visit( ctx.getChild(0));
     }

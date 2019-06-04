@@ -25,13 +25,16 @@ statement
 
 action
 	:	assignment
+	|	assign_if_exists
 	|	deletion
 	|	initialization
 	|	echo
     ;
 
+assign_if_exists: lvalue ASSIGN_IF_EXISTS value;
+
 assignment
-	:	lvalue ':=' value
+	:	lvalue ASSIGN value
 //	|	TAG ':=' NEW ID
 //	|	TAG ':=' NEW ID LEFT termlist RIGHT
 	;
