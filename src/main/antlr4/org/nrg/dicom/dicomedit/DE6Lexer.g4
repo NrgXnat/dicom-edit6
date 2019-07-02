@@ -94,5 +94,5 @@ fragment UNICODE_ESC
 OPEN: '{'  -> mode(PVT_CREATOR_MODE) ;
 
 mode PVT_CREATOR_MODE ;
-PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '_')* ;
+PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '_' | '-')* ;
 CLOSE : '}'  -> mode(DEFAULT_MODE) ;
