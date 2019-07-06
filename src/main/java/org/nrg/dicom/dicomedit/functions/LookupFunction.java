@@ -40,7 +40,7 @@ public class LookupFunction extends AbstractScriptFunction {
 
             final String keyType = values.get(0).asString();
             final String key = values.get(1).asString();
-            final String newValueString = LookupManager.getInstance().get( keyType, key);
+            final String newValueString = LookupManager.getInstance().lookup( keyType, key);
             return new ConstantValue( newValueString);
 
         } else {

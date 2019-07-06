@@ -9,21 +9,12 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
-import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.nrg.dicom.mizer.values.AbstractMizerValue;
-import org.nrg.dicom.mizer.values.Value;
+import org.nrg.dicom.dicomedit.LookupTable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
-import java.io.*;
-import java.text.MessageFormat;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Properties;
+import java.io.File;
+import java.io.IOException;
 
 /**
  * Provide API to all Lookup functions.
@@ -33,23 +24,24 @@ import java.util.Properties;
 public class LookupManager {
     private static final Logger logger = LoggerFactory.getLogger(LookupManager.class);
     private static LookupManager lookupManager;
-    private static Map<String,Map<String, String>> lookupMaps;
+    private static LookupTable lookupTable;
 
     /**
      * Construct the LookupManager.
      *
-     * This is private constructor. Use <code>FunctionManager.getInstance()</code> to get the singleton instance.
+     * This is private constructor. Use <code>LookupManager.getInstance()</code> to get the singleton instance.
      */
     private LookupManager() {
-        lookupMaps = new HashMap<>();
+        lookupTable = new LookupTable();
         lookupManager = this;
     }
 
+    public static void setLookupTable( LookupTable lt) {
+        LookupManager.getInstance().lookupTable = lt;
+    }
+
     public void add( String keyType, String key, String value) {
-        if( ! lookupMaps.containsKey( keyType)) {
-            lookupMaps.put( keyType, new HashMap<String, String>());
-        }
-        lookupMaps.get(keyType).put( key, value);
+        LookupManager.getInstance().lookupTable.add( keyType, key, value);
     }
 
     /**
@@ -59,18 +51,8 @@ public class LookupManager {
      * @param key
      * @return
      */
-    public String get( String keyType, String key) {
-        String value = null;
-        if( lookupMaps.containsKey( keyType)) {
-            value = lookupMaps.get(keyType).get(key);
-            if( value == null) {
-                logger.debug("Unknown keyType/key: " + keyType + "/" + key);
-            }
-        }
-        else {
-            logger.debug("Unknown keyType: " + keyType);
-        }
-        return value;
+    public String lookup( String keyType, String key) {
+        return LookupManager.getInstance().lookupTable.lookup( keyType, key);
     }
 
     /**
@@ -86,39 +68,14 @@ public class LookupManager {
     }
 
     public void load( String line) {
-        if( ! line.isEmpty() && ! line.trim().startsWith("//")) {
-            String[] tokens = line.split("=");
-            if( tokens.length == 2) {
-                String keys = tokens[0].trim();
-                String value = tokens[1].trim();
-                String[] keyTokens = keys.split("/");
-                if( keyTokens.length == 2) {
-                    String keyType = keyTokens[0].trim();
-                    String key = keyTokens[1];
-                    add( keyType, key, value);
-                }
-                else {
-                    logger.debug("Unrecognized key pair '" + keys + "' in line " + line);
-                }
-            }
-            else {
-                logger.debug("Unrecognized line: " + line);
-            }
-        }
+        LookupManager.getInstance().lookupTable.load( line);
     }
 
     public void load( File file) throws IOException {
-        try (BufferedReader reader = new BufferedReader( new FileReader( file))) {
-            String line;
-            while( (line = reader.readLine()) != null) {
-                load( line);
-            }
-        }
+        LookupManager.getInstance().lookupTable.load( file);
     }
 
     public void load( String[] lines) throws IOException {
-        for( String line: lines) {
-            load( line);
-        }
+        LookupManager.getInstance().lookupTable.load( lines);
     }
 }

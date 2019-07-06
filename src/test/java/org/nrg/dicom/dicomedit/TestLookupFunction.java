@@ -32,12 +32,12 @@ public class TestLookupFunction {
 //    private static final File FILE4 = _resourceManager.getTestResourceFile("short.dcm");
 
     /**
-     * Test 1 level sequence with multiple items.
+     * Test script with lookup.
      *
      * @throws MizerException
      */
     @Test
-    public void testStructureSetROISequence() throws MizerException {
+    public void testScriptWithLookup() throws MizerException {
 
         String script =
              "(0010,0010) := lookup[ \"pn\", (0010,0010) ] \n"

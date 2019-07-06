@@ -20,6 +20,11 @@ import java.util.List;
  * a {@link ScriptApplicator}
  */
 public class DE6Script extends AbstractMizerScript {
+
+    private static final Logger logger = LoggerFactory.getLogger(DE6Script.class);
+    private final ParseTree _tree;
+    private final LookupTable _lookupTable;
+
     public DE6Script(final String script) throws MizerException {
         this(new StringReader(script));
     }
@@ -28,18 +33,38 @@ public class DE6Script extends AbstractMizerScript {
         this(new InputStreamReader(input));
     }
 
+    public DE6Script(final InputStream input, InputStream lookupTableStream) throws MizerException {
+        this(new InputStreamReader(input), new InputStreamReader( lookupTableStream));
+    }
+
     public DE6Script(final Reader reader) throws MizerException {
         super(reader);
         _tree = createParseTree();
+        _lookupTable = new LookupTable();
+    }
+
+    public DE6Script(final Reader scriptReader, final Reader lookupTableReader) throws MizerException {
+        super( scriptReader);
+        _tree = createParseTree();
+        try {
+            _lookupTable = new LookupTable( lookupTableReader);
+        } catch (IOException e) {
+            throw new MizerException(e);
+        }
     }
 
     public DE6Script(final List<String> statements) throws MizerException {
         super(statements);
         _tree = createParseTree();
+        _lookupTable = new LookupTable();
     }
 
     protected ParseTree getParseTree() {
         return _tree;
+    }
+
+    public LookupTable getLookupTable() {
+        return _lookupTable;
     }
 
     @Override
@@ -73,8 +98,4 @@ public class DE6Script extends AbstractMizerScript {
             throw new MizerException("Failed creating DE6Lexer.", e);
         }
     }
-
-    private static final Logger logger = LoggerFactory.getLogger(DE6Script.class);
-
-    private final ParseTree _tree;
 }
