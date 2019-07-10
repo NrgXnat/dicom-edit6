@@ -9,13 +9,15 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.nrg.dicom.dicomedit.functions.LookupManager;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -41,21 +43,15 @@ public class SerialScriptAnonymizer {
 
     private static final Logger logger = LoggerFactory.getLogger(SerialScriptAnonymizer.class);
 
-    public SerialScriptAnonymizer(List<ScriptSpec> scriptSpecs, Path inRootPath, Path outRootPath) throws MizerException {
-        for( ScriptSpec spec: scriptSpecs) {
-            try {
-                scripts.add( new DE6Script( new FileReader( spec.scriptPath.toFile()), new FileReader( spec.lookupTablePath.toFile())));
-            } catch (FileNotFoundException e) {
-                throw new MizerException("Error creating dicom edit script.", e);
-            }
-        }
+    public SerialScriptAnonymizer(List<DE6Script> scripts, Path inRootPath, Path outRootPath) throws MizerException {
+        this.scripts = scripts;
         this.inRootPath = inRootPath;
         this.outRootPath = outRootPath;
         this.mapper = new PathMapper( inRootPath.toFile(), outRootPath.toFile());
     }
 
     public static void main(String[] args) {
-        List<ScriptSpec> scriptSpecs = new ArrayList<>();
+        List<DE6Script> scripts = new ArrayList<>();
         Path inRootPath = null;
         Path outRootPath = null;
 
@@ -63,17 +59,26 @@ public class SerialScriptAnonymizer {
         while( iarg < args.length) {
             switch( args[ iarg]) {
                 case "-s":
-                    String scriptPath = nextArg( args, ++iarg);
-                    if( scriptPath == null) {
+                    String scriptPathArg = nextArg( args, ++iarg);
+                    if( scriptPathArg == null) {
                         String msg = "Missing scriptPath argument for flag -s";
                         System.out.println(msg);
                         System.exit(1);
                     }
-                    ScriptSpec scriptSpec = new ScriptSpec();
-                    String[] tokens = scriptPath.split(",");
-                    scriptSpec.scriptPath = Paths.get(tokens[0].trim());
-                    scriptSpec.lookupTablePath = (tokens.length > 1)? Paths.get(tokens[1].trim()): null;
-                    scriptSpecs.add( scriptSpec);
+                    String[] tokens = scriptPathArg.split(",");
+                    File scriptFile = new File(tokens[0].trim());
+                    File lookupTableFile = (tokens.length > 1)? new File(tokens[1].trim()): null;
+
+                    try {
+                        FileReader scriptReader = new FileReader( scriptFile);
+                        FileReader lookupFileReader = (lookupTableFile != null)? new FileReader( lookupTableFile): null;
+                        scripts.add( new DE6Script( scriptReader, lookupFileReader));
+                    }
+                    catch( Exception e) {
+                        String msg = "Error loading script: " + e.getMessage();
+                        System.out.println(msg);
+                        System.exit(1);
+                    }
                     iarg++;
                     break;
                 case "-i":
@@ -103,19 +108,7 @@ public class SerialScriptAnonymizer {
             }
         }
 
-        if( ! scriptSpecs.isEmpty()) {
-            for( ScriptSpec spec: scriptSpecs) {
-                if( ! spec.scriptPath.toFile().exists()) {
-                    System.out.println("Script file not found: " + spec.scriptPath);
-                    System.exit(1);
-                }
-                if( spec.lookupTablePath != null && ! spec.lookupTablePath.toFile().exists()) {
-                    System.out.println("Lookup table file not found: " + spec.lookupTablePath);
-                    System.exit(1);
-                }
-            }
-        }
-        else {
+        if( scripts.isEmpty()) {
             System.out.println("No scripts were specified.");
             printUsage();
             System.exit(1);
@@ -134,27 +127,11 @@ public class SerialScriptAnonymizer {
         }
 
         try {
-            SerialScriptAnonymizer anonymizer = new SerialScriptAnonymizer( scriptSpecs, inRootPath, outRootPath);
+            SerialScriptAnonymizer anonymizer = new SerialScriptAnonymizer( scripts, inRootPath, outRootPath);
             anonymizer.anon();
 
         } catch (MizerException | IOException e) {
             e.printStackTrace();
-        }
-    }
-
-    private static class ScriptSpec {
-        Path scriptPath;
-        Path lookupTablePath;
-
-        public boolean exists() {
-            boolean scriptExists = scriptPath.toFile().exists();
-            boolean lookupExists = (lookupTablePath != null)? lookupTablePath.toFile().exists(): true;
-            return scriptExists && lookupExists;
-        }
-
-        public String toString() {
-            String lookup = ((lookupTablePath != null)? lookupTablePath.toString(): "none");
-            return "script file: " + scriptPath + ", lookup table file: " + lookup;
         }
     }
 
@@ -169,7 +146,6 @@ public class SerialScriptAnonymizer {
         System.out.println();
     }
 
-
     public void anon() throws IOException, MizerException {
         final List<SerialScriptApplicator> applicators = new ArrayList<>();
         final SerialScriptApplicator applicator;
@@ -182,6 +158,17 @@ public class SerialScriptAnonymizer {
         anonymize( applicator, inFile, mapper.map( inFile));
     }
 
+    /**
+     * Anonymize the input file and write result to outFile.
+     *
+     * Log all exceptions but do not throw the exception if it contains "Not a DICOM Stream".  This allows recursion
+     * through directories that contain file types in addition to DICOM.
+     *
+     * @param applicator
+     * @param inFile
+     * @param outFile
+     * @throws MizerException
+     */
     protected void anonymize( SerialScriptApplicator applicator, File inFile, File outFile) throws MizerException {
         try {
             if (inFile.isDirectory()) {
@@ -200,11 +187,27 @@ public class SerialScriptAnonymizer {
             }
         }
         catch( Exception e) {
-            String format = "Error processing input = {0}, \noutput = {1}\n";
-            String msg = MessageFormat.format(format, inFile, outFile);
-            logger.error( MessageFormat.format(format, inFile, outFile), e);
-            throw new MizerException(msg, e);
+            if( isNotDICOM(e)) {
+                String format = "Skipped processing input = {0}\n";
+                String msg = MessageFormat.format(format, inFile);
+                logger.warn( msg);
+            }
+            else {
+                String format = "Error processing input = {0}, \noutput = {1}\n";
+                String msg = MessageFormat.format(format, inFile, outFile);
+                logger.error( msg, e);
+                throw new MizerException(msg, e);
+            }
         }
+    }
+
+    /**
+     *
+     * @param e
+     * @return
+     */
+    public boolean isNotDICOM( Exception e) {
+        return e.getMessage().contains("Not a DICOM Stream");
     }
 
     protected class PathMapper {

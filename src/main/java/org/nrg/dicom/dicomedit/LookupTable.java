@@ -36,9 +36,17 @@ public class LookupTable {
         load( new FileReader( file));
     }
 
+    /**
+     * Construct the LookupTable from the specified reader.
+     *
+     * @param reader can be null to indicate non-existent table.
+     * @throws IOException
+     */
     public LookupTable( Reader reader) throws IOException {
         this();
-        load( reader);
+        if( reader != null) {
+            load(reader);
+        }
     }
 
     public void add( String keyType, String key, String value) {

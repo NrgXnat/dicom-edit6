@@ -73,7 +73,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>org.nrg.dicom.dicomedit.Anonymizer</mainClass>
+                            <mainClass>org.nrg.dicom.dicomedit.SerialScriptAnonymizer</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
