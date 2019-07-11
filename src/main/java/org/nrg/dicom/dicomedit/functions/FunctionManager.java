@@ -63,6 +63,8 @@ public class FunctionManager {
         register( new ShiftDateTimeByIncrementMethod());
         register( new MapUIDFunction());
         register( new MapReferencedUIDsMethod());
+        register( new DeleteFunction());
+        register( new SetFunction());
 
         try {
             loadCustomFunctions();

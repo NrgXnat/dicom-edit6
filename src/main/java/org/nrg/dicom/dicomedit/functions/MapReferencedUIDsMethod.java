@@ -54,7 +54,7 @@ public class MapReferencedUIDsMethod extends AbstractScriptFunction {
                     logger.debug(tagPath + " : " + dicomElement);
                     for (Value v : tagPathValues) {
                         try {
-                            TagPath tp = TagPathFactory.createInstance(v.asString());
+                            TagPath tp = TagPathFactory.createDE6Instance(v.asString());
                             if (tp.isMatch(tagPath)) {
                                 String uid = dicomObject.getString( dicomElement.tag());
                                 if( ! uidMap.containsKey( uid)) {

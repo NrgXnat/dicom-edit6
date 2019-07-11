@@ -46,7 +46,7 @@ public class RetainPrivateTagsScriptFunction extends AbstractScriptFunction {
                 if( tagPath.getLastTag() instanceof TagPrivate) {
                     for( Value v: values) {
                         try {
-                            TagPath tp = TagPathFactory.createInstance(v.asString());
+                            TagPath tp = TagPathFactory.createDE6Instance(v.asString());
                             if (tp.isMatch(tagPath)) {
                                 return;
                             }
