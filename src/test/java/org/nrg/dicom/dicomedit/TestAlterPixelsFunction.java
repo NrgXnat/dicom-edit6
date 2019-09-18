@@ -21,6 +21,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -40,7 +41,32 @@ public class TestAlterPixelsFunction {
 
     /**
      * Test script with supported pixel editor.
+     *
+     * Writes output in /tmp.  Currently need to open the image in a viewer to confirm it looks as expected.
      */
+    @Test
+    public void testPixelEdit() {
+        try {
+            String script =
+                    "alterPixels[\"rectangle\", \"l=100, t=100, r=200, b=200\", \"solid\", \"v=100\"] \n";
+
+            ClassLoader loader = TestAlterPixelsFunction.class.getClassLoader();
+            File file = new File( loader.getResource("dicom/US-evle-mono2-8bits.dcm").toURI());
+            final DicomObjectI src_dobj = DicomObjectFactory.newInstance( file);
+
+            final ScriptApplicator sa = new ScriptApplicator( bytes(script));
+            final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+            Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
+            try (FileOutputStream os = new FileOutputStream(f.toFile())) {
+                result_dobj.write(os);
+            }
+        }
+        catch(IOException | MizerException | URISyntaxException e) {
+            fail("Unexpected exception: " + e);
+        }
+    }
+
     @Test
     public void testSupportedEditor() {
         try {
