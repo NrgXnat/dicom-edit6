@@ -51,6 +51,7 @@ public class TestDeleteStatement {
     private static final String S_DELETE_ENTIRE_SEQ = "-(0012,0064)\n";
     private static final String S_DELETE_SEQ_ITEM = "-(0012,0064)[0]\n";
     private static final String S_DELETE_ELEMENT_IN_SEQ_ITEM = "-(0012,0064)[1]/(0008,0104)\n";
+    private static final String S_DELETE_ELEMENT_IN_ALL_SEQ_ITEM = "-(0012,0064)[%]/(0008,0104)\n";
     private static final String S_DELETE_ELEMENT_EVERYWHERE = "- * / (0010, 0010)\n";
     private static final String S_DELETE_ELEMENT_BELOW_FIRST_LEVEL = "- + / (0010, 0010)\n";
     private static final String S_DELETE_ELEMENT_ONLY_SECOND_LEVEL = "- . / (0010, 0010)\n";
@@ -168,6 +169,44 @@ public class TestDeleteStatement {
         assertTrue( result_dobj.contains(s01));
         assertTrue( result_dobj.contains(s02));
         assertTrue( result_dobj.contains(s03));
+        assertTrue( result_dobj.contains(s10));
+        assertTrue( result_dobj.contains(s11));
+        assertTrue( result_dobj.contains(s12));
+        assertFalse( result_dobj.contains(s13));
+        logger.info(result_dobj.toString());
+    }
+
+    @Test
+    public void testDeleteSeqAllItemElement() throws Exception {
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
+        logger.info(src_dobj.toString());
+        int[] s = {0x00120064};
+        assertTrue( src_dobj.contains(s));
+        int[] s00 = {0x00120064,0,0x00080100};
+        assertTrue( src_dobj.contains(s00));
+        int[] s01 = {0x00120064,0,0x00080102};
+        assertTrue( src_dobj.contains(s01));
+        int[] s02 = {0x00120064,0,0x00080103};
+        assertTrue( src_dobj.contains(s02));
+        int[] s03 = {0x00120064,0,0x00080104};
+        assertTrue( src_dobj.contains(s03));
+        int[] s10 = {0x00120064,1,0x00080100};
+        assertTrue( src_dobj.contains(s10));
+        int[] s11 = {0x00120064,1,0x00080102};
+        assertTrue( src_dobj.contains(s11));
+        int[] s12 = {0x00120064,1,0x00080103};
+        assertTrue( src_dobj.contains(s12));
+        int[] s13 = {0x00120064,1,0x00080104};
+        assertTrue( src_dobj.contains(s13));
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_IN_ALL_SEQ_ITEM));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertTrue( result_dobj.contains(s));
+        assertTrue( result_dobj.contains(s00));
+        assertTrue( result_dobj.contains(s01));
+        assertTrue( result_dobj.contains(s02));
+        assertFalse( result_dobj.contains(s03));
         assertTrue( result_dobj.contains(s10));
         assertTrue( result_dobj.contains(s11));
         assertTrue( result_dobj.contains(s12));

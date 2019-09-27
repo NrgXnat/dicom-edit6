@@ -14,10 +14,7 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -146,7 +143,7 @@ public class SerialScriptAnonymizer {
         System.out.println();
     }
 
-    public void anon() throws IOException, MizerException {
+    public void anon() throws IOException {
         final List<SerialScriptApplicator> applicators = new ArrayList<>();
         final SerialScriptApplicator applicator;
 
@@ -155,40 +152,53 @@ public class SerialScriptAnonymizer {
         File inFile = inRootPath.toFile();
         File outFile = outRootPath.toFile();
         mapper = new PathMapper( inFile, outFile);
-        anonymize( applicator, inFile, mapper.map( inFile));
+        List<File> errors = anonymize( applicator, inFile, mapper.map( inFile));
+        logger.warn("The following {} files generated errors:", errors.size());
+        for( File f: errors) {
+            logger.warn("{}", f);
+        }
     }
 
     /**
-     * Anonymize the input file and write result to outFile.
+     * Anonymize the input file and write result to outFile. Return a list of files that had processing errors.
      *
      * Log all exceptions but do not throw the exception if it contains "Not a DICOM Stream".  This allows recursion
      * through directories that contain file types in addition to DICOM.
+     * Log all exceptions and record files with errors.  This allows the recursion through directories to continue
+     * despite some errors.
      *
      * @param applicator
      * @param inFile
      * @param outFile
-     * @throws MizerException
+     * @return list of files that had processing errors.
      */
-    protected void anonymize( SerialScriptApplicator applicator, File inFile, File outFile) throws MizerException {
+    protected List<File> anonymize( SerialScriptApplicator applicator, File inFile, File outFile) {
+        List<File> errors = new ArrayList<>();
+
         try {
             if (inFile.isDirectory()) {
                 for (File f : inFile.listFiles()) {
-                    anonymize(applicator, f, mapper.map(f));
+                    errors.addAll( anonymize(applicator, f, mapper.map(f)));
                 }
             } else {
-                DicomObjectI outObj = applicator.apply(inFile);
-                File parent = outFile.getAbsoluteFile().getParentFile();
-                if (!parent.exists()) {
-                    Files.createDirectories(parent.toPath());
+                if( isDICOMPart10( inFile)) {
+                    DicomObjectI outObj = applicator.apply(inFile);
+                    File parent = outFile.getAbsoluteFile().getParentFile();
+                    if (!parent.exists()) {
+                        Files.createDirectories(parent.toPath());
+                    }
+                    try (FileOutputStream out = new FileOutputStream(outFile)) {
+                        outObj.write(out);
+                    }
                 }
-                try (FileOutputStream out = new FileOutputStream(outFile)) {
-                    outObj.write(out);
+                else {
+                    logger.warn("Skipped processing non-Part10 DICOM input: {}", inFile);
                 }
             }
         }
         catch( Exception e) {
             if( isNotDICOM(e)) {
-                String format = "Skipped processing input = {0}\n";
+                String format = "Skipped processing non-DICOM input = {0}\n";
                 String msg = MessageFormat.format(format, inFile);
                 logger.warn( msg);
             }
@@ -196,9 +206,10 @@ public class SerialScriptAnonymizer {
                 String format = "Error processing input = {0}, \noutput = {1}\n";
                 String msg = MessageFormat.format(format, inFile, outFile);
                 logger.error( msg, e);
-                throw new MizerException(msg, e);
+                errors.add( inFile);
             }
         }
+        return errors;
     }
 
     /**
@@ -208,6 +219,36 @@ public class SerialScriptAnonymizer {
      */
     public boolean isNotDICOM( Exception e) {
         return e.getMessage().contains("Not a DICOM Stream");
+    }
+
+    /**
+     * All DICOM Part 10 files should have 'DICM' in bytes 128-131.
+     *
+     * @param f File to test for DICOM Part10 compliance.
+     * @return true if compliant, false otherwise.
+     */
+    public boolean isDICOMPart10( File f) {
+        boolean b = false;
+        try (InputStream is = new FileInputStream(f)) {
+            byte[] ba = new byte[132];
+            int rlen = is.read(ba, 0, ba.length);
+            if( rlen == ba.length && hasPrefix( ba)) {
+                b = true;
+            }
+        } catch (IOException e) {
+            b =  false;
+        }
+        return b;
+    }
+
+    /**
+     * is 'DICM' in bytes 128-131?
+     *
+     * @param ba
+     * @return
+     */
+    public boolean hasPrefix( byte[] ba) {
+        return (ba.length >= 132) && (ba[128] == 'D' && ba[129] == 'I' && ba[130] == 'C' && ba[131] == 'M');
     }
 
     protected class PathMapper {
