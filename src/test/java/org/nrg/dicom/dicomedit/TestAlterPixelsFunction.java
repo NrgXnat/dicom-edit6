@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
@@ -45,6 +46,7 @@ public class TestAlterPixelsFunction {
      * Writes output in /tmp.  Currently need to open the image in a viewer to confirm it looks as expected.
      */
     @Test
+    @Ignore
     public void testPixelEdit() {
         try {
             String script =
@@ -68,6 +70,7 @@ public class TestAlterPixelsFunction {
     }
 
     @Test
+    @Ignore
     public void testSupportedEditor() {
         try {
             String script =
@@ -92,6 +95,7 @@ public class TestAlterPixelsFunction {
      * Test script with un-supported pixel editor.
      */
     @Test
+    @Ignore
     public void testUnSupportedEditor() {
         try {
             String script =
@@ -120,6 +124,7 @@ public class TestAlterPixelsFunction {
      * Test script with bad parameter syntax.
      */
     @Test
+    @Ignore
     public void testTooFewParams() {
         try {
             String script =
