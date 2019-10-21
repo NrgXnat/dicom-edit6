@@ -27,6 +27,10 @@ import java.util.Set;
  */
 @Component
 public class DE6Mizer extends AbstractMizer {
+
+    private static final List<VersionString> supportedVersions = Arrays.asList(new VersionString("6.0"), new VersionString("6.1"), new VersionString("6.2"));
+    private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
+
     public DE6Mizer() {
         super(supportedVersions);
     }
@@ -139,7 +143,4 @@ public class DE6Mizer extends AbstractMizer {
     public void removeContext(MizerContextWithScript script) {
 
     }
-
-    private static final List<VersionString> supportedVersions = Arrays.asList(new VersionString("6.0"), new VersionString("6.1"));
-    private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
 }
