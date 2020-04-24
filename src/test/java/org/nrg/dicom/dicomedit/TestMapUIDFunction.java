@@ -8,8 +8,7 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import java.io.ByteArrayInputStream;
 
 import static junit.framework.TestCase.assertTrue;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.*;
 
 /**
  * Tests of the MapUIDFunction.
@@ -92,5 +91,48 @@ public class TestMapUIDFunction {
     private static int[] seriesDate = {0x00080021};
     private static int[] studyInstanceUID = {0x0020000D};
     private static int[] seriesInstanceUID = {0x0020000E};
+
+    /**
+     * Happily generate UID for value == null.
+     */
+    @Test
+    public void testNullValue() {
+        try {
+            final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
+
+            String script = "(0004,1511) := mapUID[ (0004,1511), \"6.666\"]\n" ;
+
+            assertNull(  src_dobj.getString(0x00041511));
+
+            final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            assertTrue( result_dobj.getString( 0x00041511).startsWith("6.666."));
+        }
+        catch( Exception e) {
+            fail( "Unexpected Exception: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Happily generate UID for value == "".
+     */
+    @Test
+    public void testEmptyValue() {
+        try {
+            final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
+            src_dobj.putString( 0x00041511, "");
+
+            String script = "(0004,1511) := mapUID[ (0004,1511), \"6.666\"]\n" ;
+
+            assertEquals(  "", src_dobj.getString(0x00041511));
+
+            final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            assertTrue( result_dobj.getString( 0x00041511).startsWith("6.666."));
+        }
+        catch( Exception e) {
+            fail( "Unexpected Exception: " + e.getMessage());
+        }
+    }
 
 }

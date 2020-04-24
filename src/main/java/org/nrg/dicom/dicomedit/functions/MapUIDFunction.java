@@ -27,18 +27,21 @@ import java.util.Map;
  * MapUIDFunction
  *
  * MapUIDFunction takes two arguments:
- * 1. the tag from which it gets a value
- * 2. a string prefix that will be prepended to a hash generated from the tagvalue.
+ * 1. the value to be mapped to a UID. Happily maps any value including null and empty string. No hashing involved.
+ * 2. a string prefix that will be prepended to the generated UID.
  *
  * This function keeps state of previous values it has encountered and is guaranteed to return the same mapped value
  * for previously encountered values.
+ *
  */
 public class MapUIDFunction extends AbstractScriptFunction {
     private Map<String, String> uidMap = new HashMap<>();
     private static final Logger logger = LoggerFactory.getLogger(MapUIDFunction.class);
 
     public MapUIDFunction() {
-        super("mapUID", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
+        super("mapUID", AbstractScriptFunction.DEFAULT_NAMESPACE,
+                "Usage: mapUID[ <prefix>, value ]",
+                "Description: Generate a UID with given prefix. UID is random (no hashing) but function will return the same UID for previously encountered value.");
     }
 
     @Override
