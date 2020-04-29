@@ -65,6 +65,7 @@ public class FunctionManager {
         register( new MapReferencedUIDsMethod());
         register( new DeleteFunction());
         register( new SetFunction());
+        register( new AlterPixelsFunction());
 
         try {
             loadCustomFunctions();
