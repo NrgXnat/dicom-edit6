@@ -86,12 +86,7 @@ echo
 	;
 
 conditional_statement :
-    (constraint action) | (constraint action TEST_SEPERATOR action);
-//    (constraint action) ;
-
-constraint
-	:	(condition TEST_SYMBOL)?
-	;
+    (condition TEST_SYMBOL action) (TEST_SEPERATOR action)?;
 
 condition
 	:	value conditionOperator value ;

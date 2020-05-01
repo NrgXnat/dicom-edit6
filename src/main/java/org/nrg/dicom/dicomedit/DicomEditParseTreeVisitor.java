@@ -460,7 +460,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     @Override
     public Value visitConditional_statement(DE6Parser.Conditional_statementContext ctx) {
-        Value condition = visit(ctx.constraint());
+        Value condition = visit(ctx.condition());
         Value v = VOID;
         if( condition.asBoolean() == true) {
             v = visit(ctx.action(0));
@@ -473,26 +473,26 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return v;
     }
 
-    @Override
-    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
-        Value value = visit(ctx.condition());
-//        List<DE6Parser.ConditionContext> conditions = ctx.condition();
-//        boolean doAction = true;
-//        for( DE6Parser.ConditionContext conditionContext: conditions) {
-//            Value v = visit(conditionContext);
-//            if( v.asBoolean() == false) {
-//                doAction = false;
-//                break;
-//            }
-//        }
-
-//        Value value = Value.VOID;
-//        if( doAction) {
-//            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
-//            value = visit( statementContext.action());
-//        }
-        return value;
-    }
+//    @Override
+//    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
+//        Value value = visit(ctx.condition());
+////        List<DE6Parser.ConditionContext> conditions = ctx.condition();
+////        boolean doAction = true;
+////        for( DE6Parser.ConditionContext conditionContext: conditions) {
+////            Value v = visit(conditionContext);
+////            if( v.asBoolean() == false) {
+////                doAction = false;
+////                break;
+////            }
+////        }
+//
+////        Value value = Value.VOID;
+////        if( doAction) {
+////            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
+////            value = visit( statementContext.action());
+////        }
+//        return value;
+//    }
 
     /**
      * Return result of condition evaluation.

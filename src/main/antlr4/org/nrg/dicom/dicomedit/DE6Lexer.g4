@@ -90,9 +90,19 @@ fragment UNICODE_ESC
     :   '\\' 'u' HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT
     ;
 
+// space thru ~, allowing '\'. disallowing ESC.
+// except we have to disallow '?'. Parsing gets confused by '?' (TEST_SYMBOL) in condition.
+// This is in the PVT_CREATOR_MODE so not sure why this matters.
+fragment DICOM_DEFAULT_LO_CHAR
+//    :   [\b-~]
+    :   [\b->@-~]
+    ;
+
 
 OPEN: '{'  -> mode(PVT_CREATOR_MODE) ;
 
 mode PVT_CREATOR_MODE ;
-PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '_' | '-')* ;
+PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '-' | '_' | '.')* ;
+//PVT_CREATOR_ID : LETTER ( DICOM_DEFAULT_LO_CHAR)* ;
+//PVT_CREATOR_ID : DICOM_DEFAULT_LO_CHAR+ ;
 CLOSE : '}'  -> mode(DEFAULT_MODE) ;
