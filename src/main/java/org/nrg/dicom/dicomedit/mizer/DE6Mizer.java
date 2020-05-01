@@ -30,7 +30,12 @@ import java.util.Set;
 @Component
 public class DE6Mizer extends AbstractMizer {
 
-    private static final List<VersionString> supportedVersions = Arrays.asList(new VersionString("6.0"), new VersionString("6.1"), new VersionString("6.2"));
+    // keep in sync with VersionManager.
+    private static final List<VersionString> supportedVersions = Arrays.asList(
+            new VersionString("6.0"),
+            new VersionString("6.1"),
+            new VersionString("6.2"),
+            new VersionString("6.3"));
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
     private Map<MizerContextWithScript, ScriptApplicator> _contextMap;
 
