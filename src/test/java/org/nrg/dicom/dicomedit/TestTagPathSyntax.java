@@ -46,7 +46,7 @@ public class TestTagPathSyntax {
     private static final String SIMPLE_PUBLIC_TAG = "(0010,0020)\n";
     private static final String SIMPLE_PUBLIC_TAG_HEXDIGITS = "(ABCE,EFab)\n";
     private static final String SIMPLE_PVT_TAG = "(0013,{CTP}00)\n";
-    private static final String PVT_CREATOR_ID_WITH_SPACES = "(0019,[Pvt creator id]00)\n";
+    private static final String PVT_CREATOR_ID_WITH_SPACES = "(0019,{Pvt creator id}00)\n";
     private static final String SIMPLE_PVT_TAG_HEXDIGITS = "(cdef,{CTP}AB)\n";
     private static final String TOPLEVEL_SEQ_ITEMNUMBER = "(0008, 1024)[0]\n";
     private static final String SIMPLE_TAG_IN_SPECIFIC_SEQ_ITEM = "(0008, 1024)[1]/(0010,0010)\n";
@@ -91,7 +91,6 @@ public class TestTagPathSyntax {
     }
 
     @Test
-    @Ignore
     public void testPvtCreatorIDWithSpaces() throws IOException {
         parse( bytes( PVT_CREATOR_ID_WITH_SPACES));
     }

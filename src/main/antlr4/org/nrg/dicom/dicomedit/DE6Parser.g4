@@ -86,7 +86,7 @@ echo
 	;
 
 conditional_statement :
-    (condition TEST_SYMBOL action) (TEST_SEPERATOR action)?;
+    (condition '?' action) (':' action)?;
 
 condition
 	:	value conditionOperator value ;
@@ -100,8 +100,7 @@ initialization
 
 description
 	:	DESCRIBE ID STRING           # describeNamedVariable
-	|	DESCRIBE ID HIDDEN_TOKEN     # describeHiddenVariable
-	|	DESCRIBE ID CONST_TOKEN      # describeConstantVariable
+	|	DESCRIBE ID HIDDEN_TOKEN     # describeHiddenVariablevor
 	|	DESCRIBE ID IMMUTABLE_TOKEN  # describeImmutableVariable
 	;
 
