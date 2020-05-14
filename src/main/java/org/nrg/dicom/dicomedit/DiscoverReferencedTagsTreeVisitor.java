@@ -9,6 +9,8 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.dicom.mizer.tags.Tag;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.tags.TagPublic;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,9 +30,9 @@ import java.util.Set;
  */
 public class DiscoverReferencedTagsTreeVisitor extends DE6ParserBaseVisitor<Void> {
 
-    private Set<Integer> tags = new HashSet<>();
+    private Set<TagPath> tags = new HashSet<>();
 
-    public Set<Integer> getReferenedTags() {
+    public Set<TagPath> getReferenedTags() {
         return tags;
     }
 
@@ -42,8 +44,9 @@ public class DiscoverReferencedTagsTreeVisitor extends DE6ParserBaseVisitor<Void
         String element = ctx.PUBLIC_ELEMENT().getText();
         element = element.substring(0, element.length()-1);  // strip trailing ')'
 
-        TagPublic t = new TagPublic(group, element);
-        tags.add( t.asInt());
+        TagPath tp = new TagPath();
+        tp.addTag( new TagPublic(group, element));
+        tags.add( tp);
         return null;
     }
 

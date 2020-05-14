@@ -9,6 +9,8 @@ import org.nrg.dicom.mizer.service.MizerContext;
 import org.nrg.dicom.mizer.service.VersionString;
 import org.nrg.dicom.mizer.service.impl.AbstractMizer;
 import org.nrg.dicom.mizer.service.impl.MizerContextWithScript;
+import org.nrg.dicom.mizer.tags.Tag;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -58,8 +60,8 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
-    public Set<Integer> getScriptTags(final List<MizerContext> contexts) {
-        return new HashSet<Integer>() {{
+    public Set<TagPath> getScriptTags(final List<MizerContext> contexts) {
+        return new HashSet<TagPath>() {{
             for (final MizerContext context : contexts) {
                 addAll(getScriptTags(context));
             }
@@ -70,8 +72,8 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
-    public Set<Integer> getScriptTags(final MizerContext context) {
-        final Set<Integer> tags = new HashSet<>();
+    public Set<TagPath> getScriptTags(final MizerContext context) {
+        final Set<TagPath> tags = new HashSet<>();
         if (context instanceof MizerContextWithScript) {
             final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
             try {

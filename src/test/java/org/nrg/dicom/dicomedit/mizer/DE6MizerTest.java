@@ -64,7 +64,6 @@ public class DE6MizerTest {
             "(0008,0080) := \"" + PROJ_TAG + "\"\n" +
             "session := \"XNAT_01_01_MR1\"\n" +
             "(0008,0070) := modalityLabel\n" +
-            "alterPixels[\"rectangle\", \"l=100, t=100, r=200, b=200\", \"solid\", \"v=100\"] \n" +
             "(0010,0020) := session";
 
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
