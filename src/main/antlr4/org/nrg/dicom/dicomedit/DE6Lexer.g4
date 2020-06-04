@@ -20,7 +20,6 @@ WS : [ \t]+ -> skip ; // skip spaces, tabs
 COMMA : ',' ;
 
 ECHO : 'echo' ;
-CONSTRAINS :   ':';
 EQUALS	:      '=';
 NOT_EQUALS :   '!=';
 MATCHES :       '~';
@@ -102,7 +101,7 @@ fragment DICOM_DEFAULT_LO_CHAR
 OPEN: '{'  -> mode(PVT_CREATOR_MODE) ;
 
 mode PVT_CREATOR_MODE ;
-PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '-' | '_' | '.')* ;
+PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '-' | '_' | '.' | ':')* ;
 //PVT_CREATOR_ID : LETTER ( DICOM_DEFAULT_LO_CHAR)* ;
 //PVT_CREATOR_ID : DICOM_DEFAULT_LO_CHAR+ ;
 CLOSE : '}'  -> mode(DEFAULT_MODE) ;

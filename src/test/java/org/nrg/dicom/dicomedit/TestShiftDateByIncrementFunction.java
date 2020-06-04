@@ -32,9 +32,9 @@ public class TestShiftDateByIncrementFunction {
     @Test
     public void testSimpleTags() throws MizerException {
 
-        String script = 
+        String script =
                 "(0008,0020) := shiftDateByIncrement[ (0008,0020), \"14\"]\n" +
-                "(0008,0021) := shiftDateByIncrement[ (0008,0021), \"14\"]";
+                        "(0008,0021) := shiftDateByIncrement[ (0008,0021), \"14\"]";
 
         final DicomObjectI src_dobj = createTestObject();
 
@@ -50,6 +50,28 @@ public class TestShiftDateByIncrementFunction {
 
         assertEquals( "20121003", result_dobj.getString(studyDate));
         assertEquals( "20140114", result_dobj.getString(seriesDate));
+    }
+
+    @Test
+    public void test5YearShiftTags() throws MizerException {
+        // Note date changes because of leap year.
+        // 5 * 365 = 1825
+        String script =
+                "(0008,0020) := shiftDateByIncrement[ (0008,0020), \"1825\"]\n" ;
+
+        final DicomObjectI src_dobj = createTestObject();
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( "20120919", src_dobj.getString(studyDate));
+        assertEquals( "20131231", src_dobj.getString(seriesDate));
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( "20170918", result_dobj.getString(studyDate));
     }
 
 
