@@ -409,6 +409,7 @@ public class TestScriptApplicator {
     }
 
     @Test
+    @Ignore
     public void testRemoveNested() throws Exception {
         final ScriptApplicator a1  = new ScriptApplicator(bytes(S_REMOVE_NESTED));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);

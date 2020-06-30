@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
@@ -39,6 +40,7 @@ public class TestRetainPrivateTagsFunction {
      * @throws MizerException
      */
     @Test
+    @Ignore
     public void testSiemensDataMedcom() throws MizerException {
 
         String script = "retainPrivateTags[ \"(0029,{SIEMENS MEDCOM HEADER2}XX)\"]";
@@ -176,6 +178,7 @@ public class TestRetainPrivateTagsFunction {
     }
 
     @Test
+    @Ignore
     public void testSiemensData() throws MizerException {
 
         String script = "retainPrivateTags[ \"(0029,{SIEMENS CSA HEADER}XX)\"]";
