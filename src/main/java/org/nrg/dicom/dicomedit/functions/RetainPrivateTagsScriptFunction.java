@@ -61,9 +61,6 @@ public class RetainPrivateTagsScriptFunction extends AbstractScriptFunction {
 //                    dicomObject.delete( tagPath.getTagsAsArray());
                 }
             }
-
-            @Override
-            public void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) { /* ignore */ }
         };
         visitor.visit( dicomObject);
 

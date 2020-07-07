@@ -100,7 +100,8 @@ initialization
 
 description
 	:	DESCRIBE ID STRING           # describeNamedVariable
-	|	DESCRIBE ID HIDDEN_TOKEN     # describeHiddenVariablevor
+	|	DESCRIBE ID HIDDEN_TOKEN     # describeHiddenVariable
+	|	DESCRIBE ID CONST_TOKEN      # describeConstantVariable
 	|	DESCRIBE ID IMMUTABLE_TOKEN  # describeImmutableVariable
 	;
 

@@ -71,9 +71,6 @@ public class MapReferencedUIDsMethod extends AbstractScriptFunction {
                         }
                     }
                 }
-
-                @Override
-                public void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) { /* ignore */ }
             };
 
             visitor.visit(dicomObject);
