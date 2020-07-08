@@ -9,7 +9,6 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
