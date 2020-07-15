@@ -13,7 +13,7 @@ TEST_SYMBOL :   '?';
 TEST_SEPERATOR : ':';
 
 ITEM_WILDCARD : [%] ;
-SEQ_WILDCARD : [*?+.] ;
+SEQ_WILDCARD : [*+.] ;
 
 WS : [ \t]+ -> skip ; // skip spaces, tabs
 
