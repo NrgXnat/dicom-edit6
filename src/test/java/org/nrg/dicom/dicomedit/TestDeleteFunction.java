@@ -34,7 +34,7 @@ public class TestDeleteFunction {
     public void testSequenceTag() throws MizerException {
 
         String script =
-                "delete[\"(0028,0010)[0](0020,0020)\"] \n";
+                "delete[\"(0028,0010)[0]/(0020,0020)\"] \n";
 
         final DicomObjectI src_dobj = createSeqTestObject();
         src_dobj.putString(pn, "pn" );

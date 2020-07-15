@@ -42,6 +42,7 @@ public class TestDeleteStatement {
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
 
     private static final File f1 = _resourceManager.getTestResourceFile("dicom/seq/000.dcm");
+    private static final File de11 = _resourceManager.getTestResourceFile("dicom/IM_0001");
 
     private static final String S_DELETE = "-(0010,0020)\n";
     private static final String S_DELETE_W_INLINE_COMMENT = "-(0010,0020) // inline comment\n";
@@ -176,6 +177,29 @@ public class TestDeleteStatement {
     }
 
     @Test
+    public void testDE11() throws Exception {
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
+        logger.info(src_dobj.toString());
+        int[] s = {0x00080100};
+        assertTrue( src_dobj.contains(s));
+        int[] s1 = {0x00180026,0,0x00180029,0,0x00080100};
+        assertTrue( src_dobj.contains(s1));
+        int[] s2 = {0x00400260,0,0x00080100};
+        assertTrue( src_dobj.contains(s2));
+        int[] s3 = {0x20051402,0,0x00080100};
+        assertTrue( src_dobj.contains(s3));
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes("- * / (0008, 0100)\n"));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertFalse( result_dobj.contains(s));
+        assertFalse( result_dobj.contains(s1));
+        assertFalse( result_dobj.contains(s2));
+        assertFalse( result_dobj.contains(s3));
+        logger.info(result_dobj.toString());
+    }
+
+    @Test
     public void testDeleteSeqAllItemElement() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         logger.info(src_dobj.toString());
@@ -222,8 +246,10 @@ public class TestDeleteStatement {
 
         assertTrue( src_dobj.contains(s));
 
-        assertTrue( src_dobj.contains(s0));
-        assertTrue( src_dobj.contains(s1));
+        assertTrue( src_dobj.contains(s0a));
+        assertTrue( src_dobj.contains(s1a));
+        assertTrue( src_dobj.contains(s0b));
+        assertTrue( src_dobj.contains(s1b));
 
         assertTrue( src_dobj.contains(s00));
         assertTrue( src_dobj.contains(s01));
@@ -239,13 +265,20 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s110));
         assertTrue( src_dobj.contains(s111));
 
+        assertTrue( src_dobj.contains(p0a));
+        assertTrue( src_dobj.contains(p0b));
+        assertTrue( src_dobj.contains(p1a));
+        assertTrue( src_dobj.contains(p1b));
+
         final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_EVERYWHERE));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(s));
 
-        assertFalse( result_dobj.contains(s0));
-        assertFalse( result_dobj.contains(s1));
+        assertFalse( result_dobj.contains(s0a));
+        assertFalse( result_dobj.contains(s1a));
+        assertTrue( src_dobj.contains(s0b));
+        assertTrue( src_dobj.contains(s1b));
 
         assertFalse( result_dobj.contains(s00));
         assertFalse( result_dobj.contains(s01));
@@ -261,9 +294,14 @@ public class TestDeleteStatement {
         assertFalse( result_dobj.contains(s110));
         assertFalse( result_dobj.contains(s111));
 
+        assertFalse( src_dobj.contains(p0a));
+        assertTrue( src_dobj.contains(p0b));
+        assertFalse( src_dobj.contains(p1a));
+        assertTrue( src_dobj.contains(p1b));
+
         logger.info(result_dobj.toString());
-        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-        dv.visit( result_dobj);
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
     }
 
     @Test
@@ -274,8 +312,8 @@ public class TestDeleteStatement {
 
         assertTrue( src_dobj.contains(s));
 
-        assertTrue( src_dobj.contains(s0));
-        assertTrue( src_dobj.contains(s1));
+        assertTrue( src_dobj.contains(s0a));
+        assertTrue( src_dobj.contains(s1a));
 
         assertTrue( src_dobj.contains(s00));
         assertTrue( src_dobj.contains(s01));
@@ -296,8 +334,8 @@ public class TestDeleteStatement {
 
         assertTrue( result_dobj.contains(s));
 
-        assertFalse( result_dobj.contains(s0));
-        assertFalse( result_dobj.contains(s1));
+        assertFalse( result_dobj.contains(s0a));
+        assertFalse( result_dobj.contains(s1a));
 
         assertFalse( result_dobj.contains(s00));
         assertFalse( result_dobj.contains(s01));
@@ -314,8 +352,8 @@ public class TestDeleteStatement {
         assertFalse( result_dobj.contains(s111));
 
         logger.info(result_dobj.toString());
-        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-        dv.visit( result_dobj);
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
     }
 
     @Test
@@ -326,8 +364,8 @@ public class TestDeleteStatement {
 
         assertTrue( src_dobj.contains(s));
 
-        assertTrue( src_dobj.contains(s0));
-        assertTrue( src_dobj.contains(s1));
+        assertTrue( src_dobj.contains(s0a));
+        assertTrue( src_dobj.contains(s1a));
 
         assertTrue( src_dobj.contains(s00));
         assertTrue( src_dobj.contains(s01));
@@ -348,8 +386,8 @@ public class TestDeleteStatement {
 
         assertTrue( result_dobj.contains(s));
 
-        assertFalse( result_dobj.contains(s0));
-        assertFalse( result_dobj.contains(s1));
+        assertFalse( result_dobj.contains(s0a));
+        assertFalse( result_dobj.contains(s1a));
 
         assertTrue( result_dobj.contains(s00));
         assertTrue( result_dobj.contains(s01));
@@ -366,8 +404,8 @@ public class TestDeleteStatement {
         assertTrue( result_dobj.contains(s111));
 
         logger.info(result_dobj.toString());
-        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-        dv.visit( result_dobj);
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
     }
 
     private ByteArrayInputStream bytes(final String s) {
@@ -381,8 +419,10 @@ public class TestDeleteStatement {
         int[] foo = {0x00200010};
         src_dobj.putString( foo, "foo");
 
-        src_dobj.putString( s0, "s0");
-        src_dobj.putString( s1, "s1");
+        src_dobj.putString( s0a, "s0a");
+        src_dobj.putString( s1a, "s1a");
+        src_dobj.putString( s0b, "s0b");
+        src_dobj.putString( s1b, "s1a");
         int[] foo2 = {0x00081032,1,0x00200010};
         src_dobj.putString( foo2, "foo");
 
@@ -400,13 +440,23 @@ public class TestDeleteStatement {
         src_dobj.putString( s110, "s110");
         src_dobj.putString( s111, "s111");
 
+        src_dobj.putString( pcreator, "pcreator");
+        src_dobj.putString( p, "p");
+
+        src_dobj.putString( p0a, "p0a");
+        src_dobj.putString( p0b, "p0b");
+        src_dobj.putString( p1a, "p1a");
+        src_dobj.putString( p1b, "p1b");
+
         return src_dobj;
     }
 
     private static int[] s = {0x00100010};
 
-    private static int[] s0 = {0x00081032,0,0x00100010};
-    private static int[] s1 = {0x00081032,1,0x00100010};
+    private static int[] s0a = {0x00081032,0,0x00100010};
+    private static int[] s0b = {0x00081032,0,0x00100020};
+    private static int[] s1a = {0x00081032,1,0x00100010};
+    private static int[] s1b = {0x00081032,1,0x00100020};
 
     private static int[] s00 = {0x00081032,0,0x00201032,0,0x00100010};
     private static int[] s01 = {0x00081032,0,0x00201032,1,0x00100010};
@@ -421,5 +471,13 @@ public class TestDeleteStatement {
     private static int[] s101 = {0x00081032,1,0x00201033,0,0x00201035,1,0x00100010};
     private static int[] s110 = {0x00081032,1,0x00201033,1,0x00201037,0,0x00100010};
     private static int[] s111 = {0x00081032,1,0x00201033,1,0x00201037,1,0x00100010};
+
+    private static int[] pcreator = {0x00130010};
+    private static int[] p = {0x00131000};
+
+    private static int[] p0a = {0x00131010,0,0x00100010};
+    private static int[] p0b = {0x00131010,0,0x00100011};
+    private static int[] p1a = {0x00131010,1,0x00100010};
+    private static int[] p1b = {0x00131010,1,0x0010001b};
 
 }

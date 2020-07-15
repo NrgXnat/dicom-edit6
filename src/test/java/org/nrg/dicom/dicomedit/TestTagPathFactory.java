@@ -73,7 +73,7 @@ public class TestTagPathFactory {
     @Test
     public void testTagPathSequence() throws MizerException {
 
-        final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)[100](0008,1032)");
+        final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)[100]/(0008,1032)");
         assertEquals( 3, ia.length);
         assertEquals( Integer.parseInt("00321024", 16), ia[0]);
         assertEquals( 100, ia[1]);
@@ -83,7 +83,7 @@ public class TestTagPathFactory {
     @Test
     public void testTagPathSpaces() throws MizerException {
 
-        final int[] ia = TagPathFactory.createTagPathInstance(" ( 0032 , 1024 ) [ 100 ] ( 0008 , 1032 ) ");
+        final int[] ia = TagPathFactory.createTagPathInstance(" ( 0032 , 1024 ) [ 100 ] / ( 0008 , 1032 ) ");
         assertEquals( 3, ia.length);
         assertEquals( Integer.parseInt("00321024", 16), ia[0]);
         assertEquals( 100, ia[1]);
@@ -94,7 +94,7 @@ public class TestTagPathFactory {
     public void testTagPathMissingItemNumber() throws MizerException {
 
         try {
-            final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)/(0008,1032)");
+            final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)(0008,1032)");
             fail("Failed to throw exception.");
         }
         catch (Exception e) {
@@ -107,7 +107,7 @@ public class TestTagPathFactory {
     @Test
     public void testTagPathValidHexWordItemNumber() throws MizerException {
 
-        final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)[2222](0008,1032)");
+        final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)[2222]/(0008,1032)");
         assertEquals( 3, ia.length);
         assertEquals( Integer.parseInt("00321024", 16), ia[0]);
         assertEquals( 2222, ia[1]);
@@ -118,7 +118,7 @@ public class TestTagPathFactory {
     public void testTagPathInvalidHexItemNumber() throws MizerException {
 
         try {
-            final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)[022A](0008,1032)");
+            final int[] ia = TagPathFactory.createTagPathInstance("(0032,1024)[022A]/(0008,1032)");
             fail("Failed to throw exception.");
         }
         catch (Exception e) {

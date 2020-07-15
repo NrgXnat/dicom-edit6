@@ -7,14 +7,13 @@
 * Examples of valid tag-path strings are
 *   (0010,0010)
 *   (0009,1002)
-*   (0028,1024)[0]/(0008,0016)
-*   (0028,1024)[0](0008,0016)   slash separating levels is optional.
+*   (0028,1024)[0]/(0008,0016)    slash separating levels is NOT optional.
 *   (0010,0010)[0] ( 0020 , 0020 ) [ 2 ](0030,0030)     insignificant spaces are ignored.
 *
 * Erroneously allows hexwords as item numbers. Filter them when walking the parse tree.
 *
-* We have to allow (1111,1111)[2222](1110,1110) where 2222 is both HEXWORD and POS_INTEGER
-* but that also allows (1111,1111)[0222](1110,1110) which needs handling downstream.
+* We have to allow (1111,1111)[2222]/(1110,1110) where 2222 is both HEXWORD and POS_INTEGER
+* but that also allows (1111,1111)[0222]/(1110,1110) which needs handling downstream.
 *
 * A grammar that both labels group, element and num and doesn't have confusion over hexword and pos_integer eludes me
 * at the moment.
@@ -22,7 +21,7 @@
 
 grammar TagPath;
 
-tagpath: (tag itemnumber '/'?)* tag EOF ;
+tagpath: (tag itemnumber? '/')* tag EOF ;
 
 tag : '(' group ',' element ')';
 

@@ -89,7 +89,7 @@ public class TestSetFunction {
     public void testSequenceTagExisting() throws MizerException {
 
         String script =
-                "set[\"(0028,0010)[0](0020,0020)\", \"fubar\"] \n";
+                "set[\"(0028,0010)[0]/(0020,0020)\", \"fubar\"] \n";
 
         final DicomObjectI src_dobj = createSeqTestObject();
         src_dobj.putString(pn, "pn" );
@@ -120,7 +120,7 @@ public class TestSetFunction {
     public void testSequenceTagNew() throws MizerException {
 
         String script =
-                "set[\"(0028,0010)[10](0020,0020)\", \"fubar\"] \n";
+                "set[\"(0028,0010)[10]/(0020,0020)\", \"fubar\"] \n";
 
         final DicomObjectI src_dobj = createSeqTestObject();
         src_dobj.putString(pn, "pn" );
