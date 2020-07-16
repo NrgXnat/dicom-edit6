@@ -36,12 +36,10 @@ public class TestMapReferencedUIDsMethod {
      * @throws MizerException
      */
     @Test
-    @Ignore
-    // TODO: this needs to be updated from hashReferencedUIDs to mapReferencedUIDs
     public void testStructureSetROISequence() throws MizerException {
 
         String script = "uidprefix := \"1.23.4\" \n" +
-                "hashReferencedUIDs[ uidprefix, \"(3006, 0020)/(3006, 0024)\"]";
+                "mapReferencedUIDs[ uidprefix, \"(3006, 0020)/(3006, 0024)\"]";
 
         final DicomObjectI src_dobj = createSeqTestObject();
 
@@ -70,21 +68,22 @@ public class TestMapReferencedUIDsMethod {
 
         assertEquals( "PatientName", src_dobj.getString(s));
 
+        String expectedUID = result_dobj.getString(s0_3);
         assertEquals( "", result_dobj.getString(s0_1));
         assertEquals( "1", result_dobj.getString(s0_2));
-        assertEquals( "1.23.4.38455575335519768996751386654154983966", result_dobj.getString(s0_3));
+        assertEquals( expectedUID, result_dobj.getString(s0_3));
         assertEquals( "Tum1_LFront", result_dobj.getString(s0_4));
         assertEquals( "MANUAL", result_dobj.getString(s0_5));
 
         assertEquals( "", result_dobj.getString(s1_1));
         assertEquals( "2", result_dobj.getString(s1_2));
-        assertEquals( "1.23.4.38455575335519768996751386654154983966", result_dobj.getString(s1_3));
+        assertEquals( expectedUID, result_dobj.getString(s1_3));
         assertEquals( "Tum2_Vermis", result_dobj.getString(s1_4));
         assertEquals( "MANUAL", result_dobj.getString(s1_5));
 
         assertEquals( "", result_dobj.getString(s2_1));
         assertEquals( "3", result_dobj.getString(s2_2));
-        assertEquals( "1.23.4.38455575335519768996751386654154983966", result_dobj.getString(s2_3));
+        assertEquals( expectedUID, result_dobj.getString(s2_3));
         assertEquals( "Tum3_RFront", result_dobj.getString(s2_4));
         assertEquals( "MANUAL", result_dobj.getString(s2_5));
 
