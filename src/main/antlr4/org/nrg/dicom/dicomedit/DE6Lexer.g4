@@ -74,7 +74,7 @@ fragment DIGIT	: ('0' | NON_ZERO_DIGIT);
 fragment NON_ZERO_DIGIT : [1-9] ;
 
 fragment ESC_SEQ
-    :   '\\' ('b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')
+    :   '\\' ('b'|'t'|'n'|'f'|'r'|'"'|'\''|'\\')
     |   UNICODE_ESC
     |   OCTAL_ESC
     ;

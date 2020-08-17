@@ -9,7 +9,6 @@ import org.nrg.dicom.mizer.service.MizerContext;
 import org.nrg.dicom.mizer.service.VersionString;
 import org.nrg.dicom.mizer.service.impl.AbstractMizer;
 import org.nrg.dicom.mizer.service.impl.MizerContextWithScript;
-import org.nrg.dicom.mizer.tags.Tag;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
@@ -19,12 +18,9 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.MessageFormat;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Handle anonymization with DicomEdit v6 scripts.
@@ -33,13 +29,10 @@ import java.util.Set;
 public class DE6Mizer extends AbstractMizer {
 
     // keep in sync with VersionManager.
-    private static final List<VersionString> supportedVersions = Arrays.asList(
-            new VersionString("6.0"),
-            new VersionString("6.1"),
-            new VersionString("6.2"),
-            new VersionString("6.3"));
+    private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3").map(VersionString::new).collect(Collectors.toList());
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
-    private Map<MizerContextWithScript, ScriptApplicator> _contextMap;
+
+    private final Map<MizerContextWithScript, ScriptApplicator> _contextMap;
 
     public DE6Mizer() {
         super(supportedVersions);
@@ -80,7 +73,7 @@ public class DE6Mizer extends AbstractMizer {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
                 tags.addAll(script.getReferencedTags());
             } catch (MizerException e) {
-                logger.warn("Error looking for referenced tags in script:\n" + scriptContext.getScriptAsString(), e);
+                logger.warn("Error looking for referenced tags in script:\n{}", scriptContext.getScriptAsString(), e);
             }
         }
         return tags;
@@ -97,7 +90,7 @@ public class DE6Mizer extends AbstractMizer {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
                 variables.addAll(script.getVariables().values());
             } catch (MizerException e) {
-                logger.warn("Error looking for referenced variables in script:\n" + scriptContext.getScriptAsString(), e);
+                logger.warn("Error looking for referenced variables in script:\n{}", scriptContext.getScriptAsString(), e);
                 if (e instanceof MizerContextException) {
                     throw (MizerContextException) e;
                 }
