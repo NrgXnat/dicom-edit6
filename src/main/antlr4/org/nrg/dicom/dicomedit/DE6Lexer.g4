@@ -13,21 +13,23 @@ TEST_SYMBOL :   '?';
 TEST_SEPERATOR : ':';
 
 ITEM_WILDCARD : [%] ;
-SEQ_WILDCARD : [*?+.] ;
+SEQ_WILDCARD : [*+.] ;
 
 WS : [ \t]+ -> skip ; // skip spaces, tabs
 
 COMMA : ',' ;
 
 ECHO : 'echo' ;
-CONSTRAINS :   ':';
 EQUALS	:      '=';
 NOT_EQUALS :   '!=';
 MATCHES :       '~';
 NOT_MATCHES	:	'!~';
 ASSIGN	:	':=';
+ASSIGN_IF_EXISTS	:	'?=';
 DESCRIBE:	'describe';
-HIDDEN_TOKEN	:	'hidden';
+HIDDEN_TOKEN:	'hidden';
+CONST_TOKEN:	'const';
+IMMUTABLE_TOKEN	:	'immutable';
 EXPORT  :	'export';
 REMOVE_ALL_PRIVATE_TAGS  :	'removeAllPrivateTags';
 VERSION_WORD  :	'version';
@@ -72,7 +74,7 @@ fragment DIGIT	: ('0' | NON_ZERO_DIGIT);
 fragment NON_ZERO_DIGIT : [1-9] ;
 
 fragment ESC_SEQ
-    :   '\\' ('b'|'t'|'n'|'f'|'r'|'\"'|'\''|'\\')
+    :   '\\' ('b'|'t'|'n'|'f'|'r'|'"'|'\''|'\\')
     |   UNICODE_ESC
     |   OCTAL_ESC
     ;
@@ -87,9 +89,19 @@ fragment UNICODE_ESC
     :   '\\' 'u' HEXDIGIT HEXDIGIT HEXDIGIT HEXDIGIT
     ;
 
+// space thru ~, allowing '\'. disallowing ESC.
+// except we have to disallow '?'. Parsing gets confused by '?' (TEST_SYMBOL) in condition.
+// This is in the PVT_CREATOR_MODE so not sure why this matters.
+fragment DICOM_DEFAULT_LO_CHAR
+//    :   [\b-~]
+    :   [\b->@-~]
+    ;
+
 
 OPEN: '{'  -> mode(PVT_CREATOR_MODE) ;
 
 mode PVT_CREATOR_MODE ;
-PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ')* ;
+PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '-' | '_' | '.' | ':')* ;
+//PVT_CREATOR_ID : LETTER ( DICOM_DEFAULT_LO_CHAR)* ;
+//PVT_CREATOR_ID : DICOM_DEFAULT_LO_CHAR+ ;
 CLOSE : '}'  -> mode(DEFAULT_MODE) ;

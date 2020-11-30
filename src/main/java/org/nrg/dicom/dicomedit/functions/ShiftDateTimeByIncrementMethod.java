@@ -18,24 +18,29 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.objects.DicomObjectVisitor;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
-import org.nrg.dicom.mizer.values.UIDValue;
 import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.text.MessageFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 /**
  * Hash the referenced uids and prepend the prefix.
  *
  */
-public class HashReferencedUIDsFunction extends AbstractScriptFunction {
+public class ShiftDateTimeByIncrementMethod extends AbstractScriptFunction {
 
-    private static final Logger logger = LoggerFactory.getLogger(HashReferencedUIDsFunction.class);
+    private static final Logger logger = LoggerFactory.getLogger(ShiftDateTimeByIncrementMethod.class);
+    private SimpleDateFormat dateFormat;
 
-    public HashReferencedUIDsFunction() {
-        super("hashReferencedUIDs", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
+    public ShiftDateTimeByIncrementMethod() {
+        super("shiftDateTimeSequenceByIncrement", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
+        this.dateFormat = new SimpleDateFormat("yyyyMMddHHmmss.S");
     }
 
     @Override
@@ -43,7 +48,7 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
 
         if (values.size() > 1) {
 
-            final String prefix = values.get(0).asString();
+            final int increment = values.get(0).asInteger();
             final List<Value> tagPathValues = values.subList(1, values.size());
 
             DicomObjectVisitor visitor = new DicomObjectVisitor() {
@@ -52,11 +57,11 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
                     logger.debug(tagPath + " : " + dicomElement);
                     for (Value v : tagPathValues) {
                         try {
-                            TagPath tp = TagPathFactory.createInstance(v.asString());
+                            TagPath tp = TagPathFactory.createDE6Instance(v.asString());
                             if (tp.isMatch(tagPath)) {
-                                String uid = dicomObject.getString( dicomElement.tag());
-                                String newUID = getHashedUID( prefix, uid);
-                                dicomObject.putString( dicomElement.tag(), newUID);
+                                String dateTimeString = dicomObject.getString( dicomElement.tag());
+                                String shiftedDateTimeString = shiftDateTime( increment, dateTimeString);
+                                dicomObject.putString( dicomElement.tag(), shiftedDateTimeString);
                                 return;
                             }
                         } catch (MizerException e) {
@@ -67,8 +72,6 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
                     }
                 }
 
-                @Override
-                public void visitSequenceTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) { /* ignore */ }
             };
 
             visitor.visit(dicomObject);
@@ -83,22 +86,23 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
     /**
      * Generate a new UID by appending the hash of the provided value to the prefix.
      *
-     * @param prefix The prefix of the new UID.  (Handles trailing "." appropriately)
-     * @param value The value to be hashed.
-     * @return the new UID.
+     * @param increment The increment in seconds.
+     * @param dateTimeString The value to be shifted.
+     * @return the shifted DateTime as String.
      * @throws ScriptEvaluationException
      */
-    protected String getHashedUID( String prefix, String value) throws ScriptEvaluationException {
-        String hash = UIDValue.getHashedUIDValue( value).asString();
-        hash = (hash.startsWith("2.25."))? hash.substring( "2.25.".length()): hash;
-        String newUID;
-        if( prefix.endsWith(".")) {
-            newUID = prefix + hash;
+    protected String shiftDateTime( int increment, String dateTimeString) throws ScriptEvaluationException {
+        try {
+            final Date date = dateFormat.parse(dateTimeString);
+            Calendar c = Calendar.getInstance();
+            c.setTime(date);
+            c.add(Calendar.SECOND, increment);
+
+            return dateFormat.format(c.getTime());
+
+        } catch (ParseException e) {
+            throw new ScriptEvaluationException(MessageFormat.format("Failed to parse datetime '{0}'. Expected yyyyMMddHHmmss.S", dateTimeString), e);
         }
-        else {
-            newUID = prefix + "." + hash;
-        }
-        return newUID;
     }
 
     protected void tooFewArguments(List<Value> values) {
@@ -115,7 +119,7 @@ public class HashReferencedUIDsFunction extends AbstractScriptFunction {
                 arguments = null;
         }
 
-        MessageFormat message = new MessageFormat("hashReferencedUIDs illegal arguments: '{0}'. Expect uid-prefix-string, tagpath-string");
+        MessageFormat message = new MessageFormat("shiftDateTimeByIncrement illegal arguments: '{0}'. Expect increment-in-seconds, tagpath-string");
         throw new ScriptEvaluationRuntimeException(message.format(arguments));
     }
 

@@ -15,3 +15,28 @@ the library's unit tests, and installs the jar into the local repository:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 mvn clean install
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Running
+-------
+
+DICOM Edit 6 is a library, but the build with dependencies provides a command-line interface tool. The build-with-dependencies can
+be built from source above, or a recent runnable build can be download. Click on 'Downloads' and download 
+the latest version of jar with dependencies. 
+
+This can be run as:
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+java -jar dicom-edit6-1.0.8-SNAPSHOT-jar-with-dependencies.jar
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This will provide the usage info:
+
+~~~
+No scripts were specified.
+anon -s <script-file>[,<lookup-file>] [-s <script-file>[,<lookup-file> ...] -i <path to input dicom file or dir> -o <path to output dir>
+	Scripts will be processed in the order specified.
+	Each script may optionally reference a lookup table.
+~~~
+
+Documentation for the script-file syntax: https://wiki.xnat.org/display/XTOOLS/DicomEdit+6.2+Language+Reference
+

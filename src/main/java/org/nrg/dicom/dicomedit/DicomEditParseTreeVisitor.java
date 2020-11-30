@@ -120,7 +120,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitDescibeHiddenVariable(DE6Parser.DescibeHiddenVariableContext ctx) {
+    public Value visitDescribeHiddenVariable(DE6Parser.DescribeHiddenVariableContext ctx) {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
@@ -162,6 +162,32 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
         logger.debug("Assigned: " + tp + " = " + assignedString);
         dicomObject.assign( tp, assignedString);
+
+        return assignedValue;
+    }
+
+    @Override
+    public Value visitAssign_if_exists(DE6Parser.Assign_if_existsContext ctx) {
+        logger.debug("Encountered assign_if_exists: " + ctx.getText());
+        Value assignedValue = visit( ctx.value());
+        if( VOID.equals(assignedValue)) {
+            throw new IllegalArgumentException("Assigned value is VOID.");
+        }
+        String assignedString = assignedValue.asString();
+
+        Value lvalue = visit(ctx.lvalue());
+        if( VOID.equals(lvalue)) {
+            throw new IllegalArgumentException("Value assigned to can not be VOID.");
+        }
+        TagPath tp = (TagPath) lvalue.asObject();
+
+        if( dicomObject.contains(tp)) {
+            logger.debug("Assigned: " + tp + " = " + assignedString);
+            dicomObject.assign(tp, assignedString);
+        }
+        else {
+            logger.debug("Skip assignment to non-existant tag: " + tp + " ?= " + assignedString);
+        }
 
         return assignedValue;
     }
@@ -434,7 +460,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     @Override
     public Value visitConditional_statement(DE6Parser.Conditional_statementContext ctx) {
-        Value condition = visit(ctx.constraint());
+        Value condition = visit(ctx.condition());
         Value v = VOID;
         if( condition.asBoolean() == true) {
             v = visit(ctx.action(0));
@@ -447,26 +473,26 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return v;
     }
 
-    @Override
-    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
-        Value value = visit(ctx.condition());
-//        List<DE6Parser.ConditionContext> conditions = ctx.condition();
-//        boolean doAction = true;
-//        for( DE6Parser.ConditionContext conditionContext: conditions) {
-//            Value v = visit(conditionContext);
-//            if( v.asBoolean() == false) {
-//                doAction = false;
-//                break;
-//            }
-//        }
-
-//        Value value = Value.VOID;
-//        if( doAction) {
-//            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
-//            value = visit( statementContext.action());
-//        }
-        return value;
-    }
+//    @Override
+//    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
+//        Value value = visit(ctx.condition());
+////        List<DE6Parser.ConditionContext> conditions = ctx.condition();
+////        boolean doAction = true;
+////        for( DE6Parser.ConditionContext conditionContext: conditions) {
+////            Value v = visit(conditionContext);
+////            if( v.asBoolean() == false) {
+////                doAction = false;
+////                break;
+////            }
+////        }
+//
+////        Value value = Value.VOID;
+////        if( doAction) {
+////            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
+////            value = visit( statementContext.action());
+////        }
+//        return value;
+//    }
 
     /**
      * Return result of condition evaluation.

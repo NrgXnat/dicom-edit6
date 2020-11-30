@@ -33,7 +33,7 @@ import java.util.Set;
  *
  * The applicator parses the script on creation. Dicom objects are modified by calling the applicator's apply methods.
  */
-public class ScriptApplicator {
+public class ScriptApplicator implements ScriptApplicatorI {
     private static final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
     private final DE6Script script;
     private final DicomEditParseTreeVisitor visitor;
@@ -66,6 +66,7 @@ public class ScriptApplicator {
      *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
+    @Override
     public DicomObjectI apply(File file) throws MizerException {
         logger.info("Applying script to file: " + file);
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(file);
@@ -81,6 +82,7 @@ public class ScriptApplicator {
      *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
+    @Override
     public DicomObjectI apply(InputStream is) throws MizerException {
         logger.debug("Applying script to stream.");
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
@@ -94,6 +96,7 @@ public class ScriptApplicator {
      *
      * @return {@link DicomObjectI} the modified DicomObject.
      */
+    @Override
     public DicomObjectI apply(DicomObjectI dicomObject) {
 
         logger.trace("Applying script to Dicom object: " + dicomObject);
@@ -103,10 +106,12 @@ public class ScriptApplicator {
         return dicomObject;
     }
 
+    @Override
     public Set<String> getVariableNames() {
         return script.getVariables().keySet();
     }
 
+    @Override
     public Set<String> getExternalVariableNames() {
         return script.getExternalVariables().keySet();
     }
@@ -118,6 +123,7 @@ public class ScriptApplicator {
      *
      * @return {@link Variable} the value of the named variable, null if it does not exist.
      */
+    @Override
     public Variable getVariable(String name) {
         return visitor.getVariable(name);
     }
@@ -129,6 +135,7 @@ public class ScriptApplicator {
      *
      * @return {@link AbstractMizerValue} the value of the named variable, null if the variable is not defined.
      */
+    @Override
     public Value getValue(final String name) {
         final Variable variable = visitor.getVariable(name);
         return (variable == null) ? null : variable.getValue();
@@ -141,6 +148,7 @@ public class ScriptApplicator {
      *
      * @return The value of the top tag.
      */
+    @Override
     public long getTopTag() {
         return 0x7FE00010 - 1;
     }
@@ -155,6 +163,7 @@ public class ScriptApplicator {
      *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
+    @Override
     public void apply(final File matchFile, final DicomObject dicomObject) throws MizerException {
         DicomObjectI de_dobj = DicomObjectFactory.newInstance( matchFile, dicomObject);
         apply(de_dobj);
@@ -167,6 +176,7 @@ public class ScriptApplicator {
      *
      * @return The variables for the script application.
      */
+    @Override
     public Map<String, Variable> getVariables() {
         return visitor.getVariables();
     }
@@ -179,6 +189,7 @@ public class ScriptApplicator {
      * @param name  The name of the variable to set.
      * @param value The value to set for the variable.
      */
+    @Override
     public void setVariable(final String name, final String value) {
         visitor.setVariable(name, new ConstantValue(value));
     }
@@ -188,6 +199,7 @@ public class ScriptApplicator {
      *
      * @return list of Dicom Edit script versions.
      */
+    @Override
     public List<String> getSupportedVersions() {
         return versions;
     }

@@ -9,6 +9,7 @@ import org.nrg.dicom.mizer.service.MizerContext;
 import org.nrg.dicom.mizer.service.VersionString;
 import org.nrg.dicom.mizer.service.impl.AbstractMizer;
 import org.nrg.dicom.mizer.service.impl.MizerContextWithScript;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,10 +18,9 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.MessageFormat;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Handle anonymization with DicomEdit v6 scripts.
@@ -28,11 +28,15 @@ import java.util.Set;
 @Component
 public class DE6Mizer extends AbstractMizer {
 
-    private static final List<VersionString> supportedVersions = Arrays.asList(new VersionString("6.0"), new VersionString("6.1"), new VersionString("6.2"));
+    // keep in sync with VersionManager.
+    private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3").map(VersionString::new).collect(Collectors.toList());
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
+
+    private final Map<MizerContextWithScript, ScriptApplicator> _contextMap;
 
     public DE6Mizer() {
         super(supportedVersions);
+        _contextMap = new HashMap<>();
     }
 
     /**
@@ -49,8 +53,8 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
-    public Set<Integer> getScriptTags(final List<MizerContext> contexts) {
-        return new HashSet<Integer>() {{
+    public Set<TagPath> getScriptTags(final List<MizerContext> contexts) {
+        return new HashSet<TagPath>() {{
             for (final MizerContext context : contexts) {
                 addAll(getScriptTags(context));
             }
@@ -61,15 +65,15 @@ public class DE6Mizer extends AbstractMizer {
      * {@inheritDoc}
      */
     @Override
-    public Set<Integer> getScriptTags(final MizerContext context) {
-        final Set<Integer> tags = new HashSet<>();
+    public Set<TagPath> getScriptTags(final MizerContext context) {
+        final Set<TagPath> tags = new HashSet<>();
         if (context instanceof MizerContextWithScript) {
             final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
             try {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
                 tags.addAll(script.getReferencedTags());
             } catch (MizerException e) {
-                logger.warn("Error looking for referenced tags in script:\n" + scriptContext.getScriptAsString(), e);
+                logger.warn("Error looking for referenced tags in script:\n{}", scriptContext.getScriptAsString(), e);
             }
         }
         return tags;
@@ -86,7 +90,7 @@ public class DE6Mizer extends AbstractMizer {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
                 variables.addAll(script.getVariables().values());
             } catch (MizerException e) {
-                logger.warn("Error looking for referenced variables in script:\n" + scriptContext.getScriptAsString(), e);
+                logger.warn("Error looking for referenced variables in script:\n{}", scriptContext.getScriptAsString(), e);
                 if (e instanceof MizerContextException) {
                     throw (MizerContextException) e;
                 }
@@ -97,26 +101,44 @@ public class DE6Mizer extends AbstractMizer {
 
     @Override
     protected void anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context) throws MizerException {
-        final List<String> statements = context.getScript();
-        try {
-            final DE6Script script = new DE6Script(statements);
-            try (InputStream input = script.getInputStream()) {
-                final ScriptApplicator applicator = new ScriptApplicator(input);
+        ScriptApplicator applicator = getScriptApplicator( context);
+        applicator.apply(dicomObject);
+    }
 
-                for (final String name : applicator.getExternalVariableNames()) {
-                    final String value = (String) context.getElement(name);
-                    if (value == null) {
-                        throw new MizerException(MessageFormat.format("Missing value for script-required variable: {0}", name));
-                    } else {
-                        applicator.setVariable(name, value);
-                    }
+    private ScriptApplicator getScriptApplicator( MizerContextWithScript context) throws MizerException {
+        return (_contextMap.containsKey( context))? _contextMap.get( context): createScriptApplicator( context);
+    }
+
+    private ScriptApplicator createScriptApplicator( MizerContextWithScript context) throws MizerException {
+        try (InputStream input = context.getScriptInputStream()) {
+            final ScriptApplicator applicator = new ScriptApplicator(input);
+
+            for (final String name : applicator.getExternalVariableNames()) {
+                final String value = (String) context.getElement(name);
+                if (value == null) {
+                    throw new MizerException(MessageFormat.format("Missing value for script-required variable: {0}", name));
+                } else {
+                    applicator.setVariable(name, value);
                 }
-
-                applicator.apply(dicomObject);
             }
-        } catch (IOException e) {
-            throw new MizerException(e);
+
+            return applicator;
         }
+        catch (IOException e) {
+            throw new MizerException( e);
+        }
+    }
+
+    @Override
+    public void setContext( MizerContextWithScript context) throws MizerException {
+        if( ! _contextMap.containsKey( context)) {
+            _contextMap.put(context, createScriptApplicator(context));
+        }
+    }
+
+    @Override
+    public void removeContext( MizerContextWithScript context) {
+        _contextMap.remove( context);
     }
 
     @Override
@@ -132,15 +154,5 @@ public class DE6Mizer extends AbstractMizer {
     @Override
     protected String getSchemeVersion() {
         return "1.0";
-    }
-
-    @Override
-    public void setContext(MizerContextWithScript script) throws MizerException {
-
-    }
-
-    @Override
-    public void removeContext(MizerContextWithScript script) {
-
     }
 }

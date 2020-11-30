@@ -25,13 +25,16 @@ statement
 
 action
 	:	assignment
+	|	assign_if_exists
 	|	deletion
 	|	initialization
 	|	echo
     ;
 
+assign_if_exists: lvalue ASSIGN_IF_EXISTS value;
+
 assignment
-	:	lvalue ':=' value
+	:	lvalue ASSIGN value
 //	|	TAG ':=' NEW ID
 //	|	TAG ':=' NEW ID LEFT termlist RIGHT
 	;
@@ -83,12 +86,7 @@ echo
 	;
 
 conditional_statement :
-    (constraint action) | (constraint action TEST_SEPERATOR action);
-//    (constraint action) ;
-
-constraint
-	:	(condition TEST_SYMBOL)?
-	;
+    (condition '?' action) (':' action)?;
 
 condition
 	:	value conditionOperator value ;
@@ -101,8 +99,10 @@ initialization
 	;
 
 description
-	:	DESCRIBE ID STRING          # describeNamedVariable
-	|	DESCRIBE ID HIDDEN_TOKEN    # descibeHiddenVariable
+	:	DESCRIBE ID STRING           # describeNamedVariable
+	|	DESCRIBE ID HIDDEN_TOKEN     # describeHiddenVariable
+	|	DESCRIBE ID CONST_TOKEN      # describeConstantVariable
+	|	DESCRIBE ID IMMUTABLE_TOKEN  # describeImmutableVariable
 	;
 
 export : EXPORT ID STRING ;

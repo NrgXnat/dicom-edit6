@@ -23,8 +23,7 @@ import java.util.Map;
  *
  * Establishes a list of all defined variables.
  * Establishes a list of all variables that are referred to in the script but whose value is not set by the script.
- * These
- * values must be passed in from an external source.
+ * These values must be passed in from an external source.
  */
 public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
     public Map<String, Variable> getVariables() {
@@ -57,6 +56,43 @@ public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
             _variables.put(id, variable);
         }
         return null;
+    }
+
+    @Override public Void visitDescribeHiddenVariable(DE6Parser.DescribeHiddenVariableContext ctx) {
+        logger.debug("Encountered hidden variable.");
+        final String id = ctx.ID().toString();
+        final Variable variable = initVariable( id);
+        variable.setIsHidden(true);
+        return null;
+    }
+
+    @Override public Void visitDescribeConstantVariable(DE6Parser.DescribeConstantVariableContext ctx) {
+        logger.debug("Encountered constant variable.");
+        final String id = ctx.ID().toString();
+        final Variable variable = initVariable( id);
+//        variable.setIsConstant(true);
+        return null;
+    }
+
+    @Override public Void visitDescribeImmutableVariable(DE6Parser.DescribeImmutableVariableContext ctx) {
+        logger.debug("Encountered immutable variable.");
+        final String id = ctx.ID().toString();
+        final Variable variable = initVariable( id);
+//        variable.setIsImmutable(true);
+        return null;
+    }
+
+    protected Variable initVariable( String name) {
+        final Variable variable;
+        if (!_variables.containsKey( name)) {
+            variable = new BasicVariable( name);
+            _externalVariables.put( name, variable);
+            _variables.put( name, variable);
+        }
+        else {
+            variable = _variables.get(name);
+        }
+        return variable;
     }
 
     private static final Logger logger = LoggerFactory.getLogger(DiscoverVariablesTreeVisitor.class);

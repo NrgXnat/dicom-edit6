@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.nrg.dicom.dicomedit.functions.LookupManager;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -89,8 +90,13 @@ public class Anonymizer {
                     anonymize(applicator, f, mapper.map(f));
                 }
             } else {
+                DicomObjectI outObj = applicator.apply(inFile);
+                File parent = outFile.getAbsoluteFile().getParentFile();
+                if( ! parent.exists()) {
+                    Files.createDirectories( parent.toPath());
+                }
                 try (FileOutputStream out = new FileOutputStream(outFile)) {
-                    applicator.apply(inFile).write(out);
+                    outObj.write(out);
                 }
             }
         }
@@ -127,10 +133,10 @@ public class Anonymizer {
             logger.debug( "inRootPath: " + inRootPath.toString());
             logger.debug( "inFilePath: " + inFilePath.toString());
             File outFile = outRootPath.resolve( inRootPath.relativize( inFilePath)).toFile();
-            File parent = outFile.getAbsoluteFile().getParentFile();
-            if( ! parent.exists()) {
-                Files.createDirectories( parent.toPath());
-            }
+//            File parent = outFile.getAbsoluteFile().getParentFile();
+//            if( ! parent.exists()) {
+//                Files.createDirectories( parent.toPath());
+//            }
             return outFile;
         }
     }
