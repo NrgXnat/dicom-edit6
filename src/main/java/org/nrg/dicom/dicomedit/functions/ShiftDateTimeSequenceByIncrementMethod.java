@@ -23,24 +23,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.text.MessageFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
-/**
- * Hash the referenced uids and prepend the prefix.
- *
- */
-public class ShiftDateTimeByIncrementMethod extends AbstractScriptFunction {
+public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFunction implements DateTimeShifter {
 
-    private static final Logger logger = LoggerFactory.getLogger(ShiftDateTimeByIncrementMethod.class);
-    private SimpleDateFormat dateFormat;
+    private static final Logger logger = LoggerFactory.getLogger(ShiftDateTimeSequenceByIncrementMethod.class);
 
-    public ShiftDateTimeByIncrementMethod() {
+    public ShiftDateTimeSequenceByIncrementMethod() {
         super("shiftDateTimeSequenceByIncrement", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
-        this.dateFormat = new SimpleDateFormat("yyyyMMddHHmmss.S");
     }
 
     @Override
@@ -71,7 +61,6 @@ public class ShiftDateTimeByIncrementMethod extends AbstractScriptFunction {
                         }
                     }
                 }
-
             };
 
             visitor.visit(dicomObject);
@@ -81,28 +70,6 @@ public class ShiftDateTimeByIncrementMethod extends AbstractScriptFunction {
         }
 
         return AbstractMizerValue.VOID;
-    }
-
-    /**
-     * Generate a new UID by appending the hash of the provided value to the prefix.
-     *
-     * @param increment The increment in seconds.
-     * @param dateTimeString The value to be shifted.
-     * @return the shifted DateTime as String.
-     * @throws ScriptEvaluationException
-     */
-    protected String shiftDateTime( int increment, String dateTimeString) throws ScriptEvaluationException {
-        try {
-            final Date date = dateFormat.parse(dateTimeString);
-            Calendar c = Calendar.getInstance();
-            c.setTime(date);
-            c.add(Calendar.SECOND, increment);
-
-            return dateFormat.format(c.getTime());
-
-        } catch (ParseException e) {
-            throw new ScriptEvaluationException(MessageFormat.format("Failed to parse datetime '{0}'. Expected yyyyMMddHHmmss.S", dateTimeString), e);
-        }
     }
 
     protected void tooFewArguments(List<Value> values) {

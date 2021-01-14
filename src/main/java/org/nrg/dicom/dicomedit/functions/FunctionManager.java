@@ -60,7 +60,7 @@ public class FunctionManager {
         register( new LookupFunction());
         register( new ShiftDateByIncrementFunction());
         register( new ShiftDateTimeByIncrementFunction());
-        register( new ShiftDateTimeByIncrementMethod());
+        register( new ShiftDateTimeSequenceByIncrementMethod());
         register( new MapUIDFunction());
         register( new MapReferencedUIDsMethod());
         register( new DeleteFunction());

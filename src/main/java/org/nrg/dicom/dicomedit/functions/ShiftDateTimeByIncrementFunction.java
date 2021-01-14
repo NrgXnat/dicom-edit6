@@ -14,21 +14,12 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
-import java.text.DateFormat;
-import java.text.MessageFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 
-public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction {
-    private DateFormat df;
+public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction implements DateTimeShifter {
 
     public ShiftDateTimeByIncrementFunction() {
         super("shiftDateTimeByIncrement", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
-        // 20160815152410.551250
-        this.df = new SimpleDateFormat("yyyyMMddHHmmss.S");
     }
 
     @Override
@@ -40,23 +31,8 @@ public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction {
         String dateString = values.get(0).asString();
         final int increment = values.get(1).asInteger();
 
-        String shiftedDate;
-        if( dateString == null || dateString.isEmpty()) {
-            shiftedDate = dateString;
-        }
-        else {
-            try {
-                final Date date = df.parse(dateString);
-                Calendar c = Calendar.getInstance();
-                c.setTime(date);
-                c.add(Calendar.SECOND, increment);
-
-                shiftedDate = df.format(c.getTime());
-
-            } catch (ParseException e) {
-                throw new ScriptEvaluationException(MessageFormat.format("Failed to parse datetime '{0}'. Expected yyyyMMddHHmmss.S", dateString), e);
-            }
-        }
+        String shiftedDate = shiftDateTime( increment, dateString);
         return new ConstantValue(shiftedDate);
     }
+
 }
