@@ -114,29 +114,32 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testFractionalTimes() {
         try {
             String script =
-                    "(0008,0030) := \"20200101120000.000000\"\n" +
-                            "(0008,0030) := shiftDateTimeByIncrement[ (0008,0030) , \"10\"]\n" +
-                            "(0008,0031) := \"20200101120000.4\"\n" +
+                    "(0008,0030) := \"20200101120000\"\n" +
+                            "(0008,0030) := shiftDateTimeByIncrement[(0008,0030) , \"10\"]\n" +
+                            "(0008,0031) := \"20200101120000.\"\n" +
                             "(0008,0031) := shiftDateTimeByIncrement[(0008,0031) , \"10\"]\n" +
-                            "(0008,0032) := \"20200101120000.050\"\n" +
+                            "(0008,0032) := \"20200101120000.4\"\n" +
                             "(0008,0032) := shiftDateTimeByIncrement[(0008,0032) , \"10\"]\n" +
-                            "(0008,0033) := \"20200101120000.800000\"\n" +
+                            "(0008,0033) := \"20200101120000.050\"\n" +
                             "(0008,0033) := shiftDateTimeByIncrement[(0008,0033) , \"10\"]\n" +
-                            "(0008,0034) := \"20200101120000.800444\"\n" +
+                            "(0008,0034) := \"20200101120000.800000\"\n" +
                             "(0008,0034) := shiftDateTimeByIncrement[(0008,0034) , \"10\"]\n" +
-                            "(0008,0035) := \"20200101120000.800666\"\n" +
-                            "(0008,0035) := shiftDateTimeByIncrement[(0008,0035) , \"10\"]\n";
+                            "(0008,0035) := \"20200101120000.800444\"\n" +
+                            "(0008,0035) := shiftDateTimeByIncrement[(0008,0035) , \"10\"]\n" +
+                            "(0008,0036) := \"20200101120000.800666\"\n" +
+                            "(0008,0036) := shiftDateTimeByIncrement[(0008,0036) , \"10\"]\n" ;
 
             final ScriptApplicator sa = new ScriptApplicator(bytes(script));
             DicomObjectI dobj = DicomObjectFactory.newInstance();
             dobj = sa.apply( dobj);
 
-            assertEquals( "20200101120010.000", dobj.getString( 0x00080030));
-            assertEquals( "20200101120010.400", dobj.getString( 0x00080031));
-            assertEquals( "20200101120010.050", dobj.getString( 0x00080032));
-            assertEquals( "20200101120010.800", dobj.getString( 0x00080033));
-            assertEquals( "20200101120010.800", dobj.getString( 0x00080034));
-            assertEquals( "20200101120010.801", dobj.getString( 0x00080035));
+            assertEquals( "20200101120010", dobj.getString( 0x00080030));
+            assertEquals( "20200101120010", dobj.getString( 0x00080031));
+            assertEquals( "20200101120010.4", dobj.getString( 0x00080032));
+            assertEquals( "20200101120010.050", dobj.getString( 0x00080033));
+            assertEquals( "20200101120010.800000", dobj.getString( 0x00080034));
+            assertEquals( "20200101120010.800444", dobj.getString( 0x00080035));
+            assertEquals( "20200101120010.800666", dobj.getString( 0x00080036));
         }
         catch( MizerException e) {
             fail("Unexpected exception: " + e);
