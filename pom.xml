@@ -18,7 +18,7 @@
 
     <groupId>org.nrg.dicom</groupId>
     <artifactId>dicom-edit6</artifactId>
-    <version>6.3.0-SNAPSHOT</version>
+    <version>${nrg.dicom-edit6.version}</version>
 
     <name>DicomEdit 6</name>
     <description>
