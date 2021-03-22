@@ -26,7 +26,7 @@ the latest version of jar with dependencies.
 This can be run as:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-java -jar dicom-edit6-1.0.8-SNAPSHOT-jar-with-dependencies.jar
+java -jar dicom-edit6-1.2.0-jar-with-dependencies.jar
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This will provide the usage info:
@@ -38,5 +38,5 @@ anon -s <script-file>[,<lookup-file>] [-s <script-file>[,<lookup-file> ...] -i <
 	Each script may optionally reference a lookup table.
 ~~~
 
-Documentation for the script-file syntax: https://wiki.xnat.org/display/XTOOLS/DicomEdit+6.2+Language+Reference
+Documentation for the script-file syntax: https://wiki.xnat.org/display/XTOOLS/DicomEdit+6.3+Language+Reference
 
