@@ -63,6 +63,16 @@ public class TestPrivateTagSyntax {
     }
 
     @Test
+    public void testVariousRealCreatorNames() throws IOException {
+        parse( bytes( "(01F7,{ELSCINT1}9B)"));
+        parse( bytes( "(0053,{GEHC_CT_ADVAPP_001}40)"));
+        parse( bytes( "(0053,{GEHC_CT_ADVAPP_001}41)"));
+        parse( bytes( "(0053,{GEHC_CT_ADVAPP_001}42)"));
+        parse( bytes( "(0053,{GEHC_CT_ADVAPP_001}43)"));
+        parse( bytes( "(7005,{TOSHIBA_MEC_CT3}0B)"));
+    }
+
+    @Test
     public void testCreatorNameWithUID() throws IOException {
         parse( bytes( "(0013, {creator 1.2.3}00)"));
     }
