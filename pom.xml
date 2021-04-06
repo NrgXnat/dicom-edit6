@@ -13,12 +13,12 @@
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.8.0</version>
+        <version>1.8.1</version>
     </parent>
 
     <groupId>org.nrg.dicom</groupId>
     <artifactId>dicom-edit6</artifactId>
-    <version>6.3.0</version>
+    <version>6.3.1</version>
 
     <name>DicomEdit 6</name>
     <description>
