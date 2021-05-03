@@ -18,7 +18,7 @@
 
     <groupId>org.nrg.dicom</groupId>
     <artifactId>dicom-edit6</artifactId>
-    <version>6.3.1-SNAPSHOT</version>
+    <version>6.3.2-SNAPSHOT</version>
 
     <name>DicomEdit 6</name>
     <description>
@@ -87,6 +87,15 @@
                         <descriptorRef>jar-with-dependencies</descriptorRef>
                     </descriptorRefs>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <phase>package</phase>
+                        <goals>
+                          <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
