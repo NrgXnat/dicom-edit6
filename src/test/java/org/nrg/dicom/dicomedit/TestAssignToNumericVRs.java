@@ -41,6 +41,7 @@ public class TestAssignToNumericVRs {
     private static final String S_ASSIGN_US_FROM_NON_NUMERIC = "(0010,21C0) := \"fubar\"\n";
     private static final String S_ASSIGN_US_FROM_OUT_OF_RANGE = "(0010,21C0) := \"1234567\"\n";
 
+/*
     @Test
     public void testAssignVRFloat() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance( de11);
@@ -108,6 +109,7 @@ public class TestAssignToNumericVRs {
             assertTrue( e instanceof NumberFormatException);
         }
     }
+*/
 
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
