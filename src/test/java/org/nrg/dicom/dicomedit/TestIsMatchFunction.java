@@ -58,7 +58,24 @@ public class TestIsMatchFunction {
         assertEquals( "false", result_dobj.getString(seriesDescription));
     }
 
-     private ByteArrayInputStream bytes(final String s) {
+    @Test
+    public void testConditionalMatch() throws MizerException {
+//        String script = "ismatch[(0010,0010), \"[a-zA-Z]+\"] ? (0010,0010) := \"MATCHED\"\n";
+        String script = "(0010,0010) ~ \"[a-zA-Z]+\" ? (0010,0010) := \"MATCHED\"\n";
+
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
+
+        src_dobj.putString(patientName, "PatientName");
+
+        assertEquals( "PatientName", src_dobj.getString( patientName));
+
+        final ScriptApplicator sa = new ScriptApplicator( bytes( script));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertEquals( "MATCHED", result_dobj.getString(0x00100010));
+    }
+
+    private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
     }
 

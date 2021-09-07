@@ -16,8 +16,8 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.io.ByteArrayInputStream;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
+import static org.springframework.test.util.AssertionErrors.fail;
 
 /**
  * Run tests of conditional statements.
@@ -131,6 +131,99 @@ public class TestConditionalStatements {
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
+    }
+
+    @Test
+    public void testAssignIfEmpty() {
+        try {
+            final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
+            String statement = "(0010,0010) = \"\" ? (0010,0010) := (0010,0020) \n";
+
+            // 10,10 missing:  Does not assign.
+            src_dobj.putString(0x00100020, "1020");
+
+            assertFalse(src_dobj.contains(0x00100010));
+            assertEquals(src_dobj.getString(0x00100020), "1020");
+
+            final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+            DicomObjectI result_dobj = sa.apply(src_dobj);
+
+            assertFalse(result_dobj.contains(0x00100010));
+            assertNull( result_dobj.getString(0x00100010));
+            assertEquals(result_dobj.getString(0x00100020), "1020");
+
+            // 10,10 known value: Does not assign.
+            src_dobj.putString(0x00100010, "1010");
+            assertTrue(src_dobj.contains(0x00100010));
+            assertEquals(src_dobj.getString(0x00100010), "1010");
+            assertEquals(src_dobj.getString(0x00100020), "1020");
+
+            result_dobj = sa.apply( src_dobj);
+
+            assertEquals(result_dobj.getString(0x00100010), "1010");
+            assertEquals(result_dobj.getString(0x00100020), "1020");
+
+            // 10,10 blank: Does assign.
+            src_dobj.putString(0x00100010, "");
+            assertTrue(src_dobj.contains(0x00100010));
+            assertEquals(src_dobj.getString(0x00100010), "");
+            assertEquals(src_dobj.getString(0x00100020), "1020");
+
+            result_dobj = sa.apply( src_dobj);
+
+            assertEquals(result_dobj.getString(0x00100010), "1020");
+            assertEquals(result_dobj.getString(0x00100020), "1020");
+        }
+        catch( Exception e) {
+            fail( "Unexpected exception: " + e);
+        }
+    }
+
+    @Test
+    public void testAssignIfNullOrEmpty() {
+        try {
+            final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
+            String statement = "(0010,0010) !~ \".+\" ? (0010,0010) := (0010,0020) \n";
+
+            // 10,10 missing: Does assign
+            src_dobj.putString(0x00100020, "1020");
+
+            assertFalse( src_dobj.contains(0x00100010));
+            assertEquals( "1020", src_dobj.getString(0x00100020));
+
+            final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+            DicomObjectI result_dobj = sa.apply(src_dobj);
+
+            assertTrue( result_dobj.contains(0x00100010));
+            assertEquals( "1020", result_dobj.getString(0x00100010));
+            assertEquals( "1020", result_dobj.getString(0x00100020));
+
+            // 10,10 blank: Does assign
+            src_dobj.putString(0x00100010, "");
+            assertTrue( src_dobj.contains(0x00100010));
+            assertEquals( "", src_dobj.getString(0x00100010));
+            assertEquals( "1020", src_dobj.getString(0x00100020));
+
+            result_dobj = sa.apply( src_dobj);
+
+            assertEquals( "1020", result_dobj.getString(0x00100010));
+            assertEquals( "1020", result_dobj.getString(0x00100020));
+
+            // 10,10 known value: Does not assign.
+            src_dobj.putString(0x00100010, "1010");
+            assertTrue(src_dobj.contains(0x00100010));
+            assertEquals( "1010", src_dobj.getString(0x00100010));
+            assertEquals( "1020", src_dobj.getString(0x00100020));
+
+            result_dobj = sa.apply( src_dobj);
+
+            assertEquals("1010", result_dobj.getString(0x00100010));
+            assertEquals( "1020", result_dobj.getString(0x00100020));
+
+        }
+        catch( Exception e) {
+            fail( "Unexpected exception: " + e);
+        }
     }
 
 
