@@ -1,0 +1,611 @@
+?,HMS Private Group,7015xx03,SH,Delete,,
+?,HMS Private Group,7015xx04,SH,Delete,,Date/Time stamp
+?,HMS Private Group,7015xx05,SH,Delete,,Date/Time stamp
+?,HMS Private Group,7015xx06,SH,Delete,,Person Name
+?,MERGE_ORIGINAL_UID_LIST,0009xx00,UI,Delete,,UID
+?,No Private Creator ID,0009xx70,UT,Delete,,Looks like a workstation name
+?,No Private Creator ID,0009xx72,UT,Delete,,Looks like an archive name
+?,No Private Creator ID,0021xx0B,UL,Delete,,Might be identifier; might be acquisition
+?,No Private Creator ID,0023xx80,UT,Delete,,Part of HL7 V2 message
+?,No Private Creator ID,00E1xx02,UN,Delete,,Has an age in it
+?,QUASAR_INTERNAL_USE,0009xx39,UN,Delete,,UIDs
+?,QUASAR_INTERNAL_USE,0009xx40,UN,Delete,,Dates
+?,QUASAR_INTERNAL_USE,0009xx41,UN,Delete,,Looks like Time of Day
+?,QUASAR_INTERNAL_USE,0009xx47,UN,Delete,,UIDs
+?,QUASAR_INTERNAL_USE,0009xx61,UN,Delete,,Could be an identifier
+?,QUASAR_INTERNAL_USE,0009xx62,UN,Delete,,Could be an identifier
+?,SET WINDOW,0019xx00,SH,Delete,Set Window Image Filter,
+?,SET WINDOW,0019xx01,US,Delete,Set Window Magnification Power,
+?,SPI RELEASE 1,0009xx15,LO,Delete,,Unique Identifier
+?,ULTRAVISUAL_TAG_SET1,0011xx08,UN,Delete,,
+?,ULTRAVISUAL_TAG_SET1,0011xx10,UN,Delete,,
+?,ULTRAVISUAL_TAG_SET1,0011xx11,UN,Delete,,
+?,ULTRAVISUAL_TAG_SET1,0011xx12,UN,Delete,,UIDs
+?,ULTRAVISUAL_TAG_SET1,0011xx18,UN,Delete,,
+?,ULTRAVISUAL_TAG_SET1,0011xx1A,UN,Delete,,
+?,ULTRAVISUAL_TAG_SET1,0011xx1B,UN,Delete,,Has a date
+?,ULTRAVISUAL_TAG_SET1,0011xx1C,UN,Delete,,Has a time
+?,ULTRAVISUAL_TAG_SET1,0011xx1D,UN,Delete,,Looks like a physician name
+?,Voxar 2.16.124.113543.6003.1999.12.20.12.5.0,1135xx00,UI,Delete,,
+?,Voxar 2.16.124.113543.6003.1999.12.20.12.5.0,1135xx07,UI,Delete,,
+?,Voxar 2.16.124.113543.6003.1999.12.20.12.5.0,1135xx08,UN,Delete,,
+?,Voxar 2.16.124.113543.6003.1999.12.20.12.5.0,1135xx10,UN,Delete,,
+?,Voxar 2.16.124.113543.6003.1999.12.20.12.5.0,1135xx13,LO,Delete,,
+?,Voxar 2.16.124.113543.6003.1999.12.20.12.5.0,1135xx14,UN,Delete,,
+?,APEX_PRIVATE,0027xx11,UN,Review,,
+?,HMS Private Group,7015xx00,SH,Review,,
+?,HMS Private Group,7015xx01,SH,Review,,
+?,HMS Private Group,7015xx02,SH,Review,,
+?,INVIA_RESULTS,1817xx01,OW,Review,,
+?,QUASAR_INTERNAL_USE,0009xx01,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx02,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx03,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx08,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx10,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx12,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx13,UN,Review,,Looks like a scan description
+?,QUASAR_INTERNAL_USE,0009xx14,UN,Review,,Looks like a scan description
+?,QUASAR_INTERNAL_USE,0009xx1B,UN,Review,,"Looks like scan types (dynamic; helical; ...)"
+?,QUASAR_INTERNAL_USE,0009xx1D,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx1E,UN,Review,,Looks like a software setting
+?,QUASAR_INTERNAL_USE,0009xx23,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx24,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx25,UN,Review,,Looks like a procedure description
+?,QUASAR_INTERNAL_USE,0009xx42,UN,Review,,Looks like status flag
+?,QUASAR_INTERNAL_USE,0009xx43,UN,Review,,Looks like procedure description
+?,QUASAR_INTERNAL_USE,0009xx44,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx45,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx48,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx59,UN,Review,,ASCII numbers from 0-6
+?,QUASAR_INTERNAL_USE,0009xx64,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx65,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx66,UN,Review,,
+?,QUASAR_INTERNAL_USE,0009xx67,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx71,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx72,UN,Review,,Values true and false
+?,QUASAR_INTERNAL_USE,0037xx73,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx78,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx80,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx81,UN,Review,,Possible patient orientation
+?,QUASAR_INTERNAL_USE,0037xx82,UN,Review,,ASCII representation of floating point
+?,QUASAR_INTERNAL_USE,0037xx83,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx84,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx85,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx90,UN,Review,,ASCII numbers; do not look like identifiers
+?,QUASAR_INTERNAL_USE,0037xx91,UN,Review,,
+?,QUASAR_INTERNAL_USE,0037xx92,UN,Review,,ASCII representation of floating point
+?,SHS MagicView 300,0029xx01,FD,Review,,
+?,SHS MagicView 300,0029xx02,FD,Review,,
+?,SHS MagicView 300,0029xx03,FD,Review,,
+?,SPI RELEASE 1,0011xx10,LO,Review,Organ,"Organ; but has time/date stamp"
+AMICAS,AMICAS0,0023xx44,UN,Delete,,
+AMICAS,AMICAS0,0023xx46,UN,Delete,,
+AMICAS,AMICAS0,0023xx4B,UN,Delete,,
+AMICAS,AMICAS0,0023xx51,UN,Delete,,
+AMICAS,AMICAS0,0023xx53,UN,Delete,,
+AMICAS,AMICAS0,0023xx66,UN,Delete,,
+AMICAS,AMICAS0,0023xx67,UN,Delete,,
+AMICAS,AMICAS0,0023xx68,UN,Delete,,
+Applicare,Applicare_RadWorks_Version 5.0,3109xx02,SH,Delete,NEW/SEEN Status,
+Applicare,Applicare_RadWorks_Version 5.0,3109xx08,LO,Delete,Receive Origin,
+Applicare,Applicare_RadWorks_Version 5.0,3109xx0A,DA,Delete,Receive Date,date
+Applicare,Applicare_RadWorks_Version 5.0,3109xx0B,TM,Delete,Receive Time,time (not date)
+Applicare,Applicare_RadWorks_Version 6.0_Summary,3109xx12,ST,Delete,Receive Origin Description,
+Emageon,EMAGEON JPEG2K INFO,0009xx01,DT,Delete,,recent date
+Emageon,EMAGEON STUDY HOME,0009xx00,LO,Delete,,"SITE ID (e.g. BJC xxxx)"
+Emageon,EMAGEON STUDY HOME,0009xx01,LO,Delete,,probably PACS configuration
+Emageon,Emageon Private Block,0023xx80,UT,Delete,,HL7 V2 message
+GE,GEHC_CT_ADVAPP_001,0053xx6A,UN,Delete,,
+GE,GEHC_CT_ADVAPP_001,0053xx6B,UN,Delete,,
+GE,GEHC_CT_ADVAPP_001,0053xx9D,LO,Delete,,
+GE,GEHC_HYBRID_01,0031xx02,UI,Delete,,UID
+GE,GEIIS,0905xx30,LO,Delete,Assigning Authority For Patient ID,
+GE,GEMS_GENIE_1,0009xx01,SH,Delete,,Has GEMS_GENIE as a string
+GE,GEMS_GENIE_1,0009xx10,LO,Delete,Study Name,Free text of study description?
+GE,GEMS_GENIE_1,0009xx11,SL,Delete,StudyFlags,
+GE,GEMS_GENIE_1,0009xx12,SL,Delete,StudyType,
+GE,GEMS_GENIE_1,0009xx1E,UI,Delete,,UID
+GE,GEMS_GENIE_1,0009xx20,LO,Delete,Series Object ame,Free text of scan description?
+GE,GEMS_GENIE_1,0009xx2B,LO,Delete,Trigger History UID,
+GE,GEMS_GENIE_1,0009xx2C,LO,Delete,Series Comments,
+GE,GEMS_GENIE_1,0009xx40,PN,Delete,Patient Object Name,
+GE,GEMS_GENIE_1,0009xx41,SL,Delete,Patient Flags,
+GE,GEMS_GENIE_1,0009xx42,DA,Delete,Patient Create Date,
+GE,GEMS_GENIE_1,0009xx43,TM,Delete,Patient Creation Time,
+GE,GEMS_GENIE_1,0009xx45,LT,Delete,,Looks like UIDs
+GE,GEMS_GENIE_1,0009xx46,UI,Delete,,Looks like UIDs
+GE,GEMS_GENIE_1,0011xx0A,SL,Delete,Series Type,
+GE,GEMS_GENIE_1,0011xx10,LO,Delete,Dataset Object Name,
+GE,GEMS_GENIE_1,0011xx12,LO,Delete,Dataset Name,
+GE,GEMS_GENIE_1,0011xx14,LO,Delete,Completion Time,
+GE,GEMS_GENIE_1,0011xx32,LO,Delete,Processing Parent UID,
+GE,GEMS_GENIE_1,0011xx3F,SL,Delete,Dataset Flags,
+GE,GEMS_GENIE_1,0011xx44,FD,Delete,Threshold Center,
+GE,GEMS_GENIE_1,0011xx45,FD,Delete,Threshold Width,
+GE,GEMS_GENIE_1,0011xx46,SL,Delete,Interpolation Type,
+GE,GEMS_GENIE_1,0011xx57,FD,Delete,FOV,
+GE,GEMS_GENIE_1,0011xx65,LO,Delete,Reference Dataset UID,
+GE,GEMS_GENIE_1,0011xx66,LO,Delete,Starcam Reference Dataset,
+GE,GEMS_GENIE_1,0011xx6D,UI,Delete,Motion Curve UID,
+GE,GEMS_GENIE_1,0011xx79,SH,Delete,Pre Filter Param,
+GE,GEMS_GENIE_1,0011xx7A,SH,Delete,Pre Filter Param 2,
+GE,GEMS_GENIE_1,0011xx7B,SH,Delete,Back Proj Filter Param,
+GE,GEMS_GENIE_1,0013xx11,SL,Delete,Source Translator,
+GE,GEMS_GENIE_1,0013xx12,SL,Delete,RAL Flags,
+GE,GEMS_GENIE_1,0033xx07,LO,Delete,Original SOP Instance UID,
+GE,GEMS_GENIE_1,0033xx31,UN,Delete,,
+GE,GEMS_GENIE_1,0033xx32,UN,Delete,,
+GE,GEMS_GENIE_1,0055xx65,SQ,Delete,,
+GE,GEMS_IDEN_01,0009xx02,LO,Delete,Suite Id,Suite Id
+GE,GEMS_PARM_01,0043xx28,OB,Delete,Unique Image Identifier,
+GE,GEMS_RELA_01,0021xx03,SS,Delete,Series from Which Prescribed,
+GE,GEMS_RELA_01,0021xx35,SS,Delete,Series from Which Prescribed,
+GE,GEMS_GENIE_1,0011xx31,LO,Hash,Acquisition Parent UID,
+GE,GEMS_IDEN_01,0009xxE3,UI,Hash,Equipment UID,Equipment UID
+GE,GEHC_CT_ADVAPP_001,0053xx20,IS,Keep,Shuttle Flag,
+GE,GEHC_CT_ADVAPP_001,0053xx40,SH,Keep,Iterative Recon Annotation,
+GE,GEHC_CT_ADVAPP_001,0053xx41,SH,Keep,Iterative Recon Mode,
+GE,GEHC_CT_ADVAPP_001,0053xx42,LO,Keep,Iterative Recon Configuration,
+GE,GEHC_CT_ADVAPP_001,0053xx43,SH,Keep,Iterative Recon Level,
+GE,GEHC_CT_ADVAPP_001,0053xx60,SH,Keep,Recon Flip RotateA nno,
+GE,GEHC_CT_ADVAPP_001,0053xx61,SH,Keep,High Resolution Flag,
+GE,GEHC_CT_ADVAPP_001,0053xx62,SH,Keep,Respiratory Flag,
+GE,GEHC_CT_ADVAPP_001,0053xx64,IS,Keep,Shutter Mode,
+GE,GEHC_CT_ADVAPP_001,0053xx65,IS,Keep,Shutter Mode Percent,
+GE,GEHC_CT_ADVAPP_001,0053xx66,LO,Keep,Image Browser Annotation,
+GE,GEHC_CT_ADVAPP_001,0053xx67,IS,Keep,Overlapped Recon Flag,
+GE,GEHC_CT_ADVAPP_001,0053xx68,IS,Keep,Row Number Anotation Flag,
+GE,GEIIS,7FD1xx10,UL,Keep,Compression Type,
+GE,GEIIS PACS,0903xx10,US,Keep,Reject Image Flag,
+GE,GEIIS PACS,0903xx11,US,Keep,Significant Flag,
+GE,GEIIS PACS,0903xx12,US,Keep,Confidential Flag,
+GE,GEMS_ACQU_01,0019xx02,SL,Keep,Number of cells I in Detector,
+GE,GEMS_ACQU_01,0019xx03,DS,Keep,Cell number at Theta,
+GE,GEMS_ACQU_01,0019xx04,DS,Keep,Cell spacing,
+GE,GEMS_ACQU_01,0019xx0F,DS,Keep,Horiz. Frame of ref.,
+GE,GEMS_ACQU_01,0019xx11,SS,Keep,Series Contrast,
+GE,GEMS_ACQU_01,0019xx18,LO,Keep,First scan ras,
+GE,GEMS_ACQU_01,0019xx1A,LO,Keep,Last scan ras,
+GE,GEMS_ACQU_01,0019xx23,DS,Keep,Table speed [mm/rotation],
+GE,GEMS_ACQU_01,0019xx24,DS,Keep,Mid scan time,
+GE,GEMS_ACQU_01,0019xx25,SS,Keep,Mid scan flag,
+GE,GEMS_ACQU_01,0019xx26,SL,Keep,Degrees of azimuth / Tube Azimuth [degree],
+GE,GEMS_ACQU_01,0019xx27,DS,Keep,Gantry period / Rotation Speed [msec],
+GE,GEMS_ACQU_01,0019xx2C,SL,Keep,Number of triggers,
+GE,GEMS_ACQU_01,0019xx2E,DS,Keep,Angle of first view,
+GE,GEMS_ACQU_01,0019xx2F,DS,Keep,Trigger frequency,
+GE,GEMS_ACQU_01,0019xx39,SS,Keep,Scan FOV type,
+GE,GEMS_ACQU_01,0019xx42,SS,Keep,Segment number,
+GE,GEMS_ACQU_01,0019xx43,SS,Keep,Total segments requested,
+GE,GEMS_ACQU_01,0019xx47,SS,Keep,View compression factor,
+GE,GEMS_ACQU_01,0019xx52,SS,Keep,Recon post proc. Flag,
+GE,GEMS_ACQU_01,0019xx6A,SS,Keep,Dependent on #views processed,
+GE,GEMS_GENIE_1,0009xx21,SL,Keep,Series Flags,
+GE,GEMS_GENIE_1,0009xx22,SH,Keep,User Orientation,
+GE,GEMS_GENIE_1,0009xx23,SL,Keep,Initiation Type,Initiation Type
+GE,GEMS_GENIE_1,0009xx24,SL,Keep,Initiation Delay,
+GE,GEMS_GENIE_1,0009xx25,SL,Keep,Initiation Count Rate,
+GE,GEMS_GENIE_1,0009xx26,SL,Keep,Number Energy Sets,
+GE,GEMS_GENIE_1,0009xx27,SL,Keep,Number Detectors,
+GE,GEMS_GENIE_1,0009xx28,SL,Keep,Number RR WIndows,
+GE,GEMS_GENIE_1,0009xx29,SL,Keep,Number MG Time Slots,
+GE,GEMS_GENIE_1,0009xx2A,SL,Keep,Number View Sets,
+GE,GEMS_GENIE_1,0009xx2E,FD,Keep,Distance Prescribed,
+GE,GEMS_GENIE_1,0009xx2F,SL,Keep,Table Direction,
+GE,GEMS_GENIE_1,0009xx33,FD,Keep,Rotational Continuous Speed,
+GE,GEMS_GENIE_1,0009xx35,SL,Keep,Gantry Locus Type,
+GE,GEMS_GENIE_1,0009xx37,SL,Keep,Starting Heart Rate,
+GE,GEMS_GENIE_1,0009xx3A,SL,Keep,Percent Cycle Imaged,
+GE,GEMS_GENIE_1,0011xx0B,SL,Keep,Effective Series Duration,
+GE,GEMS_GENIE_1,0011xx0C,SL,Keep,Num Beats,
+GE,GEMS_GENIE_1,0011xx0D,LO,Keep,Radio Nuclide Name,
+GE,GEMS_GENIE_1,0011xx11,SL,Keep,Dataset Modified,
+GE,GEMS_GENIE_1,0011xx13,SL,Keep,Dataset Type,
+GE,GEMS_GENIE_1,0011xx15,SL,Keep,Detector Number,
+GE,GEMS_GENIE_1,0011xx16,SL,Keep,Energy Number,
+GE,GEMS_GENIE_1,0011xx17,SL,Keep,RR Internal Window Number,
+GE,GEMS_GENIE_1,0011xx18,SL,Keep,MG Bin Number,
+GE,GEMS_GENIE_1,0011xx19,FD,Keep,Radius Of Rotation,
+GE,GEMS_GENIE_1,0011xx1A,SL,Keep,Detector Count Zone,
+GE,GEMS_GENIE_1,0011xx1F,SL,Keep,Image Orientation,
+GE,GEMS_GENIE_1,0011xx26,SL,Keep,Table Orientation,
+GE,GEMS_GENIE_1,0011xx27,SL,Keep,ROI Top Left,
+GE,GEMS_GENIE_1,0011xx28,SL,Keep,ROI Bottom Right,
+GE,GEMS_GENIE_1,0011xx2C,FD,Keep,View X Adjustment,
+GE,GEMS_GENIE_1,0011xx2D,FD,Keep,View Y Adjustment,
+GE,GEMS_GENIE_1,0011xx2E,SL,Keep,Pixel Overflow Flag,
+GE,GEMS_GENIE_1,0011xx2F,SL,Keep,Overflow Level,
+GE,GEMS_GENIE_1,0011xx33,LO,Keep,Energy Correct Name,
+GE,GEMS_GENIE_1,0011xx34,LO,Keep,Spatial Correct Name,
+GE,GEMS_GENIE_1,0011xx35,LO,Keep,Tuning Calib Name,
+GE,GEMS_GENIE_1,0011xx36,LO,Keep,Uniformity Correct Name,
+GE,GEMS_GENIE_1,0011xx37,LT,Keep,Acquisition Specific Correct Name,
+GE,GEMS_GENIE_1,0011xx38,SL,Keep,Byte Order,
+GE,GEMS_GENIE_1,0011xx39,SL,Keep,Compression Type,
+GE,GEMS_GENIE_1,0011xx3A,SL,Keep,Picture Format,
+GE,GEMS_GENIE_1,0011xx3B,FD,Keep,Pixel Scale,
+GE,GEMS_GENIE_1,0011xx3C,FD,Keep,Pixel Offset,
+GE,GEMS_GENIE_1,0011xx41,SL,Keep,Orientation Angle,
+GE,GEMS_GENIE_1,0011xx42,FD,Keep,Rotation Angle,
+GE,GEMS_GENIE_1,0011xx43,SL,Keep,Window Inverse Flag,
+GE,GEMS_GENIE_1,0011xx55,FD,Keep,Period,
+GE,GEMS_GENIE_1,0011xx56,FD,Keep,Elapsed Time,
+GE,GEMS_GENIE_1,0011xx61,SL,Keep,Image Size,
+GE,GEMS_GENIE_1,0011xx62,FD,Keep,Linear FOV,
+GE,GEMS_GENIE_1,0011xx63,FD,Keep,Spatial Offset,
+GE,GEMS_GENIE_1,0011xx64,FD,Keep,Spatial Orientation,
+GE,GEMS_GENIE_1,0011xx67,SL,Keep,Reference Frame Number,
+GE,GEMS_GENIE_1,0011xx68,SL,Keep,Cursor Length,
+GE,GEMS_GENIE_1,0011xx69,SL,Keep,Number of Cursors,
+GE,GEMS_GENIE_1,0011xx6A,SL,Keep,Cursor Coordinates,
+GE,GEMS_GENIE_1,0011xx6B,SL,Keep,Recon Options Flag,
+GE,GEMS_GENIE_1,0011xx6C,FD,Keep,Motion Threshold,
+GE,GEMS_GENIE_1,0011xx6E,SL,Keep,Recon Type,
+GE,GEMS_GENIE_1,0011xx6F,SL,Keep,Pre Filter Type,
+GE,GEMS_GENIE_1,0011xx71,SL,Keep,Back Proj Filter Type,
+GE,GEMS_GENIE_1,0011xx72,SL,Keep,Recon Arc,
+GE,GEMS_GENIE_1,0011xx73,FD,Keep,Recon Pan AP Offset,
+GE,GEMS_GENIE_1,0011xx74,FD,Keep,Recon Pan LR Offset,
+GE,GEMS_GENIE_1,0011xx75,FD,Keep,Recon Area,
+GE,GEMS_GENIE_1,0011xx76,SL,Keep,Start View,
+GE,GEMS_GENIE_1,0011xx77,SL,Keep,Attenuation Type,
+GE,GEMS_GENIE_1,0011xx78,SL,Keep,Dual Energy Processing,
+GE,GEMS_GENIE_1,0011xx7C,SH,Keep,Back Proj Filter Param 2,
+GE,GEMS_GENIE_1,0011xx7E,SL,Keep,Ref Slice Width,
+GE,GEMS_GENIE_1,0011xx7F,FD,Keep,Ref Trans Pixel Volume,
+GE,GEMS_GENIE_1,0011xx81,SH,Keep,Atttenuation Threshold,
+GE,GEMS_GENIE_1,0011xx82,FD,Keep,Interpolation Distance,
+GE,GEMS_GENIE_1,0011xx83,FD,Keep,Interpolation Center X,
+GE,GEMS_GENIE_1,0011xx84,FD,Keep,Interpolation Center Y,
+GE,GEMS_GENIE_1,0011xx85,SL,Keep,Quant Filter Flag,
+GE,GEMS_GENIE_1,0011xx86,SL,Keep,Head Conversion,
+GE,GEMS_GENIE_1,0011xx87,SL,Keep,Slice Width Pixels,
+GE,GEMS_GENIE_1,0011xx88,SL,Keep,Rfmtr Trans Ref,
+GE,GEMS_GENIE_1,0011xx89,FD,Keep,Rfmtr Trans Ref mm,
+GE,GEMS_GENIE_1,0011xx8A,SL,Keep,Two Line Trans Ref,
+GE,GEMS_GENIE_1,0011xx8B,SL,Keep,Three-D Zero,
+GE,GEMS_GENIE_1,0011xx8C,SL,Keep,Three-D Zero Length,
+GE,GEMS_GENIE_1,0011xx8D,SL,Keep,Three-D Zero ln,
+GE,GEMS_GENIE_1,0013xx10,FD,Keep,Digital FOV,
+GE,GEMS_GENIE_1,0013xx15,FD,Keep,Fscalar,
+GE,GEMS_GENIE_1,0013xx1B,FD,Keep,Det Ang Separation,
+GE,GEMS_GENIE_1,0013xx21,FD,Keep,Threshold,
+GE,GEMS_GENIE_1,0013xx22,FD,Keep,Linear Depth,
+GE,GEMS_GENIE_1,0015xx12,SL,Keep,Num ECT Phases,Num ECT Phases
+GE,GEMS_GENIE_1,0015xx13,SL,Keep,Num WB Scans,Num WB Scans
+GE,GEMS_GENIE_1,0033xx30,UL,Keep,Allocate Trigger Buffer,
+GE,GEMS_GENIE_1,0033xx33,UL,Keep,Number of Triggers,
+GE,GEMS_GENIE_1,0033xx34,UL,Keep,Trigger Size,
+GE,GEMS_GENIE_1,0033xx35,UL,Keep,Trigger Data Size,
+GE,GEMS_HELIOS_01,0045xx01,SS,Keep,Number of Macro Rows in Detector,
+GE,GEMS_HELIOS_01,0045xx02,FL,Keep,Macro width at ISO Center,
+GE,GEMS_HELIOS_01,0045xx03,SS,Keep,DAS type,
+GE,GEMS_HELIOS_01,0045xx04,SS,Keep,DAS gain,
+GE,GEMS_HELIOS_01,0045xx06,CS,Keep,Table Direction,
+GE,GEMS_HELIOS_01,0045xx07,FL,Keep,Z smoothing Factor,
+GE,GEMS_HELIOS_01,0045xx08,SS,Keep,View Weighting Mode,
+GE,GEMS_HELIOS_01,0045xx09,SS,Keep,Sigma Row number,
+GE,GEMS_HELIOS_01,0045xx0A,FL,Keep,Minimum DAS value,
+GE,GEMS_HELIOS_01,0045xx0B,FL,Keep,Maximum Offset Value,
+GE,GEMS_HELIOS_01,0045xx0C,SS,Keep,Number of Views shifted,
+GE,GEMS_HELIOS_01,0045xx0D,SS,Keep,Z tracking Flag,
+GE,GEMS_HELIOS_01,0045xx0E,FL,Keep,Mean Z error,
+GE,GEMS_HELIOS_01,0045xx0F,FL,Keep,Z tracking Error,
+GE,GEMS_HELIOS_01,0045xx10,SS,Keep,Start View 2A,
+GE,GEMS_HELIOS_01,0045xx11,SS,Keep,Number of Views 2A,
+GE,GEMS_HELIOS_01,0045xx12,SS,Keep,Start View 1A,
+GE,GEMS_HELIOS_01,0045xx13,SS,Keep,Sigma Mode,
+GE,GEMS_HELIOS_01,0045xx14,SS,Keep,Number of Views 1A,
+GE,GEMS_HELIOS_01,0045xx15,SS,Keep,Start View 2B,
+GE,GEMS_HELIOS_01,0045xx16,SS,Keep,Number Views 2B,
+GE,GEMS_HELIOS_01,0045xx17,SS,Keep,Start View 1B,
+GE,GEMS_HELIOS_01,0045xx18,SS,Keep,Number of Views 1B,
+GE,GEMS_HELIOS_01,0045xx21,SS,Keep,Iterbone Flag,
+GE,GEMS_HELIOS_01,0045xx22,SS,Keep,PerisalticFlag,
+GE,GEMS_HELIOS_01,0045xx32,FL,Keep,Temporal Resolution,
+GE,GEMS_HELIOS_01,0045xx33,CS,Keep,PctRpeakDelay,
+GE,GEMS_HELIOS_01,0045xx3B,LO,Keep,NoiseReductionImageFilterDesc,
+GE,GEMS_IDEN_01,0009xx01,LO,Keep,Full Fidelity,Full Fidelity
+GE,GEMS_IDEN_01,0009xx04,LO,Keep,Product Id,Product Id
+GE,GEMS_IMAG_01,0027xx10,SS,Keep,Scout Type,
+GE,GEMS_IMAG_01,0027xx1C,SL,Keep,Vma Phase,
+GE,GEMS_IMAG_01,0027xx1E,SL,Keep,Vma Mod,
+GE,GEMS_IMAG_01,0027xx1F,SL,Keep,Vma Clip,
+GE,GEMS_IMAG_01,0027xx20,SS,Keep,Smart Scan On Off Flag,
+GE,GEMS_IMAG_01,0027xx35,SS,Keep,Plane Type,
+GE,GEMS_IMAG_01,0027xx42,FL,Keep,Center R Coord of Plane Image,
+GE,GEMS_IMAG_01,0027xx43,FL,Keep,Center A Coord of Plane Image,
+GE,GEMS_IMAG_01,0027xx44,FL,Keep,Center S Coord of Plane Image,
+GE,GEMS_IMAG_01,0027xx45,FL,Keep,Normal R Coord,
+GE,GEMS_IMAG_01,0027xx46,FL,Keep,Normal A Coord,
+GE,GEMS_IMAG_01,0027xx47,FL,Keep,Normal S Coord,
+GE,GEMS_IMAG_01,0027xx50,FL,Keep,Table Start Location (Scout),
+GE,GEMS_IMAG_01,0027xx51,FL,Keep,Table End Location (Scout),
+GE,GEMS_PARM_01,0043xx10,SS,Keep,Window Value,
+GE,GEMS_PARM_01,0043xx12,SS,Keep,Xray Chain,
+GE,GEMS_PARM_01,0043xx16,SS,Keep,Number of Overranges,
+GE,GEMS_PARM_01,0043xx1E,DS,Keep,Delta Start Time,
+GE,GEMS_PARM_01,0043xx1F,SL,Keep,Max Overranges In A View,
+GE,GEMS_PARM_01,0043xx21,SS,Keep,Corrected Afterglow Terms,
+GE,GEMS_PARM_01,0043xx25,SS,Keep,Reference Channels,
+GE,GEMS_PARM_01,0043xx26,SS,Keep,No Views Ref Channels Blocked,
+GE,GEMS_PARM_01,0043xx27,LO,Keep,Scan Pitch Ratio,
+GE,GEMS_PARM_01,0043xx2B,SS,Keep,Private Scan Options,
+GE,GEMS_PARM_01,0043xx31,DS,Keep,RA Cord of Target Recon Center,
+GE,GEMS_PARM_01,0043xx40,FL,Keep,Trigger On Position,
+GE,GEMS_PARM_01,0043xx41,FL,Keep,Degree of Rotation,
+GE,GEMS_PARM_01,0043xx42,SL,Keep,DAS Trigger Source,
+GE,GEMS_PARM_01,0043xx43,SL,Keep,DAS Fpa Gain,
+GE,GEMS_PARM_01,0043xx44,SL,Keep,DAS Output Source,
+GE,GEMS_PARM_01,0043xx45,SL,Keep,DAS Ad Input,
+GE,GEMS_PARM_01,0043xx46,SL,Keep,DAS Cal Mode,
+GE,GEMS_PARM_01,0043xx4D,FL,Keep,Start Scan to Xray On Delay,
+GE,GEMS_PARM_01,0043xx4E,FL,Keep,Duration Of Xray On,
+GE,GEMS_PARM_01,0043xx64,CS,Keep,Image Filter,
+GE,GEMS_RELA_01,0021xx36,SS,Keep,Image from Which Prescribed,
+GE,GEMS_RELA_01,0021xx91,SS,Keep,Biopsy Position,
+GE,GEMS_RELA_01,0021xx92,FL,Keep,Biopsy T Location,
+GE,GEMS_RELA_01,0021xx93,FL,Keep,Biopsy Ref Location,
+GE,GEMS_GENIE_1,0013xx23,LO,Offset,Unif Date Time,
+GE,GEMS_IDEN_01,0009xx27,SL,Offset,Image Actual Date,Image Actual Date
+GE,GEMS_STDY_01,0023xx70,FD,Offset,Start Time Secs In First Axial,
+GE,GEHC_HYBRID_01,0031xx01,IS,Review,,
+GE,GEHC_HYBRID_01,0031xx03,DS,Review,,
+GE,GEMS_GENIE_1,0011xx30,LO,Review,Picture Object Name,
+GE,GEMS_GENIE_1,0011xx40,LO,Review,Viewing Object Name,
+GE,GEMS_GENIE_1,0011xx50,LO,Review,Where Object Name,
+GE,GEMS_GENIE_1,0011xx7D,SH,Review,Attenuation Coefficient,
+GE,GEMS_HELIOS_01,0045xx30,UN,Review,,
+Philips,ELSCINT1,00E1xx02,SH,Delete,,"Text string: ""AgeX"""
+Philips,ELSCINT1,00E1xx39,SQ,Delete,,"per TCIA; likely a sequence"
+Philips,ELSCINT1,00E1xx40,CS,Delete,Image Label,Free text
+Philips,ELSCINT1,00E1xx42,LO,Delete,,text string
+Philips,ELSCINT1,00E1xx61,LO,Delete,Protocol File Name,Protocol File Name
+Philips,ELSCINT1,01E1xx41,OW,Delete,,
+Philips,ELSCINT1,01F1xx30,UN,Delete,,
+Philips,ELSCINT1,01F1xx31,CS,Delete,,
+Philips,ELSCINT1,01F1xx36,UN,Delete,Text string,
+Philips,ELSCINT1,01F1xx44,OW,Delete,,
+Philips,ELSCINT1,01F1xx49,DS,Delete,,
+Philips,ELSCINT1,01F7xx10,OB,Delete,,
+Philips,ELSCINT1,01F7xx11,OW,Delete,,
+Philips,ELSCINT1,01F7xx13,OW,Delete,,
+Philips,ELSCINT1,01F7xx14,OW,Delete,,
+Philips,ELSCINT1,01F7xx15,OW,Delete,,
+Philips,ELSCINT1,01F7xx16,OW,Delete,,
+Philips,ELSCINT1,01F7xx17,OW,Delete,,
+Philips,ELSCINT1,01F7xx18,OW,Delete,,
+Philips,ELSCINT1,01F7xx19,OW,Delete,,
+Philips,ELSCINT1,01F7xx1A,OW,Delete,,
+Philips,ELSCINT1,01F7xx1B,OB,Delete,,
+Philips,ELSCINT1,01F7xx1C,OW,Delete,,
+Philips,ELSCINT1,01F7xx1E,OW,Delete,,
+Philips,ELSCINT1,01F7xx1F,OW,Delete,,
+Philips,ELSCINT1,01F7xx22,UI,Delete,,Contains a UID
+Philips,ELSCINT1,01F7xx23,OW,Delete,,
+Philips,ELSCINT1,01F7xx25,OW,Delete,,
+Philips,ELSCINT1,01F7xx26,OW,Delete,,
+Philips,ELSCINT1,01F7xx27,OW,Delete,,
+Philips,ELSCINT1,01F7xx29,OW,Delete,,
+Philips,ELSCINT1,01F7xx2B,OW,Delete,,
+Philips,ELSCINT1,01F7xx2C,OW,Delete,,
+Philips,ELSCINT1,01F7xx2D,OW,Delete,,
+Philips,ELSCINT1,01F7xx30,OW,Delete,,
+Philips,ELSCINT1,01F7xx31,OW,Delete,,
+Philips,ELSCINT1,01F7xx70,OW,Delete,,
+Philips,ELSCINT1,01F7xx74,OW,Delete,,
+Philips,ELSCINT1,01F7xx75,OW,Delete,,
+Philips,ELSCINT1,01F7xx7F,OW,Delete,,
+Philips,ELSCINT1,07A1xx10,LO,Delete,,
+Philips,ELSCINT1,6001xx10,UN,Delete,,
+Philips,ELSCINT1,6003xx10,UN,Delete,,
+Philips,ELSCINT1,7FDFxxF0,OB,Delete,,
+Philips,ELSCINT1,7FDFxxFF,UN,Delete,,
+Philips,Philips MR Imaging DD 005,2005xx0F,UN,Delete,,
+Philips,ELSCINT1,00E1xx01,UN,Keep,Data Dictionary Version,
+Philips,ELSCINT1,00E1xx21,DS,Keep,Exposure Dose Sequence:DLP Total,
+Philips,ELSCINT1,00E1xx22,DS,Keep,Presentation Rerlative Center,
+Philips,ELSCINT1,00E1xx23,DS,Keep,Presentation Relative Part,
+Philips,ELSCINT1,00E1xx37,UN,Keep,Exposure Dose Sequence: Total Dose Savings,
+Philips,ELSCINT1,00E1xx50,DS,Keep,Acquisition Duration,
+Philips,ELSCINT1,00E1xx63,SH,Keep,Patient Language,Patient Language
+Philips,ELSCINT1,01F1xx01,CS,Keep,Acquisition Type,
+Philips,ELSCINT1,01F1xx02,CS,Keep,Focal Spot Resolution,
+Philips,ELSCINT1,01F1xx03,CS,Keep,Concurrent Slices Generation,
+Philips,ELSCINT1,01F1xx04,CS,Keep,Angular Sampling Density,
+Philips,ELSCINT1,01F1xx05,DS,Keep,Reconstruction Arc,
+Philips,ELSCINT1,01F1xx07,DS,Keep,Table Velocity,
+Philips,ELSCINT1,01F1xx08,DS,Keep,Acquisition Length,
+Philips,ELSCINT1,01F1xx0A,US,Keep,Edge Enhancement Weight,
+Philips,ELSCINT1,01F1xx0C,DS,Keep,Scanner Relative Center,
+Philips,ELSCINT1,01F1xx0D,DS,Keep,Rotation Angle,
+Philips,ELSCINT1,01F1xx26,DS,Keep,Pitch,
+Philips,ELSCINT1,01F1xx27,DS,Keep,Rotation Time,
+Philips,ELSCINT1,01F1xx28,DS,Keep,Table Increment,
+Philips,ELSCINT1,01F1xx32,CS,Keep,Image View Convention,
+Philips,ELSCINT1,01F1xx33,DS,Keep,Cycle Time,
+Philips,ELSCINT1,00E1xx14,Review,Review,,"Text string: ""N"""
+Philips,ELSCINT1,00E1xx36,CS,Review,,"String: ""YES"" and ""NO"""
+Philips,ELSCINT1,00E1xx41,DS,Review,,empty field
+Philips,ELSCINT1,00E1xx60,CS,Review,,empty field
+Philips,ELSCINT1,01F1xx0E,FL,Review,,
+Philips,ELSCINT1,01F1xx37,DS,Review,,
+Philips,ELSCINT1,01F1xx38,LO,Review,,
+Philips,ELSCINT1,01F1xx40,CS,Review,,
+Philips,ELSCINT1,01F1xx42,SH,Review,,
+Philips,ELSCINT1,01F1xx43,SH,Review,,
+Philips,ELSCINT1,01F1xx46,FL,Review,,
+Philips,ELSCINT1,01F1xx47,SH,Review,,
+Philips,ELSCINT1,01F1xx4A,SH,Review,,
+Philips,ELSCINT1,01F1xx4B,SH,Review,,
+Philips,ELSCINT1,01F1xx4D,SH,Review,,
+Philips,ELSCINT1,01F1xx4E,LO,Review,,free text?
+Philips,ELSCINT1,01F3xx12,SS,Review,,
+Philips,ELSCINT1,01F3xx13,FL,Review,,
+Philips,ELSCINT1,01F3xx14,FL,Review,,
+Philips,ELSCINT1,01F3xx15,US,Review,,
+Philips,ELSCINT1,01F3xx16,FL,Review,,
+Philips,ELSCINT1,01F3xx17,FL,Review,,
+Philips,ELSCINT1,01F3xx18,SH,Review,,free text?
+Philips,ELSCINT1,01F3xx19,FL,Review,,
+Philips,ELSCINT1,01F3xx23,US,Review,,
+Philips,ELSCINT1,01F3xx24,IS,Review,,
+SIEMENS,SIEMENS CSA REPORT,0029xx17,UI,Delete,SC SOP Instance UID,SC SOP Instance UID
+SIEMENS,SIEMENS CT APPL DATASET,0029xx4F,UI,Delete,,Multi-Valued UID
+SIEMENS,SIEMENS MR SDR 01,0021xx03,LO,Delete,,Could be an identifier; it would be hard to tell
+SIEMENS,SIENET,0009xx10,UN,Delete,,Looks like a version number
+SIEMENS,SIENET,0091xx20,PN,Delete,,RIS Patient Name
+SIEMENS,SIENET,0095xx01,LO,Delete,Examination Folder ID,
+SIEMENS,SIENET,0095xx04,UL,Delete,Folder Reported Status,
+SIEMENS,SIENET,0095xx0C,SL,Delete,,
+SIEMENS,SIENET,0095xx12,LO,Delete,,
+SIEMENS,SIENET,0095xxF5,ST,Delete,,Person name of some type; looks like WUSTL providers
+SIEMENS,SIENET,0095xxF6,ST,Delete,,Floor location?
+SIEMENS,SIENET,0095xxF7,ST,Delete,,Scanner location?
+SIEMENS,SIENET,0095xxF8,ST,Delete,,Scanner location?
+SIEMENS,SIENET,0095xxF9,ST,Delete,,Scanner location?
+SIEMENS,SIENET,0095xxFA,PN,Delete,,
+SIEMENS,SIENET,0095xxFB,ST,Delete,,
+SIEMENS,SIENET,0095xxFC,ST,Delete,,
+SIEMENS,SIENET,0095xxFF,ST,Delete,,"Priority? CRITICAL; ED; ROUTINE; ..."
+SIEMENS,SIENET,0097xx03,SL,Delete,,4 bytes
+SIEMENS,SIENET,0099xx05,SL,Delete,,
+SIEMENS,SIEMENS CSA HEADER,0029xx08,CS,Keep,CSA Image Header Type,
+SIEMENS,SIEMENS CSA HEADER,0029xx09,LO,Keep,CSA Image Header Version,
+SIEMENS,SIEMENS CSA HEADER,0029xx18,CS,Keep,CSA Series Header Type,
+SIEMENS,SIEMENS CSA HEADER,0029xx19,LO,Keep,CSA Series Header Version,
+SIEMENS,SIEMENS CSA REPORT,0029xx08,CS,Keep,Report Type,Report Type
+SIEMENS,SIEMENS CSA REPORT,0029xx09,LO,Keep,Report Version,Report Version
+SIEMENS,SIEMENS CSA REPORT,0029xx15,US,Keep,SR Variant,SR Variant
+SIEMENS,SIEMENS CT VA0  COAD,0019xx90,DS,Keep,Osteo Offset,
+SIEMENS,SIEMENS CT VA0  COAD,0019xx92,DS,Keep,Osteo Regression Line Slope,
+SIEMENS,SIEMENS CT VA0  COAD,0019xx93,DS,Keep,Osteo Regression Line Intercept,
+SIEMENS,SIEMENS CT VA0  COAD,0019xx96,IS,Keep,Osteo Phantom Number,
+SIEMENS,SIEMENS CT VA0  COAD,0019xxB0,DS,Keep,Feed per Rotation,
+SIEMENS,SIEMENS DLR.01,0019xx90,LO,Keep,PLA of Secondary Destination,
+SIEMENS,SIEMENS MED,0021xx10,DS,Keep,Zoom,
+SIEMENS,SIEMENS MED,0021xx11,DS,Keep,Target,
+SIEMENS,SIEMENS MED DISPLAY,0029xx10,US,Keep,Rows of Submatrix,
+SIEMENS,SIEMENS MED DISPLAY,0029xx11,US,Keep,Columns of Submatrix,
+SIEMENS,SIEMENS MED DISPLAY,0029xx50,US,Keep,Origin of Submatrix,
+SIEMENS,SIEMENS MED NM,0019xx0F,SL,Keep,Siemens ICON Data Type,
+SIEMENS,SIEMENS MED NM,0033xx14,FL,Keep,MHR ( Y-Shift) data for detector 1,
+SIEMENS,SIEMENS MED NM,0033xx15,FL,Keep,MHR ( Y-Shift) data for detector 2,
+SIEMENS,SIEMENS MED NM,0033xx24,FL,Keep,BackProjection Correction angle head 1,
+SIEMENS,SIEMENS MED NM,0033xx25,FL,Keep,BackProjection Correction angle head 2,
+SIEMENS,SIEMENS MED NM,0033xx28,SL,Keep,MHR calibrations,
+SIEMENS,SIEMENS MED NM,0033xx29,FL,Keep,Crystal thickness,
+SIEMENS,SIEMENS MED NM,0033xx30,LO,Keep,Preset name used for acquisition,
+SIEMENS,SIEMENS MED NM,0033xx31,FL,Keep,Camera Config Angle,
+SIEMENS,SIEMENS MED NM,0033xx32,LO,Keep,Crystal Type,
+SIEMENS,SIEMENS MED NM,0033xx37,SL,Keep,Starburst flags at image acq time,
+SIEMENS,SIEMENS MED NM,0033xx38,FL,Keep,Pixel Scale factor,
+SIEMENS,SIEMENS MED NM,0035xx00,LO,Keep,Coincidence of Profile or SPECT,
+SIEMENS,SIEMENS MED NM,0035xx01,LO,Keep,Transmission or Emission,
+SIEMENS,SIEMENS MED NM,0041xx01,SL,Keep,Whole Body Tomo Position Index,
+SIEMENS,SIEMENS MED NM,0041xx02,SL,Keep,Whole Body Tomo Number of Positions,
+SIEMENS,SIEMENS MED NM,0041xx03,FL,Keep,Horizontal Table Position of CT scan,
+SIEMENS,SIEMENS MED NM,0041xx0A,FD,Keep,Original Wholebody Position,
+SIEMENS,SIEMENS MED NM,0055xx7E,FL,Keep,Collimator Thickness mm,
+SIEMENS,SIEMENS MED NM,0055xx7F,FL,Keep,Collimator Angular Resolution radians,
+SIEMENS,SIEMENS MED NM,0055xxC0,SS,Keep,Useful Field of View,
+SIEMENS,SIEMENS MED NM,7FE3xx14,OW,Keep,Minimum Pixel in Frame,
+SIEMENS,SIEMENS MED PT,0071xx24,CS,Keep,Time Slice Duration,
+SIEMENS,SIEMENS MEDCOM HEADER2,0029xx60,LO,Keep,SeriesWorkflowStatus,
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xx75,DS,Keep,,
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xx7E,CS,Keep,,
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xx7F,CS,Keep,,
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xxB1,ST,Keep,,SOP Classes
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xxB5,UN,Keep,,Values: True|False|False|False|
+SIEMENS,SIENET,0099xx02,SL,Keep,Data Object Attributes,
+SIEMENS,SIEMENS MED PT,0071xx22,DT,Offset,Decay Correction DateTime,
+SIEMENS,SIEMENS CT APPL DATASET,0029xx00,LT,Review,,Looks like XML / Processing Parameters
+SIEMENS,SIEMENS CT APPL DATASET,0029xx2B,LT,Review,,Looks like Processing Parameters
+SIEMENS,SIEMENS CT APPL DATASET,0029xx4D,ST,Review,,Might have an identifier buried in it
+SIEMENS,SIEMENS CT VA0  COAD,0019xxB1,LO,Review,,Looks like a decimal string
+SIEMENS,SIEMENS MEDCOM HEADER,0029xx31,LO,Review,PMTF Information 1,
+SIEMENS,SIEMENS MEDCOM HEADER,0029xx32,UL,Review,PMTF Information 2,
+SIEMENS,SIEMENS MEDCOM HEADER,0029xx33,UL,Review,PMTF Information 3,
+SIEMENS,SIEMENS MEDCOM HEADER,0029xx34,CS,Review,PMTF Information 4,
+SIEMENS,SIEMENS MEDCOM OOG,0029xx08,CS,Review,MedCom OOG Type,
+SIEMENS,SIEMENS MEDCOM OOG,0029xx09,LO,Review,MedCom OOG Version,
+SIEMENS,SIEMENS MR SDR 01,0021xx01,LO,Review,,
+SIEMENS,SIEMENS MR SDR 01,0021xx02,LO,Review,,
+SIEMENS,SIEMENS SIENET,0019xx01,UN,Review,,Looks like ASCII string
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx00,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx01,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx02,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx03,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx04,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx05,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx06,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx07,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx08,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx0A,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx0B,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx0C,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx10,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx11,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx13,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx15,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx16,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx17,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx18,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx1A,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx1B,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx1C,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx1D,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ACQ 1.0,0021xx1E,UN,Review,,
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx00,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx01,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx02,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx03,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx04,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx05,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx06,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx07,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx08,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx09,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx0A,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx0B,UN,Review,,Organ; but has time/date stamp
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx0C,UN,Review,,Coded decimal string?
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx0D,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx0E,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  ORIGINAL IMAGE INFO 1.0,0025xx10,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx00,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx01,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx02,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx03,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx04,UN,Review,,8 bytes; float?
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx05,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx06,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx07,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx08,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx09,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx0A,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx0B,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx0C,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx0D,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx0E,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx0F,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx10,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx12,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx13,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx14,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx15,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx16,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SMS-AX  VIEW 1.0,0019xx17,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xx83,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xx89,UN,Review,,might be 16 bit integer
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xxB8,OB,Review,,
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xxBC,ST,Review,,
+SIEMENS,SIEMENS SYNGO ADVANCED PRESENTATION,0029xxBD,ST,Review,,
+SIEMENS,SIEMENS SYNGO INDEX SERVICE,0009xx50,CS,Review,,
+VitalImages,Vital Images SW 3.4,5653xx15,UN,Delete,,
+VitalImages,Vital Images SW 3.4,5653xx16,SL,Delete,,
+VitalImages,Vital Images SW 3.4,5653xx17,UI,Delete,Volume SOP Instance UID,
+VitalImages,Vital Images SW 3.4,5653xx18,SH,Delete,Saved Workflow Mark,
+VitalImages,Vital Images SW 3.4,5653xx19,UI,Delete,Volume Study Instance UID,
+VitalImages,Vital Images SW 3.4,5653xx23,LO,Delete,Saved Workflow Code Meaning,
+VitalImages,Vital Images SW 3.4,5653xx25,SL,Delete,,
+VitalImages,Vital Images SW 3.4,5653xx22,UI,Hash,Volume Series Instance UID,

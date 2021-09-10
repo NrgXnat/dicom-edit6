@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.nrg.dicom.dicomedit.dict.impl.PrivateTagDictionaryForSBIRFactory;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
@@ -56,6 +57,7 @@ public class FunctionManager {
             register( new NewUIDScriptFunction());
             register( new GetURLScriptFunction());
             register( new RetainPrivateTagsScriptFunction());
+            register( new ProcessPrivateTagsFunction( new PrivateTagDictionaryForSBIRFactory()));
             register( new LookupFunction());
             register( new ShiftDateByIncrementFunction());
             register( new ShiftDateTimeByIncrementFunction());
