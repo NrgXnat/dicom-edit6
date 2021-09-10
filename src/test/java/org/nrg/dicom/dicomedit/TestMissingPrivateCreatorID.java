@@ -32,9 +32,9 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final ScriptApplicator sa;
+        final RestrictedScriptApplicator sa;
         try {
-            sa = new ScriptApplicator(bytes( script));
+            sa = new BaseScriptApplicator( bytes( script));
             sa.apply(src_dobj);
 
         } catch (MizerException e) {
@@ -70,9 +70,9 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final ScriptApplicator sa;
+        final RestrictedScriptApplicator sa;
         try {
-            sa = new ScriptApplicator(bytes( script));
+            sa = new BaseScriptApplicator( bytes( script));
             sa.apply(src_dobj);
 
         } catch (MizerException e) {

@@ -9,12 +9,15 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.anonscriptprovider.auth.impl.PermissiveScriptResourceAuthority;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.*;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -48,6 +51,7 @@ public class SerialScriptAnonymizer {
     }
 
     public static void main(String[] args) {
+        final DE6ScriptFactoryURL scriptFactory = new DE6ScriptFactoryURL(  new PermissiveScriptResourceAuthority());
         List<DE6Script> scripts = new ArrayList<>();
         Path inRootPath = null;
         Path outRootPath = null;
@@ -58,18 +62,19 @@ public class SerialScriptAnonymizer {
                 case "-s":
                     String scriptPathArg = nextArg( args, ++iarg);
                     if( scriptPathArg == null) {
-                        String msg = "Missing scriptPath argument for flag -s";
+                        String msg = "Missing script-source argument for flag -s";
                         System.out.println(msg);
                         System.exit(1);
                     }
                     String[] tokens = scriptPathArg.split(",");
-                    File scriptFile = new File(tokens[0].trim());
+                    URL scriptURL = getURL( tokens[0].trim());
                     File lookupTableFile = (tokens.length > 1)? new File(tokens[1].trim()): null;
 
                     try {
-                        FileReader scriptReader = new FileReader( scriptFile);
+//                        FileReader scriptReader = new FileReader( scriptFile);
                         FileReader lookupFileReader = (lookupTableFile != null)? new FileReader( lookupTableFile): null;
-                        scripts.add( new DE6Script( scriptReader, lookupFileReader));
+//                        scripts.add( new DE6Script( scriptReader, lookupFileReader));
+                        scripts.add( scriptFactory.create( scriptURL));
                     }
                     catch( Exception e) {
                         String msg = "Error loading script: " + e.getMessage();
@@ -132,14 +137,30 @@ public class SerialScriptAnonymizer {
         }
     }
 
+    private static URL getURL( String s) {
+        URL url = null;
+        try {
+            url = new URL( s);
+        } catch (MalformedURLException e) {
+            try {
+                url = Paths.get(s).toUri().toURL();
+            }
+            catch (MalformedURLException me) {
+                throw new IllegalArgumentException("Unable to recognize script source: " + me.getMessage());
+            }
+        }
+        return url;
+    }
+
     private static String nextArg( String[] args, int iarg) {
         return (iarg < args.length)? args[iarg]: null;
     }
 
     private static void printUsage() {
-        System.out.println("anon -s <script-file>[,<lookup-file>] [-s <script-file>[,<lookup-file> ...] -i <path to input dicom file or dir> -o <path to output dir>");
+        System.out.println("anon -s <script-file>[,<lookup-file>] [-s <script-file>[,<lookup-file>] ...] -i <path to input dicom file or dir> -o <path to output dir>");
         System.out.println("\tScripts will be processed in the order specified.");
         System.out.println("\tEach script may optionally reference a lookup table.");
+        System.out.println("\t<script-file> may be a URL or file-path string.");
         System.out.println();
     }
 
@@ -197,7 +218,7 @@ public class SerialScriptAnonymizer {
             }
         }
         catch( Exception e) {
-            if( isNotDICOM(e)) {
+            if( isNotDICOM(e.getMessage())) {
                 String format = "Skipped processing non-DICOM input = {0}\n";
                 String msg = MessageFormat.format(format, inFile);
                 logger.warn( msg);
@@ -214,11 +235,11 @@ public class SerialScriptAnonymizer {
 
     /**
      *
-     * @param e
+     * @param errorMessage
      * @return
      */
-    public boolean isNotDICOM( Exception e) {
-        return e.getMessage().contains("Not a DICOM Stream");
+    public boolean isNotDICOM( String errorMessage) {
+         return ( errorMessage != null)?  errorMessage.contains("Not a DICOM Stream"): false;
     }
 
     /**

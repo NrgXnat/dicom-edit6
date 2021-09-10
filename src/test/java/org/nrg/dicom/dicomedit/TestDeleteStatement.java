@@ -18,7 +18,6 @@ import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.PrintStream;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -60,7 +59,7 @@ public class TestDeleteStatement {
     public void testDeleteSingleTag() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         assertTrue(src_dobj.contains(0x00100020));
-        final ScriptApplicator s_delete    = new ScriptApplicator(bytes(S_DELETE));
+        final RestrictedScriptApplicator s_delete    = new BaseScriptApplicator( bytes(S_DELETE));
         final DicomObjectI result_dobj = s_delete.apply(src_dobj);
         assertFalse(result_dobj.contains(0x00100020));
     }
@@ -70,10 +69,10 @@ public class TestDeleteStatement {
         final DicomObjectI source = DicomObjectFactory.newInstance(f1);
         assertTrue(source.contains(0x00100020));
 
-        final ScriptApplicator deleteWithInline    = new ScriptApplicator(bytes(S_DELETE_W_INLINE_COMMENT));
+        final RestrictedScriptApplicator deleteWithInline    = new BaseScriptApplicator( bytes(S_DELETE_W_INLINE_COMMENT));
         final DicomObjectI inlineResult = deleteWithInline.apply(f1);
 
-        final ScriptApplicator deleteWithTerminal = new ScriptApplicator(bytes(S_DELETE_W_TERMINAL_COMMENT));
+        final RestrictedScriptApplicator deleteWithTerminal = new BaseScriptApplicator( bytes(S_DELETE_W_TERMINAL_COMMENT));
         final DicomObjectI terminalResult = deleteWithTerminal.apply(f1);
 
         assertFalse(inlineResult.contains(0x00100020));
@@ -84,7 +83,7 @@ public class TestDeleteStatement {
     public void testDeleteSinglePvtTag() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         assertTrue(src_dobj.contains(0x00131010));
-        final ScriptApplicator s_delete = new ScriptApplicator(bytes(S_DELETE_PVT));
+        final RestrictedScriptApplicator s_delete = new BaseScriptApplicator( bytes(S_DELETE_PVT));
         final DicomObjectI result_dobj = s_delete.apply(src_dobj);
         assertFalse(result_dobj.contains(0x00131110));
     }
@@ -94,7 +93,7 @@ public class TestDeleteStatement {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         logger.info( src_dobj.toString());
         assertTrue(src_dobj.contains(0x00120064));
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ENTIRE_SEQ));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ENTIRE_SEQ));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
         assertFalse(result_dobj.contains(0x00120064));
         logger.info( result_dobj.toString());
@@ -123,7 +122,7 @@ public class TestDeleteStatement {
         int[] s13 = {0x00120064,1,0x00080104};
         assertTrue( src_dobj.contains(s13));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_SEQ_ITEM));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_SEQ_ITEM));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));
@@ -161,7 +160,7 @@ public class TestDeleteStatement {
         int[] s13 = {0x00120064,1,0x00080104};
         assertTrue( src_dobj.contains(s13));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_IN_SEQ_ITEM));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_IN_SEQ_ITEM));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));
@@ -189,7 +188,7 @@ public class TestDeleteStatement {
         int[] s3 = {0x20051402,0,0x00080100};
         assertTrue( src_dobj.contains(s3));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes("- * / (0008, 0100)\n"));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes("- * / (0008, 0100)\n"));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(s));
@@ -222,7 +221,7 @@ public class TestDeleteStatement {
         int[] s13 = {0x00120064,1,0x00080104};
         assertTrue( src_dobj.contains(s13));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_IN_ALL_SEQ_ITEM));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_IN_ALL_SEQ_ITEM));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));
@@ -270,7 +269,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(p1a));
         assertTrue( src_dobj.contains(p1b));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_EVERYWHERE));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_EVERYWHERE));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(s));
@@ -329,7 +328,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s110));
         assertTrue( src_dobj.contains(s111));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_BELOW_FIRST_LEVEL));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_BELOW_FIRST_LEVEL));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));
@@ -381,7 +380,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s110));
         assertTrue( src_dobj.contains(s111));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ELEMENT_ONLY_SECOND_LEVEL));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_ONLY_SECOND_LEVEL));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(s));

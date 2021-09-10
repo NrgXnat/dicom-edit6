@@ -34,11 +34,15 @@ public class GetURLScriptFunction extends AbstractScriptFunction {
     public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
         String url = values.get(0).asString();
         try {
-            final String response = getHttpClient().request(new URL(url));
-            if (response == null) {
+            final List<String> response = getHttpClient().request(new URL(url));
+            if (response.isEmpty()) {
                 throw new ScriptEvaluationException("Empty response from external webservice: " + url);
             }
-            return new ConstantValue(response.trim());
+            StringBuffer sb = new StringBuffer();
+            for( String s: response) {
+                sb.append(s);
+            }
+            return new ConstantValue(sb.toString());
         } catch (MalformedURLException e) {
             throw new ScriptEvaluationException("Improper URL: " + url);
         } catch (IOException e) {

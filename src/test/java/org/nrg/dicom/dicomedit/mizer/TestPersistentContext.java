@@ -1,9 +1,12 @@
 package org.nrg.dicom.dicomedit.mizer;
 
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.mizer.DE6Mizer;
+import org.junit.runner.RunWith;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.service.impl.MizerContextWithScript;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -11,13 +14,16 @@ import java.util.List;
 
 import static org.junit.Assert.fail;
 
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration(classes = TestMizerConfig.class)
 public class TestPersistentContext {
+
+    @Autowired
+    DE6Mizer mizer;
 
     @Test
     public void testPersistentContext() {
         try {
-            DE6Mizer mizer = new DE6Mizer();
-
             List<String> script = new ArrayList<>();
             script.add("version \"6.1\"");
             script.add("(0020,000E) := mapUID[(0020,000E), \"6.666\"]");

@@ -23,8 +23,6 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.InputStream;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -33,12 +31,10 @@ import java.util.Set;
  *
  * The applicator parses the script on creation. Dicom objects are modified by calling the applicator's apply methods.
  */
-public class ScriptApplicator implements ScriptApplicatorI {
-    private static final Logger logger = LoggerFactory.getLogger(ScriptApplicator.class);
+public class RestrictedScriptApplicator implements ScriptApplicatorI {
+    private static final Logger logger = LoggerFactory.getLogger(RestrictedScriptApplicator.class);
     private final DE6Script script;
     private final DicomEditParseTreeVisitor visitor;
-
-    private static final List<String> versions = Arrays.asList("6.0", "6.1");
 
     /**
      * Construct the applicator from the specified anon-script stream.
@@ -47,14 +43,24 @@ public class ScriptApplicator implements ScriptApplicatorI {
      *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
-    public ScriptApplicator(InputStream in) throws MizerException {
+    public RestrictedScriptApplicator( DE6ScriptFactory scriptFactory, InputStream in) throws MizerException {
         try {
-            script = new DE6Script(in);
+            script = scriptFactory.create(in);
 
             visitor = new DicomEditParseTreeVisitor();
         } catch(ScriptEvaluationException e) {
             throw new MizerException(e);
         }
+    }
+
+    /**
+     * Construct the applicator with the specified anon-script.
+     *
+     * @param script
+     */
+    public RestrictedScriptApplicator(DE6Script script) {
+        this.script = script;
+        visitor = new DicomEditParseTreeVisitor();
     }
 
     /**
@@ -192,16 +198,6 @@ public class ScriptApplicator implements ScriptApplicatorI {
     @Override
     public void setVariable(final String name, final String value) {
         visitor.setVariable(name, new ConstantValue(value));
-    }
-
-    /**
-     * Return list of strings identifying DicomEdit script version supported.
-     *
-     * @return list of Dicom Edit script versions.
-     */
-    @Override
-    public List<String> getSupportedVersions() {
-        return versions;
     }
 
 }

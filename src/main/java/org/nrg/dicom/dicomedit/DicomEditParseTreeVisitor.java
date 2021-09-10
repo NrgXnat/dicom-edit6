@@ -107,6 +107,23 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
+    public Value visitIf_elseif_else(DE6Parser.If_elseif_elseContext ctx) {
+        int i = 0;
+        for(DE6Parser.ConditionContext condition: ctx.condition()) {
+            if( visitCondition( condition).asBoolean()) {
+                visitBlock( ctx.block(i));
+                return VOID;
+            }
+            i++;
+        }
+        if( ctx.block().size() > ctx.condition().size()) {
+            final DE6Parser.BlockContext elseBlock = ctx.block(i);
+            visitBlock( elseBlock);
+        }
+        return VOID;
+    }
+
+    @Override
     public Value visitDescribeNamedVariable(DE6Parser.DescribeNamedVariableContext ctx) {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
@@ -471,6 +488,18 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             }
         }
         return v;
+    }
+
+    @Override public Value visitEcho(DE6Parser.EchoContext ctx) {
+        logger.debug("Encountered echo: " + ctx.getText());
+        Value value = visit( ctx.value());
+        if( VOID.equals( value)) {
+            throw new IllegalArgumentException("Assigned value is VOID.");
+        }
+        String valueString = (VOID.equals(value)? "": value.asString());
+        System.out.println( valueString);
+
+        return value;
     }
 
 //    @Override

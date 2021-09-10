@@ -60,11 +60,12 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertTrue( src_dobj.contains(fuji_data_E131));
         assertTrue( src_dobj.contains(fuji_data_E101));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_FUJI));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));
         assertTrue( result_dobj.contains(siemens_medcom_creator_id));
+        // if deleting "empty" private creator ID tags
         assertFalse( result_dobj.contains(fuji_12_creator_id));
         assertFalse( result_dobj.contains(fuji_E1_creator_id));
 
@@ -108,7 +109,9 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertTrue( src_dobj.contains(fuji_data_E131));
         assertTrue( src_dobj.contains(fuji_data_E101));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_FUJI_31));
+//        DupPrivateBlockTerminator terminator = new DupPrivateBlockTerminator();
+//        terminator.visit( src_dobj);
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI_31));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));

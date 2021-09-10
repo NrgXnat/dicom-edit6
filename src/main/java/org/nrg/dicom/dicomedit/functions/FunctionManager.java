@@ -45,29 +45,29 @@ public class FunctionManager {
     private FunctionManager() {
         functions = new HashMap<>();
 
-        register( new ConcatenateScriptFunction());
-        register( new FormatScriptFunction());
-        register( new LowercaseScriptFunction());
-        register( new UppercaseScriptFunction());
-        register( new SubstringScriptFunction());
-        register( new ReplaceScriptFunction());
-        register( new HashUIDScriptFunction());
-        register( new NewUIDScriptFunction());
-        register( new GetURLScriptFunction());
-        register( new RetainPrivateTagsScriptFunction());
-        register( new LookupFunction());
-        register( new ShiftDateByIncrementFunction());
-        register( new ShiftDateTimeByIncrementFunction());
-        register( new ShiftDateTimeSequenceByIncrementMethod());
-        register( new MapUIDFunction());
-        register( new MapReferencedUIDsMethod());
-        register( new DeleteFunction());
-        register( new SetFunction());
-        register( new MatchFunction());
-        register( new IsMatchFunction());
-        register( new AlterPixelsFunction());
-
         try {
+            register( new ConcatenateScriptFunction());
+            register( new FormatScriptFunction());
+            register( new LowercaseScriptFunction());
+            register( new UppercaseScriptFunction());
+            register( new SubstringScriptFunction());
+            register( new ReplaceScriptFunction());
+            register( new HashUIDScriptFunction());
+            register( new NewUIDScriptFunction());
+            register( new GetURLScriptFunction());
+            register( new RetainPrivateTagsScriptFunction());
+            register( new LookupFunction());
+            register( new ShiftDateByIncrementFunction());
+            register( new ShiftDateTimeByIncrementFunction());
+            register( new ShiftDateTimeSequenceByIncrementMethod());
+            register( new MapUIDFunction());
+            register( new MapReferencedUIDsMethod());
+            register( new DeleteFunction());
+            register( new SetFunction());
+            register( new MatchFunction());
+            register( new IsMatchFunction());
+            register( new AlterPixelsFunction());
+
             loadCustomFunctions();
         } catch (IOException e) {
             e.printStackTrace();

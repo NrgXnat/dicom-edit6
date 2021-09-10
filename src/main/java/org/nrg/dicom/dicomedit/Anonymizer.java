@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.anonscriptprovider.auth.impl.PermissiveScriptResourceAuthority;
 import org.nrg.dicom.dicomedit.functions.LookupManager;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.slf4j.Logger;
@@ -62,11 +63,11 @@ public class Anonymizer {
     }
 
     public void anon() {
-        final ScriptApplicator applicator;
+        final RestrictedScriptApplicator applicator;
 
         try {
             try (InputStream is = new FileInputStream( anonScriptFileString)) {
-                applicator = new ScriptApplicator(is);
+                applicator = new RestrictedScriptApplicator( new DE6ScriptFactoryURL( new PermissiveScriptResourceAuthority()), is);
             }
 
             File inFile = new File( inRootFileString);
@@ -83,7 +84,7 @@ public class Anonymizer {
         }
     }
 
-    protected void anonymize( ScriptApplicator applicator, File inFile, File outFile)  {
+    protected void anonymize(RestrictedScriptApplicator applicator, File inFile, File outFile)  {
         try {
             if (inFile.isDirectory()) {
                 for (File f : inFile.listFiles()) {
