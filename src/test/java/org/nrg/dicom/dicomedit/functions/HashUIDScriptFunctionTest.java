@@ -1,7 +1,8 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.ScriptApplicator;
+import org.nrg.dicom.dicomedit.BaseScriptApplicator;
+import org.nrg.dicom.dicomedit.RestrictedScriptApplicator;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -41,7 +42,7 @@ public class HashUIDScriptFunctionTest {
         assertEquals( "1.2.3.4", src_dobj2.getString(studyInstanceUID));
         assertEquals( "1.2.3.4.1", src_dobj2.getString(seriesInstanceUID));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj1 = sa.apply(src_dobj1);
 
         String newStudyInstanceUID = result_dobj1.getString(studyInstanceUID);

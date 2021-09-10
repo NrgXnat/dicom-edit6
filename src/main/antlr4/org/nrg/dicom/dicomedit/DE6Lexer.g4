@@ -33,10 +33,17 @@ IMMUTABLE_TOKEN	:	'immutable';
 EXPORT  :	'export';
 REMOVE_ALL_PRIVATE_TAGS  :	'removeAllPrivateTags';
 VERSION_WORD  :	'version';
-LEFT_BRACKET : '[' ;
-RIGHT_BRACKET: ']' ;
+L_PAREN : '(' ;
+R_PAREN: ')' ;
+L_BRACKET : '[' ;
+R_BRACKET: ']' ;
+L_BRACE: '{' ;
+R_BRACE: '}' ;
 SLASH   : '/' ;
 DELETE_OPERATOR : '-' ;
+IF : 'if' ;
+ELSEIF : 'elseif' ;
+ELSE : 'else' ;
 
 //INTEGER	:	'0' | ('-'? '1'..'9' DIGIT*);
 INTEGER	:	'0' | ('-'? NON_ZERO_DIGIT DIGIT*);
@@ -98,10 +105,10 @@ fragment DICOM_DEFAULT_LO_CHAR
     ;
 
 
-OPEN: '{'  -> mode(PVT_CREATOR_MODE) ;
+OPEN: L_BRACE  -> mode(PVT_CREATOR_MODE) ;
 
 mode PVT_CREATOR_MODE ;
 PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '-' | '_' | '.' | ':')* ;
 //PVT_CREATOR_ID : LETTER ( DICOM_DEFAULT_LO_CHAR)* ;
 //PVT_CREATOR_ID : DICOM_DEFAULT_LO_CHAR+ ;
-CLOSE : '}'  -> mode(DEFAULT_MODE) ;
+CLOSE : R_BRACE  -> mode(DEFAULT_MODE) ;

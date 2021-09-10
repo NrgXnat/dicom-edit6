@@ -17,13 +17,18 @@ import java.util.List;
  * Currently stored as a list of String statements.
  *
  * Uses the DE6Lexer and DE6Parser to create ParseTree of a script and used repeatedly by
- * a {@link ScriptApplicator}
+ * a {@link RestrictedScriptApplicator}
  */
 public class DE6Script extends AbstractMizerScript {
 
     private static final Logger logger = LoggerFactory.getLogger(DE6Script.class);
     private final ParseTree _tree;
     private final LookupTable _lookupTable;
+
+    public DE6Script() {
+        _tree = null;
+        _lookupTable = new LookupTable();
+    }
 
     public DE6Script(final String script) throws MizerException {
         this(new StringReader(script));
@@ -57,6 +62,12 @@ public class DE6Script extends AbstractMizerScript {
         super(statements);
         _tree = createParseTree();
         _lookupTable = new LookupTable();
+    }
+
+    public DE6Script(final List<String> statements, final LookupTable lookupTable) throws MizerException {
+        super(statements);
+        _tree = createParseTree();
+        _lookupTable = lookupTable;
     }
 
     protected ParseTree getParseTree() {

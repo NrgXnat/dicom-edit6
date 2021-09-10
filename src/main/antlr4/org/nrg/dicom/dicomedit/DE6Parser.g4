@@ -4,22 +4,37 @@ options { tokenVocab=DE6Lexer; }   //use tokens from DE6Lexer.g4
 
 script	:	separator? EOF
 //	|	separator? version separator statement (separator statement)* separator? EOF
-	|	separator? statement (separator statement)* separator? EOF
+	|	separator* statement (separator* statement)* separator* EOF
 	;
 
 separator
 	:	(COMMENT? NEWLINE)+
 	;
 
+block
+    : L_BRACE block_statement* R_BRACE
+    ;
+
+block_statement
+    :   separator | statement separator?
+    ;
+
 statement
 	:	action
 //	|	constraint action
 	|	conditional_statement
+	|   method
+	|	initialization
+	|   if_elseif_else
 	|	description
 	|	export_stmt
 	|	removeAllPrivateTags
 	|	version
 	;
+
+if_elseif_else
+    :   IF L_PAREN condition R_PAREN separator* block separator* (ELSEIF L_PAREN condition R_PAREN separator* block separator*)* (ELSE separator* block separator*)?
+    ;
 
 action
 	:	assignment
@@ -123,7 +138,7 @@ tagpath: (element | seq_element) | ((seq_element '/')+ (element | seq_element)) 
 
 // had to move this into itemnumber parse rule.  INTEGER confused the number parse rule.
 //ITEMNUMBER: INTEGER | ITEM_WILDCARD ;
-itemnumber: LEFT_BRACKET (INTEGER | ITEM_WILDCARD) RIGHT_BRACKET ;
+itemnumber: L_BRACKET (INTEGER | ITEM_WILDCARD) R_BRACKET ;
 
 seq_wildcard: SEQ_WILDCARD;
 

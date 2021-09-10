@@ -40,7 +40,7 @@ public class TestAssignIfExistsStatement {
         assertFalse( dobj.contains(t2.tag));
 
         String script = "(0010,0010) ?= \"snafu\"";
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
         dobj = sa.apply( dobj);
 
         assertEquals( t1.value, dobj.getString( t1.tag));
@@ -61,7 +61,7 @@ public class TestAssignIfExistsStatement {
         assertEquals( t2.value, dobj.getString( t2.tag));
 
         String script = "(0010,0010) ?= \"snafu\"";
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
         dobj = sa.apply( dobj);
 
         assertEquals( t1.value, dobj.getString( t1.tag));
@@ -82,7 +82,7 @@ public class TestAssignIfExistsStatement {
         assertEquals( t1_1_t1.value, dobj.getString( t1_1_t1.tag));
 
         String script = "(0042,0010)[1]/(0010,0010) ?= \"snafu\"";
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
         dobj = sa.apply( dobj);
 
         assertEquals( t1_0_t1.value, dobj.getString( t1_0_t1.tag));
@@ -105,7 +105,7 @@ public class TestAssignIfExistsStatement {
         assertFalse(dobj.contains( t1_2_t1.tag));
 
         String script = "(0042,0010)[2]/(0010,0010) ?= \"snafu\"";
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
         dobj = sa.apply( dobj);
 
         assertEquals( t1_0_t1.value, dobj.getString( t1_0_t1.tag));
@@ -130,7 +130,7 @@ public class TestAssignIfExistsStatement {
         assertEquals( p1.value, dobj.getString( p1.tag));
 
         String script = "(0019,{GE creator ID}22) ?= \"snafu\"";
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
         dobj = sa.apply( dobj);
 
         assertEquals( t.value, dobj.getString( t.tag));
@@ -157,7 +157,7 @@ public class TestAssignIfExistsStatement {
         assertFalse( dobj.contains( p2.tag));
 
         String script = "(0019,{GE creator ID}44) ?= \"snafu\"";
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
         dobj = sa.apply( dobj);
 
         assertEquals( t.value, dobj.getString( t.tag));

@@ -56,7 +56,7 @@ public class TestAlterPixelsFunction {
             File file = new File( loader.getResource("dicom/US-evle-mono2-8bits.dcm").toURI());
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance( file);
 
-            final ScriptApplicator sa = new ScriptApplicator( bytes(script));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj);
 
             Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
@@ -78,7 +78,7 @@ public class TestAlterPixelsFunction {
 
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-            final ScriptApplicator sa = new ScriptApplicator( bytes(script));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj);
 
             Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
@@ -103,7 +103,7 @@ public class TestAlterPixelsFunction {
 
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-            final ScriptApplicator sa = new ScriptApplicator( bytes(script));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj);
 
             Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
@@ -132,7 +132,7 @@ public class TestAlterPixelsFunction {
 
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-            final ScriptApplicator sa = new ScriptApplicator( bytes(script));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj);
 
             Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");

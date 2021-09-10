@@ -9,7 +9,6 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
@@ -63,7 +62,7 @@ public class TestMapReferencedUIDsMethod {
         assertEquals( "Tum3_RFront", src_dobj.getString(s2_4));
         assertEquals( "MANUAL", src_dobj.getString(s2_5));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "PatientName", src_dobj.getString(s));
@@ -107,7 +106,7 @@ public class TestMapReferencedUIDsMethod {
         DicomObjectI img2 = createImageObject2();
         DicomObjectI rtstruct = createSeqTestObject();
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         img1 = sa.apply( img1);
         img2 = sa.apply( img2);
         rtstruct = sa.apply( rtstruct);

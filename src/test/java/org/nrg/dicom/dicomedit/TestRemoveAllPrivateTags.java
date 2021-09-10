@@ -108,7 +108,7 @@ public class TestRemoveAllPrivateTags {
         assertTrue( src_dobj.contains(geis_7FD1_data_60));
 
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes( script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
 
@@ -217,7 +217,7 @@ public class TestRemoveAllPrivateTags {
         assertTrue( src_dobj.contains(p1_s2));
 
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes( script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
 

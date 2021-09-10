@@ -17,8 +17,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.PrintStream;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -49,7 +47,7 @@ public class TestTagDigitWildCards {
         final DicomObjectI src_dobj = createTestObject();
 
         try {
-            final ScriptApplicator sa = new ScriptApplicator(bytes(S_ASSIGN_TO_WILDCARD));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_ASSIGN_TO_WILDCARD));
             final DicomObjectI result_dobj = sa.apply(src_dobj);
             fail("Expected an Exception to be thrown");
         }
@@ -65,7 +63,7 @@ public class TestTagDigitWildCards {
 //        final DicomObjectI src_dobj = createTestObject();
 //
 //        try {
-//            final ScriptApplicator sa = new ScriptApplicator(bytes(S_ASSIGN_TO_ODD_WILDCARD));
+//            final ScriptApplicator sa = new ScriptApplicator( new PermissiveScriptResourceAuthority(), bytes(S_ASSIGN_TO_ODD_WILDCARD));
 //            final DicomObjectI result_dobj = sa.apply(src_dobj);
 //            fail("Expected an Exception to be thrown");
 //        }
@@ -96,7 +94,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_EVEN_WILDCARD));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_EVEN_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(t9000));
@@ -142,7 +140,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ODD_WILDCARD));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ODD_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(t9000));
@@ -191,7 +189,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_WILDCARD));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(t9000));

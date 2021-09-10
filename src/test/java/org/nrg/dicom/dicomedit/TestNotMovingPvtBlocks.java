@@ -47,7 +47,7 @@ public class TestNotMovingPvtBlocks {
         assertFalse( src_dobj.contains(0x00210011));
         assertFalse( src_dobj.contains(0x00211150));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "MR", result_dobj.getString(0x00080060));

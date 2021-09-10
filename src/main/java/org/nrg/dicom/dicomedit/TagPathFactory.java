@@ -46,7 +46,7 @@ public class TagPathFactory  {
     }
 
     protected static ParseTree createDE6ParseTree( String string) throws MizerException {
-        logger.debug("Parsing DE6 tagpath syntax.");
+        logger.trace("Parsing DE6 tagpath syntax.");
         try (final InputStream input = new ByteArrayInputStream( string.getBytes())) {
             return new DE6Parser(new CommonTokenStream(new DE6Lexer(new ANTLRInputStream(input)))) {{
                 addErrorListener(new BaseErrorListener() {

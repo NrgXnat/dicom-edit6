@@ -53,7 +53,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( df.format( dateTime), src_dobj.getString(acquisitionDateTime));
         assertEquals( df.format( dateTime), src_dobj.getString(frameAcquisitionDateTime));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -90,7 +90,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( df.format( dateTime), src_dobj.getString(q10));
         assertEquals( df.format( dateTime), src_dobj.getString(q11));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -129,7 +129,7 @@ public class TestShiftDateTimeByIncrementFunction {
                             "(0008,0036) := \"20200101120000.800666\"\n" +
                             "(0008,0036) := shiftDateTimeByIncrement[(0008,0036) , \"10\"]\n" ;
 
-            final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             DicomObjectI dobj = DicomObjectFactory.newInstance();
             dobj = sa.apply( dobj);
 

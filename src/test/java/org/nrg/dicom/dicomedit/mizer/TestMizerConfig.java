@@ -9,10 +9,21 @@
 
 package org.nrg.dicom.dicomedit.mizer;
 
+import org.nrg.dicom.dicomedit.DE6ScriptFactory;
+import org.nrg.dicom.dicomedit.ScriptDirectiveProcessorInclude;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @ComponentScan({"org.nrg.dicom.dicomedit.mizer", "org.nrg.dicom.mizer.service.impl"})
 public class TestMizerConfig {
+
+    @Bean
+    public DE6ScriptFactory scriptFactory() {
+        DE6ScriptFactory factory = new DE6ScriptFactory();
+        factory.appendProcessor( new ScriptDirectiveProcessorInclude());
+        return factory;
+    }
+
 }

@@ -1,18 +1,11 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
-import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.net.URISyntaxException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import static junit.framework.TestCase.fail;
 import static org.junit.Assert.*;
@@ -40,7 +33,7 @@ public class TestDE44 {
             assertEquals("GEHC_CT_ADVAPP_001", src_dobj.getString(0x00530010));
             assertEquals("40", src_dobj.getString(0x00531043));
 
-            final ScriptApplicator sa = new ScriptApplicator( bytes(script));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj);
 
             assertEquals("PRIVATESTUFF", src_dobj.getString(0x00510010));
@@ -78,7 +71,7 @@ public class TestDE44 {
             assertEquals("GEHC_CT_ADVAPP_001", src_dobj.getString(0x00530010));
             assertEquals("40", src_dobj.getString(0x00531043));
 
-            final ScriptApplicator sa = new ScriptApplicator( bytes(script));
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj);
 
             assertNull( src_dobj.getString(0x00510010));

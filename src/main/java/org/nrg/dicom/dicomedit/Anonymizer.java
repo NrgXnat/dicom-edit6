@@ -62,11 +62,11 @@ public class Anonymizer {
     }
 
     public void anon() {
-        final ScriptApplicator applicator;
+        final RestrictedScriptApplicator applicator;
 
         try {
             try (InputStream is = new FileInputStream( anonScriptFileString)) {
-                applicator = new ScriptApplicator(is);
+                applicator = new RestrictedScriptApplicator( new DE6ScriptFactory(), is);
             }
 
             File inFile = new File( inRootFileString);
@@ -83,7 +83,7 @@ public class Anonymizer {
         }
     }
 
-    protected void anonymize( ScriptApplicator applicator, File inFile, File outFile)  {
+    protected void anonymize(RestrictedScriptApplicator applicator, File inFile, File outFile)  {
         try {
             if (inFile.isDirectory()) {
                 for (File f : inFile.listFiles()) {

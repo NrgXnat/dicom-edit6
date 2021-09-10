@@ -104,7 +104,7 @@ public class TestVRs {
     public void assignFromString(int tag, String value) throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        final ScriptApplicator sa          = new ScriptApplicator(bytes(assignmentStatement(tag, value)));
+        final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatement(tag, value)));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         result_dobj.addMetaHeader();

@@ -41,13 +41,12 @@ public class TestAssignToNumericVRs {
     private static final String S_ASSIGN_US_FROM_NON_NUMERIC = "(0010,21C0) := \"fubar\"\n";
     private static final String S_ASSIGN_US_FROM_OUT_OF_RANGE = "(0010,21C0) := \"1234567\"\n";
 
-/*
     @Test
     public void testAssignVRFloat() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance( de11);
         assertTrue(src_dobj.contains(0x00189182));
         assertEquals("26.080205656777398", src_dobj.getString( 0x00189182));
-        final ScriptApplicator applicator    = new ScriptApplicator(bytes( S_ASSIGN_FLOAT));
+        final RestrictedScriptApplicator applicator    = new BaseScriptApplicator( bytes( S_ASSIGN_FLOAT));
         final DicomObjectI result_dobj = applicator.apply(src_dobj);
         assertEquals("30.0", result_dobj.getString( 0x00189182));
     }
@@ -58,7 +57,7 @@ public class TestAssignToNumericVRs {
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
             assertTrue(src_dobj.contains(0x00189182));
             assertEquals("26.080205656777398", src_dobj.getString(0x00189182));
-            final ScriptApplicator applicator = new ScriptApplicator(bytes(S_ASSIGN_FLOAT_FROM_NONFLOAT));
+            final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_ASSIGN_FLOAT_FROM_NONFLOAT));
             final DicomObjectI result_dobj = applicator.apply(src_dobj);
             fail("Expected failure to parse float from non-float string.");
         }
@@ -72,7 +71,7 @@ public class TestAssignToNumericVRs {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance( de11);
         assertTrue(src_dobj.contains(0x001021C0));
         assertEquals("4", src_dobj.getString( 0x001021C0));
-        final ScriptApplicator applicator    = new ScriptApplicator(bytes( S_ASSIGN_US));
+        final RestrictedScriptApplicator applicator    = new BaseScriptApplicator( bytes( S_ASSIGN_US));
         final DicomObjectI result_dobj = applicator.apply(src_dobj);
         assertEquals("20", result_dobj.getString( 0x001021C0));
     }
@@ -83,7 +82,7 @@ public class TestAssignToNumericVRs {
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
             assertTrue(src_dobj.contains(0x001021C0));
             assertEquals("4", src_dobj.getString(0x001021C0));
-            final ScriptApplicator applicator = new ScriptApplicator(bytes(S_ASSIGN_US_FROM_NON_NUMERIC));
+            final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_ASSIGN_US_FROM_NON_NUMERIC));
             final DicomObjectI result_dobj = applicator.apply(src_dobj);
             fail("Expected failure to parse int from non-int string.");
         }
@@ -99,7 +98,7 @@ public class TestAssignToNumericVRs {
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
             assertTrue(src_dobj.contains(0x001021C0));
             assertEquals("4", src_dobj.getString(0x001021C0));
-            final ScriptApplicator applicator = new ScriptApplicator(bytes(S_ASSIGN_US_FROM_OUT_OF_RANGE));
+            final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_ASSIGN_US_FROM_OUT_OF_RANGE));
             final DicomObjectI result_dobj = applicator.apply(src_dobj);
 //            assertEquals("1234567", result_dobj.getString( 0x001021C0));
             assertEquals("54919", result_dobj.getString( 0x001021C0));
@@ -109,7 +108,6 @@ public class TestAssignToNumericVRs {
             assertTrue( e instanceof NumberFormatException);
         }
     }
-*/
 
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());

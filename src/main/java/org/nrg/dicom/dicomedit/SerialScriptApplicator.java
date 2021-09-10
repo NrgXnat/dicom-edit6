@@ -35,8 +35,6 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
     private final List<DE6Script> scripts = new ArrayList<>();
     private final DicomEditParseTreeVisitor visitor;
 
-    private static final List<String> versions = Arrays.asList("6.0", "6.1");
-
     /**
      * Construct the applicator from the specified list of anon scripts.
      *
@@ -199,16 +197,6 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
     @Override
     public void setVariable(final String name, final String value) {
         visitor.setVariable(name, new ConstantValue(value));
-    }
-
-    /**
-     * Return list of strings identifying DicomEdit script version supported.
-     *
-     * @return list of Dicom Edit script versions.
-     */
-    @Override
-    public List<String> getSupportedVersions() {
-        return versions;
     }
 
 }

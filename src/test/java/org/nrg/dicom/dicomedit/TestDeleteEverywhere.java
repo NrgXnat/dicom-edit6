@@ -57,7 +57,7 @@ public class TestDeleteEverywhere {
         assertEquals( "version0", src_dobj.getString(p02));
         assertEquals( "meaning0", src_dobj.getString(p03));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "MR", src_dobj.getString(0x00080060));
@@ -70,8 +70,7 @@ public class TestDeleteEverywhere {
         assertEquals( "designator1", src_dobj.getString(s11));
         assertEquals( "version1", src_dobj.getString(s12));
         assertEquals( "meaning1", src_dobj.getString(s13));
-        // TODO: See DE-11
-//        assertFalse( src_dobj.contains(p00));
+        assertFalse( src_dobj.contains(p00));
         assertEquals( "designator0", src_dobj.getString(p01));
         assertEquals( "version0", src_dobj.getString(p02));
         assertEquals( "meaning0", src_dobj.getString(p03));

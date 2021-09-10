@@ -35,5 +35,4 @@ public interface ScriptApplicatorI {
 
     void setVariable(String name, String value);
 
-    List<String> getSupportedVersions();
 }

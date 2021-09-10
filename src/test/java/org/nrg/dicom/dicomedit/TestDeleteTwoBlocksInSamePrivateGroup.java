@@ -36,7 +36,27 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
     private static final String S_DELETE_FUJI = "version \"6.1\"\n- (0029, {FujiFILM TM}XX)\n";
     private static final String S_DELETE_FUJI_31 = "version \"6.1\"\n- (0029, {FujiFILM TM}31)\n";
 
-
+    /**
+     * Deleting all private elements in a block does not remove orphan private creator ID tag.
+     * <pre>
+     * - (0029, {FujiFILM TM}XX)
+     *
+     * (0029,0010) LO #18 [SIEMENS CSA HEADER] Private Creator Data Element       retain
+     * (0029,0011) LO #22 [SIEMENS MEDCOM HEADER] Private Creator Data Element    retain
+     * (0029,0012) LO #12 [FujiFILM TM] Private Creator Data Element              retain
+     * (0029,00E1) LO #12 [FujiFILM TM] Private Creator Data Element              retain
+     * (0029,1008) LO #14 [some CSA data] ?                                       retain
+     * (0029,1009) LO #14 [some CSA data] ?                                       retain
+     * (0029,1010) LO #14 [some CSA data] ?                                       retain
+     * (0029,1110) LO #16 [some MEDCOM data] ?                                    retain
+     * (0029,1160) LO #16 [some MEDCOM data] ?                                    retain
+     * (0029,1203) LO #18 [some Fuji 12 data] ?                                   delete
+     * (0029,1231) LO #18 [some Fuji 12 data] ?                                   delete
+     * (0029,E101) LO #18 [some Fuji E1 data] ?                                   delete
+     * (0029,E131) LO #18 [some Fuji E1 data] ?                                   delete
+     * </pre>
+     * @throws Exception
+     */
     @Test
     public void testDeleteTwoBlocks() throws Exception {
         final DicomObjectI src_dobj = createTestObject();
@@ -60,13 +80,13 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertTrue( src_dobj.contains(fuji_data_E131));
         assertTrue( src_dobj.contains(fuji_data_E101));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_FUJI));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));
         assertTrue( result_dobj.contains(siemens_medcom_creator_id));
-        assertFalse( result_dobj.contains(fuji_12_creator_id));
-        assertFalse( result_dobj.contains(fuji_E1_creator_id));
+        assertTrue( result_dobj.contains(fuji_12_creator_id));
+        assertTrue( result_dobj.contains(fuji_E1_creator_id));
 
         assertTrue( result_dobj.contains(csa_data_8));
         assertTrue( result_dobj.contains(csa_data_9));
@@ -80,11 +100,32 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertFalse( result_dobj.contains(fuji_data_E131));
         assertFalse( result_dobj.contains(fuji_data_E101));
 
-        logger.info(result_dobj.toString());
-        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-        dv.visit( result_dobj);
+//        logger.info(result_dobj.toString());
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
     }
 
+    /**
+     * Deleting all private elements in a block does not remove orphan private creator ID tag.
+     * <pre>
+     * - (0029, {FujiFILM TM}31)
+     *
+     * (0029,0010) LO #18 [SIEMENS CSA HEADER] Private Creator Data Element       retain
+     * (0029,0011) LO #22 [SIEMENS MEDCOM HEADER] Private Creator Data Element    retain
+     * (0029,0012) LO #12 [FujiFILM TM] Private Creator Data Element              retain
+     * (0029,00E1) LO #12 [FujiFILM TM] Private Creator Data Element              retain
+     * (0029,1008) LO #14 [some CSA data] ?                                       retain
+     * (0029,1009) LO #14 [some CSA data] ?                                       retain
+     * (0029,1010) LO #14 [some CSA data] ?                                       retain
+     * (0029,1110) LO #16 [some MEDCOM data] ?                                    retain
+     * (0029,1160) LO #16 [some MEDCOM data] ?                                    retain
+     * (0029,1203) LO #18 [some Fuji 12 data] ?                                   retain
+     * (0029,1231) LO #18 [some Fuji 12 data] ?                                   delete
+     * (0029,E101) LO #18 [some Fuji E1 data] ?                                   retain
+     * (0029,E131) LO #18 [some Fuji E1 data] ?                                   delete
+     * </pre>
+     * @throws Exception
+     */
     @Test
     public void testDeleteFuji31() throws Exception {
         final DicomObjectI src_dobj = createTestObject();
@@ -108,7 +149,9 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertTrue( src_dobj.contains(fuji_data_E131));
         assertTrue( src_dobj.contains(fuji_data_E101));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_FUJI_31));
+//        DupPrivateBlockTerminator terminator = new DupPrivateBlockTerminator();
+//        terminator.visit( src_dobj);
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI_31));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));
@@ -128,9 +171,9 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertFalse( result_dobj.contains(fuji_data_E131));
         assertTrue( result_dobj.contains(fuji_data_E101));
 
-        logger.info(result_dobj.toString());
-        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-        dv.visit( result_dobj);
+//        logger.info(result_dobj.toString());
+//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
+//        dv.visit( result_dobj);
     }
 
 
