@@ -30,6 +30,7 @@ import static org.junit.Assert.assertTrue;
 public class TestRetainPrivateTagsFunction {
 
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
+    private static final File de11 = _resourceManager.getTestResourceFile("dicom/IM_0001");
     private static final File FILE4 = _resourceManager.getTestResourceFile("dicom/1.2.840.113717.2.21733635.1-3-2-7b04bw.dcm");
 //    private static final File FILE4 = _resourceManager.getTestResourceFile("short.dcm");
 
@@ -315,6 +316,50 @@ public class TestRetainPrivateTagsFunction {
         assertFalse( result_dobj.contains(geis_7FD1_data_60));
     }
 
+    /**
+     * This data from Philips has at least two private blocks and
+     * a combination or normal private elements and private sequence elements.
+     * Remove all except a fictional block should remove all of the Philips elements.
+     * Note that we do not test each private element.
+     *
+     * @throws MizerException
+     */
+    @Test
+    public void testPhilipsSequence() throws MizerException {
+
+        String script = "retainPrivateTags[ \"(0029,{FICTION}XX)\"]";
+
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
+
+        assertTrue( src_dobj.contains(philips_mr_header_creator_id_2001));
+        assertTrue( src_dobj.contains(philips_mr_header_creator_id_2005));
+        assertTrue( src_dobj.contains(0x2001105F));
+
+        assertTrue( src_dobj.contains(0x20051400));
+        assertTrue( src_dobj.contains(0x20051401));
+        assertTrue( src_dobj.contains(0x20051402));
+        assertTrue( src_dobj.contains(0x20051403));
+        assertTrue( src_dobj.contains(0x2005140E));
+        assertTrue( src_dobj.contains(0x2005140F));
+        assertTrue( src_dobj.contains(0x20051414));
+        assertTrue( src_dobj.contains(0x20051415));
+
+        final ScriptApplicator sa = new ScriptApplicator(bytes( script));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertFalse( src_dobj.contains(0x2001105F));
+
+        assertFalse( src_dobj.contains(0x20051400));
+        assertFalse( src_dobj.contains(0x20051401));
+        assertFalse( src_dobj.contains(0x20051402));
+        assertFalse( src_dobj.contains(0x20051403));
+        assertFalse( src_dobj.contains(0x2005140E));
+        assertFalse( src_dobj.contains(0x2005140F));
+        assertFalse( src_dobj.contains(0x20051414));
+        assertFalse( src_dobj.contains(0x20051415));
+    }
+
+
     private int geis_creator_id = 0x00090010;
     private int geis_data_12 = 0x00091012;
 
@@ -377,6 +422,10 @@ public class TestRetainPrivateTagsFunction {
     private int geis_7FD1_data_50 = 0x7FD11050;
     private int geis_7FD1_data_60 = 0x7FD11060;
 
+    private int philips_mr_header_creator_id_2001 = 0x20010010;
+    private int philips_2001_data_5F = 0x2001105F;
+
+    private int philips_mr_header_creator_id_2005 = 0x20050010;
 
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());

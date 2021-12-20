@@ -15,6 +15,7 @@ import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.objects.DicomObjectVisitor;
+import org.nrg.dicom.mizer.tags.Tag;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.tags.TagPrivate;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
@@ -42,24 +43,49 @@ public class RetainPrivateTagsScriptFunction extends AbstractScriptFunction {
         DicomObjectVisitor visitor = new DicomObjectVisitor() {
             @Override
             public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
-                logger.debug( tagPath + " : " + dicomElement);
+                logger.debug("RetainPrivateTags:" +  tagPath + " : " + dicomElement);
                 if( tagPath.getLastTag() instanceof TagPrivate) {
-                    for( Value v: values) {
-                        try {
-                            TagPath tp = TagPathFactory.createDE6Instance(v.asString());
-                            if (tp.isMatch(tagPath)) {
-                                return;
-                            }
-                        }
-                        catch( MizerException e) {
-                            String msg = "function arg tagPath: " + v.asString();
-                            logger.error( msg);
-//                            throw new ScriptEvaluationException( msg, e);
+                    if (! isWhiteListed(tagPath, values)) {
+                        dicomObject.delete(tagPath);
+                    }
+                }
+            }
+
+            @Override
+            public void visitSequenceTag( Tag tag, TagPath tpContext, DicomElementI dicomElement, DicomObjectI parentDicomObject) {
+                logger.debug("RetainPrivateTags::visitSequenceTag Tag" +  tag + " TagPath " + tpContext + " DicomElementI " + dicomElement);
+                TagPath sequencePath = (new TagPath(tpContext)).addTag(tag);
+                if( tag instanceof TagPrivate) {
+                    if (isWhiteListed(sequencePath, values)) {
+                        super.visitSequenceTag(tag, tpContext, dicomElement, parentDicomObject);
+                    } else {
+                        parentDicomObject.delete(sequencePath);
+                    }
+                }
+            }
+
+            /*
+                Determine if an element is white listed. In this general function, all private
+                elements are deleted. An override list allows the user to specify specific
+                private elements to be white listed.
+                This code was part of the visitTag method, but we needed to add a visitSequenceTag
+                method and did not want duplicate code in the two methods.
+             */
+            private boolean isWhiteListed(TagPath tagPath, final List<Value> whiteListValues) {
+                for( Value v: values) {
+                    try {
+                        TagPath tp = TagPathFactory.createDE6Instance(v.asString());
+                        if (tp.isMatch(tagPath)) {
+                            return true;
                         }
                     }
-                    dicomObject.delete(tagPath);
-//                    dicomObject.delete( tagPath.getTagsAsArray());
+                    catch( MizerException e) {
+                        String msg = "function arg tagPath: " + v.asString();
+                        logger.error( msg);
+//                        throw new ScriptEvaluationException( msg, e);
+                    }
                 }
+                return false;
             }
         };
         visitor.visit( dicomObject);
