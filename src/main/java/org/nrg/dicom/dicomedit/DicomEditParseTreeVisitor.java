@@ -133,7 +133,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitExport(DE6Parser.ExportContext ctx) {
+    public Value visitExport_stmt(DE6Parser.Export_stmtContext ctx) {
         String name = ctx.ID().getText();
         Variable variable = getVariable( name);
         if( variable == null) {
@@ -349,9 +349,9 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         String functionName = null;
         try {
             logger.debug("Encountered function term: " + ctx.getText());
-            functionName = ctx.function().ID().getText();
-            DE6Parser.TermlistContext c = ctx.function().termlist();
-            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.function().termlist());
+            functionName = ctx.function_stmt().ID().getText();
+            DE6Parser.TermlistContext c = ctx.function_stmt().termlist();
+            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.function_stmt().termlist());
             List<Value> args = termListValue.asValueList();
             value = evaluateFunction(functionName, args, dicomObject);
             logger.debug("Function " + functionName + " = " + value.asString());

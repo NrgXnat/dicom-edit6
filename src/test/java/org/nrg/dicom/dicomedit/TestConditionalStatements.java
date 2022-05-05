@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
+import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -222,6 +223,43 @@ public class TestConditionalStatements {
 
         }
         catch( Exception e) {
+            fail( "Unexpected exception: " + e);
+        }
+    }
+
+    @Test
+    public void testMethodActionParses() {
+        try {
+            final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
+            String statement = "(0020,0011) = \"13875\" ? alterpixels[ \"rectangle\", \"l=0, t=0, r=32, b=16\", \"solid\", \"v=100\"] \n";
+            assertTrue(true);
+        }
+        catch( Exception e) {
+            fail( "Unexpected exception: " + e);
+        }
+    }
+
+    @Test
+    @Ignore
+    // TestMethodAssign is a Custom Function defined in src/test/java.  I can't get src/main/java/.../FunctionManager
+    // to discover this function.  Dang classloaders.
+    public void testMethodActionIfTrue() {
+        try {
+            DicomObjectI dobj = DicomObjectFactory.newInstance();
+            String statement = "(0020,0011) = \"13875\" ? testMethodAssign[ (0010,0010), \"Test method was here\" ] \n";
+            dobj.putString(0x00200011, "13875");
+            assertEquals( "13875", dobj.getString(0x00200011));
+            assertFalse( dobj.contains(0x00100010));
+
+            final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+            dobj = sa.apply( dobj);
+
+            assertEquals("1010", dobj.getString(0x00100010));
+            assertEquals( "1020", dobj.getString(0x00100020));
+
+        }
+        catch( Exception e) {
+            e.printStackTrace();
             fail( "Unexpected exception: " + e);
         }
     }
