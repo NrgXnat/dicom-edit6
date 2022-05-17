@@ -35,7 +35,6 @@ import java.util.Properties;
  */
 public class FunctionManager {
     private static final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
-    private static FunctionManager                    functionManager;
     private static Map<String,AbstractScriptFunction> functions;
 
     /**
@@ -45,7 +44,6 @@ public class FunctionManager {
      */
     private FunctionManager() {
         functions = new HashMap<>();
-        functionManager = this;
 
         register( new ConcatenateScriptFunction());
         register( new FormatScriptFunction());
@@ -94,15 +92,19 @@ public class FunctionManager {
     }
 
     /**
+     * Initialization on demand of FunctionManager singleton via "holder" class
+     */
+    private static final class FunctionManagerHolder {
+        static final FunctionManager functionManager = new FunctionManager();
+    }
+
+    /**
      * Return the singleton instance of the FunctionManager.
      *
      * @return FunctionManager
      */
     public static FunctionManager getInstance() {
-        if( functionManager == null) {
-            functionManager = new FunctionManager();
-        }
-        return functionManager;
+        return FunctionManagerHolder.functionManager;
     }
 
     /**
