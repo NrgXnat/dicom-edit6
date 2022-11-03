@@ -25,7 +25,7 @@ import org.slf4j.LoggerFactory;
 import java.text.MessageFormat;
 import java.util.List;
 
-public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFunction implements DateTimeShifter {
+public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFunction {
 
     private static final Logger logger = LoggerFactory.getLogger(ShiftDateTimeSequenceByIncrementMethod.class);
 
@@ -40,6 +40,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
 
             final int increment = values.get(0).asInteger();
             final List<Value> tagPathValues = values.subList(1, values.size());
+            final DateTimeShifter shifter = new BaseDateTimeShifter();
 
             DicomObjectVisitor visitor = new DicomObjectVisitor() {
                 @Override
@@ -50,7 +51,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
                             TagPath tp = TagPathFactory.createDE6Instance(v.asString());
                             if (tp.isMatch(tagPath)) {
                                 String dateTimeString = dicomObject.getString( dicomElement.tag());
-                                String shiftedDateTimeString = shiftDateTime( increment, dateTimeString);
+                                String shiftedDateTimeString = shifter.shiftBySeconds( dateTimeString, increment);
                                 dicomObject.putString( dicomElement.tag(), shiftedDateTimeString);
                                 return;
                             }

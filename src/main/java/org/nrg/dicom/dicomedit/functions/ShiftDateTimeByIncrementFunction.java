@@ -16,7 +16,7 @@ import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 
-public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction implements DateTimeShifter {
+public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction {
 
     public ShiftDateTimeByIncrementFunction() {
         super("shiftDateTimeByIncrement", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
@@ -28,11 +28,16 @@ public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction imp
             throw new ScriptEvaluationException("usage: shiftDateTimeByIncrement[src-date increment-in-seconds ]");
         }
 
-        String dateString = values.get(0).asString();
+        String dateTimeString = values.get(0).asString();
         final int increment = values.get(1).asInteger();
 
-        String shiftedDate = shiftDateTime( increment, dateString);
-        return new ConstantValue(shiftedDate);
+        try {
+            DateTimeShifter shifter = new BaseDateTimeShifter();
+            String shiftedDate = shifter.shiftBySeconds( dateTimeString, increment);
+            return new ConstantValue( shiftedDate);
+        } catch( Exception e) {
+            throw new ScriptEvaluationException(e);
+        }
     }
 
 }

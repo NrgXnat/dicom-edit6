@@ -13,13 +13,15 @@ import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.dicomedit.TestUtils.*;
 
 import java.io.ByteArrayInputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.*;
 import static org.junit.Assert.fail;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 /**
  * Run tests of shiftDateTimeByIncrement function.
@@ -116,7 +118,7 @@ public class TestShiftDateTimeByIncrementFunction {
             String script =
                     "(0008,0030) := \"20200101120000\"\n" +
                             "(0008,0030) := shiftDateTimeByIncrement[(0008,0030) , \"10\"]\n" +
-                            "(0008,0031) := \"20200101120000.\"\n" +
+                            "(0008,0031) := \"20200101120000\"\n" +
                             "(0008,0031) := shiftDateTimeByIncrement[(0008,0031) , \"10\"]\n" +
                             "(0008,0032) := \"20200101120000.4\"\n" +
                             "(0008,0032) := shiftDateTimeByIncrement[(0008,0032) , \"10\"]\n" +
@@ -144,6 +146,122 @@ public class TestShiftDateTimeByIncrementFunction {
         catch( MizerException e) {
             fail("Unexpected exception: " + e);
         }
+    }
+
+    private final static String DATE = "2022";
+    private final static String DATE_WITH_OFFSET = "2022-0500";
+    private final static String MONTH = "202205";
+    private final static String MONTH_WITH_OFFSET = "202205-0500";
+    private final static String DAY = "20220519";
+    private final static String DAY_WITH_OFFSET = "20220519-0500";
+    private final static String HOUR = "2022051913";
+    private final static String HOUR_WITH_OFFSET = "2022051913-0500";
+    private final static String MINUTE = "202205191347";
+    private final static String MINUTE_WITH_OFFSET = "202205191347-0500";
+    private final static String SECOND = "20220519134723";
+    private final static String SECOND_WITH_OFFSET = "20220519134723-0500";
+    private final static String FRACTIONAL_SECOND = "20220519134723.123456";
+    private final static String FRACTIONAL_SECOND_WITH_OFFSET = "20220519134723.123456-0500";
+    @Test
+    public void testDT() {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        TestTag acqDT = new TestTag( 0x0008002A, DATE);
+
+        put( dobj, acqDT);
+        String date = dobj.getString( acqDT.tag);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+        acqDT.value = DATE_WITH_OFFSET;
+        put( dobj, acqDT);
+        date = dobj.getString( acqDT.tag);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+        acqDT.value = MONTH;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        acqDT.value = MONTH_WITH_OFFSET;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+        acqDT.value = DAY;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        acqDT.value = DAY_WITH_OFFSET;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+        acqDT.value = HOUR;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        acqDT.value = HOUR_WITH_OFFSET;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+        acqDT.value = MINUTE;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        acqDT.value = MINUTE_WITH_OFFSET;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+        acqDT.value = SECOND;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        acqDT.value = SECOND_WITH_OFFSET;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+        acqDT.value = FRACTIONAL_SECOND;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        acqDT.value = FRACTIONAL_SECOND_WITH_OFFSET;
+        put( dobj, acqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+
+    }
+
+    private final static String DATE_SHIFTED_UP = "2022";
+    private final static String DATE_SHIFTED_DOWN = "2021";
+    private final static String DATE_WITH_OFFSET_SHIFTED_UP = "2022-0500";
+    private final static String DATE_WITH_OFFSET_SHIFTED_DOWN = "2021-0500";
+
+    /**
+     * shifting '2022' up 3 days = '2022'
+     * shifting '2022' down 3 days = '2021'.
+     * @throws MizerException
+     */
+    @Test
+    public void testShiftDays() throws MizerException {
+
+        // 3 days in seconds = 3 * 24 * 60 * 60 = 259200
+        String script = "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), \"-259200\"]\n" +
+                "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), \"259200\"]";
+        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        TestTag acqDT = new TestTag( 0x0008002A, DATE);
+        TestTag frameAcqDT = new TestTag( 0x00189074, DATE);
+
+        acqDT.value = DATE;
+        frameAcqDT.value = DATE;
+        put( dobj, acqDT);
+        put( dobj, frameAcqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( frameAcqDT.value, dobj.getString( frameAcqDT.tag));
+        dobj = sa.apply( dobj);
+        assertEquals( DATE_SHIFTED_DOWN, dobj.getString( acqDT.tag));
+        assertEquals( DATE_SHIFTED_UP, dobj.getString( frameAcqDT.tag));
+
+        acqDT.value = DATE_WITH_OFFSET;
+        frameAcqDT.value = DATE_WITH_OFFSET;
+        put( dobj, acqDT);
+        put( dobj, frameAcqDT);
+        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( frameAcqDT.value, dobj.getString( frameAcqDT.tag));
+        dobj = sa.apply( dobj);
+        assertEquals( DATE_WITH_OFFSET_SHIFTED_DOWN, dobj.getString( acqDT.tag));
+        assertEquals( DATE_WITH_OFFSET_SHIFTED_UP, dobj.getString( frameAcqDT.tag));
+
     }
 
 
