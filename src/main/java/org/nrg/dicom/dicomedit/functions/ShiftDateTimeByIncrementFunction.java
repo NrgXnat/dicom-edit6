@@ -9,6 +9,8 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.nrg.dicom.dicomedit.DateTimeShifter;
+import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.ConstantValue;
@@ -32,8 +34,8 @@ public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction {
         final int increment = values.get(1).asInteger();
 
         try {
-            DateTimeShifter shifter = new BaseDateTimeShifter();
-            String shiftedDate = shifter.shiftBySeconds( dateTimeString, increment);
+            DateTimeShifter shifter = new DefaultDateTimeShifter( dateTimeString);
+            String shiftedDate = shifter.shiftBySeconds( increment);
             return new ConstantValue( shiftedDate);
         } catch( Exception e) {
             throw new ScriptEvaluationException(e);

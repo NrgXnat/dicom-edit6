@@ -221,9 +221,9 @@ public class TestShiftDateTimeByIncrementFunction {
     }
 
     private final static String DATE_SHIFTED_UP = "2022";
-    private final static String DATE_SHIFTED_DOWN = "2021";
+    private final static String DATE_SHIFTED_DOWN = "2022";
     private final static String DATE_WITH_OFFSET_SHIFTED_UP = "2022-0500";
-    private final static String DATE_WITH_OFFSET_SHIFTED_DOWN = "2021-0500";
+    private final static String DATE_WITH_OFFSET_SHIFTED_DOWN = "2022-0500";
 
     /**
      * shifting '2022' up 3 days = '2022'
@@ -236,7 +236,7 @@ public class TestShiftDateTimeByIncrementFunction {
         // 3 days in seconds = 3 * 24 * 60 * 60 = 259200
         String script = "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), \"-259200\"]\n" +
                 "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), \"259200\"]";
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
         TestTag acqDT = new TestTag( 0x0008002A, DATE);

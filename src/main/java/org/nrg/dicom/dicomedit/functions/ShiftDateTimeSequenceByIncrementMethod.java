@@ -9,7 +9,9 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.nrg.dicom.dicomedit.DateTimeShifter;
 import org.nrg.dicom.dicomedit.TagPathFactory;
+import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
@@ -40,7 +42,6 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
 
             final int increment = values.get(0).asInteger();
             final List<Value> tagPathValues = values.subList(1, values.size());
-            final DateTimeShifter shifter = new BaseDateTimeShifter();
 
             DicomObjectVisitor visitor = new DicomObjectVisitor() {
                 @Override
@@ -51,7 +52,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
                             TagPath tp = TagPathFactory.createDE6Instance(v.asString());
                             if (tp.isMatch(tagPath)) {
                                 String dateTimeString = dicomObject.getString( dicomElement.tag());
-                                String shiftedDateTimeString = shifter.shiftBySeconds( dateTimeString, increment);
+                                String shiftedDateTimeString = new DefaultDateTimeShifter( dateTimeString).shiftBySeconds( increment);
                                 dicomObject.putString( dicomElement.tag(), shiftedDateTimeString);
                                 return;
                             }
