@@ -11,7 +11,6 @@ package org.nrg.dicom.dicomedit;
 
 import org.dcm4che2.data.Tag;
 import org.dcm4che2.util.UIDUtils;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -68,10 +67,6 @@ public class TestScriptApplicator {
     private static final String S_HIDDEN = "foo := \"bar\"\ndescribe foo hidden\n";
 
     private static final String S_REMOVE_PRIVATE = "removeAllPrivateTags\n";
-
-    private static final String S_RETAIN_SOME_PRIVATE = "(0029,0010) = \"SIEMENS CSA HEADER\" : (0029,0010) := (0029,0010)\n"
-                                                        + "(0029,0010) = \"SIEMENS CSA HEADER\" : (0029,1010) := (0029,1010)\n"
-                                                        + "-(XXX#,XXXX)\n";
 
     private static final String S_REMOVE_SINGIDX_NESTED = "-(0008,1140)[1]/(0008,1155)\n";
 
@@ -349,34 +344,6 @@ public class TestScriptApplicator {
     }
 
     @Test
-    @Ignore
-    public void testRetainPrivate() throws Exception {
-        final RestrictedScriptApplicator a1  = new BaseScriptApplicator( bytes(S_RETAIN_SOME_PRIVATE));
-        final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
-        assertTrue(do4.contains(0x00185100));
-        assertTrue(do4.contains(0x00190010));
-        assertTrue(do4.contains(0x00290010));
-//        assertEquals(VR.LO, do4.get(0x00290010).vr());
-        assertTrue(do4.contains(0x00291008));
-        assertTrue(do4.contains(0x00291010));
-//        assertEquals(VR.OB, do4.get(0x00291010).vr());
-        final String creator = do4.getString(0x00290010);
-//        final byte[] obcontent = do4.getBytes(0x00291010);
-        assertTrue(do4.contains(0x00291160));
-        final DicomObjectI do4a = a1.apply(FILE4);
-        assertTrue(do4a.contains(0x00185100));
-        assertFalse(do4a.contains(0x00190010));
-        assertTrue(do4a.contains(0x00290010));
-//        assertEquals(VR.LO, do4a.get(0x00290010).vr());
-        assertEquals(creator, do4a.getString(0x00290010));
-        assertFalse(do4a.contains(0x00291008));
-        assertTrue(do4a.contains(0x00291010));
-//        assertEquals(VR.OB, do4a.get(0x00291010).vr());
-//        assertTrue(Arrays.equals(obcontent, do4a.getBytes(0x00291010)));
-        assertFalse(do4a.contains(0x00291160));
-    }
-
-    @Test
     public void testRemoveNestedByIndex() throws Exception {
         final RestrictedScriptApplicator a1  = new BaseScriptApplicator( bytes(S_REMOVE_SINGIDX_NESTED));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
@@ -394,7 +361,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testRemoveMultIndex() throws Exception {
-        final RestrictedScriptApplicator a1  = new BaseScriptApplicator( bytes(S_REMOVE_MULTIDX_NESTED));
+        final RestrictedScriptApplicator a1 = new BaseScriptApplicator(bytes(S_REMOVE_MULTIDX_NESTED));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertNotNull(do4.getString(new int[]{0x00081140, 0, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 1, 0x00081155}));
@@ -409,7 +376,6 @@ public class TestScriptApplicator {
     }
 
     @Test
-    @Ignore
     public void testRemoveNested() throws Exception {
         final RestrictedScriptApplicator a1  = new BaseScriptApplicator( bytes(S_REMOVE_NESTED));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);

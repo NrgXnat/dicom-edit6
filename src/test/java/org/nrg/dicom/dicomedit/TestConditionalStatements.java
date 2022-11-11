@@ -264,22 +264,8 @@ public class TestConditionalStatements {
         }
     }
 
-
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
     }
 
-//    public static void main(String[] args) {
-//
-//        String s = "20061214";
-//        String regex = "20[0-9]{6}";
-//
-//        boolean isMatch = s.matches(regex);
-//        System.out.println( "\nString " + s + " matches " + regex + "?  " + isMatch);
-//
-//        regex = "20\\d{6}";
-//        isMatch = s.matches(regex);
-//
-//        System.out.println( "\nString " + s + " matches " + regex + "?  " + isMatch);
-//    }
 }

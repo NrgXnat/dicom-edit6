@@ -11,10 +11,7 @@ package org.nrg.dicom.dicomedit;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
-import org.junit.Ignore;
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.DE6Lexer;
-import org.nrg.dicom.dicomedit.DE6Parser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -69,9 +66,12 @@ public class TestTagPathSyntax {
     private static final String SEQ_TAG_WILDCARD_ANY_AT_START = "* / (0010,0010)\n";
     private static final String SEQ_TAG_WILDCARD_ANY_AT_MIDDLE = "(0008,1024)[%] / * / (0010,0010)\n";
     private static final String SEQ_TAG_WILDCARD_ANY_AT_END = "(0008,1024)[%] / (0010,0010) / *\n";
-    private static final String SEQ_TAG_WILDCARD_ONE_AT_START = "? / (0010,0010)\n";
-    private static final String SEQ_TAG_WILDCARD_ONE_AT_MIDDLE = "(0008,1024)[%] / ? / (0010,0010)\n";
-    private static final String SEQ_TAG_WILDCARD_ONE_AT_END = "(0008,1024)[%] / (0010,0010) / ?\n";
+    private static final String SEQ_TAG_WILDCARD_ONE_AT_START = ". / (0010,0010)\n";
+    private static final String SEQ_TAG_WILDCARD_ONE_AT_MIDDLE = "(0008,1024)[%] / . / (0010,0010)\n";
+    private static final String SEQ_TAG_WILDCARD_ONE_AT_END = "(0008,1024)[%] / (0010,0010) / .\n";
+    private static final String SEQ_TAG_WILDCARD_ONE_OR_MORE_AT_START = "+ / (0010,0010)\n";
+    private static final String SEQ_TAG_WILDCARD_ONE_OR_MORE_AT_MIDDLE = "(0008,1024)[%] / + / (0010,0010)\n";
+    private static final String SEQ_TAG_WILDCARD_ONE_OR_MORE_AT_END = "(0008,1024)[%] / (0010,0010) / +\n";
 
     private static final Logger logger = LoggerFactory.getLogger(TestTagPathSyntax.class);
 
@@ -206,21 +206,32 @@ public class TestTagPathSyntax {
     }
 
     @Test
-    @Ignore
     public void testSeqTagWildcardOneAtStart() throws IOException {
         parse( bytes( SEQ_TAG_WILDCARD_ONE_AT_START));
     }
 
     @Test
-    @Ignore
     public void testSeqTagWildcardOneAtMiddle() throws IOException {
         parse( bytes( SEQ_TAG_WILDCARD_ONE_AT_MIDDLE));
     }
 
     @Test
-    @Ignore
     public void testSeqTagWildcardOneAtEnd() throws IOException {
         parse( bytes( SEQ_TAG_WILDCARD_ONE_AT_END));
+    }
+
+    public void testSeqTagWildcardOneMoreAtStart() throws IOException {
+        parse( bytes( SEQ_TAG_WILDCARD_ONE_OR_MORE_AT_START));
+    }
+
+    @Test
+    public void testSeqTagWildcardOneMoreAtMiddle() throws IOException {
+        parse( bytes( SEQ_TAG_WILDCARD_ONE_OR_MORE_AT_MIDDLE));
+    }
+
+    @Test
+    public void testSeqTagWildcardOneMoreAtEnd() throws IOException {
+        parse( bytes( SEQ_TAG_WILDCARD_ONE_OR_MORE_AT_END));
     }
 
     public void parse( InputStream in) throws IOException {
