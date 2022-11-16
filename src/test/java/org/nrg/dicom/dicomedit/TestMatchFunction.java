@@ -50,13 +50,16 @@ public class TestMatchFunction {
         src_dobj.putString(patientName, "PatientName");
 
         assertEquals( "PatientName", src_dobj.getString( patientName));
-        assertNull(  src_dobj.getString( seriesDescription));
+        assertFalse(  src_dobj.contains( seriesDescription));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertNotEquals( "name", result_dobj.getString(seriesDescription));
-        assertNull(  src_dobj.getString( seriesDescription));
+        // assignment creates it
+        assertTrue(  src_dobj.contains( seriesDescription));
+        // but the value is empty.
+        assertEquals(  "", src_dobj.getString( seriesDescription));
     }
 
     @Test
