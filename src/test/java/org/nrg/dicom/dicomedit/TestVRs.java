@@ -34,8 +34,13 @@ public class TestVRs {
     public static final int TAG_DS = 0x30060044;   public static final String DS_VALUE = "-3.14159"; // ContourSlabThickness
     public static final int TAG_DT = 0x0040A120;   public static final String DT_VALUE = "20160825225530.23+0600"; // DateTime
     public static final int TAG_FL = 0x00700262;   public static final String FL_VALUE = "3.333"; // DiameterOfVisibility
+                                                   public static final float  FL_NUMBER = 3.333f;
     public static final int TAG_FD = 0x00189087;   public static final String FD_VALUE = "3.333333"; // Difusion b-value
-    public static final int TAG_IS = 0x00183105;   public static final String IS_VALUE = "-666"; // Lesion Number
+                                                   public static final double FD_NUMBER = 3.333333;
+
+    public static final int TAG_IS = 0x00183105;   public static final String IS_VALUE  = "-666"; // Lesion Number
+                                                   public static final int    IS_NUMBER = -666;
+                                                   public static final String IS_VALUE_AS_FLOAT = "-666.0";
     public static final int TAG_LO = 0x300A033A;   public static final String LO_VALUE = "Long string."; // LateralSpreadingDeviceDescription
     public static final int TAG_LT = 0x00184000;   public static final String LT_VALUE = "Looooong text."; // AcquistionComments
     public static final int TAG_OB = 0x04000520;   public static final String OB_VALUE = "New Institute"; // Encrypted content
@@ -54,8 +59,12 @@ public class TestVRs {
     public static final int TAG_US = 0x00280106;   public static final String US_VALUE = "666"; // SmallestImagePixelValue
     public static final int TAG_UT = 0x00400602;   public static final String UT_VALUE = "New Institute"; // SpecimenDetailedDescription
 
-    public String assignmentStatement( int tag, String value) {
+    public String assignmentStatementString( int tag, String value) {
         return String.format("%s := \"%s\"", TagUtils.toString(tag), value);
+    }
+
+    public String assignmentStatementFloat( int tag, Number value) {
+        return String.format("%s := %f", TagUtils.toString(tag), value.floatValue());
     }
 
     @Test
@@ -99,13 +108,46 @@ public class TestVRs {
     }
 
     @Test
-    public void testAssignToFLFromString() throws MizerException {
+    public void testAssignToFLFromFLString() throws MizerException {
         assignFromString( TAG_FL, FL_VALUE);
+    }
+    @Test
+    public void testAssignToFLFromFLNumber() throws MizerException {
+        assignFromNumber( TAG_FL, FL_NUMBER, FL_VALUE);
     }
 
     @Test
-    public void testAssignToFDFromString() throws MizerException {
+    public void testAssignToFDFromFDString() throws MizerException {
         assignFromString( TAG_FD, FD_VALUE);
+    }
+
+    @Test
+    public void testAssignToFDFromFDNumber() throws MizerException {
+        assignFromNumber( TAG_FD, FD_NUMBER, FD_VALUE);
+    }
+
+    @Test
+    public void testAssignToFDFromFLString() throws MizerException {
+        assignFromString( TAG_FD, FL_VALUE);
+    }
+    @Test
+    public void testAssignToFDFromFLString2() throws MizerException {
+        assignFromString( 0x00189182, "30.0");
+    }
+
+    @Test
+    public void testAssignToFDFromFLNumber() throws MizerException {
+        assignFromNumber( TAG_FD, FL_NUMBER, FL_VALUE);
+    }
+
+    @Test
+    public void testAssignToFDFromISString() throws MizerException {
+        assignFromString( TAG_FD, IS_VALUE, IS_VALUE_AS_FLOAT);
+    }
+
+    @Test
+    public void testAssignToFDFromISNumber() throws MizerException {
+        assignFromNumber( TAG_FD, IS_NUMBER, IS_VALUE_AS_FLOAT);
     }
 
     @Test
@@ -232,7 +274,7 @@ public class TestVRs {
     public void assignFromString(int tag, String value, String expectedValue) throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatement(tag, value)));
+        final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatementString(tag, value)));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         result_dobj.addMetaHeader();
@@ -245,6 +287,28 @@ public class TestVRs {
             try ( FileInputStream is = new FileInputStream( file)) {
                 final DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
                 assertEquals( expectedValue, dicomObject.getString(tag));
+            }
+        } catch (IOException e) {
+            throw new MizerException(e);
+        }
+    }
+
+    public void assignFromNumber(int tag, Number value, String expectedValueAsString) throws MizerException {
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
+
+        final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatementFloat(tag, value)));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        result_dobj.addMetaHeader();
+        try {
+            final File file = File.createTempFile("dcmTest", "dcm");
+            try (final OutputStream os = new FileOutputStream(file)) {
+                result_dobj.write(os);
+            }
+
+            try ( FileInputStream is = new FileInputStream( file)) {
+                final DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
+                assertEquals( expectedValueAsString, dicomObject.getString(tag));
             }
         } catch (IOException e) {
             throw new MizerException(e);
