@@ -43,7 +43,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20120919", src_dobj.getString(studyDate));
         assertEquals( "20131231", src_dobj.getString(seriesDate));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -66,7 +66,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20120919", src_dobj.getString(studyDate));
         assertEquals( "20131231", src_dobj.getString(seriesDate));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "PatientName", src_dobj.getString(patientName));

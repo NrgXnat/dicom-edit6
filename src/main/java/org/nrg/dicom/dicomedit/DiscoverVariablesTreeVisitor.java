@@ -41,7 +41,7 @@ public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
         final String id = context.ID().getText();
         visit(context.getChild(2));
 
-        logger.debug(String.format("Set variable: name= %s", id));
+        logger.debug("Set variable: name= {}", id);
         _variables.put(id, new BasicVariable(id));
         return null;
     }

@@ -101,9 +101,26 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         logger.debug("Encountered initialization: " + ctx.getText());
         String id = ctx.ID().getText();
         Value value = visit(ctx.getChild(2));
-        logger.debug(String.format("Set variable: name= %s, value= %s", id, value));
+        logger.debug("Set variable: name= {}, value= {}", id, value);
         variables.put(id, new BasicVariable(id, value));
         return value;
+    }
+
+    @Override
+    public Value visitIf_elseif_else(DE6Parser.If_elseif_elseContext ctx) {
+        int i = 0;
+        for(DE6Parser.ConditionContext condition: ctx.condition()) {
+            if( visitCondition( condition).asBoolean()) {
+                visitBlock( ctx.block(i));
+                return VOID;
+            }
+            i++;
+        }
+        if( ctx.block().size() > ctx.condition().size()) {
+            final DE6Parser.BlockContext elseBlock = ctx.block(i);
+            visitBlock( elseBlock);
+        }
+        return VOID;
     }
 
     @Override
@@ -473,26 +490,18 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return v;
     }
 
-//    @Override
-//    public Value visitConstraint(DE6Parser.ConstraintContext ctx) {
-//        Value value = visit(ctx.condition());
-////        List<DE6Parser.ConditionContext> conditions = ctx.condition();
-////        boolean doAction = true;
-////        for( DE6Parser.ConditionContext conditionContext: conditions) {
-////            Value v = visit(conditionContext);
-////            if( v.asBoolean() == false) {
-////                doAction = false;
-////                break;
-////            }
-////        }
-//
-////        Value value = Value.VOID;
-////        if( doAction) {
-////            DE6Parser.StatementContext statementContext = (DE6Parser.StatementContext) ctx.getParent();
-////            value = visit( statementContext.action());
-////        }
-//        return value;
-//    }
+    @Override public Value visitEcho(DE6Parser.EchoContext ctx) {
+        logger.debug("Encountered echo: " + ctx.getText());
+        Value value = visit( ctx.value());
+        if( VOID.equals( value)) {
+            throw new IllegalArgumentException("Assigned value is VOID.");
+        }
+        String valueString = (VOID.equals(value)? "": value.asString());
+        logger.trace( "{}", valueString);
+        System.out.println( valueString);
+
+        return value;
+    }
 
     /**
      * Return result of condition evaluation.

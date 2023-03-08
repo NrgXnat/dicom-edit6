@@ -44,7 +44,7 @@ public class TestDE10 {
         assertFalse( src_dobj.contains( 0x30080012));
         assertFalse( src_dobj.contains( 0x00291018));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( src_dobj.contains( 0x2001100c));

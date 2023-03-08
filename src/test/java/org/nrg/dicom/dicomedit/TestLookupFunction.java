@@ -64,7 +64,7 @@ public class TestLookupFunction {
             fail("Unexpected exception.");
         }
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(script));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals( "MappedPatientName1", src_dobj.getString(pn));

@@ -1,7 +1,8 @@
 package org.nrg.dicom.dicomedit.mizer;
 
 import org.nrg.dicom.dicomedit.DE6Script;
-import org.nrg.dicom.dicomedit.ScriptApplicator;
+import org.nrg.dicom.dicomedit.DE6ScriptFactory;
+import org.nrg.dicom.dicomedit.RestrictedScriptApplicator;
 import org.nrg.dicom.mizer.exceptions.MizerContextException;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -13,6 +14,7 @@ import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -24,19 +26,25 @@ import java.util.stream.Stream;
 
 /**
  * Handle anonymization with DicomEdit v6 scripts.
+ *
+ * The Mizer is injected with a DE6ScriptFactory.
+ *
  */
 @Component
 public class DE6Mizer extends AbstractMizer {
 
     // keep in sync with VersionManager.
-    private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3").map(VersionString::new).collect(Collectors.toList());
+    private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3", "6.4").map(VersionString::new).collect(Collectors.toList());
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
+    private final DE6ScriptFactory _scriptFactory;
 
-    private final Map<MizerContextWithScript, ScriptApplicator> _contextMap;
+    private final Map<MizerContextWithScript, RestrictedScriptApplicator> _contextMap;
 
-    public DE6Mizer() {
+    @Autowired
+    public DE6Mizer( DE6ScriptFactory scriptFactory) {
         super(supportedVersions);
         _contextMap = new HashMap<>();
+        this._scriptFactory = scriptFactory;
     }
 
     /**
@@ -101,17 +109,17 @@ public class DE6Mizer extends AbstractMizer {
 
     @Override
     protected void anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context) throws MizerException {
-        ScriptApplicator applicator = getScriptApplicator( context);
+        RestrictedScriptApplicator applicator = getScriptApplicator( context);
         applicator.apply(dicomObject);
     }
 
-    private ScriptApplicator getScriptApplicator( MizerContextWithScript context) throws MizerException {
+    private RestrictedScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
         return (_contextMap.containsKey( context))? _contextMap.get( context): createScriptApplicator( context);
     }
 
-    private ScriptApplicator createScriptApplicator( MizerContextWithScript context) throws MizerException {
+    private RestrictedScriptApplicator createScriptApplicator(MizerContextWithScript context) throws MizerException {
         try (InputStream input = context.getScriptInputStream()) {
-            final ScriptApplicator applicator = new ScriptApplicator(input);
+            final RestrictedScriptApplicator applicator = new RestrictedScriptApplicator( _scriptFactory, input);
 
             for (final String name : applicator.getExternalVariableNames()) {
                 final String value = (String) context.getElement(name);

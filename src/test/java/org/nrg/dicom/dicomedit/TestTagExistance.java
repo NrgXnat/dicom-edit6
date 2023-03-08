@@ -49,7 +49,7 @@ public class TestTagExistance {
         assertTrue(src_dobj.contains(0x00100010));
         assertEquals(src_dobj.getString(s2), "");
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals(result_dobj.getString(0x00080080), "New Institute");
@@ -69,7 +69,7 @@ public class TestTagExistance {
         assertEquals(src_dobj.getString(s), "Some Institution");
         assertFalse(src_dobj.contains(0x00100010));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals(result_dobj.getString(0x00080080), "Some Institution");
@@ -95,7 +95,7 @@ public class TestTagExistance {
         assertFalse(src_dobj.contains(0x00200020));
         assertFalse(src_dobj.contains(0x00120012));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(statement));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertEquals(result_dobj.getString(0x00080080), "Some Institution");

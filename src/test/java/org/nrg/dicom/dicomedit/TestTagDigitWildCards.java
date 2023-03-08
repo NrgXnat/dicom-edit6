@@ -9,7 +9,6 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -17,19 +16,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.PrintStream;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 /**
- * Run test to delete from multiple blocks in the same private group.
- * Inspired by issue DE-6
- *
- *
- * Created by drm on 2018-03-09.
+ * Test assign/delete to tags with wildcards.
  */
 public class TestTagDigitWildCards {
 
@@ -44,36 +37,47 @@ public class TestTagDigitWildCards {
 
 
     @Test
-    @Ignore
-    public void testAssignEvenDigit() throws Exception {
-        final DicomObjectI src_dobj = createTestObject();
+    public void testAssignToWildCard() {
+        final DicomObjectI dobj = createTestObject();
 
         try {
-            final ScriptApplicator sa = new ScriptApplicator(bytes(S_ASSIGN_TO_WILDCARD));
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_ASSIGN_TO_WILDCARD));
+            sa.apply(dobj);
             fail("Expected an Exception to be thrown");
         }
         catch( Exception e) {
-            System.out.println(e);
-            logger.info("Expected exception. Can not assign to wild card (multiple values):  " + e.getMessage());
+            logger.info("Expected exception. Can not assign to wild card (multiple values):  {}", e.getMessage());
         }
-
     }
 
-//    @Test
-//    public void testAssignOddDigit() throws Exception {
-//        final DicomObjectI src_dobj = createTestObject();
-//
-//        try {
-//            final ScriptApplicator sa = new ScriptApplicator(bytes(S_ASSIGN_TO_ODD_WILDCARD));
-//            final DicomObjectI result_dobj = sa.apply(src_dobj);
-//            fail("Expected an Exception to be thrown");
-//        }
-//        catch( Exception e) {
-//            logger.info("Expected exception. Can not assign to wild card (multiple values):  " + e.getMessage());
-//        }
-//
-//    }
+    @Test
+    public void testAssignOddDigitWildCard() {
+        final DicomObjectI dobj = createTestObject();
+
+        try {
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_ASSIGN_TO_ODD_WILDCARD));
+            sa.apply(dobj);
+            fail("Expected an Exception to be thrown");
+        }
+        catch( Exception e) {
+            logger.info("Expected exception. Can not assign to wild card (multiple values):  {}", e.getMessage());
+        }
+    }
+
+    @Test
+    public void testAssignEvenDigitWildCard() {
+        final DicomObjectI dobj = createTestObject();
+
+        try {
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_ASSIGN_TO_EVEN_WILDCARD));
+            sa.apply(dobj);
+            fail("Expected an Exception to be thrown");
+        }
+        catch( Exception e) {
+            logger.info("Expected exception. Can not assign to wild card (multiple values):  {}", e.getMessage());
+        }
+    }
+
 
     @Test
     public void testDeleteEvenDigit() throws Exception {
@@ -96,7 +100,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_EVEN_WILDCARD));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_EVEN_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(t9000));
@@ -115,10 +119,6 @@ public class TestTagDigitWildCards {
         assertTrue( result_dobj.contains(t900d));
         assertFalse( result_dobj.contains(t900e));
         assertTrue( result_dobj.contains(t900f));
-
-        logger.info(result_dobj.toString());
-//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-//        dv.visit( result_dobj);
     }
 
     @Test
@@ -142,7 +142,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_ODD_WILDCARD));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ODD_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertTrue( result_dobj.contains(t9000));
@@ -161,18 +161,12 @@ public class TestTagDigitWildCards {
         assertFalse( result_dobj.contains(t900d));
         assertTrue( result_dobj.contains(t900e));
         assertFalse( result_dobj.contains(t900f));
-
-        logger.info(result_dobj.toString());
-//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-//        dv.visit( result_dobj);
     }
 
 
     @Test
     public void testDeleteAnyDigit() throws Exception {
         final DicomObjectI src_dobj = createTestObject();
-
-        logger.info(src_dobj.toString());
 
         assertTrue( src_dobj.contains(t9000));
         assertTrue( src_dobj.contains(t9001));
@@ -191,7 +185,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final ScriptApplicator sa = new ScriptApplicator(bytes(S_DELETE_WILDCARD));
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj);
 
         assertFalse( result_dobj.contains(t9000));
@@ -210,10 +204,6 @@ public class TestTagDigitWildCards {
         assertFalse( result_dobj.contains(t900d));
         assertFalse( result_dobj.contains(t900e));
         assertFalse( result_dobj.contains(t900f));
-
-        logger.info(result_dobj.toString());
-//        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
-//        dv.visit( result_dobj);
     }
 
 
