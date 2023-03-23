@@ -169,54 +169,54 @@ public class TestShiftDateTimeByIncrementFunction {
 
         put( dobj, acqDT);
         String date = dobj.getString( acqDT.tag);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
-        acqDT.value = DATE_WITH_OFFSET;
+        acqDT.initialValue = DATE_WITH_OFFSET;
         put( dobj, acqDT);
         date = dobj.getString( acqDT.tag);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
-        acqDT.value = MONTH;
+        acqDT.initialValue = MONTH;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        acqDT.value = MONTH_WITH_OFFSET;
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        acqDT.initialValue = MONTH_WITH_OFFSET;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
-        acqDT.value = DAY;
+        acqDT.initialValue = DAY;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        acqDT.value = DAY_WITH_OFFSET;
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        acqDT.initialValue = DAY_WITH_OFFSET;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
-        acqDT.value = HOUR;
+        acqDT.initialValue = HOUR;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        acqDT.value = HOUR_WITH_OFFSET;
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        acqDT.initialValue = HOUR_WITH_OFFSET;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
-        acqDT.value = MINUTE;
+        acqDT.initialValue = MINUTE;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        acqDT.value = MINUTE_WITH_OFFSET;
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        acqDT.initialValue = MINUTE_WITH_OFFSET;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
-        acqDT.value = SECOND;
+        acqDT.initialValue = SECOND;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        acqDT.value = SECOND_WITH_OFFSET;
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        acqDT.initialValue = SECOND_WITH_OFFSET;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
-        acqDT.value = FRACTIONAL_SECOND;
+        acqDT.initialValue = FRACTIONAL_SECOND;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        acqDT.value = FRACTIONAL_SECOND_WITH_OFFSET;
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        acqDT.initialValue = FRACTIONAL_SECOND_WITH_OFFSET;
         put( dobj, acqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
 
     }
 
@@ -242,22 +242,22 @@ public class TestShiftDateTimeByIncrementFunction {
         TestTag acqDT = new TestTag( 0x0008002A, DATE);
         TestTag frameAcqDT = new TestTag( 0x00189074, DATE);
 
-        acqDT.value = DATE;
-        frameAcqDT.value = DATE;
+        acqDT.initialValue = DATE;
+        frameAcqDT.initialValue = DATE;
         put( dobj, acqDT);
         put( dobj, frameAcqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        assertEquals( frameAcqDT.value, dobj.getString( frameAcqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        assertEquals( frameAcqDT.initialValue, dobj.getString( frameAcqDT.tag));
         dobj = sa.apply( dobj);
         assertEquals( DATE_SHIFTED_DOWN, dobj.getString( acqDT.tag));
         assertEquals( DATE_SHIFTED_UP, dobj.getString( frameAcqDT.tag));
 
-        acqDT.value = DATE_WITH_OFFSET;
-        frameAcqDT.value = DATE_WITH_OFFSET;
+        acqDT.initialValue = DATE_WITH_OFFSET;
+        frameAcqDT.initialValue = DATE_WITH_OFFSET;
         put( dobj, acqDT);
         put( dobj, frameAcqDT);
-        assertEquals( acqDT.value, dobj.getString( acqDT.tag));
-        assertEquals( frameAcqDT.value, dobj.getString( frameAcqDT.tag));
+        assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
+        assertEquals( frameAcqDT.initialValue, dobj.getString( frameAcqDT.tag));
         dobj = sa.apply( dobj);
         assertEquals( DATE_WITH_OFFSET_SHIFTED_DOWN, dobj.getString( acqDT.tag));
         assertEquals( DATE_WITH_OFFSET_SHIFTED_UP, dobj.getString( frameAcqDT.tag));

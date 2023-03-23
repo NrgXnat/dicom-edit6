@@ -46,6 +46,7 @@ public class TestAssignmentStatement {
     public static final String ASSIGN_FROM_SINGULAR_TAGPATH_TO_PUBLIC_TAG = "(0010,0010) := (0008,0020)\n";
     public static final String ASSIGN_FROM_PLURAL_TAGPATH_TO_PUBLIC_TAG = "(0010,0010) := (0008,002X)\n";
     public static final String ASSIGN_FROM_FUNCTION_TO_PUBLIC_TAG = "(0010,0010) := concatenate[ \"situation normal \", (0008,0020)]\n";
+    public static final String ASSIGN_TO_SEQUENCE_WILDCARDS = "+/(0010,0010) := \"anonymized\"\n";
 
     // 'To' tests.  Test storing the value in all permutations of the left side of the assignment operator.
     @Test
@@ -314,6 +315,20 @@ public class TestAssignmentStatement {
 
         assertEquals( result_dobj.getString(0x00100010), "situation normal all f*ed up.");
         assertEquals( result_dobj.getString(0x00080020), "all f*ed up.");
+    }
+
+    @Test(expected = UnsupportedOperationException.class)
+    public void testAssignToSequenceWildcard() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        int[] s1 = {0x00100010};
+        dobj.putString( s1, "Patient^Name");
+
+        assertTrue(dobj.contains(0x00100010));
+        assertEquals( dobj.getString(s1), "Patient^Name");
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(ASSIGN_TO_SEQUENCE_WILDCARDS));
+        dobj = sa.apply(dobj);
     }
 
 

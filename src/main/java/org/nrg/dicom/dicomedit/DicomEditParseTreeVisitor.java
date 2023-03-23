@@ -190,7 +190,6 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         if( VOID.equals(assignedValue)) {
             throw new IllegalArgumentException("Assigned value is VOID.");
         }
-        String assignedString = assignedValue.asString();
 
         Value lvalue = visit(ctx.lvalue());
         if( VOID.equals(lvalue)) {
@@ -198,13 +197,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         }
         TagPath tp = (TagPath) lvalue.asObject();
 
-        if( dicomObject.contains(tp)) {
-            logger.debug("Assigned: " + tp + " = " + assignedString);
-            dicomObject.assign(tp, assignedString);
-        }
-        else {
-            logger.debug("Skip assignment to non-existant tag: " + tp + " ?= " + assignedString);
-        }
+        dicomObject.assignIfExists( tp, assignedValue);
 
         return assignedValue;
     }

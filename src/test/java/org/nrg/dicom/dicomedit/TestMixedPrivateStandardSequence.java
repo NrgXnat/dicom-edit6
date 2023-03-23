@@ -55,38 +55,38 @@ public class TestMixedPrivateStandardSequence {
             TestUtils.TestSeqTag s2_1 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x2005140f},  "");
             TestUtils.TestSeqTag s2_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
 
-            assertEquals( p1.value, dobj.getString( p1.tag));
-            assertEquals( p2.value, dobj.getString( p2.tag));
-            assertEquals( p3.value, dobj.getString( p3.tag));
-            assertEquals( p4.value, dobj.getString( p4.tag));
-            assertEquals( p5.value, dobj.getString( p5.tag));
-            assertEquals( s0.value, dobj.getString( s0.tag));
+            assertEquals( p1.initialValue, dobj.getString( p1.tag));
+            assertEquals( p2.initialValue, dobj.getString( p2.tag));
+            assertEquals( p3.initialValue, dobj.getString( p3.tag));
+            assertEquals( p4.initialValue, dobj.getString( p4.tag));
+            assertEquals( p5.initialValue, dobj.getString( p5.tag));
+            assertEquals( s0.initialValue, dobj.getString( s0.tag));
             assertTrue( dobj.contains( s0_1.tag));
-            assertEquals( s0_2.value, dobj.getString( s0_2.tag));
-            assertEquals( s1.value, dobj.getString( s1.tag));
+            assertEquals( s0_2.initialValue, dobj.getString( s0_2.tag));
+            assertEquals( s1.initialValue, dobj.getString( s1.tag));
             assertTrue( dobj.contains( s1_1.tag));
-            assertEquals( s1_2.value, dobj.getString( s0_2.tag));
-            assertEquals( s2.value, dobj.getString( s2.tag));
+            assertEquals( s1_2.initialValue, dobj.getString( s0_2.tag));
+            assertEquals( s2.initialValue, dobj.getString( s2.tag));
             assertTrue( dobj.contains( s2_1.tag));
-            assertEquals( s2_2.value, dobj.getString( s0_2.tag));
+            assertEquals( s2_2.initialValue, dobj.getString( s0_2.tag));
 
             final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
             logger.info( dobj.toCompleteString());
             dobj = sa.apply( dobj);
             logger.info( dobj.toCompleteString());
 
-            assertEquals( p1.value, dobj.getString( p1.tag));
-            assertEquals( p2.value, dobj.getString( p2.tag));
+            assertEquals( p1.initialValue, dobj.getString( p1.tag));
+            assertEquals( p2.initialValue, dobj.getString( p2.tag));
             assertFalse( dobj.contains( p3.tag));
-            assertEquals( p4.value, dobj.getString( p4.tag));
+            assertEquals( p4.initialValue, dobj.getString( p4.tag));
             assertFalse( dobj.contains( p5.tag));
-            assertEquals( s0.value, dobj.getString( s0.tag));
+            assertEquals( s0.initialValue, dobj.getString( s0.tag));
             assertTrue( dobj.contains( s0_1.tag));
             assertTrue( dobj.contains( s0_2.tag));
-            assertEquals( s1.value, dobj.getString( s1.tag));
+            assertEquals( s1.initialValue, dobj.getString( s1.tag));
             assertFalse( dobj.contains( s1_1.tag));
             assertFalse( dobj.contains( s1_2.tag));
-            assertEquals( s2.value, dobj.getString( s2.tag));
+            assertEquals( s2.initialValue, dobj.getString( s2.tag));
             assertTrue( dobj.contains( s2_1.tag));
             assertTrue( dobj.contains( s2_2.tag));
 
@@ -133,20 +133,20 @@ public class TestMixedPrivateStandardSequence {
             TestUtils.TestSeqTag s2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x20050014},  "Philips MR Imaging DD 005");
             TestUtils.TestSeqTag s2_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
 
-            dobj.putString( s0.tag, s0.value);
-            dobj.putString( s0_2.tag, s0_2.value);
-            dobj.putString( s1.tag, s1.value);
-            dobj.putString( s1_2.tag, s1_2.value);
-            dobj.putString( s2.tag, s2.value);
-            dobj.putString( s2_2.tag, s2_2.value);
+            dobj.putString( s0.tag, s0.initialValue);
+            dobj.putString( s0_2.tag, s0_2.initialValue);
+            dobj.putString( s1.tag, s1.initialValue);
+            dobj.putString( s1_2.tag, s1_2.initialValue);
+            dobj.putString( s2.tag, s2.initialValue);
+            dobj.putString( s2_2.tag, s2_2.initialValue);
 
             assertEquals( 3, dobj.getElement( 0x52009230).countItems());
-            assertEquals( s0.value, dobj.getString( s0.tag));
-            assertEquals( s0_2.value, dobj.getString( s0_2.tag));
-            assertEquals( s1.value, dobj.getString( s1.tag));
-            assertEquals( s1_2.value, dobj.getString( s0_2.tag));
-            assertEquals( s2.value, dobj.getString( s2.tag));
-            assertEquals( s2_2.value, dobj.getString( s2_2.tag));
+            assertEquals( s0.initialValue, dobj.getString( s0.tag));
+            assertEquals( s0_2.initialValue, dobj.getString( s0_2.tag));
+            assertEquals( s1.initialValue, dobj.getString( s1.tag));
+            assertEquals( s1_2.initialValue, dobj.getString( s0_2.tag));
+            assertEquals( s2.initialValue, dobj.getString( s2.tag));
+            assertEquals( s2_2.initialValue, dobj.getString( s2_2.tag));
 
             String script = "-(2001,{Philips Imaging DD 001}5F)[%]/(2001,{Philips Imaging DD 001}32)\n" +
                     "-(2001,{Philips Imaging DD 001}5F)[%]/(2005,{Philips MR Imaging DD 005}3e)\n" +
@@ -158,11 +158,11 @@ public class TestMixedPrivateStandardSequence {
             logger.info( dobj.toCompleteString());
 
             assertEquals( 3, dobj.getElement( 0x52009230).countItems());
-            assertEquals( s0.value, dobj.getString( s0.tag));
+            assertEquals( s0.initialValue, dobj.getString( s0.tag));
             assertTrue( dobj.contains( s0_2.tag));
             assertTrue( dobj.contains( s1.tag));
             assertFalse( dobj.contains( s1_2.tag));
-            assertEquals( s2.value, dobj.getString( s2.tag));
+            assertEquals( s2.initialValue, dobj.getString( s2.tag));
             assertTrue( dobj.contains( s2_2.tag));
 
         }

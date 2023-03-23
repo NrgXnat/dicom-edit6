@@ -5,10 +5,14 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 public class TestUtils {
     public static class TestTag {
         int tag;
-        String value;
-        public TestTag( int tag, String value) {
+        String initialValue, postValue;
+        public TestTag( int tag, String initialValue, String postValue) {
             this.tag = tag;
-            this.value = value;
+            this.initialValue = initialValue;
+            this.postValue = postValue;
+        }
+        public TestTag( int tag, String value) {
+            this( tag, value, value);
         }
         public String valueFrom( DicomObjectI dobj) {
             return dobj.getString( tag);
@@ -16,10 +20,14 @@ public class TestUtils {
     }
     public static class TestSeqTag {
         int[] tag;
-        String value;
-        public TestSeqTag( int[] tag, String value) {
+        String initialValue, postValue;
+        public TestSeqTag( int[] tag, String initialValue, String postValue) {
             this.tag = tag;
-            this.value = value;
+            this.initialValue = initialValue;
+            this.postValue = postValue;
+        }
+        public TestSeqTag( int[] tag, String value) {
+            this(tag, value, value);
         }
         public String valueFrom( DicomObjectI dobj) {
             return dobj.getString( tag);
@@ -27,11 +35,11 @@ public class TestUtils {
     }
 
     public static void put( DicomObjectI dobj, TestTag tag) {
-        dobj.putString( tag.tag, tag.value);
+        dobj.putString( tag.tag, tag.initialValue);
     }
 
     public static void put( DicomObjectI dobj, TestSeqTag tag) {
-        dobj.putString( tag.tag, tag.value);
+        dobj.putString( tag.tag, tag.initialValue);
     }
 
 }

@@ -6,6 +6,7 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.nrg.dicom.dicomedit.TestUtils.*;
 
 public class DupPrivateBlockTerminatorTest {
 
@@ -92,60 +93,60 @@ public class DupPrivateBlockTerminatorTest {
 
     @Test
     public void testSequenceList2() {
-        TestUtils.TestSeqTag  s00 = new TestUtils.TestSeqTag(  new int[]{0x00120064,0,0x00080100}, "item 0 1");
-        TestUtils.TestSeqTag  s01 = new TestUtils.TestSeqTag(  new int[]{0x00120064,0,0x00080101}, "item 0 2");
-        TestUtils.TestSeqTag  s02 = new TestUtils.TestSeqTag(  new int[]{0x00120064,0,0x00290010}, "item 0 pcid");
-        TestUtils.TestSeqTag  s03 = new TestUtils.TestSeqTag(  new int[]{0x00120064,0,0x00291011}, "item 0 p1 1");
-        TestUtils.TestSeqTag  s02d = new TestUtils.TestSeqTag( new int[]{0x00120064,0,0x00290011}, "item 0 pcid");
-        TestUtils.TestSeqTag  s03d = new TestUtils.TestSeqTag( new int[]{0x00120064,0,0x00291111}, "item 0 p1 2");
-        TestUtils.TestSeqTag  s10 = new TestUtils.TestSeqTag(  new int[]{0x00120064,1,0x00080100}, "item 1 1");
-        TestUtils.TestSeqTag  s11 = new TestUtils.TestSeqTag(  new int[]{0x00120064,1,0x00080101}, "item 1 2");
-        TestUtils.TestSeqTag  s12 = new TestUtils.TestSeqTag(  new int[]{0x00120064,1,0x00290010}, "item 1 pcid");
-        TestUtils.TestSeqTag  s13 = new TestUtils.TestSeqTag(  new int[]{0x00120064,1,0x00291011}, "item 1 p1 1");
-        TestUtils.TestSeqTag  s12d = new TestUtils.TestSeqTag( new int[]{0x00120064,1,0x00290011}, "item 1 pcid");
-        TestUtils.TestSeqTag  s13d = new TestUtils.TestSeqTag( new int[]{0x00120064,1,0x00291111}, "item 1 p1 2");
+        TestSeqTag  s00 = new TestSeqTag(  new int[]{0x00120064,0,0x00080100}, "item 0 1");
+        TestSeqTag  s01 = new TestSeqTag(  new int[]{0x00120064,0,0x00080101}, "item 0 2");
+        TestSeqTag  s02 = new TestSeqTag(  new int[]{0x00120064,0,0x00290010}, "item 0 pcid");
+        TestSeqTag  s03 = new TestSeqTag(  new int[]{0x00120064,0,0x00291011}, "item 0 p1 1");
+        TestSeqTag  s02d = new TestSeqTag( new int[]{0x00120064,0,0x00290011}, "item 0 pcid");
+        TestSeqTag  s03d = new TestSeqTag( new int[]{0x00120064,0,0x00291111}, "item 0 p1 2");
+        TestSeqTag  s10 = new TestSeqTag(  new int[]{0x00120064,1,0x00080100}, "item 1 1");
+        TestSeqTag  s11 = new TestSeqTag(  new int[]{0x00120064,1,0x00080101}, "item 1 2");
+        TestSeqTag  s12 = new TestSeqTag(  new int[]{0x00120064,1,0x00290010}, "item 1 pcid");
+        TestSeqTag  s13 = new TestSeqTag(  new int[]{0x00120064,1,0x00291011}, "item 1 p1 1");
+        TestSeqTag  s12d = new TestSeqTag( new int[]{0x00120064,1,0x00290011}, "item 1 pcid");
+        TestSeqTag  s13d = new TestSeqTag( new int[]{0x00120064,1,0x00291111}, "item 1 p1 2");
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( s00.tag, s00.value);
-        dobj.putString( s01.tag, s01.value);
-        dobj.putString( s02.tag, s02.value);
-        dobj.putString( s03.tag, s03.value);
-        dobj.putString( s02d.tag, s02d.value);
-        dobj.putString( s03d.tag, s03d.value);
-        dobj.putString( s10.tag, s10.value);
-        dobj.putString( s11.tag, s11.value);
-        dobj.putString( s12.tag, s12.value);
-        dobj.putString( s13.tag, s13.value);
-        dobj.putString( s12d.tag, s12d.value);
-        dobj.putString( s13d.tag, s13d.value);
+        dobj.putString( s00.tag, s00.initialValue);
+        dobj.putString( s01.tag, s01.initialValue);
+        dobj.putString( s02.tag, s02.initialValue);
+        dobj.putString( s03.tag, s03.initialValue);
+        dobj.putString( s02d.tag, s02d.initialValue);
+        dobj.putString( s03d.tag, s03d.initialValue);
+        dobj.putString( s10.tag, s10.initialValue);
+        dobj.putString( s11.tag, s11.initialValue);
+        dobj.putString( s12.tag, s12.initialValue);
+        dobj.putString( s13.tag, s13.initialValue);
+        dobj.putString( s12d.tag, s12d.initialValue);
+        dobj.putString( s13d.tag, s13d.initialValue);
 
-        assertEquals( s00.value, dobj.getString( s00.tag));
-        assertEquals( s01.value, dobj.getString( s01.tag));
-        assertEquals( s02.value, dobj.getString( s02.tag));
-        assertEquals( s03.value, dobj.getString( s03.tag));
-        assertEquals( s02d.value, dobj.getString( s02d.tag));
-        assertEquals( s03d.value, dobj.getString( s03d.tag));
-        assertEquals( s10.value, dobj.getString( s10.tag));
-        assertEquals( s11.value, dobj.getString( s11.tag));
-        assertEquals( s12.value, dobj.getString( s12.tag));
-        assertEquals( s13.value, dobj.getString( s13.tag));
-        assertEquals( s12d.value, dobj.getString( s12d.tag));
-        assertEquals( s13d.value, dobj.getString( s13d.tag));
+        assertEquals( s00.initialValue, dobj.getString( s00.tag));
+        assertEquals( s01.initialValue, dobj.getString( s01.tag));
+        assertEquals( s02.initialValue, dobj.getString( s02.tag));
+        assertEquals( s03.initialValue, dobj.getString( s03.tag));
+        assertEquals( s02d.initialValue, dobj.getString( s02d.tag));
+        assertEquals( s03d.initialValue, dobj.getString( s03d.tag));
+        assertEquals( s10.initialValue, dobj.getString( s10.tag));
+        assertEquals( s11.initialValue, dobj.getString( s11.tag));
+        assertEquals( s12.initialValue, dobj.getString( s12.tag));
+        assertEquals( s13.initialValue, dobj.getString( s13.tag));
+        assertEquals( s12d.initialValue, dobj.getString( s12d.tag));
+        assertEquals( s13d.initialValue, dobj.getString( s13d.tag));
 
         DupPrivateBlockTerminator visitor = new DupPrivateBlockTerminator();
         visitor.visit( dobj);
 
-        assertEquals( s00.value, dobj.getString( s00.tag));
-        assertEquals( s01.value, dobj.getString( s01.tag));
-        assertEquals( s02.value, dobj.getString( s02.tag));
-        assertEquals( s03.value, dobj.getString( s03.tag));
+        assertEquals( s00.postValue, dobj.getString( s00.tag));
+        assertEquals( s01.postValue, dobj.getString( s01.tag));
+        assertEquals( s02.postValue, dobj.getString( s02.tag));
+        assertEquals( s03.postValue, dobj.getString( s03.tag));
         assertFalse( dobj.contains( s02d.tag));
         assertFalse( dobj.contains( s03d.tag));
-        assertEquals( s10.value, dobj.getString( s10.tag));
-        assertEquals( s11.value, dobj.getString( s11.tag));
-        assertEquals( s12.value, dobj.getString( s12.tag));
-        assertEquals( s13.value, dobj.getString( s13.tag));
+        assertEquals( s10.postValue, dobj.getString( s10.tag));
+        assertEquals( s11.postValue, dobj.getString( s11.tag));
+        assertEquals( s12.postValue, dobj.getString( s12.tag));
+        assertEquals( s13.postValue, dobj.getString( s13.tag));
         assertFalse( dobj.contains( s12d.tag));
         assertFalse( dobj.contains( s13d.tag));
     }
@@ -163,33 +164,33 @@ public class DupPrivateBlockTerminatorTest {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( p9.tag, p9.value);
-        dobj.putString( p9_1.tag, p9_1.value);
-        dobj.putString( p11.tag, p11.value);
-        dobj.putString( p11_1.tag, p11_1.value);
-        dobj.putString( p92.tag, p92.value);
-        dobj.putString( p92_1.tag, p92_1.value);
-        dobj.putString( p92d.tag, p92d.value);
-        dobj.putString( p92d_1.tag, p92d_1.value);
+        dobj.putString( p9.tag, p9.initialValue);
+        dobj.putString( p9_1.tag, p9_1.initialValue);
+        dobj.putString( p11.tag, p11.initialValue);
+        dobj.putString( p11_1.tag, p11_1.initialValue);
+        dobj.putString( p92.tag, p92.initialValue);
+        dobj.putString( p92_1.tag, p92_1.initialValue);
+        dobj.putString( p92d.tag, p92d.initialValue);
+        dobj.putString( p92d_1.tag, p92d_1.initialValue);
 
-        assertEquals( p9.value, dobj.getString( p9.tag));
-        assertEquals( p9_1.value, dobj.getString( p9_1.tag));
-        assertEquals( p11.value, dobj.getString( p11.tag));
-        assertEquals( p11_1.value, dobj.getString( p11_1.tag));
-        assertEquals( p92.value, dobj.getString( p92.tag));
-        assertEquals( p92_1.value, dobj.getString( p92_1.tag));
-        assertEquals( p92d.value, dobj.getString( p92d.tag));
-        assertEquals( p92d_1.value, dobj.getString( p92d_1.tag));
+        assertEquals( p9.initialValue, dobj.getString( p9.tag));
+        assertEquals( p9_1.initialValue, dobj.getString( p9_1.tag));
+        assertEquals( p11.initialValue, dobj.getString( p11.tag));
+        assertEquals( p11_1.initialValue, dobj.getString( p11_1.tag));
+        assertEquals( p92.initialValue, dobj.getString( p92.tag));
+        assertEquals( p92_1.initialValue, dobj.getString( p92_1.tag));
+        assertEquals( p92d.initialValue, dobj.getString( p92d.tag));
+        assertEquals( p92d_1.initialValue, dobj.getString( p92d_1.tag));
 
         DupPrivateBlockTerminator visitor = new DupPrivateBlockTerminator();
         visitor.visit( dobj);
 
-        assertEquals( p9.value, dobj.getString( p9.tag));
-        assertEquals( p9_1.value, dobj.getString( p9_1.tag));
-        assertEquals( p11.value, dobj.getString( p11.tag));
-        assertEquals( p11_1.value, dobj.getString( p11_1.tag));
-        assertEquals( p92.value, dobj.getString( p92.tag));
-        assertEquals( p92_1.value, dobj.getString( p92_1.tag));
+        assertEquals( p9.postValue, dobj.getString( p9.tag));
+        assertEquals( p9_1.postValue, dobj.getString( p9_1.tag));
+        assertEquals( p11.postValue, dobj.getString( p11.tag));
+        assertEquals( p11_1.postValue, dobj.getString( p11_1.tag));
+        assertEquals( p92.postValue, dobj.getString( p92.tag));
+        assertEquals( p92_1.postValue, dobj.getString( p92_1.tag));
         assertFalse( dobj.contains( p92d.tag));
         assertFalse( dobj.contains( p92d_1.tag));
     }

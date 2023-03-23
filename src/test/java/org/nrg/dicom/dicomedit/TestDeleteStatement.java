@@ -12,7 +12,6 @@ package org.nrg.dicom.dicomedit;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.nrg.dicom.mizer.tags.Tag;
 import org.nrg.test.workers.resources.ResourceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -659,14 +658,14 @@ public class TestDeleteStatement {
         TestUtils.TestSeqTag t1_1_t1_1_t2 = new TestUtils.TestSeqTag(new int[]{0x52009230,1,0x00189152,1,0x00100012}, "t1_1_t1_1_t2");
 
         final DicomObjectI dobj = DicomObjectFactory.newInstance();
-        dobj.putString( t1_0_t1_0_t1.tag, t1_0_t1_0_t1.value);
-        dobj.putString( t1_0_t1_0_t2.tag, t1_0_t1_0_t2.value);
-        dobj.putString( t1_0_t1_1_t1.tag, t1_0_t1_1_t1.value);
-        dobj.putString( t1_0_t1_1_t2.tag, t1_0_t1_1_t2.value);
-        dobj.putString( t1_1_t1_0_t1.tag, t1_1_t1_0_t1.value);
-        dobj.putString( t1_1_t1_0_t2.tag, t1_1_t1_0_t2.value);
-        dobj.putString( t1_1_t1_1_t1.tag, t1_1_t1_1_t1.value);
-        dobj.putString( t1_1_t1_1_t2.tag, t1_1_t1_1_t2.value);
+        dobj.putString( t1_0_t1_0_t1.tag, t1_0_t1_0_t1.initialValue);
+        dobj.putString( t1_0_t1_0_t2.tag, t1_0_t1_0_t2.initialValue);
+        dobj.putString( t1_0_t1_1_t1.tag, t1_0_t1_1_t1.initialValue);
+        dobj.putString( t1_0_t1_1_t2.tag, t1_0_t1_1_t2.initialValue);
+        dobj.putString( t1_1_t1_0_t1.tag, t1_1_t1_0_t1.initialValue);
+        dobj.putString( t1_1_t1_0_t2.tag, t1_1_t1_0_t2.initialValue);
+        dobj.putString( t1_1_t1_1_t1.tag, t1_1_t1_1_t1.initialValue);
+        dobj.putString( t1_1_t1_1_t2.tag, t1_1_t1_1_t2.initialValue);
         logger.info( dobj.toCompleteString());
 
         assertTrue( dobj.contains(t1_0_t1_0_t1.tag));

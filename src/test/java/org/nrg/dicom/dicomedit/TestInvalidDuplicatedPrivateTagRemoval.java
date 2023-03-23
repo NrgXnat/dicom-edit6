@@ -13,7 +13,6 @@ import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.nrg.test.workers.resources.ResourceManager;
 
 import java.io.*;
 
@@ -80,24 +79,24 @@ public class TestInvalidDuplicatedPrivateTagRemoval {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( p1.tag, p1.value);
-        dobj.putString( p2.tag, p2.value);
-        dobj.putString( p3.tag, p3.value);
-        dobj.putString( p4.tag, p4.value);
-        dobj.putString( p1_1.tag, p1_1.value);
-        dobj.putString( p1_2.tag, p1_2.value);
-        dobj.putString( p2_1.tag, p2_1.value);
-        dobj.putString( p3_1.tag, p3_1.value);
-        dobj.putString( p4_1.tag, p4_1.value);
-        dobj.putString( q1.tag, q1.value);
-        dobj.putString( q2.tag, q2.value);
-        dobj.putString( q3.tag, q3.value);
-        dobj.putString( q4.tag, q4.value);
-        dobj.putString( q1_1.tag, q1_1.value);
-        dobj.putString( q1_2.tag, q1_2.value);
-        dobj.putString( q2_1.tag, q2_1.value);
-        dobj.putString( q3_1.tag, q3_1.value);
-        dobj.putString( q4_1.tag, q4_1.value);
+        dobj.putString( p1.tag, p1.initialValue);
+        dobj.putString( p2.tag, p2.initialValue);
+        dobj.putString( p3.tag, p3.initialValue);
+        dobj.putString( p4.tag, p4.initialValue);
+        dobj.putString( p1_1.tag, p1_1.initialValue);
+        dobj.putString( p1_2.tag, p1_2.initialValue);
+        dobj.putString( p2_1.tag, p2_1.initialValue);
+        dobj.putString( p3_1.tag, p3_1.initialValue);
+        dobj.putString( p4_1.tag, p4_1.initialValue);
+        dobj.putString( q1.tag, q1.initialValue);
+        dobj.putString( q2.tag, q2.initialValue);
+        dobj.putString( q3.tag, q3.initialValue);
+        dobj.putString( q4.tag, q4.initialValue);
+        dobj.putString( q1_1.tag, q1_1.initialValue);
+        dobj.putString( q1_2.tag, q1_2.initialValue);
+        dobj.putString( q2_1.tag, q2_1.initialValue);
+        dobj.putString( q3_1.tag, q3_1.initialValue);
+        dobj.putString( q4_1.tag, q4_1.initialValue);
 
         assertTrue( dobj.contains( p1.tag));
         assertTrue( dobj.contains( p2.tag));
