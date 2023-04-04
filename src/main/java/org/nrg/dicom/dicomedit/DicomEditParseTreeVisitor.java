@@ -432,17 +432,14 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     public Value visitTagPathTerm(DE6Parser.TagPathTermContext ctx) {
         Value vtp = visit(ctx.tagpath());
         TagPath tp = (TagPath) vtp.asObject();
-        Value v;
         if( tp.isSingular()) {
-            v = new ConstantValue(dicomObject.getString(tp));
+            return new ConstantValue(dicomObject.getString(tp));
         }
         else {
-            String msg = "Path matching multiple tags not allowed as term: " + tp.toString();
+            String msg = "Path matching multiple tags not allowed as term: " + tp;
             logger.warn( msg);
-            v = VOID;
-//            throw new ScriptEvaluationException( msg);
+            throw new IllegalArgumentException( msg);
         }
-        return v;
     }
 
     private Value evaluateFunction(String functionName, List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException {

@@ -68,6 +68,31 @@ public class TestAssignIfExistsStatement {
         assertEquals( t2.postValue, dobj.getString( t2.tag));
     }
 
+    @Test()
+    public void testAssignFromPluralTagpath() throws MizerException {
+        try {
+            DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+            TestTag t1 = new TestTag(0x00080080, "Some Institution");
+            TestTag t2 = new TestTag(0x00100010, "PatientName", "snafu");
+
+            put(dobj, t1);
+            put(dobj, t2);
+
+            assertEquals(t1.initialValue, dobj.getString(t1.tag));
+            assertEquals(t2.initialValue, dobj.getString(t2.tag));
+
+            String script = "(0010,0010) ?= +/(0010,0010)";
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+            dobj = sa.apply(dobj);
+
+            assertEquals(t1.postValue, dobj.getString(t1.tag));
+            assertEquals(t2.postValue, dobj.getString(t2.tag));
+        } catch (IllegalArgumentException e) {
+            assertTrue( e.getMessage().contains( "Path matching multiple tags not allowed as term"));
+        }
+    }
+
     @Test
     public void testAssignToExistingSequenceItem() throws MizerException {
         TestSeqTag t1_0_t1 = new TestSeqTag(new int[]{0x00420010,0,0x00100010}, "t1_0_t1");
