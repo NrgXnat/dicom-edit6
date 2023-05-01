@@ -127,20 +127,20 @@ public class TestMissingPrivateCreatorID {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( p1c.tag, p1c.value);
+        dobj.putString( p1c.tag, p1c.initialValue);
         // Don't add missing creator id
         // dobj.putString( p1_ps1c.tag, p1_ps1c.value);
-        dobj.putString( p1_ps1_13.tag, p1_ps1_13.value);
+        dobj.putString( p1_ps1_13.tag, p1_ps1_13.initialValue);
         // Don't add missing creator id
         // dobj.putString( p1_ps1_ps1c.tag, p1_ps1_ps1c.value);
-        dobj.putString( p1_ps1_ps1_16.tag, p1_ps1_ps1_16.value);
-        dobj.putString( p1_ps1_ps1_17.tag, p1_ps1_ps1_17.value);
-        dobj.putString( p1_ps1_ps1_18.tag, p1_ps1_ps1_18.value);
-        dobj.putString( p1_ps1_ps1_19.tag, p1_ps1_ps1_19.value);
+        dobj.putString( p1_ps1_ps1_16.tag, p1_ps1_ps1_16.initialValue);
+        dobj.putString( p1_ps1_ps1_17.tag, p1_ps1_ps1_17.initialValue);
+        dobj.putString( p1_ps1_ps1_18.tag, p1_ps1_ps1_18.initialValue);
+        dobj.putString( p1_ps1_ps1_19.tag, p1_ps1_ps1_19.initialValue);
 
-        assertEquals( p1c.value, dobj.getString( p1c.tag));
+        assertEquals( p1c.initialValue, dobj.getString( p1c.tag));
         assertFalse( dobj.contains( p1_ps1c.tag));
-        assertEquals( p1_ps1_13.value, dobj.getString( p1_ps1_13.tag));
+        assertEquals( p1_ps1_13.initialValue, dobj.getString( p1_ps1_13.tag));
         assertFalse( dobj.contains( p1_ps1_ps1c.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_16.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_17.tag));
@@ -157,7 +157,7 @@ public class TestMissingPrivateCreatorID {
             fail("Unexpected exception: " + e);
         }
 
-        assertEquals( p1c.value, dobj.getString( p1c.tag));
+        assertEquals( p1c.initialValue, dobj.getString( p1c.tag));
         assertFalse( dobj.contains( p1_ps1c.tag));
         assertFalse( dobj.contains( p1_ps1_13.tag));
         assertFalse( dobj.contains( p1_ps1_ps1c.tag));
@@ -205,20 +205,20 @@ public class TestMissingPrivateCreatorID {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( p1c.tag, p1c.value);
+        dobj.putString( p1c.tag, p1c.initialValue);
         // Don't add missing creator id
         // dobj.putString( p1_ps1c.tag, p1_ps1c.value);
-        dobj.putString( p1_ps1_13.tag, p1_ps1_13.value);
+        dobj.putString( p1_ps1_13.tag, p1_ps1_13.initialValue);
         // Don't add missing creator id
         // dobj.putString( p1_ps1_ps1c.tag, p1_ps1_ps1c.value);
-        dobj.putString( p1_ps1_ps1_16.tag, p1_ps1_ps1_16.value);
-        dobj.putString( p1_ps1_ps1_17.tag, p1_ps1_ps1_17.value);
-        dobj.putString( p1_ps1_ps1_18.tag, p1_ps1_ps1_18.value);
-        dobj.putString( p1_ps1_ps1_19.tag, p1_ps1_ps1_19.value);
+        dobj.putString( p1_ps1_ps1_16.tag, p1_ps1_ps1_16.initialValue);
+        dobj.putString( p1_ps1_ps1_17.tag, p1_ps1_ps1_17.initialValue);
+        dobj.putString( p1_ps1_ps1_18.tag, p1_ps1_ps1_18.initialValue);
+        dobj.putString( p1_ps1_ps1_19.tag, p1_ps1_ps1_19.initialValue);
 
-        assertEquals( p1c.value, dobj.getString( p1c.tag));
+        assertEquals( p1c.initialValue, dobj.getString( p1c.tag));
         assertFalse( dobj.contains( p1_ps1c.tag));
-        assertEquals( p1_ps1_13.value, dobj.getString( p1_ps1_13.tag));
+        assertEquals( p1_ps1_13.initialValue, dobj.getString( p1_ps1_13.tag));
         assertFalse( dobj.contains( p1_ps1_ps1c.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_16.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_17.tag));
@@ -235,7 +235,7 @@ public class TestMissingPrivateCreatorID {
             fail("Unexpected exception: " + e);
         }
 
-        assertEquals( p1c.value, dobj.getString( p1c.tag));
+        assertEquals( p1c.initialValue, dobj.getString( p1c.tag));
         assertFalse( dobj.contains( p1_ps1c.tag));
         assertTrue( dobj.contains( p1_ps1_13.tag));
         assertFalse( dobj.contains( p1_ps1_ps1c.tag));

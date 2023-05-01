@@ -190,7 +190,6 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         if( VOID.equals(assignedValue)) {
             throw new IllegalArgumentException("Assigned value is VOID.");
         }
-        String assignedString = assignedValue.asString();
 
         Value lvalue = visit(ctx.lvalue());
         if( VOID.equals(lvalue)) {
@@ -198,13 +197,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         }
         TagPath tp = (TagPath) lvalue.asObject();
 
-        if( dicomObject.contains(tp)) {
-            logger.debug("Assigned: " + tp + " = " + assignedString);
-            dicomObject.assign(tp, assignedString);
-        }
-        else {
-            logger.debug("Skip assignment to non-existant tag: " + tp + " ?= " + assignedString);
-        }
+        dicomObject.assignIfExists( tp, assignedValue);
 
         return assignedValue;
     }
@@ -439,17 +432,14 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     public Value visitTagPathTerm(DE6Parser.TagPathTermContext ctx) {
         Value vtp = visit(ctx.tagpath());
         TagPath tp = (TagPath) vtp.asObject();
-        Value v;
         if( tp.isSingular()) {
-            v = new ConstantValue(dicomObject.getString(tp));
+            return new ConstantValue(dicomObject.getString(tp));
         }
         else {
-            String msg = "Path matching multiple tags not allowed as term: " + tp.toString();
+            String msg = "Path matching multiple tags not allowed as term: " + tp;
             logger.warn( msg);
-            v = VOID;
-//            throw new ScriptEvaluationException( msg);
+            throw new IllegalArgumentException( msg);
         }
-        return v;
     }
 
     private Value evaluateFunction(String functionName, List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException {

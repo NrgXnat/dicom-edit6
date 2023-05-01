@@ -52,12 +52,12 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( p1.tag, p1.value);
-        dobj.putString( p1_0.tag, p1_0.value);
-        dobj.putString( p1_1.tag, p1_1.value);
-        dobj.putString( sm1.tag, sm1.value);
-        dobj.putString( sm1_0.tag, sm1_0.value);
-        dobj.putString( sm1_1.tag, sm1_1.value);
+        dobj.putString( p1.tag, p1.initialValue);
+        dobj.putString( p1_0.tag, p1_0.initialValue);
+        dobj.putString( p1_1.tag, p1_1.initialValue);
+        dobj.putString( sm1.tag, sm1.initialValue);
+        dobj.putString( sm1_0.tag, sm1_0.initialValue);
+        dobj.putString( sm1_1.tag, sm1_1.initialValue);
 
         assertTrue( dobj.contains( p1.tag));
         assertTrue( dobj.contains( p1_0.tag));
@@ -109,14 +109,14 @@ public class TestRetainPrivateTagsFunction {
         TestUtils.TestSeqTag pb2_1 = new TestUtils.TestSeqTag(new int[]{0x00420010,1,0x00111033}, "pb2_1");
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
-        dobj.putString( t1.tag, t1.value);
-        dobj.putString( t2.tag, t2.value);
-        dobj.putString( t2_0_t1.tag, t2_0_t1.value);
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( t2_1_t1.tag, t2_1_t1.value);
-        dobj.putString( pb2.tag, pb2.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
+        dobj.putString( t1.tag, t1.initialValue);
+        dobj.putString( t2.tag, t2.initialValue);
+        dobj.putString( t2_0_t1.tag, t2_0_t1.initialValue);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( t2_1_t1.tag, t2_1_t1.initialValue);
+        dobj.putString( pb2.tag, pb2.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
 
         assertTrue( dobj.contains( t1.tag));
         assertTrue( dobj.contains( t2.tag));
@@ -164,11 +164,11 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( pb2.tag, pb2.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
-        dobj.putString( pb3.tag, pb3.value);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( pb2.tag, pb2.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
+        dobj.putString( pb3.tag, pb3.initialValue);
 
         assertTrue( dobj.contains( pb1.tag));
         assertTrue( dobj.contains( pb1_1.tag));
@@ -232,21 +232,21 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( t1.tag, t1.value);
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( pb1_2.tag, pb1_2.value);
-        dobj.putString( pb2.tag, pb2.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
-        dobj.putString( pb2_2.tag, pb2_2.value);
-        dobj.putString( pb3.tag, pb3.value);
-        dobj.putString( pb3_1.tag, pb3_1.value);
-        dobj.putString( t2.tag, t2.value);
-        dobj.putString( t2_1.tag, t2_1.value);
-        dobj.putString( t2_2.tag, t2_2.value);
-        dobj.putString( pb4.tag, pb4.value);
-        dobj.putString( pb4_1.tag, pb4_1.value);
-        dobj.putString( pb4_1_t1.tag, pb4_1_t1.value);
+        dobj.putString( t1.tag, t1.initialValue);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( pb1_2.tag, pb1_2.initialValue);
+        dobj.putString( pb2.tag, pb2.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
+        dobj.putString( pb2_2.tag, pb2_2.initialValue);
+        dobj.putString( pb3.tag, pb3.initialValue);
+        dobj.putString( pb3_1.tag, pb3_1.initialValue);
+        dobj.putString( t2.tag, t2.initialValue);
+        dobj.putString( t2_1.tag, t2_1.initialValue);
+        dobj.putString( t2_2.tag, t2_2.initialValue);
+        dobj.putString( pb4.tag, pb4.initialValue);
+        dobj.putString( pb4_1.tag, pb4_1.initialValue);
+        dobj.putString( pb4_1_t1.tag, pb4_1_t1.initialValue);
 
         assertTrue( dobj.contains( t1.tag));
         assertTrue( dobj.contains( pb1.tag));
@@ -330,21 +330,21 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( t1.tag, t1.value);
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( pb1_2.tag, pb1_2.value);
-        dobj.putString( pb2.tag, pb2.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
-        dobj.putString( pb2_2.tag, pb2_2.value);
-        dobj.putString( pb3.tag, pb3.value);
-        dobj.putString( pb3_1.tag, pb3_1.value);
-        dobj.putString( t2.tag, t2.value);
-        dobj.putString( t2_1.tag, t2_1.value);
-        dobj.putString( t2_2.tag, t2_2.value);
-        dobj.putString( pb4.tag, pb4.value);
-        dobj.putString( pb4_1.tag, pb4_1.value);
-        dobj.putString( pb4_1_t1.tag, pb4_1_t1.value);
+        dobj.putString( t1.tag, t1.initialValue);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( pb1_2.tag, pb1_2.initialValue);
+        dobj.putString( pb2.tag, pb2.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
+        dobj.putString( pb2_2.tag, pb2_2.initialValue);
+        dobj.putString( pb3.tag, pb3.initialValue);
+        dobj.putString( pb3_1.tag, pb3_1.initialValue);
+        dobj.putString( t2.tag, t2.initialValue);
+        dobj.putString( t2_1.tag, t2_1.initialValue);
+        dobj.putString( t2_2.tag, t2_2.initialValue);
+        dobj.putString( pb4.tag, pb4.initialValue);
+        dobj.putString( pb4_1.tag, pb4_1.initialValue);
+        dobj.putString( pb4_1_t1.tag, pb4_1_t1.initialValue);
 
         assertTrue( dobj.contains( t1.tag));
         assertTrue( dobj.contains( pb1.tag));
@@ -394,8 +394,8 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
 
         assertTrue( dobj.contains( pb1.tag));
         assertTrue( dobj.contains( pb1_1.tag));
@@ -435,15 +435,15 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( pb2.tag, pb2.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
-        dobj.putString( pb2_2.tag, pb2_2.value);
-        dobj.putString( pb3.tag, pb3.value);
-        dobj.putString( pb3_1.tag, pb3_1.value);
-        dobj.putString( pb4.tag, pb4.value);
-        dobj.putString( pb4_1.tag, pb4_1.value);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( pb2.tag, pb2.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
+        dobj.putString( pb2_2.tag, pb2_2.initialValue);
+        dobj.putString( pb3.tag, pb3.initialValue);
+        dobj.putString( pb3_1.tag, pb3_1.initialValue);
+        dobj.putString( pb4.tag, pb4.initialValue);
+        dobj.putString( pb4_1.tag, pb4_1.initialValue);
 
         assertTrue( dobj.contains( pb1.tag));
         assertTrue( dobj.contains( pb1_1.tag));
@@ -506,15 +506,15 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( pb2.tag, pb2.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
-        dobj.putString( pb2_2.tag, pb2_2.value);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( pb2.tag, pb2.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
+        dobj.putString( pb2_2.tag, pb2_2.initialValue);
 //        dobj.putString( pb3.tag, pb3.value);
-        dobj.putString( pb3_1.tag, pb3_1.value);
+        dobj.putString( pb3_1.tag, pb3_1.initialValue);
 //        dobj.putString( pb4.tag, pb4.value);
-        dobj.putString( pb4_1.tag, pb4_1.value);
+        dobj.putString( pb4_1.tag, pb4_1.initialValue);
 
         assertTrue( dobj.contains( pb1.tag));
         assertTrue( dobj.contains( pb1_1.tag));
@@ -571,14 +571,14 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( pb1.tag, pb1.value);
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( pb2.tag, pb2.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
-        dobj.putString( pb3.tag, pb3.value);
-        dobj.putString( pb3_1.tag, pb3_1.value);
-        dobj.putString( pb3_2.tag, pb3_2.value);
-        dobj.putString( pb3_3.tag, pb3_3.value);
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( pb2.tag, pb2.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
+        dobj.putString( pb3.tag, pb3.initialValue);
+        dobj.putString( pb3_1.tag, pb3_1.initialValue);
+        dobj.putString( pb3_2.tag, pb3_2.initialValue);
+        dobj.putString( pb3_3.tag, pb3_3.initialValue);
 
         assertTrue( dobj.contains( pb1.tag));
         assertTrue( dobj.contains( pb1_1.tag));
@@ -630,11 +630,11 @@ public class TestRetainPrivateTagsFunction {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( pb1_1.tag, pb1_1.value);
-        dobj.putString( pb2_1.tag, pb2_1.value);
-        dobj.putString( pb3_1.tag, pb3_1.value);
-        dobj.putString( pb3_2.tag, pb3_2.value);
-        dobj.putString( pb3_3.tag, pb3_3.value);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+        dobj.putString( pb2_1.tag, pb2_1.initialValue);
+        dobj.putString( pb3_1.tag, pb3_1.initialValue);
+        dobj.putString( pb3_2.tag, pb3_2.initialValue);
+        dobj.putString( pb3_3.tag, pb3_3.initialValue);
 
         assertTrue( dobj.contains( pb1_1.tag));
         assertTrue( dobj.contains( pb2_1.tag));
