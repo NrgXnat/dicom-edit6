@@ -28,7 +28,6 @@ public class TestMixedPrivateStandardSequence {
         return new ByteArrayInputStream(s.getBytes());
     }
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
-    private static final File de11 = _resourceManager.getTestResourceFile("dicom/IM_0001");
     private static final File mellon = _resourceManager.getTestResourceFile("dicom/mellon.dcm");
 
     @Test

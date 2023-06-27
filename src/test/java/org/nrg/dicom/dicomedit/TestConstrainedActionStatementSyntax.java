@@ -12,8 +12,6 @@ package org.nrg.dicom.dicomedit;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.DE6Lexer;
-import org.nrg.dicom.dicomedit.DE6Parser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

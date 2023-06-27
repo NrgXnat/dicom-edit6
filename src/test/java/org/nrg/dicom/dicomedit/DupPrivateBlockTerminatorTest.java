@@ -6,7 +6,7 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.nrg.dicom.dicomedit.TestUtils.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
 
 public class DupPrivateBlockTerminatorTest {
 

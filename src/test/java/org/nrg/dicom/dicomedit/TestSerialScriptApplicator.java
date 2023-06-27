@@ -10,13 +10,11 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.functions.LookupManager;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 

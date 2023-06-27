@@ -18,7 +18,6 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import java.io.ByteArrayInputStream;
 
 import static org.junit.Assert.*;
-import static org.springframework.test.util.AssertionErrors.fail;
 
 /**
  * Run tests of conditional statements.
