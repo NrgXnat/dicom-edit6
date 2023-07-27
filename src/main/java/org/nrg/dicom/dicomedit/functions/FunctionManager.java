@@ -54,6 +54,7 @@ public class FunctionManager {
             register( new SubstringScriptFunction());
             register( new ReplaceScriptFunction());
             register( new HashUIDScriptFunction());
+            register( new HashUIDListFunction());
             register( new NewUIDScriptFunction());
             register( new GetURLScriptFunction());
             register( new RetainPrivateTagsScriptFunction());
