@@ -68,7 +68,7 @@ term
 	:	number         # numberTerm
     |	STRING         # stringTerm
 	|	tagpath        # tagPathTerm
-	|	function_stmt  # functionTerm
+	|	method         # methodTerm
 	|	variable       # idTerm
 	;
 
@@ -86,10 +86,6 @@ method
     : ID '[' termlist? ']'
     ;
 
-function_stmt
-    : ID '[' termlist? ']'
-    ;
-
 deletion
 	: DELETE_OPERATOR lvalue
 	;
@@ -102,8 +98,13 @@ echo
 conditional_statement :
     (condition '?' action) (':' action)?;
 
+condition_expression
+    : value conditionOperator value;
+
 condition
-	:	value conditionOperator value ;
+	: condition_expression #conditionExpressionTerm
+	| method               #conditionMethodTerm
+	;
 
 conditionOperator
     :   EQUALS | MATCHES | NOT_EQUALS | NOT_MATCHES;

@@ -8,14 +8,15 @@ import org.nrg.dicom.mizer.values.Value;
 
 import java.text.MessageFormat;
 import java.util.List;
+import java.util.Properties;
 
 /**
- * Created by davidmaffitt on 2/10/17.
+ * Demonstrates the use of DicomEditFunction annotation to create functions.
  */
 @DicomEditFunction(name="annotatedTestScriptFunction", namespace = "org.nrg.dcm.edit")
 public class AnnotatedTestScriptFunction extends AbstractScriptFunction {
-    public AnnotatedTestScriptFunction() {
-        super("anontest", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
+    public AnnotatedTestScriptFunction(Properties properties) {
+        super(properties);
     }
 
     @Override

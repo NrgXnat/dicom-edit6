@@ -16,6 +16,7 @@ import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.dicomedit.functions.FunctionManager;
 import org.nrg.dicom.mizer.tags.*;
+import org.nrg.dicom.mizer.values.BooleanValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.IntegerValue;
 import org.nrg.dicom.mizer.values.Value;
@@ -110,7 +111,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     public Value visitIf_elseif_else(DE6Parser.If_elseif_elseContext ctx) {
         int i = 0;
         for(DE6Parser.ConditionContext condition: ctx.condition()) {
-            if( visitCondition( condition).asBoolean()) {
+            if( visit( condition).asBoolean()) {
                 visitBlock( ctx.block(i));
                 return VOID;
             }
@@ -354,14 +355,14 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitFunctionTerm(DE6Parser.FunctionTermContext ctx) {
+    public Value visitMethodTerm(DE6Parser.MethodTermContext ctx) {
         Value value;
         String functionName = null;
         try {
             logger.debug("Encountered function term: " + ctx.getText());
-            functionName = ctx.function_stmt().ID().getText();
-            DE6Parser.TermlistContext c = ctx.function_stmt().termlist();
-            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.function_stmt().termlist());
+            functionName = ctx.method().ID().getText();
+            DE6Parser.TermlistContext c = ctx.method().termlist();
+            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.method().termlist());
             List<Value> args = termListValue.asValueList();
             value = evaluateFunction(functionName, args, dicomObject);
             logger.debug("Function " + functionName + " = " + value.asString());
@@ -501,10 +502,10 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
      * @return boolean result of condition evaluation.
      */
     @Override
-    public Value visitCondition(DE6Parser.ConditionContext ctx) {
-        String op = ctx.conditionOperator().getText();
-        String s1 = visit(ctx.value(0)).asString();
-        String s2 = visit(ctx.value(1)).asString();
+    public Value visitConditionExpressionTerm(DE6Parser.ConditionExpressionTermContext ctx) {
+        String op = ctx.condition_expression().conditionOperator().getText();
+        String s1 = visit(ctx.condition_expression().value(0)).asString();
+        String s2 = visit(ctx.condition_expression().value(1)).asString();
         final boolean equals;
         switch (op) {
             case "=":
@@ -524,6 +525,18 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
                 logger.warn("Unknown conditional operator: " + op);
         }
         return new ConstantValue(equals);
+    }
+
+    /**
+     * Return values from functions in conditionals will always be converted to boolean.
+     *
+     * @param ctx the parse tree context
+     * @return the methods return value as boolean
+     */
+    @Override
+    public Value visitConditionMethodTerm(DE6Parser.ConditionMethodTermContext ctx) {
+        Value value = visit(ctx.method());
+        return new BooleanValue(value.asBoolean());
     }
 
     /**

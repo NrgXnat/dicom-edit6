@@ -25,7 +25,7 @@ import java.util.Properties;
 /**
  * Base class for all script functions
  */
-@DicomEditFunction(name = "base_function", namespace = "")
+//@DicomEditFunction(name = "base_function", namespace = "")
 public abstract class AbstractScriptFunction {
     public static AbstractScriptFunction createInstance(Properties properties) throws ClassNotFoundException, NoSuchMethodException, IllegalAccessException, InvocationTargetException, InstantiationException {
         final String                                        fqn           = properties.getProperty("class");
