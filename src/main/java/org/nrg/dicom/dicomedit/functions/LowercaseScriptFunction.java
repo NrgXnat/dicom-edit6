@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -29,7 +30,8 @@ public class LowercaseScriptFunction extends AbstractScriptFunction {
     @Override
     public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
         if( values.size() == 1 ) {
-            return new ConstantValue(values.get(0).asString().toLowerCase());
+            final String value = (values.get(0).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(0).asObject()): values.get(0).asString();
+            return new ConstantValue(value.toLowerCase());
         }
         else {
             throw new ScriptEvaluationException(MessageFormat.format("Illegal number of arguments in script function 'lowwercase'. Expect 1, has {0}", values.size()));

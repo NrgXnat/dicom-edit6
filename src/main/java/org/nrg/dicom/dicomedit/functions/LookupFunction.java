@@ -12,6 +12,7 @@ package org.nrg.dicom.dicomedit.functions;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
@@ -39,7 +40,7 @@ public class LookupFunction extends AbstractScriptFunction {
         if (values.size() == 2) {
 
             final String keyType = values.get(0).asString();
-            final String key = values.get(1).asString();
+            final String key = (values.get(1).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(1).asObject()): values.get(1).asString();
             final String newValueString = LookupManager.getInstance().lookup( keyType, key);
             return new ConstantValue( newValueString);
 

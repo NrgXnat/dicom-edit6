@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -36,7 +37,7 @@ public class ShiftDateByIncrementFunction extends AbstractScriptFunction {
             throw new ScriptEvaluationException("usage: shiftDateByIncrement[src-date increment-in-days ]");
         }
 
-        String dateString = values.get(0).asString();
+        final String dateString = (values.get(0).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(0).asObject()): values.get(0).asString();
         final int increment = values.get(1).asInteger();
 
         String shiftedDate;

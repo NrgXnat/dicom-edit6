@@ -36,7 +36,7 @@ assign           : lvalue OP_ASSIGN value ;
 initialize       : ID OP_ASSIGN (value | list) ;
 assign_if_exists : lvalue OP_ASSIGN_IF_EXISTS value ;
 delete           : OP_DELETE lvalue ;
-function         : ID L_BRACKET valuelist? R_BRACKET ;
+function         : ID L_BRACKET argumentlist? R_BRACKET ;
 echo             : ECHO value | ECHO ;
 
 number : INTEGER  #intvalue
@@ -47,10 +47,24 @@ value
     | STRING        # stringValue
     | tagpath       # tagpathValue
     | function      # functionValue
+    | list          # listValue
     ;
 
 valuelist
 	:	value (COMMA value)*
+	;
+
+argument
+    : number       # numberArgument
+    | variable     # variableArgument
+    | STRING       # stringArgument
+    | tagpath      # tagpathArgument
+    | function     # functionArgument
+    | list         # listArgument
+    ;
+
+argumentlist
+	:	argument (COMMA argument)*
 	;
 
 lvalue : tagpath       # tagpathLvalue ;
@@ -91,7 +105,7 @@ removeAllPrivateTags : REMOVE_ALL_PRIVATE_TAGS ;
 
 version : VERSION_WORD STRING ;
 
-list_element : STRING | number | tagpath | variable;
+list_element : STRING | number | tagpath | variable | list;
 list : L_BRACE ((COMMENT NEWLINE) | list_element COMMA? COMMENT?)* R_BRACE ;
 
 tag : public_tag | pvt_tag;

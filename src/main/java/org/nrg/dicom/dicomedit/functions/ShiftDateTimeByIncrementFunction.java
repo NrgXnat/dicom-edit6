@@ -13,6 +13,7 @@ import org.nrg.dicom.dicomedit.DateTimeShifter;
 import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -30,7 +31,12 @@ public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction {
             throw new ScriptEvaluationException("usage: shiftDateTimeByIncrement[src-date increment-in-seconds ]");
         }
 
-        String dateTimeString = values.get(0).asString();
+        if( ! (values.get(0).asObject() instanceof TagPath)) {
+            String msg = String.format("First argument must be a tagpath: %s", values.get(0));
+            throw new ScriptEvaluationException( msg);
+        }
+        TagPath tagPath = (TagPath) values.get(0).asObject();
+        String dateTimeString = dicomObject.getString( tagPath);
         final int increment = values.get(1).asInteger();
 
         try {

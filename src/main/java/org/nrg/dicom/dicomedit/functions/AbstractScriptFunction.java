@@ -19,6 +19,7 @@ import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
@@ -60,6 +61,19 @@ public abstract class AbstractScriptFunction {
     }
 
     abstract public Value apply(List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException;
+
+    protected List<Value> flattenValueList( List<Value> values) {
+        List<Value> flattenedValues = new ArrayList<>();
+        for( Value v: values) {
+            if( v.isScalar()) {
+                flattenedValues.addAll( flattenValueList( v.asValueList()));
+            } else {
+                flattenedValues.add(v);
+            }
+        }
+        return flattenedValues;
+    }
+
 
     public String getName() {
         return name;
