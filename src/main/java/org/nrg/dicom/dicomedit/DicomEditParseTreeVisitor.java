@@ -97,7 +97,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitInitialization(DE6Parser.InitializationContext ctx) {
+    public Value visitInitialize(DE6Parser.InitializeContext ctx) {
         logger.debug("Encountered initialization: " + ctx.getText());
         String id = ctx.ID().getText();
         Value value = visit(ctx.getChild(2));
@@ -163,7 +163,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitAssignment(DE6Parser.AssignmentContext ctx) {
+    public Value visitAssign(DE6Parser.AssignContext ctx) {
         logger.debug("Encountered assignment: " + ctx.getText());
         Value assignedValue = visit( ctx.value());
         if( VOID.equals(assignedValue)) {
@@ -333,35 +333,14 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitMethod( DE6Parser.MethodContext ctx) {
-        Value value;
-        String functionName = null;
-        try {
-            logger.debug("Encountered method term: " + ctx.getText());
-            functionName = ctx.ID().getText();
-            DE6Parser.TermlistContext c = ctx.termlist();
-            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.termlist());
-            List<Value> args = termListValue.asValueList();
-            value = evaluateFunction(functionName, args, dicomObject);
-            logger.debug("Function " + functionName + " = " + value.asString());
-            return value;
-        } catch( ScriptEvaluationException e) {
-            String msg = "Error evaluating " + ("null".equals(functionName)? "unknown": functionName);
-            logger.debug( msg);
-            logger.debug( e.getMessage());
-            throw new ScriptEvaluationRuntimeException(msg, e);
-        }
-    }
-
-    @Override
-    public Value visitFunctionTerm(DE6Parser.FunctionTermContext ctx) {
+    public Value visitFunction(DE6Parser.FunctionContext ctx) {
         Value value;
         String functionName = null;
         try {
             logger.debug("Encountered function term: " + ctx.getText());
-            functionName = ctx.function_stmt().ID().getText();
-            DE6Parser.TermlistContext c = ctx.function_stmt().termlist();
-            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.function_stmt().termlist());
+            functionName = ctx.ID().getText();
+            DE6Parser.ValuelistContext c = ctx.valuelist();
+            Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.valuelist());
             List<Value> args = termListValue.asValueList();
             value = evaluateFunction(functionName, args, dicomObject);
             logger.debug("Function " + functionName + " = " + value.asString());
@@ -375,19 +354,14 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitTermlist(DE6Parser.TermlistContext ctx) {
+    public Value visitValuelist(DE6Parser.ValuelistContext ctx) {
         logger.debug("Encountered term list.");
         List<Value> values = new ArrayList<Value>();
-        int termCount = ctx.term().size();
+        int termCount = ctx.value().size();
         for (int i = 0; i < termCount; i++) {
-            values.add(visit(ctx.term().get(i)));
+            values.add(visit(ctx.value().get(i)));
         }
         return new ConstantValue(values);
-    }
-
-    @Override
-    public Value visitValue(DE6Parser.ValueContext ctx) {
-        return this.visit(ctx.getChild(0));
     }
 
     /**
@@ -399,7 +373,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
      * @return The value for the string terminator.
      */
     @Override
-    public Value visitStringTerm(DE6Parser.StringTermContext ctx) {
+    public Value visitStringValue(DE6Parser.StringValueContext ctx) {
         String str = ctx.getText();
         // strip quotes
         str = str.substring(1, str.length() - 1).replace("\"\"", "\"");
@@ -411,7 +385,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitIdTerm(DE6Parser.IdTermContext ctx)  {
+    public Value visitIdValue(DE6Parser.IdValueContext ctx)  {
         logger.debug("Encountered idTerm.");
 //        String id = ctx.ID().getText();
         String id = ctx.variable().getText();
@@ -424,12 +398,12 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitNumberTerm(DE6Parser.NumberTermContext ctx) {
+    public Value visitNumberValue(DE6Parser.NumberValueContext ctx) {
         return new ConstantValue(ctx.getText());
     }
 
     @Override
-    public Value visitTagPathTerm(DE6Parser.TagPathTermContext ctx) {
+    public Value visitTagpathValue(DE6Parser.TagpathValueContext ctx) {
         Value vtp = visit(ctx.tagpath());
         TagPath tp = (TagPath) vtp.asObject();
         if( tp.isSingular()) {
@@ -449,7 +423,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     }
 
     @Override
-    public Value visitDeletion(DE6Parser.DeletionContext ctx) {
+    public Value visitDelete(DE6Parser.DeleteContext ctx) {
         logger.debug("Encountered deletion: " + ctx.getText());
         Value lvalue = visit(ctx.lvalue());
         TagPath tp = (TagPath) lvalue.asObject();

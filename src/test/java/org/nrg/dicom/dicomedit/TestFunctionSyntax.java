@@ -126,7 +126,7 @@ public class TestFunctionSyntax {
             }
         });
 
-        ParseTree tree = parser.function_stmt();
+        ParseTree tree = parser.function();
         logger.info("parse ok: " + tree);
     }
 

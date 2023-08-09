@@ -35,7 +35,7 @@ public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
     }
 
     @Override
-    public Void visitInitialization(final DE6Parser.InitializationContext context) {
+    public Void visitInitialize(final DE6Parser.InitializeContext context) {
         logger.debug("Encountered initialization: " + context.getText());
 
         final String id = context.ID().getText();
@@ -47,7 +47,7 @@ public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
     }
 
     @Override
-    public Void visitIdTerm(final DE6Parser.IdTermContext context) {
+    public Void visitIdValue(final DE6Parser.IdValueContext context) {
         logger.debug("Encountered idTerm.");
         final String id = context.variable().getText();
         if (!_variables.containsKey(id)) {
