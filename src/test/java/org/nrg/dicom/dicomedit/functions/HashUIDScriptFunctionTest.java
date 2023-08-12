@@ -9,8 +9,8 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import java.io.ByteArrayInputStream;
 
-import static junit.framework.TestCase.assertTrue;
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 
 public class HashUIDScriptFunctionTest {
 

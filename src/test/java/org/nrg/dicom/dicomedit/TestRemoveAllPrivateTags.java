@@ -32,7 +32,7 @@ public class TestRemoveAllPrivateTags {
 
     /**
      * This data has multiple private blocks, including two blocks in the same group using the same creator id.
-     * There are no private sequence tags for private tags in squeneces.
+     * There are no private sequence tags for private tags in sequences.
      *
      * Remove them all.
      *

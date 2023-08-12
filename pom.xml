@@ -13,12 +13,12 @@
     <parent>
         <groupId>org.nrg</groupId>
         <artifactId>parent</artifactId>
-        <version>1.8.8</version>
+        <version>1.8.9-RC-SNAPSHOT</version>
     </parent>
 
     <groupId>org.nrg.dicom</groupId>
     <artifactId>dicom-edit6</artifactId>
-    <version>6.5.0</version>
+    <version>6.5.1-RC-SNAPSHOT</version>
 
     <name>DicomEdit 6</name>
     <description>
@@ -122,6 +122,22 @@
             <artifactId>java-uuid-generator</artifactId>
         </dependency>
         <dependency>
+            <groupId>com.dclunie</groupId>
+            <artifactId>pixelmed</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.dclunie</groupId>
+            <artifactId>pixelmed-codec</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.dclunie</groupId>
+            <artifactId>pixelmed-imageio</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-compress</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
         </dependency>
@@ -133,6 +149,11 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.imagej</groupId>
+            <artifactId>ij</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

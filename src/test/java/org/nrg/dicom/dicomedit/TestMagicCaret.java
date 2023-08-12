@@ -17,7 +17,6 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import java.io.ByteArrayInputStream;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
 
 /**
  * Run tests for issue DE-10 (Attempting to access elements with private creator IDs that do not exist in the
