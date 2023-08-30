@@ -69,6 +69,7 @@ public class FunctionManager {
             register( new IsMatchFunction());
             register( new AlterPixelsFunction());
             register( new BlankKnownPHI());
+            register( new RemoveTagsFunction());
 
             loadCustomFunctions();
         } catch (IOException e) {

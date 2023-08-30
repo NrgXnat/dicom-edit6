@@ -2,6 +2,8 @@ package org.nrg.dicom.dicomedit;
 
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
+import java.io.ByteArrayInputStream;
+
 public class TestUtils {
     public static class TestTag {
         int tag;
@@ -40,6 +42,10 @@ public class TestUtils {
 
     public static void put( DicomObjectI dobj, TestSeqTag tag) {
         dobj.putString( tag.tag, tag.initialValue);
+    }
+
+    public static ByteArrayInputStream bytes(final String s) {
+        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

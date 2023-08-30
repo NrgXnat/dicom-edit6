@@ -10,9 +10,9 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import com.google.common.base.Joiner;
-import org.nrg.dicom.dicomedit.annotation.DicomEditFunction;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,9 +28,9 @@ import java.util.Properties;
  */
 public abstract class AbstractScriptFunction {
     public static AbstractScriptFunction createInstance(Properties properties) throws ClassNotFoundException, NoSuchMethodException, IllegalAccessException, InvocationTargetException, InstantiationException {
-        final String                                        fqn           = properties.getProperty("class");
-        final Class<? extends AbstractScriptFunction>       functionClass = Class.forName(fqn).asSubclass(AbstractScriptFunction.class);
-        final Constructor<? extends AbstractScriptFunction> constructor   = functionClass.getConstructor(Properties.class);
+        final String fqn = properties.getProperty("class");
+        final Class<? extends AbstractScriptFunction> functionClass = Class.forName(fqn).asSubclass(AbstractScriptFunction.class);
+        final Constructor<? extends AbstractScriptFunction> constructor = functionClass.getConstructor(Properties.class);
         return constructor.newInstance(properties);
     }
 
@@ -62,16 +62,36 @@ public abstract class AbstractScriptFunction {
 
     abstract public Value apply(List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException;
 
-    protected List<Value> flattenValueList( List<Value> values) {
+    protected List<Value> flattenValueList(List<Value> values) {
         List<Value> flattenedValues = new ArrayList<>();
-        for( Value v: values) {
-            if( v.isScalar()) {
-                flattenedValues.addAll( flattenValueList( v.asValueList()));
+        for (Value v : values) {
+            if (v.isScalar()) {
+                flattenedValues.addAll(flattenValueList(v.asValueList()));
             } else {
                 flattenedValues.add(v);
             }
         }
         return flattenedValues;
+    }
+
+    protected List<TagPath> getTagPaths(List<Value> values) {
+        List<TagPath> tagPaths = new ArrayList<>();
+        for (Value v : values) {
+            if (v.isScalar()) {
+                tagPaths.addAll(getTagPaths(v.asValueList()));
+            } else {
+                tagPaths.add(getTagPathFromValue(v));
+            }
+        }
+        return tagPaths;
+    }
+
+    protected TagPath getTagPathFromValue(Value value) {
+        if (value.asObject() instanceof TagPath) {
+            return (TagPath) value.asObject();
+        } else {
+            throw new IllegalArgumentException("Arguments must be tagpaths : " + value.asString());
+        }
     }
 
 
