@@ -70,6 +70,7 @@ public class FunctionManager {
             register( new AlterPixelsFunction());
             register( new BlankKnownPHI());
             register( new RemoveTagsFunction());
+            register( new NormalizeStringFunction());
 
             loadCustomFunctions();
         } catch (IOException e) {
