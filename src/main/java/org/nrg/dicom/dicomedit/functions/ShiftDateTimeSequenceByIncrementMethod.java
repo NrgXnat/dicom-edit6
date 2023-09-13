@@ -56,7 +56,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
                                 dicomObject.putString( dicomElement.tag(), shiftedDateTimeString);
                                 return;
                             }
-                        } catch (MizerException e) {
+                        } catch (ScriptEvaluationRuntimeException e) {
                             String msg = "function arg tagPath: " + v.asString();
                             logger.error(msg);
 //                            throw new ScriptEvaluationException( msg, e);

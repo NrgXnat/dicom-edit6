@@ -3,6 +3,7 @@ package org.nrg.dicom.dicomedit;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.Value;
 import org.slf4j.Logger;
@@ -26,7 +27,7 @@ import java.util.Objects;
  */
 public class TagPathFactory  {
 
-    public static TagPath createDE6Instance(final String string) throws MizerException {
+    public static TagPath createDE6Instance(final String string) {
 
         ParseTree parseTree = createDE6ParseTree( string);
         DicomEditParseTreeVisitor visitor = new DicomEditParseTreeVisitor();
@@ -45,8 +46,8 @@ public class TagPathFactory  {
         return ints;
     }
 
-    protected static ParseTree createDE6ParseTree( String string) throws MizerException {
-        logger.trace("Parsing DE6 tagpath syntax.");
+    protected static ParseTree createDE6ParseTree( String string) throws ScriptEvaluationRuntimeException {
+        logger.trace("Parsing '{}' for DE6 tagpath syntax.", string);
         try (final InputStream input = new ByteArrayInputStream( string.getBytes())) {
             return new DE6Parser(new CommonTokenStream(new DE6Lexer(new ANTLRInputStream(input)))) {{
                 addErrorListener(new BaseErrorListener() {
@@ -63,8 +64,8 @@ public class TagPathFactory  {
                     }
                 });
             }}.tagpath();
-        } catch (IOException e) {
-            throw new MizerException("Failed creating DE6 Tagpath parser.", e);
+        } catch (Exception e) {
+            throw new ScriptEvaluationRuntimeException("Failed creating DE6 Tagpath: " + string, e);
         }
     }
 

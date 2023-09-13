@@ -9,9 +9,8 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.*;
-import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.objects.DicomObjectVisitor;
@@ -25,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -43,25 +43,40 @@ public class RetainPrivateTagsScriptFunction extends AbstractScriptFunction {
     @Override
     public Value apply(final List<Value> values, final DicomObjectI dicomObject) throws ScriptEvaluationException {
 
-        DicomObjectVisitor visitor = new RetainPrivateTagsDicomObjectVisitor( values);
-        visitor.visit( dicomObject);
-        dicomObject.deleteEmptyPrivateBlocks();
+        try {
+            DicomObjectVisitor visitor = new RetainPrivateTagsDicomObjectVisitor(getTagPathsToRetain( values));
+            visitor.visit(dicomObject);
+            dicomObject.deleteEmptyPrivateBlocks();
+        } catch ( Exception e) {
+            throw new ScriptEvaluationException("Error in retainPrivateTags: " + e.getMessage());
+        }
 
         return AbstractMizerValue.VOID;
     }
 
+    /**
+     * Filter Values for private tagPaths.
+     *
+     * @param values List of Values from arguments.
+     * @return List of private tagPaths.
+     * @throws ScriptEvaluationRuntimeException if any argument is not a valid private tagPath.
+     */
+    private List<TagPath> getTagPathsToRetain(List<Value> values) {
+        List<TagPath> tagPathsToRetain = getTagPaths( values);
+        Optional<TagPath> tagPathNotPrivate = tagPathsToRetain.stream().filter(tp -> !tp.isPrivate()).findFirst();
+
+        if (tagPathNotPrivate.isPresent()) {
+            throw new ScriptEvaluationRuntimeException("TagPath argument in retainPrivateTags is not private: " + tagPathNotPrivate.get());
+        }
+        return tagPathsToRetain;
+    }
+
     protected class RetainPrivateTagsDicomObjectVisitor extends DicomObjectVisitor {
         private List<TagPath> tagPathsToRetain = null;
-        public  RetainPrivateTagsDicomObjectVisitor( List<Value> values) {
-
-            this.tagPathsToRetain = values.stream().map(v -> {
-                try {
-                    return TagPathFactory.createDE6Instance( v.asString());
-                } catch (MizerException e) {
-                    throw new IllegalArgumentException(String.format("Argument %s is not a valid tagPath.", v.asString()));
-                }
-            }).collect(Collectors.toList());
+        public  RetainPrivateTagsDicomObjectVisitor( List<TagPath> values) {
+            this.tagPathsToRetain = values;
         }
+
         @Override
         public void visitTag( TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
             logger.trace( "VisitTag tagPath {}", tagPath);
@@ -121,5 +136,4 @@ public class RetainPrivateTagsScriptFunction extends AbstractScriptFunction {
             return false;
         };
     }
-
 }

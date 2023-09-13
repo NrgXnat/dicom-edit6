@@ -3,6 +3,7 @@ package org.nrg.dicom.dicomedit.functions;
 import org.nrg.dicom.dicomedit.TagPathFactory;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.ConstantValue;
@@ -34,7 +35,7 @@ public class TestMethodAssign extends AbstractScriptFunction {
             TagPath tp = TagPathFactory.createDE6Instance(values.get(0).asString());
             dicomObject.assign( tp, values.get(1).asString());
         }
-        catch( MizerException e) {
+        catch( ScriptEvaluationRuntimeException e) {
             String msg = "function arg tagPath: " + values.get(0).asString();
             logger.error( msg);
 //         throw new ScriptEvaluationException( msg, e);

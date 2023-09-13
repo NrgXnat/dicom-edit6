@@ -105,7 +105,7 @@ public class DE6Script extends AbstractMizerScript {
                     }
                 });
             }}.script();
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new MizerException("Failed creating DE6Lexer.", e);
         }
     }

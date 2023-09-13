@@ -11,11 +11,16 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
 
-import java.io.*;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintStream;
 
 import static org.junit.Assert.*;
 
@@ -42,7 +47,7 @@ public class TestRetainPrivateTagsFunction {
      * @throws MizerException unexpected exception
      */
     @Test
-    public void testSimple() throws MizerException {
+    public void testSimpleString() throws MizerException {
         TestUtils.TestTag p1 = new TestUtils.TestTag(0x00090012, "p1");
         TestUtils.TestTag p1_0 = new TestUtils.TestTag(0x00091200, "p1_0");
         TestUtils.TestTag p1_1 = new TestUtils.TestTag(0x00091201, "p1_1");
@@ -80,6 +85,85 @@ public class TestRetainPrivateTagsFunction {
 
     /**
      * <pre>
+     * (0009,0012) LO #2 [p1] Private Creator Data Element    delete
+     * (0009,1200) LO #4 [p1_0] ?                             delete
+     * (0009,1201) LO #4 [p1_1] ?                             delete
+     * (0029,0011) LO #4 [sm1] Private Creator Data Element   retain
+     * (0029,1111) LO #6 [sm1_0] ?                            retain
+     * (0029,11F1) LO #6 [sm1_1] ?                            retain
+     * </pre>
+     *
+     * @throws MizerException unexpected exception
+     */
+    @Test
+    public void testSimpleTagPath() throws MizerException {
+        TestUtils.TestTag p1 = new TestUtils.TestTag(0x00090012, "p1");
+        TestUtils.TestTag p1_0 = new TestUtils.TestTag(0x00091200, "p1_0");
+        TestUtils.TestTag p1_1 = new TestUtils.TestTag(0x00091201, "p1_1");
+        TestUtils.TestTag sm1 = new TestUtils.TestTag(0x00290011, "sm1");
+        TestUtils.TestTag sm1_0 = new TestUtils.TestTag(0x00291111, "sm1_0");
+        TestUtils.TestTag sm1_1 = new TestUtils.TestTag(0x002911F1, "sm1_1");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        dobj.putString( p1.tag, p1.initialValue);
+        dobj.putString( p1_0.tag, p1_0.initialValue);
+        dobj.putString( p1_1.tag, p1_1.initialValue);
+        dobj.putString( sm1.tag, sm1.initialValue);
+        dobj.putString( sm1_0.tag, sm1_0.initialValue);
+        dobj.putString( sm1_1.tag, sm1_1.initialValue);
+
+        assertTrue( dobj.contains( p1.tag));
+        assertTrue( dobj.contains( p1_0.tag));
+        assertTrue( dobj.contains( p1_1.tag));
+        assertTrue( dobj.contains( sm1.tag));
+        assertTrue( dobj.contains( sm1_0.tag));
+        assertTrue( dobj.contains( sm1_1.tag));
+
+        String script = "retainPrivateTags[ (0029,{sm1}XX)]";
+        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        dobj = sa.apply( dobj);
+
+        assertFalse( dobj.contains( p1.tag));
+        assertFalse( dobj.contains( p1_0.tag));
+        assertFalse( dobj.contains( p1_1.tag));
+        assertTrue( dobj.contains( sm1.tag));
+        assertTrue( dobj.contains( sm1_0.tag));
+        assertTrue( dobj.contains( sm1_1.tag));
+    }
+
+    @Test(expected = ScriptEvaluationRuntimeException.class)
+    public void doesNotSkipNonTagPathArguments() throws MizerException {
+        TestUtils.TestTag p1 = new TestUtils.TestTag(0x00090012, "p1");
+        TestUtils.TestTag p1_0 = new TestUtils.TestTag(0x00091200, "p1_0");
+        TestUtils.TestTag p1_1 = new TestUtils.TestTag(0x00091201, "p1_1");
+        TestUtils.TestTag sm1 = new TestUtils.TestTag(0x00290011, "sm1");
+        TestUtils.TestTag sm1_0 = new TestUtils.TestTag(0x00291111, "sm1_0");
+        TestUtils.TestTag sm1_1 = new TestUtils.TestTag(0x002911F1, "sm1_1");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        dobj.putString( p1.tag, p1.initialValue);
+        dobj.putString( p1_0.tag, p1_0.initialValue);
+        dobj.putString( p1_1.tag, p1_1.initialValue);
+        dobj.putString( sm1.tag, sm1.initialValue);
+        dobj.putString( sm1_0.tag, sm1_0.initialValue);
+        dobj.putString( sm1_1.tag, sm1_1.initialValue);
+
+        assertTrue( dobj.contains( p1.tag));
+        assertTrue( dobj.contains( p1_0.tag));
+        assertTrue( dobj.contains( p1_1.tag));
+        assertTrue( dobj.contains( sm1.tag));
+        assertTrue( dobj.contains( sm1_0.tag));
+        assertTrue( dobj.contains( sm1_1.tag));
+
+        String script = "retainPrivateTags[ (0029,{sm1}XX), \"fubar\", 1]";
+        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        dobj = sa.apply( dobj);
+    }
+
+    /**
+     * <pre>
      * (0010,0010) LO #2 [t1] Patient’s Name                    retain
      * (0042,0010) SQ #-1 [2 items] Document Title              retain
      *   >ITEM #1:
@@ -97,7 +181,7 @@ public class TestRetainPrivateTagsFunction {
     @Test
     public void testPvtTagsInPublicSeq() throws MizerException {
         // retain private tags that aren't in the object so all pvt tags should be removed.
-        String script = "retainPrivateTags[ \"(0029,{TEST}XX)\"]";
+        String script = "retainPrivateTags[ (0029,{TEST}XX)]";
 
         TestUtils.TestTag t1 = new TestUtils.TestTag(0x00100010, "t1");
         TestUtils.TestTag t2 = new TestUtils.TestTag(0x00420010, "t2");
@@ -155,7 +239,7 @@ public class TestRetainPrivateTagsFunction {
      */
     @Test
     public void testEmptyPvtSeqs() throws MizerException {
-        String script = "retainPrivateTags[ \"(0029,{TEST}XX)\"]";
+        String script = "retainPrivateTags[ (0029,{TEST}XX)]";
         TestUtils.TestTag pb1 = new TestUtils.TestTag(0x00090012, "pb1");
         TestUtils.TestTag pb1_1 = new TestUtils.TestTag(0x00091200, "pb1_1");
         TestUtils.TestSeqTag pb2 = new TestUtils.TestSeqTag( new int[] {0x00091200,0,0x00230020}, "pb2");
@@ -213,7 +297,7 @@ public class TestRetainPrivateTagsFunction {
      */
     @Test
     public void testMixedSeqs() throws MizerException {
-        String script = "retainPrivateTags[ \"(0029,{TEST}XX)\"]";
+        String script = "retainPrivateTags[ (0029,{TEST}XX)]";
         TestUtils.TestTag t1 = new TestUtils.TestTag(0x00100010, "t1");
         TestUtils.TestTag pb1 = new TestUtils.TestTag(0x00190012, "pb1");
         TestUtils.TestTag pb1_1 = new TestUtils.TestTag(0x00191201, "pb1_1");
@@ -311,7 +395,7 @@ public class TestRetainPrivateTagsFunction {
      */
     @Test
     public void testMixedSeqsRetain() throws MizerException {
-        String script = "retainPrivateTags[ \"(0019,{pb1}02)/(0023,{pb2}15)[%]\"]";
+        String script = "retainPrivateTags[ (0019,{pb1}02)/(0023,{pb2}15)[%]]";
         TestUtils.TestTag t1 = new TestUtils.TestTag(0x00100010, "t1");
         TestUtils.TestTag pb1 = new TestUtils.TestTag(0x00190012, "pb1");
         TestUtils.TestTag pb1_1 = new TestUtils.TestTag(0x00191201, "pb1_1");
@@ -383,12 +467,10 @@ public class TestRetainPrivateTagsFunction {
     }
 
     /**
-     * Test syntax parse errors.
-     *
-     * In particular, we can not address a private tag directly. The creator-id syntax must be used.
+     * Error to specify public tagPath.
      */
-    @Test
-    public void testFunctionSyntax() {
+    @Test(expected = ScriptEvaluationRuntimeException.class)
+    public void testPublicTag() throws MizerException {
         TestUtils.TestTag pb1 =   new TestUtils.TestTag(0x00190010, "pb1");
         TestUtils.TestTag pb1_1 = new TestUtils.TestTag(0x001910F0, "pb1_1");
 
@@ -400,29 +482,35 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( pb1.tag));
         assertTrue( dobj.contains( pb1_1.tag));
 
-        try {
-            String script = "retainPrivateTags[ \"crud\"]";
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-            dobj = sa.apply(dobj);
-            fail( "Did not throw expected syntax exception");
-        } catch (Exception e) {
-            assertTrue( e.getMessage().contains("Failed to parse"));
-        }
+        String script = "retainPrivateTags[ (0018,0010)]";
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        dobj = sa.apply(dobj);
+    }
 
-        try {
-            String script = "retainPrivateTags[ \"(0019,10F0)\"]";
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-            dobj = sa.apply(dobj);
-            fail( "Did not throw expected syntax exception");
-        } catch (Exception e) {
-            assertTrue( e.getMessage().contains("Failed to parse"));
-        }
+    /**
+     * Error to address a private tag directly. The creator-id syntax must be used.
+     */
+    @Test(expected = MizerException.class)
+    public void testPvtTagSyntax() throws MizerException {
+        TestUtils.TestTag pb1 =   new TestUtils.TestTag(0x00190010, "pb1");
+        TestUtils.TestTag pb1_1 = new TestUtils.TestTag(0x001910F0, "pb1_1");
 
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        dobj.putString( pb1.tag, pb1.initialValue);
+        dobj.putString( pb1_1.tag, pb1_1.initialValue);
+
+        assertTrue( dobj.contains( pb1.tag));
+        assertTrue( dobj.contains( pb1_1.tag));
+
+        String script = "retainPrivateTags[ (0019,10F0)]";
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        dobj = sa.apply(dobj);
     }
 
     @Test
     public void testOrphanPvtTagPart1() throws MizerException {
-        String script = "retainPrivateTags[ \"(0019,{pb1}F0)/(0023,{pb2}15)[%]\"]";
+        String script = "retainPrivateTags[ (0019,{pb1}F0)/(0023,{pb2}15)[%]]";
         TestUtils.TestTag pb1 =                new TestUtils.TestTag(0x00190012, "pb1");
         TestUtils.TestTag pb1_1 =              new TestUtils.TestTag(0x001912F0, "pb1_1");
         TestUtils.TestSeqTag pb2 =   new TestUtils.TestSeqTag( new int[] {0x001912F0,0,0x00230020}, "pb2");
@@ -493,7 +581,7 @@ public class TestRetainPrivateTagsFunction {
      */
     @Test
     public void testOrphanPvtTagPart2() throws MizerException {
-        String script = "retainPrivateTags[ \"(0019,{pb1}F0)/(0023,{pb2}15)[%]\"]";
+        String script = "retainPrivateTags[ (0019,{pb1}F0)/(0023,{pb2}15)[%]]";
         TestUtils.TestTag pb1 =                new TestUtils.TestTag(0x00190012, "pb1");
         TestUtils.TestTag pb1_1 =              new TestUtils.TestTag(0x001912F0, "pb1_1");
         TestUtils.TestSeqTag pb2 =   new TestUtils.TestSeqTag( new int[] {0x001912F0,0,0x00230020}, "pb2");
@@ -559,7 +647,7 @@ public class TestRetainPrivateTagsFunction {
      */
     @Test
     public void testOrphanPvtTagsInRootPart1() throws MizerException {
-        String script = "retainPrivateTags[ \"(0019,{pb2}00)\", \"(0019,{pb3}01)\"]";
+        String script = "retainPrivateTags[ (0019,{pb2}00), (0019,{pb3}01)]";
         TestUtils.TestTag pb1 =   new TestUtils.TestTag(0x00190010, "pb1");
         TestUtils.TestTag pb1_1 = new TestUtils.TestTag(0x001910F0, "pb1_1");
         TestUtils.TestTag pb2 =   new TestUtils.TestTag(0x00190011, "pb2");
@@ -621,7 +709,7 @@ public class TestRetainPrivateTagsFunction {
      */
     @Test
     public void testOrphanPvtTagsInRootPart2() throws MizerException {
-        String script = "retainPrivateTags[ \"(0019,{pb2}00)\", \"(0019,{pb3}01)\"]";
+        String script = "retainPrivateTags[ (0019,{pb2}00), (0019,{pb3}01)]";
         TestUtils.TestTag pb1_1 = new TestUtils.TestTag(0x001910F0, "pb1_1");
         TestUtils.TestTag pb2_1 = new TestUtils.TestTag(0x00191100, "pb2_1");
         TestUtils.TestTag pb3_1 = new TestUtils.TestTag(0x00191200, "pb3_1");
@@ -661,7 +749,7 @@ public class TestRetainPrivateTagsFunction {
     @Test
     public void testSiemensDataMedcom() throws MizerException {
 
-        String script = "retainPrivateTags[ \"(0029,{SIEMENS MEDCOM HEADER2}XX)\"]";
+        String script = "retainPrivateTags[ (0029,{SIEMENS MEDCOM HEADER2}XX)]";
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
@@ -796,7 +884,7 @@ public class TestRetainPrivateTagsFunction {
     @Test
     public void testSiemensData() throws MizerException {
 
-        String script = "retainPrivateTags[ \"(0029,{SIEMENS CSA HEADER}XX)\"]";
+        String script = "retainPrivateTags[ (0029,{SIEMENS CSA HEADER}XX)]";
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
@@ -939,7 +1027,7 @@ public class TestRetainPrivateTagsFunction {
     @Test
     public void testPhilipsSequence() throws MizerException {
 
-        String script = "retainPrivateTags[ \"(0029,{FICTION}XX)\"]";
+        String script = "retainPrivateTags[ (0029,{FICTION}XX)]";
 
         DicomObjectI dobj = DicomObjectFactory.newInstance(de11);
 
@@ -973,7 +1061,7 @@ public class TestRetainPrivateTagsFunction {
 
     @Test
     public void testDE11() throws MizerException, IOException {
-        String script = "retainPrivateTags[ \"(0029,{FICTION}XX)\"]";
+        String script = "retainPrivateTags[ (0029,{FICTION}XX)]";
 
         DicomObjectI dobj = DicomObjectFactory.newInstance(de11);
 
@@ -1070,7 +1158,7 @@ public class TestRetainPrivateTagsFunction {
     public void testProdCT() {
 
         try {
-            String script = "retainPrivateTags[ \"(0029,{SIEMENS_MEDCOM_HEADER_ID29}XX)\"]";
+            String script = "retainPrivateTags[ (0029,{SIEMENS_MEDCOM_HEADER_ID29}XX)]";
 
             DicomObjectI dobj = createTestObject();
 
