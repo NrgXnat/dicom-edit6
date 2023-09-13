@@ -110,6 +110,55 @@ public class TestShiftDateTimeByIncrementFunction {
     }
 
     /**
+     * Tagpaths can have wildcards.
+     * Inspired by DE-97
+     */
+    @Test
+    public void testSequenceWildcardTags() throws MizerException {
+
+        String script = "shiftDateTimeSequenceByIncrement[ \"600\", \"+/(0018,9151)\"]\n";
+
+        SimpleDateFormat df = new SimpleDateFormat( "yyyyMMddHHmmss.S");
+
+        Long offset = 323232l;     // some random value to offset starting DTs.
+        Long increment = 600000l;  // the time increment to apply to DTs.
+        Date dateTime1 = new Date();
+        Date dateTime2 = new Date( dateTime1.getTime() + offset);
+        Date dateTime1_ShiftedUp = new Date( dateTime1.getTime() + increment);
+        Date dateTime2_ShiftedUp = new Date( dateTime2.getTime() + increment);
+
+        // tag at top level not shifted.
+        TestTag    t1      = new TestTag(0x00189151, df.format( dateTime1));
+        TestSeqTag t1_0_t1 = new TestSeqTag(new int[]{0x00420010,0,0x00189151}, df.format( dateTime1), df.format( dateTime1_ShiftedUp));
+        TestSeqTag t1_1_t1 = new TestSeqTag(new int[]{0x00420010,1,0x00189151}, df.format( dateTime2), df.format( dateTime2_ShiftedUp));
+        TestSeqTag t1_0_t2 = new TestSeqTag(new int[]{0x00420010,0,0x00100010}, "t1_0_t2");
+        TestSeqTag t1_1_t2 = new TestSeqTag(new int[]{0x00420010,1,0x00100010}, "t1_1_t2");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        put( dobj, t1);
+        put( dobj, t1_0_t1);
+        put( dobj, t1_1_t1);
+        put( dobj, t1_0_t2);
+        put( dobj, t1_1_t2);
+
+        assertEquals( t1.initialValue, dobj.getString( t1.tag));
+        assertEquals( t1_0_t1.initialValue, dobj.getString( t1_0_t1.tag));
+        assertEquals( t1_1_t1.initialValue, dobj.getString( t1_1_t1.tag));
+        assertEquals( t1_0_t2.initialValue, dobj.getString( t1_0_t2.tag));
+        assertEquals( t1_1_t2.initialValue, dobj.getString( t1_1_t2.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( t1.postValue, dobj.getString( t1.tag));
+        assertEquals( t1_0_t1.postValue, dobj.getString( t1_0_t1.tag));
+        assertEquals( t1_1_t1.postValue, dobj.getString( t1_1_t1.tag));
+        assertEquals( t1_0_t2.postValue, dobj.getString( t1_0_t2.tag));
+        assertEquals( t1_1_t2.postValue, dobj.getString( t1_1_t2.tag));
+    }
+
+    /**
      * Inspired by DE-40
      * Note precision is rounded to milliseconds.
      */
