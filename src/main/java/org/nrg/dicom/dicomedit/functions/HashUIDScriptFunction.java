@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.UIDValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -25,7 +26,6 @@ import java.util.List;
  * @author David Maffitt david.maffitt@wustl.edu { modifications for migration to DE5, antlr4. }
  * @author Kevin A. Archie karchie@wustl.edu
  * @author Gunter Zeilinger gunterze@gmail.com { original dcm4che implementation of UUID-to-UID conversion }
- *
  */
 public class HashUIDScriptFunction extends AbstractScriptFunction {
     public HashUIDScriptFunction() {
@@ -37,8 +37,7 @@ public class HashUIDScriptFunction extends AbstractScriptFunction {
         if (values.isEmpty()) {
             throw new ScriptEvaluationException("usage: hashUID[string-to-hash {, optional algorithm-name} ]");
         }
-
-        final Value value = values.get(0);
-        return value instanceof UIDValue ? ((UIDValue) value).hashUIDValue() : UIDValue.getHashedUIDValue(value);
+        final String valueString = (values.get(0).asObject() instanceof TagPath) ? dicomObject.getString((TagPath) values.get(0).asObject()) : values.get(0).asString();
+        return UIDValue.getHashedUIDValue(valueString);
     }
 }

@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.dicomedit.TestUtils.*;
@@ -264,6 +265,35 @@ public class TestShiftDateTimeByIncrementFunction {
 
     }
 
+    @Test(expected = ScriptEvaluationRuntimeException.class)
+    public void testNotADateTimeString() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        TestTag t1 = new TestTag( 0x00189516, "dateTime");
+
+        put(dobj, t1);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+
+        String script = "(0018,9516) := shiftDateTimeByIncrement[(0018,9516), \"10\"]\n" ;
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+    }
+
+    @Test(expected = ScriptEvaluationRuntimeException.class)
+    public void testMissingDateTimeString() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        TestTag t1 = new TestTag( 0x00189516, "dateTime");
+
+        String script = "(0018,9516) := shiftDateTimeByIncrement[(0018,9516), \"10\"]\n" ;
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+    }
 
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());

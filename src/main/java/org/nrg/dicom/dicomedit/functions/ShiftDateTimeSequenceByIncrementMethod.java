@@ -88,7 +88,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
                 arguments = null;
         }
 
-        MessageFormat message = new MessageFormat("shiftDateTimeByIncrement illegal arguments: '{0}'. Expect increment-in-seconds, tagpath-string");
+        MessageFormat message = new MessageFormat("shiftDateTimeByIncrement illegal arguments: ''{0}''. Expect increment-in-seconds, tagpath-string");
         throw new ScriptEvaluationRuntimeException(message.format(arguments));
     }
 

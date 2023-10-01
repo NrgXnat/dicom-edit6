@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.dicomedit.DateTimeShifter;
 import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
@@ -31,13 +32,12 @@ public class ShiftDateTimeByIncrementFunction extends AbstractScriptFunction {
             throw new ScriptEvaluationException("usage: shiftDateTimeByIncrement[src-date increment-in-seconds ]");
         }
 
-        if( ! (values.get(0).asObject() instanceof TagPath)) {
-            String msg = String.format("First argument must be a tagpath: %s", values.get(0));
-            throw new ScriptEvaluationException( msg);
-        }
-        TagPath tagPath = (TagPath) values.get(0).asObject();
-        String dateTimeString = dicomObject.getString( tagPath);
+        final String dateTimeString = (values.get(0).asObject() instanceof TagPath) ? dicomObject.getString((TagPath) values.get(0).asObject()) : values.get(0).asString();
         final int increment = values.get(1).asInteger();
+
+        if(StringUtils.isEmpty( dateTimeString)) {
+            throw new ScriptEvaluationException("DateTime value is null or blank. Expected yyyyMMdd");
+        }
 
         try {
             DateTimeShifter shifter = new DefaultDateTimeShifter( dateTimeString);

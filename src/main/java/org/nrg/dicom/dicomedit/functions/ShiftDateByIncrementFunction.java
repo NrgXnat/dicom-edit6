@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.tags.TagPath;
@@ -41,21 +42,19 @@ public class ShiftDateByIncrementFunction extends AbstractScriptFunction {
         final int increment = values.get(1).asInteger();
 
         String shiftedDate;
-        if( dateString == null || dateString.isEmpty()) {
-            shiftedDate = dateString;
+        if(StringUtils.isEmpty( dateString)) {
+            throw new ScriptEvaluationException("Date value is null or blank. Expected yyyyMMdd");
         }
-        else {
-            try {
-                final Date date = df.parse(dateString);
-                Calendar c = Calendar.getInstance();
-                c.setTime(date);
-                c.add(Calendar.DATE, increment);
+        try {
+            final Date date = df.parse(dateString);
+            Calendar c = Calendar.getInstance();
+            c.setTime(date);
+            c.add(Calendar.DATE, increment);
 
-                shiftedDate = df.format(c.getTime());
+            shiftedDate = df.format(c.getTime());
 
-            } catch (ParseException e) {
-                throw new ScriptEvaluationException(MessageFormat.format("Failed to parse date '{0}'. Expected yyyyMMdd", dateString), e);
-            }
+        } catch (ParseException e) {
+            throw new ScriptEvaluationException(MessageFormat.format("Failed to parse date ''{0}''. Expected yyyyMMdd", dateString), e);
         }
         return new ConstantValue(shiftedDate);
     }
