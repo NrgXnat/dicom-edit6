@@ -35,8 +35,8 @@ public class ReplaceRecurringValueVisitor extends DicomObjectVisitor {
     /**
      * Construct the visitor from a Map. Use the default replacement value.
      *
-     * @param knownValueMap Provides both the set of tagPaths to ignore, knownValueMap.values() and the set of
-     *                      values-to-be-replaced, knownValueMap.keySet();
+     * @param knownValueMap Provides both the set of tagPaths to ignore, knownValueMap.keySet() and the set of
+     *                      values-to-be-replaced, knownValueMap.values();
      */
     public ReplaceRecurringValueVisitor(Map<TagPath, String> knownValueMap) {
         this(knownValueMap, DEFAULT_REPLACEMENT_VALUE);
@@ -47,8 +47,8 @@ public class ReplaceRecurringValueVisitor extends DicomObjectVisitor {
     /**
      * Construct the visitor from a map. Use the supplied replacement value.
      *
-     * @param knownValueMap     Provides both the set of tagPaths to ignore, knownValueMap.values() and the set of
-     *                          values-to-be-replaced, knownValueMap.keySet();
+     * @param knownValueMap     Provides both the set of tagPaths to ignore, knownValueMap.keySet() and the set of
+     *                          values-to-be-replaced, knownValueMap.values();
      * @param replacementString The value replacing old values.
      */
     public ReplaceRecurringValueVisitor(Map<TagPath, String> knownValueMap, String replacementString) {

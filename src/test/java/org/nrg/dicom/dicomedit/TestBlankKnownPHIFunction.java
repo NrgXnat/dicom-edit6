@@ -41,8 +41,8 @@ public class TestBlankKnownPHIFunction {
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         dobj = sa.apply(dobj);
 
-        assertFalse( StringUtils.isEmpty( dobj.getString( t0.tag)));
-        assertFalse( StringUtils.isEmpty( dobj.getString( t1.tag)));
+        assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
+        assertTrue( StringUtils.isEmpty( dobj.getString( t1.tag)));
         assertTrue( StringUtils.isEmpty( dobj.getString( t2.tag)));
         assertTrue( StringUtils.isEmpty( dobj.getString( t3.tag)));
     }
@@ -82,8 +82,8 @@ public class TestBlankKnownPHIFunction {
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         dobj = sa.apply(dobj);
 
-        assertFalse( StringUtils.isEmpty( dobj.getString( t0.tag)));
-        assertFalse( StringUtils.isEmpty( dobj.getString( t1.tag)));
+        assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
+        assertTrue( StringUtils.isEmpty( dobj.getString( t1.tag)));
         assertTrue( StringUtils.isEmpty( dobj.getString( t2.tag)));
         assertTrue( StringUtils.isEmpty( dobj.getString( t3.tag)));
         assertEquals( t4_0_t1.postValue, dobj.getString( t4_0_t1.tag));

@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.apache.commons.lang3.StringUtils;
+import org.nrg.dicom.dicomedit.ReplaceKnownValueVisitor;
 import org.nrg.dicom.dicomedit.ReplaceRecurringValueVisitor;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.tags.TagPath;
@@ -47,8 +48,11 @@ public class BlankKnownPHI extends AbstractScriptFunction {
             }
         }
 
-        ReplaceRecurringValueVisitor replaceRecurringValueVisitor = new ReplaceRecurringValueVisitor(valueMap);
-        replaceRecurringValueVisitor.visit(dicomObject);
+        // This version does not blank originating tags.
+//        ReplaceRecurringValueVisitor visitor = new ReplaceRecurringValueVisitor(valueMap);
+        // This version blanks all tags
+        ReplaceKnownValueVisitor visitor = new ReplaceKnownValueVisitor(valueMap.values());
+        visitor.visit(dicomObject);
 
         return new ConstantValue(AbstractMizerValue.VOID);
     }
