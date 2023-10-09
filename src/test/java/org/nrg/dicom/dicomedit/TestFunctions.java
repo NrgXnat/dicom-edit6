@@ -9,7 +9,6 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
@@ -35,7 +34,6 @@ public class TestFunctions {
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Test
-    @Ignore
     public void testGetURLFunction() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
