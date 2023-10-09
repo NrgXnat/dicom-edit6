@@ -2,6 +2,7 @@ package org.nrg.dicom.dicomedit.defaultDateTimeShifter;
 
 import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.dicomedit.DateTimeShifter;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 
 import javax.annotation.Nullable;
 import java.time.OffsetDateTime;
@@ -42,7 +43,7 @@ public class DefaultDateTimeShifter implements DateTimeShifter {
     public DefaultDateTimeShifter( @Nullable String dateTimeAsString ) {
         this.midPointDateTimeFactory = new MidPointDateTimeFactory();
         this.dateTimeString = DateTimeStringFactory.fromString( dateTimeAsString)
-                .orElseThrow( () -> new IllegalArgumentException( String.format( "Failed to parse DICOM dateTime string '%s'", dateTimeAsString)));
+                .orElseThrow( () -> new ScriptEvaluationRuntimeException( String.format( "Failed to parse DICOM dateTime string '%s'", dateTimeAsString)));
         this.offsetDateTime = midPointDateTimeFactory.dateTime( dateTimeString);
     }
 
@@ -103,4 +104,28 @@ public class DefaultDateTimeShifter implements DateTimeShifter {
         return formatDateTimeString( offsetDateTime.plusSeconds( shiftInSeconds));
     }
 
+    @Override
+    public String shiftByDays( long shiftInDays) {
+        return shift( shiftInDays, "days");
+    }
+
+    @Override
+    public String shift(long increment, String incrementUnits) {
+        switch (incrementUnits.toLowerCase()) {
+            case "seconds":
+                return formatDateTimeString( offsetDateTime.plusSeconds( increment));
+            case "minutes":
+                return formatDateTimeString( offsetDateTime.plusMinutes( increment));
+            case "hours":
+                return formatDateTimeString( offsetDateTime.plusHours( increment));
+            case "days":
+                return formatDateTimeString( offsetDateTime.plusDays( increment));
+            case "months":
+                return formatDateTimeString( offsetDateTime.plusMonths( increment));
+            case "years":
+                return formatDateTimeString( offsetDateTime.plusYears( increment));
+            default:
+                throw new ScriptEvaluationRuntimeException("Unknown units to shift DateTime: " + incrementUnits);
+        }
+    }
 }

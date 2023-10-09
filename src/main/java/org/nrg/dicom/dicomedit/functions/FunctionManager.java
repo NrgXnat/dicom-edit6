@@ -20,7 +20,6 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.Constructor;
 import java.text.MessageFormat;
 import java.util.HashMap;
 import java.util.List;
@@ -60,6 +59,7 @@ public class FunctionManager {
             register( new RetainPrivateTagsScriptFunction());
             register( new LookupFunction());
             register( new ShiftDateByIncrementFunction());
+            register( new ShiftDateTimeListByIncrementFunction());
             register( new ShiftDateTimeByIncrementFunction());
             register( new ShiftDateTimeSequenceByIncrementMethod());
             register( new MapUIDFunction());
