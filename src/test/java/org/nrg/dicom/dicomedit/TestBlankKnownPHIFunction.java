@@ -92,8 +92,33 @@ public class TestBlankKnownPHIFunction {
         assertTrue( StringUtils.isEmpty( dobj.getString( t4_1_t2.tag)));
     }
 
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
+    @Test()
+    public void testWildcard() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        TestTag t0 = new TestTag( 0x00100010, "PatientName","");
+        TestTag t1 = new TestTag( 0x00080050, "AccessionNumber","");
+        TestTag t2 = new TestTag( 0x00089201, "PatientName", "");
+        TestTag t3 = new TestTag( 0x00089203, "AccessionNumber", "");
+
+        put( dobj, t0);
+        put( dobj, t1);
+        put( dobj, t2);
+        put( dobj, t3);
+
+        assertEquals( t0.initialValue, dobj.getString( t0.tag));
+        assertEquals( t1.initialValue, dobj.getString( t1.tag));
+        assertEquals( t2.initialValue, dobj.getString( t2.tag));
+        assertEquals( t3.initialValue, dobj.getString( t3.tag));
+
+        final String script = "blankKnownPHI[(0008,920X)]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
+        assertTrue( StringUtils.isEmpty( dobj.getString( t1.tag)));
+        assertTrue( StringUtils.isEmpty( dobj.getString( t2.tag)));
+        assertTrue( StringUtils.isEmpty( dobj.getString( t3.tag)));
     }
 
 }
