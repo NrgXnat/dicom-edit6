@@ -521,12 +521,12 @@ public class TestDeleteStatement {
         TestUtils.TestSeqTag t1_1_t2 = new TestUtils.TestSeqTag(new int[]{0x00180026,1,0x00180034}, "t1_1_t2");
 
         TestUtils.TestSeqTag t2_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209164}, "t2_0_t1");
-        TestUtils.TestSeqTag t2_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209165}, "t2_0_t2");
-        TestUtils.TestSeqTag t2_0_t3 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209167}, "t2_0_t3");
+        TestUtils.TestSeqTag t2_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209213}, "t2_0_t2");
+        TestUtils.TestSeqTag t2_0_t3 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209238}, "t2_0_t3");
         TestUtils.TestSeqTag t2_0_t4 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209421}, "t2_0_t4");
         TestUtils.TestSeqTag t2_1_t1 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209164}, "t2_1_t1");
-        TestUtils.TestSeqTag t2_1_t2 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209165}, "t2_1_t2");
-        TestUtils.TestSeqTag t2_1_t3 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209167}, "t2_1_t3");
+        TestUtils.TestSeqTag t2_1_t2 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209213}, "t2_1_t2");
+        TestUtils.TestSeqTag t2_1_t3 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209238}, "t2_1_t3");
         TestUtils.TestSeqTag t2_1_t4 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209421}, "t2_1_t4");
 
         TestUtils.TestSeqTag t3_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00400260,0,0x00080100}, "t3_0_t1");

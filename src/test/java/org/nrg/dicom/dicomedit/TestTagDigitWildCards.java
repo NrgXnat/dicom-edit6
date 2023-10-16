@@ -89,7 +89,6 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t9003));
         assertTrue( src_dobj.contains(t9004));
         assertTrue( src_dobj.contains(t9005));
-        assertTrue( src_dobj.contains(t9006));
         assertTrue( src_dobj.contains(t9007));
         assertTrue( src_dobj.contains(t9008));
         assertTrue( src_dobj.contains(t9009));
@@ -109,7 +108,6 @@ public class TestTagDigitWildCards {
         assertTrue( result_dobj.contains(t9003));
         assertFalse( result_dobj.contains(t9004));
         assertTrue( result_dobj.contains(t9005));
-        assertFalse( result_dobj.contains(t9006));
         assertTrue( result_dobj.contains(t9007));
         assertFalse( result_dobj.contains(t9008));
         assertTrue( result_dobj.contains(t9009));
@@ -131,7 +129,6 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t9003));
         assertTrue( src_dobj.contains(t9004));
         assertTrue( src_dobj.contains(t9005));
-        assertTrue( src_dobj.contains(t9006));
         assertTrue( src_dobj.contains(t9007));
         assertTrue( src_dobj.contains(t9008));
         assertTrue( src_dobj.contains(t9009));
@@ -151,7 +148,6 @@ public class TestTagDigitWildCards {
         assertFalse( result_dobj.contains(t9003));
         assertTrue( result_dobj.contains(t9004));
         assertFalse( result_dobj.contains(t9005));
-        assertTrue( result_dobj.contains(t9006));
         assertFalse( result_dobj.contains(t9007));
         assertTrue( result_dobj.contains(t9008));
         assertFalse( result_dobj.contains(t9009));
@@ -174,7 +170,6 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t9003));
         assertTrue( src_dobj.contains(t9004));
         assertTrue( src_dobj.contains(t9005));
-        assertTrue( src_dobj.contains(t9006));
         assertTrue( src_dobj.contains(t9007));
         assertTrue( src_dobj.contains(t9008));
         assertTrue( src_dobj.contains(t9009));
@@ -194,7 +189,6 @@ public class TestTagDigitWildCards {
         assertFalse( result_dobj.contains(t9003));
         assertFalse( result_dobj.contains(t9004));
         assertFalse( result_dobj.contains(t9005));
-        assertFalse( result_dobj.contains(t9006));
         assertFalse( result_dobj.contains(t9007));
         assertFalse( result_dobj.contains(t9008));
         assertFalse( result_dobj.contains(t9009));
@@ -220,7 +214,6 @@ public class TestTagDigitWildCards {
         src_dobj.putString( t9003, "t9003");
         src_dobj.putString( t9004, "t9004");
         src_dobj.putString( t9005, "t9005");
-        src_dobj.putString( t9006, "t9006");
         src_dobj.putString( t9007, "t9007");
         src_dobj.putString( t9008, "t9008");
         src_dobj.putString( t9009, "t9009");

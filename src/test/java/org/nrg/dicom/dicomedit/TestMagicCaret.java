@@ -14,50 +14,31 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
 
-/**
- * Run tests for issue DE-10 (Attempting to access elements with private creator IDs that do not exist in the
- * DICOM object cause DicomEdit to create the IDs).
- *
- */
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
+import static org.nrg.dicom.dicomedit.TestUtils.bytes;
+
 public class TestMagicCaret {
 
-    /**
-     * Test for DE10.
-     *
-     * @throws MizerException
-     */
     @Test
     public void testHappy() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        TestTag t1 = new TestTag( 0x00100010, "Doe^John^^^", "Handsome!");
+        put( dobj, t1);
 
         String script =
                 "sPatientName := (0010,0010)" +
-                "sPatientName = \"DAN^SAMBER^^^\" ? (0010,0010) := \"Handsome!\" : (0010,0010) := \"Ugly!!\"\n";
+                "sPatientName = \"Doe^John\" ? (0010,0010) := \"Handsome!\" : (0010,0010) := \"Ugly!!\"\n";
 
-        final DicomObjectI src_dobj = createTestObject();
-
-        assertEquals( src_dobj.getString( p0), "DAN^SAMBER^^^");
+        assertEquals( "Doe^John", dobj.getString( t1.tag));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        dobj = sa.apply(dobj);
 
-        assertEquals( src_dobj.getString( p0), "Handsome!");
+        assertEquals(  t1.postValue,  dobj.getString( t1.tag));
     }
 
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
-
-    private DicomObjectI createTestObject() {
-        final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
-
-        src_dobj.putString(p0, "DAN^SAMBER^^^");
-        return src_dobj;
-    }
-
-    private int[] p0 = {0x00100010};
 }
