@@ -37,7 +37,7 @@ public class TestNormalizeStringFunction {
     public void suppliedReplacementString() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        TestTag t1 = new TestTag(0x00080080, "Søme Institution", "S_me Institution");
+        TestTag t1 = new TestTag(0x00080080, "Søme Institution", "S_foo_me Institution");
         TestTag t2 = new TestTag(0x00100010, "Påti´ntName", "P_ti_ntName");
 
         put(dobj, t1);
