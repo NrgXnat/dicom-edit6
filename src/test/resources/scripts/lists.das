@@ -85,6 +85,6 @@ privateTagsToRetain := { \
 
 retainPrivateTags[ privateTagsToRetain]
 
-// anonymizePatientAge[]
+anonymizePatientAge[]
 
 

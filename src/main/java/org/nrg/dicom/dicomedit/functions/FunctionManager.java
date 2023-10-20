@@ -72,6 +72,7 @@ public class FunctionManager {
             register( new BlankKnownPHI());
             register( new RemoveTagsFunction());
             register( new NormalizeStringFunction());
+            register( new AnonymizeAgeFunction());
 
             loadCustomFunctions();
         } catch (IOException e) {

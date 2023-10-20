@@ -48,6 +48,8 @@ public class TestListFunctions {
             TestTag t7 = new TestTag(0x00200010, "1", "new accession");  // StudyID
             TestTag t8 = new TestTag(0x00080080, "Some Institution");
 
+            TestTag pa = new TestTag(0x00101010, "090Y", "089Y");
+
             TestTag studyDescription = new TestTag(0x00081030, "St¨dy Deßcription", "St_dy De_cription");
             TestTag seriesDescription = new TestTag(0x0008103E, "S´riesDescriptiøn", "S_riesDescripti_n");
 
@@ -92,6 +94,8 @@ public class TestListFunctions {
             // put(dobj, t6);  This gets added
             put(dobj, t7);
 
+            put(dobj, pa);
+
             put(dobj, studyDescription);
             put(dobj, seriesDescription);
 
@@ -134,6 +138,8 @@ public class TestListFunctions {
             assertEquals(t5.initialValue, dobj.getString(t5.tag));
             assertFalse( dobj.contains( t6.tag));
             assertEquals(t7.initialValue, dobj.getString(t7.tag));
+
+            assertEquals(pa.initialValue, dobj.getString(pa.tag));
 
             assertEquals(studyDescription.initialValue, dobj.getString(studyDescription.tag));
             assertEquals(seriesDescription.initialValue, dobj.getString(seriesDescription.tag));
@@ -180,6 +186,8 @@ public class TestListFunctions {
             assertEquals(t5.postValue, dobj.getString(t5.tag));
             assertEquals(t6.postValue, dobj.getString(t6.tag));
             assertEquals(t7.postValue, dobj.getString(t7.tag));
+
+            assertEquals(pa.postValue, dobj.getString(pa.tag));
 
             assertEquals(studyDescription.postValue, dobj.getString(studyDescription.tag));
             assertEquals(seriesDescription.postValue, dobj.getString(seriesDescription.tag));

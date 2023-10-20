@@ -1,0 +1,82 @@
+/*
+ * DicomEdit: TestFunctions
+ * XNAT http://www.xnat.org
+ * Copyright (c) 2017, Washington University School of Medicine
+ * All Rights Reserved
+ *
+ * Released under the Simplified BSD.
+ */
+
+package org.nrg.dicom.dicomedit;
+
+import org.junit.Test;
+import org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
+
+import static org.junit.Assert.assertEquals;
+import static org.nrg.dicom.dicomedit.TestUtils.bytes;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
+
+/**
+ * Run tests of anonymizeAge function.
+ *
+ */
+public class TestAnonymizeAgeFunction {
+
+    @Test
+    public void testYoungster() throws MizerException {
+
+        TestTag youngster = new TestTag( 0x00101010, "063Y");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put( dobj, youngster);
+
+        assertEquals( youngster.initialValue, dobj.getString(youngster.tag));
+
+        String script = "anonymizePatientAge[]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( youngster.postValue, dobj.getString(youngster.tag));
+    }
+
+    @Test
+    public void testOldster() throws MizerException {
+
+        TestTag oldster = new TestTag( 0x00101010, "090Y", "089Y");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put( dobj, oldster);
+
+        assertEquals( oldster.initialValue, dobj.getString(oldster.tag));
+
+        String script = "anonymizePatientAge[]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( oldster.postValue, dobj.getString(oldster.tag));
+    }
+
+    @Test(expected = ScriptEvaluationRuntimeException.class)
+    public void testUnexpectedAgeFormat() throws MizerException {
+
+        TestTag weirdAge = new TestTag( 0x00101010, "45");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put( dobj, weirdAge);
+
+        assertEquals( weirdAge.initialValue, dobj.getString(weirdAge.tag));
+
+        String script = "anonymizePatientAge[]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+    }
+
+
+}
