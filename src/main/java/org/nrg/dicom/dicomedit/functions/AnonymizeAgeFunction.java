@@ -11,7 +11,10 @@ package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.objects.DicomObjectVisitor;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
@@ -26,19 +29,26 @@ public class AnonymizeAgeFunction extends AbstractScriptFunction {
 
     @Override
     public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
-        if( dicomObject.contains(PATIENT_AGE) && changePatientAge(dicomObject)) {
-            dicomObject.putString(PATIENT_AGE, "089Y");
-        }
+        DicomObjectVisitor visitor = new Visitor();
+        visitor.visit(dicomObject);
         return new ConstantValue(AbstractMizerValue.VOID);
     }
 
-    protected boolean changePatientAge(DicomObjectI dobj) {
+    protected boolean changeNeeded(DicomObjectI dobj) {
         String patientAgeString = dobj.getString(PATIENT_AGE);
         try {
             int age = Integer.parseInt(patientAgeString.substring(0,3));
             return age > 89;
         } catch (Exception e) {
             throw new ScriptEvaluationRuntimeException("Error parsing patient age: " + patientAgeString);
+        }
+    }
+
+    private class Visitor extends DicomObjectVisitor {
+        public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
+            if( dicomElement.tag() == PATIENT_AGE && changeNeeded(dicomObject)) {
+                dicomObject.putString(PATIENT_AGE, "089Y");
+            }
         }
     }
 }

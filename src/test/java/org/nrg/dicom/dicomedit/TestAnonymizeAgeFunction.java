@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
@@ -78,5 +79,34 @@ public class TestAnonymizeAgeFunction {
         dobj = sa.apply(dobj);
     }
 
+    @Test
+    public void testInSequences() throws MizerException {
+
+        TestTag t1 = new TestTag( 0x00101010, "090Y", "089Y");
+        TestTag p1c = new TestTag( 0x00130010, "pc1");
+        TestSeqTag p1_0_t1 = new TestSeqTag( new int[]{0x00131000,0,0x00101010}, "099Y", "089Y");
+        TestSeqTag p1_1_t1 = new TestSeqTag( new int[]{0x00131000,1,0x00101010}, "063Y");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put( dobj, t1);
+        put( dobj, p1c);
+        put( dobj, p1_0_t1);
+        put( dobj, p1_1_t1);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+        assertEquals( p1c.initialValue, dobj.getString(p1c.tag));
+        assertEquals( p1_0_t1.initialValue, dobj.getString(p1_0_t1.tag));
+        assertEquals( p1_1_t1.initialValue, dobj.getString(p1_1_t1.tag));
+
+        String script = "anonymizePatientAge[]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+        assertEquals( p1c.postValue, dobj.getString(p1c.tag));
+        assertEquals( p1_0_t1.postValue, dobj.getString(p1_0_t1.tag));
+        assertEquals( p1_1_t1.postValue, dobj.getString(p1_1_t1.tag));
+    }
 
 }
