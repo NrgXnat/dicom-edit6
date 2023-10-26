@@ -9,6 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
+import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.dicomedit.DateTimeShifter;
 import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
@@ -47,15 +48,18 @@ public class ShiftDateTimeListByIncrementFunction extends AbstractScriptFunction
     }
 
     protected String getShiftedDate( String dateString, int increment, String incrementUnits) {
-        DateTimeShifter shifter = new DefaultDateTimeShifter( dateString);
-        String shiftedDate = shifter.shift( increment, incrementUnits);
-        return shiftedDate;
+        if(StringUtils.isEmpty( dateString)) {
+            return dateString;
+        } else {
+            DateTimeShifter shifter = new DefaultDateTimeShifter(dateString);
+            return shifter.shift(increment, incrementUnits);
+        }
     }
 
     private class Visitor extends DicomObjectVisitor {
-        private List<TagPath> specifiedTagPaths;
-        private int increment;
-        private String incrementUnits;
+        private final List<TagPath> specifiedTagPaths;
+        private final int increment;
+        private final String incrementUnits;
         public Visitor( List<TagPath> specifiedTagPaths, int increment, String incrementUnits) {
             this.specifiedTagPaths = Collections.unmodifiableList(new ArrayList<>(specifiedTagPaths));
             this.increment = increment;

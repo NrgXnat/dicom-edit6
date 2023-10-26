@@ -11,7 +11,6 @@ package org.nrg.dicom.dicomedit.functions;
 
 import org.nrg.dicom.dicomedit.FindKnownValueVisitor;
 import org.nrg.dicom.dicomedit.ReplaceKnownValueVisitor;
-import org.nrg.dicom.dicomedit.ReplaceRecurringValueVisitor;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
@@ -20,7 +19,6 @@ import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class BlankKnownPHI extends AbstractScriptFunction {
 
@@ -30,11 +28,7 @@ public class BlankKnownPHI extends AbstractScriptFunction {
 
     @Override
     public Value apply(List<Value> values, DicomObjectI dicomObject) {
-        List<TagPath> specifiedTagPaths = flattenValueList(values).stream()
-                .filter(value -> value.asObject() instanceof TagPath)
-                .map( value -> (TagPath)value.asObject())
-                .collect(Collectors.toList());
-        FindKnownValueVisitor findKnownValueVisitor = new FindKnownValueVisitor( specifiedTagPaths);
+        FindKnownValueVisitor findKnownValueVisitor = new FindKnownValueVisitor( getTagPaths(values));
         Map<TagPath, String> valueMap = findKnownValueVisitor.getKnownValues( dicomObject);
 
         // This version does not blank originating tags.

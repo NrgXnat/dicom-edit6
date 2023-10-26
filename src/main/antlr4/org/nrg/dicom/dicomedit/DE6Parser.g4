@@ -57,7 +57,7 @@ valuelist
 argument
     : number       # numberArgument
     | variable     # variableArgument
-    | STRING       # stringArgument
+    | string       # stringArgument
     | tagpath      # tagpathArgument
     | function     # functionArgument
     | list         # listArgument
@@ -105,7 +105,7 @@ removeAllPrivateTags : REMOVE_ALL_PRIVATE_TAGS ;
 
 version : VERSION_WORD STRING ;
 
-list_element : STRING | number | tagpath | variable | list;
+list_element : string | number | tagpath | variable | list;
 list : L_BRACE ((COMMENT NEWLINE) | list_element COMMA? COMMENT?)* R_BRACE ;
 
 tag : public_tag | pvt_tag;

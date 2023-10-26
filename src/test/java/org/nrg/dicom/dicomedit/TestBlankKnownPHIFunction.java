@@ -5,8 +5,9 @@ import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.test.workers.resources.ResourceManager;
 
-import java.io.ByteArrayInputStream;
+import java.io.File;
 
 import static org.junit.Assert.*;
 import static org.nrg.dicom.dicomedit.TestUtils.*;
@@ -16,7 +17,6 @@ public class TestBlankKnownPHIFunction {
     /**
      * blankKnownPHI also blanks the tags that are the source of the PHI.
      *
-     * @throws MizerException
      */
     @Test()
     public void testBlankKnownPHI() throws MizerException {
@@ -121,4 +121,56 @@ public class TestBlankKnownPHIFunction {
         assertTrue( StringUtils.isEmpty( dobj.getString( t3.tag)));
     }
 
+    @Test
+    public void testVariableArgWithString() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        TestTag t0 = new TestTag( 0x00189020, "SomeValue","");
+
+        put( dobj, t0);
+
+        assertEquals( t0.initialValue, dobj.getString( t0.tag));
+
+        final String script = "tag_to_remove := \"(0018,9020)\"\n" +
+                "blankKnownPHI[tag_to_remove]";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
+    }
+
+    @Test
+    public void testStringArg() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        TestTag t0 = new TestTag( 0x00189020, "SomeValue","");
+
+        put( dobj, t0);
+
+        assertEquals( t0.initialValue, dobj.getString( t0.tag));
+
+        final String script = "tag_to_remove := blankKnownPHI[\"(0018,9020)\"]";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
+    }
+    private static final ResourceManager _resourceManager = ResourceManager.getInstance();
+    private static final File watermelon = _resourceManager.getTestResourceFile("dicom/IM_0001");
+
+    @Test
+    public void testWatermelon() {
+        try {
+            DicomObjectI dobj = DicomObjectFactory.newInstance(watermelon);
+
+            final RestrictedScriptApplicator sa = new BaseScriptApplicator(resourceFileInputStream("scripts/lists.das"));
+            dobj = sa.apply(dobj);
+
+            assertTrue( true);
+
+        } catch( Exception e) {
+            e.printStackTrace();
+            fail( "Unexpected exception: " + e);
+        }
+    }
 }

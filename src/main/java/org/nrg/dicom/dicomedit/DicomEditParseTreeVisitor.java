@@ -302,32 +302,6 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return new ConstantValue(tag);
     }
 
-    /**
-     * Map the private tag context into a private tag in block 00. This "generic"
-     * private tag will then need to be resolved into its actual block in the dicom object.
-     *
-     * @param ctx
-     * @return
-     */
-    private int getGenericPrivateTag(DE6Parser.Pvt_tagContext ctx) {
-        String group = ctx.PVT_GROUP().getText();
-        group = group.substring(1);  // strip leading '('
-        String element = ctx.PVT_ELEMENT().getText();
-        element = element.substring(0, element.length() - 1);  // strip trailing ')'
-
-        String subindex = element.substring(element.indexOf("]") + 1);
-
-        return Integer.parseInt(group + "00" + subindex, 16);
-    }
-
-    private String getPrivateTagCreatorID(DE6Parser.Pvt_tagContext ctx) {
-        String element = ctx.PVT_ELEMENT().getText();
-
-        String pvtCreator = element.substring(1, element.indexOf("]"));
-
-        return pvtCreator;
-    }
-
     @Override
     public Value visitFunction(DE6Parser.FunctionContext ctx) {
         Value value;
@@ -432,6 +406,12 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return new ConstantValue(ctx.getText());
     }
 
+    @Override
+    public Value visitString(DE6Parser.StringContext ctx) {
+        // remove beginning and ending quotes.
+        return new ConstantValue(ctx.getText().replaceAll("^\"|\"$", ""));
+    }
+
     /**
      * Return the value at the tagpath, not the tagpath itself, when a tagpath is a value.
      * (see visitTagPathArgument).
@@ -475,8 +455,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
 
     private Value evaluateFunction(String functionName, List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException {
         FunctionManager functionManager = FunctionManager.getInstance();
-        Value v = functionManager.execute(functionName, args, dicomObject);
-        return v;
+        return functionManager.execute(functionName, args, dicomObject);
     }
 
     @Override
@@ -500,7 +479,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     public Value visitConditional_statement(DE6Parser.Conditional_statementContext ctx) {
         Value condition = visit(ctx.condition());
         Value v = VOID;
-        if (condition.asBoolean() == true) {
+        if (condition.asBoolean()) {
             v = visit(ctx.action(0));
         } else {
             if (ctx.action().size() == 2) {
@@ -539,16 +518,16 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         final boolean equals;
         switch (op) {
             case "=":
-                equals = (s1 != null) ? s1.equals(s2) : false;
+                equals = s1 != null && s1.equals(s2);
                 break;
             case "!=":
-                equals = (s1 != null) ? !s1.equals(s2) : true;
+                equals = s1 == null || !s1.equals(s2);
                 break;
             case "~":
-                equals = (s1 != null) ? s1.matches(s2) : false;
+                equals = s1 != null && s1.matches(s2);
                 break;
             case "!~":
-                equals = (s1 != null) ? !s1.matches(s2) : true;
+                equals = s1 == null || !s1.matches(s2);
                 break;
             default:
                 equals = false;
