@@ -5,6 +5,7 @@ import org.nrg.dicom.dicomedit.DateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 
 import javax.annotation.Nullable;
+import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeFormatterBuilder;
@@ -127,5 +128,10 @@ public class DefaultDateTimeShifter implements DateTimeShifter {
             default:
                 throw new ScriptEvaluationRuntimeException("Unknown units to shift DateTime: " + incrementUnits);
         }
+    }
+
+    @Override
+    public String shift(Duration duration) {
+        return formatDateTimeString( offsetDateTime.plus(duration));
     }
 }

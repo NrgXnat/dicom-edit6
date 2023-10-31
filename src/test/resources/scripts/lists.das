@@ -53,7 +53,7 @@ blankKnownPHI[ tagsToRemove, tagsWithValuesToHunt]
 (0010,0020) := patientID
 
 // IssuerOfPatientID
-(0010,0021) ?= "BMEII"
+(0010,0021) ?= "PIDIssuer"
 
 // timezoneOffsetFromUTC ?= "-0500"
 (0008,0201)  ?= "-0500"

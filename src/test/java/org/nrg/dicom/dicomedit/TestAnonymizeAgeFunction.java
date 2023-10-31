@@ -26,6 +26,9 @@ import static org.nrg.dicom.dicomedit.TestUtils.put;
  *
  */
 public class TestAnonymizeAgeFunction {
+    private static final int PATIENT_AGE = 0x00101010;
+    private static final int PATIENT_DOB = 0x00100030;
+    private static final int STUDY_DATE = 0x00080020;
 
     @Test
     public void testYoungster() throws MizerException {
@@ -63,7 +66,7 @@ public class TestAnonymizeAgeFunction {
         assertEquals( oldster.postValue, dobj.getString(oldster.tag));
     }
 
-    @Test(expected = ScriptEvaluationRuntimeException.class)
+    @Test(expected = IllegalArgumentException.class)
     public void testUnexpectedAgeFormat() throws MizerException {
 
         TestTag weirdAge = new TestTag( 0x00101010, "45");
@@ -76,7 +79,7 @@ public class TestAnonymizeAgeFunction {
         String script = "anonymizePatientAge[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        sa.apply(dobj);
     }
 
     @Test
@@ -85,7 +88,7 @@ public class TestAnonymizeAgeFunction {
         TestTag t1 = new TestTag( 0x00101010, "090Y", "089Y");
         TestTag p1c = new TestTag( 0x00130010, "pc1");
         TestSeqTag p1_0_t1 = new TestSeqTag( new int[]{0x00131000,0,0x00101010}, "099Y", "089Y");
-        TestSeqTag p1_1_t1 = new TestSeqTag( new int[]{0x00131000,1,0x00101010}, "063Y");
+        TestSeqTag p1_1_t1 = new TestSeqTag( new int[]{0x00131000,1,0x00101010}, "099Y", "089Y");
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
         put( dobj, t1);
@@ -107,6 +110,32 @@ public class TestAnonymizeAgeFunction {
         assertEquals( p1c.postValue, dobj.getString(p1c.tag));
         assertEquals( p1_0_t1.postValue, dobj.getString(p1_0_t1.tag));
         assertEquals( p1_1_t1.postValue, dobj.getString(p1_1_t1.tag));
+    }
+
+    @Test
+    public void testDOB() throws MizerException {
+
+        TestTag age = new TestTag( PATIENT_AGE, "100Y", "089Y");
+        TestTag dob = new TestTag( PATIENT_DOB, "19230315", "19340316");
+        TestTag studydate = new TestTag( STUDY_DATE, "20230315");
+
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put( dobj, age);
+        put( dobj, dob);
+        put( dobj, studydate);
+
+        assertEquals( age.initialValue, dobj.getString(age.tag));
+        assertEquals( dob.initialValue, dobj.getString(dob.tag));
+        assertEquals( studydate.initialValue, dobj.getString(studydate.tag));
+
+        String script = "anonymizePatientAge[]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( age.postValue, dobj.getString(age.tag));
+        assertEquals( dob.postValue, dobj.getString(dob.tag));
+        assertEquals( studydate.postValue, dobj.getString(studydate.tag));
     }
 
 }
