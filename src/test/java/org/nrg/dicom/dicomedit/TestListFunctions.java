@@ -11,7 +11,7 @@ import static org.nrg.dicom.dicomedit.TestUtils.*;
 public class TestListFunctions {
 
     @Test
-    public void testAssignToExistingPublicTag() throws MizerException {
+    public void testListsScript() throws MizerException {
         try {
             DicomObjectI dobj = DicomObjectFactory.newInstance();
 
@@ -21,11 +21,11 @@ public class TestListFunctions {
             TestTag r3 = new TestTag(0x00380010, "AdmissionID");
             TestTag r4 = new TestTag(0x00081080, "AdmittingDiagnosesDescription");
 
-            TestTag u1 = new TestTag(0x00080014, "0.0.0", "2.25.290070988920337595058960832122557831312");     // InstanceCreatorUID
-            TestTag u2 = new TestTag(0x00080018, "1.2.3.4", "2.25.290070988920337595058960832122557831312");    // SOPInstanceUID
-            TestTag u3 = new TestTag(0x00081155, "1.3.1.1", "2.25.290070988920337595058960832122557831312");   // ReferencedSOPInstanceUID
-            TestTag u4 = new TestTag(0x0020000E, "1.2.3", "2.25.290070988920337595058960832122557831312");     // SeriesInstanceUID
-            TestTag u5 = new TestTag(0x0020000D, "1.2","2.25.290070988920337595058960832122557831312");        // StudyInstanceUID
+            TestTag u1 = new TestTag(0x00080014, "0.0.0", "2.25.179381058945121467305106941903336095433");     // InstanceCreatorUID
+            TestTag u2 = new TestTag(0x00080018, "1.2.3.4", "2.25.12977335313771255011876057319581175462");    // SOPInstanceUID
+            TestTag u3 = new TestTag(0x00081155, "1.3.1.1", "2.25.258602106693983065446800266265806686854");   // ReferencedSOPInstanceUID
+            TestTag u4 = new TestTag(0x0020000E, "1.2.3", "2.25.148370922854076938159295778886134140470");     // SeriesInstanceUID
+            TestTag u5 = new TestTag(0x0020000D, "1.2","2.25.171578026969864389535347314560684512280");        // StudyInstanceUID
 
             // dates, datetimes
             TestTag dt1 = new TestTag(0x00080020, "20230113", "20230112");   // StudyDate

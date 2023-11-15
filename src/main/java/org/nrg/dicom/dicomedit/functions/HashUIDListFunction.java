@@ -21,6 +21,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
+import static java.util.Arrays.stream;
 
 /**
  * Creates a one-way hash UID by first creating a Version 5 UUID (SHA-1 hash) from the provided string,
@@ -45,13 +48,14 @@ public class HashUIDListFunction extends AbstractScriptFunction {
                         logger.warn("Arguments must be TagPaths. Skipping {}", v);
                         break;
                     }
-                    TagPath tp = (TagPath) v.asObject();
-                    if (tp.isMatch(tagPath)) {
+                    TagPath tpArg = (TagPath) v.asObject();
+                    if (tpArg.isMatch(tagPath) && !tagPath.isPrivateCreatorID()) {
                         if( ! dicomElement.isUID()) {
                             logger.warn("Creating hashed UID for tag {} with VR = {}", dicomElement, dicomElement.getVRAsString());
                         }
-                        String uidString = dicomObject.getString(dicomElement.tag());
-                        dicomObject.putString(dicomElement.tag(), UIDValue.getHashedUID(uidString));
+                        String[] uidStrings = dicomObject.getStrings(dicomElement.tag());
+                        String[] hashedStrings = stream(uidStrings).map(UIDValue::getHashedUID).toArray(String[]::new);
+                        dicomObject.putStrings(dicomElement.tag(), hashedStrings);
                         return;
                     }
                 }

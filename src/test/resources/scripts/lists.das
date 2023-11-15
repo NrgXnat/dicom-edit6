@@ -32,7 +32,7 @@ tagsToOffsetDateTime := { \
 
 // tagsWithValuesToHunt are tags whose values contain PHI.
 tagsWithValuesToHunt := { \
-    tagsToHashUID, \
+//    tagsToHashUID, \
     (0008,0050), // AccessionNumber
     (0008,0080), // InstitutionName
     (0008,0090), // ReferringPhysicianName
