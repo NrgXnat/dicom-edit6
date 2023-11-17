@@ -20,9 +20,6 @@ import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Created by drm on 4/24/16.
- */
 public class FormatScriptFunction extends AbstractScriptFunction {
 
     public FormatScriptFunction() {
@@ -32,7 +29,7 @@ public class FormatScriptFunction extends AbstractScriptFunction {
     @Override
     public Value apply(List<Value> values, DicomObjectI dicomObject) {
         try {
-            List<Value> subList = values.subList(1, values.size());
+            List<Value> subList = flattenValueList(values.subList(1, values.size()));
             List<String> strings = new ArrayList<>( subList.size());
             for( Value v: subList) {
                 if( v.asObject() instanceof TagPath) {

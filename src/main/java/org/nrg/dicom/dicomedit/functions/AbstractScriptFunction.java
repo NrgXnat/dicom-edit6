@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import com.google.common.base.Joiner;
+import org.nrg.dicom.dicomedit.FindKnownValueVisitor;
 import org.nrg.dicom.dicomedit.TagPathFactory;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
@@ -23,7 +24,9 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
+import java.util.stream.Collectors;
 
 /**
  * Base class for all script functions
@@ -74,6 +77,22 @@ public abstract class AbstractScriptFunction {
             }
         }
         return flattenedValues;
+    }
+
+    protected List<String> asStrings(List<Value> values, DicomObjectI dicomObject) {
+        List<String> valuesAsStrings = new ArrayList<>();
+        // separate tagPaths
+        List<Value> valueList = flattenValueList(values);
+        Map<Boolean, List<Value>> groups = valueList.stream()
+                .collect(Collectors.partitioningBy(v -> v.asObject() instanceof TagPath));
+        // add non-tagPath values to list of strings.
+        groups.get(false).forEach(v -> valuesAsStrings.add(v.asString()));
+        // add the string values matching tagPaths.
+        List<TagPath> tagPaths = groups.get(true).stream().map(v -> (TagPath)v.asObject()).collect(Collectors.toList());
+        FindKnownValueVisitor valueVisitor = new FindKnownValueVisitor(tagPaths);
+        valuesAsStrings.addAll( valueVisitor.getKnownValues(dicomObject).values());
+
+        return valuesAsStrings;
     }
 
     /**

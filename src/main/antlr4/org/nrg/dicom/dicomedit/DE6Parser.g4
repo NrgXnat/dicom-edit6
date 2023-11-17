@@ -106,7 +106,7 @@ removeAllPrivateTags : REMOVE_ALL_PRIVATE_TAGS ;
 version : VERSION_WORD STRING ;
 
 list_comment : LIST_COMM;
-list_element : NEWLINE? (string | number | tagpath | variable | list);
+list_element : NEWLINE? (string | number | tagpath | variable | function | list);
 list_entry : list_element NEWLINE? (list_comment)? ;
 list : L_BRACE NEWLINE? (list_entry (COMMA list_entry)*)? NEWLINE? R_BRACE ;
 

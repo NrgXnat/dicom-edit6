@@ -69,10 +69,11 @@ public class FunctionManager {
             register( new MatchFunction());
             register( new IsMatchFunction());
             register( new AlterPixelsFunction());
-            register( new BlankKnownPHI());
             register( new RemoveTagsFunction());
             register( new NormalizeStringFunction());
             register( new ScalePatientAgeAndDobFromStudyDateFunction());
+            register( new CollectValues());
+            register( new BlankValues());
 
             loadCustomFunctions();
         } catch (IOException e) {

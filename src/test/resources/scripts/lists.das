@@ -40,7 +40,8 @@ tagsWithValuesToHunt := {
     (0010,0021) /* IssuerOfPatientID */
 }
 
-blankKnownPHI[ tagsToRemove, tagsWithValuesToHunt]
+knownPHI := collectValues[ tagsToRemove, tagsWithValuesToHunt]
+// blankKnownPHI[ tagsToRemove, tagsWithValuesToHunt]
 
 // accessionNumber is injected
 (0008,0050) := accessionNumber
@@ -86,3 +87,4 @@ retainPrivateTags[ privateTagsToRetain]
 
 scalePatientAgeAndDobFromStudyDate[]
 
+blankValues[ knownPHI]
