@@ -143,6 +143,97 @@ public class TestRemoveTagsFunction {
         assertFalse( dobj.contains(s1_1_t2.tag));
     }
 
+    /**
+     * Sequence contains 3 items. The entire contents of the second item are removed. The empty item remains.
+     * @throws MizerException
+     */
+    @Test
+    public void sequenceItemContents() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        TestSeqTag s1_0_t1 = new TestSeqTag(new int[]{0x00120064,0,0x00100010}, "s1_0_t1");
+        TestSeqTag s1_0_t2 = new TestSeqTag(new int[]{0x00120064,0,0x00100020}, "s1_0_t2");
+        TestSeqTag s1_1_t1 = new TestSeqTag(new int[]{0x00120064,1,0x00100010}, "s1_1_t1");
+        TestSeqTag s1_1_t2 = new TestSeqTag(new int[]{0x00120064,1,0x00100020}, "s1_1_t2");
+        TestSeqTag s1_2_t1 = new TestSeqTag(new int[]{0x00120064,2,0x00100010}, "s1_2_t1");
+        TestSeqTag s1_2_t2 = new TestSeqTag(new int[]{0x00120064,2,0x00100020}, "s1_2_t2");
+
+        put( dobj, s1_0_t1);
+        put( dobj, s1_1_t1);
+        put( dobj, s1_2_t1);
+        put( dobj, s1_0_t2);
+        put( dobj, s1_1_t2);
+        put( dobj, s1_2_t2);
+
+        assertEquals( s1_0_t1.initialValue, dobj.getString( s1_0_t1.tag));
+        assertEquals( s1_1_t1.initialValue, dobj.getString( s1_1_t1.tag));
+        assertEquals( s1_2_t1.initialValue, dobj.getString( s1_2_t1.tag));
+        assertEquals( s1_0_t2.initialValue, dobj.getString( s1_0_t2.tag));
+        assertEquals( s1_1_t2.initialValue, dobj.getString( s1_1_t2.tag));
+        assertEquals( s1_2_t2.initialValue, dobj.getString( s1_2_t2.tag));
+
+        String script = "tagsToRemove := {(0012,0064)[1]/(0010,00XX)}\n"
+                + "removeTags[tagsToRemove]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        dobj = sa.apply( dobj);
+
+        assertTrue(  dobj.contains(s1_0_t1.tag));
+        assertTrue(  dobj.contains(s1_0_t2.tag));
+        assertFalse( dobj.contains(s1_1_t1.tag));
+        assertFalse( dobj.contains(s1_1_t2.tag));
+        assertTrue(  dobj.contains(s1_2_t1.tag));
+        assertTrue(  dobj.contains(s1_2_t2.tag));
+        assertTrue(  dobj.getItem(new int[]{0x00120064,1}).isEmpty());
+    }
+
+    /**
+     * Sequence contains 3 items. The entire contents of the first item are removed. The empty item remains.
+     * @throws MizerException
+     */
+    @Test
+    public void sequenceItem() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        TestSeqTag s1_0_t1 = new TestSeqTag(new int[]{0x00120064,0,0x00100010}, "s1_0_t1");
+        TestSeqTag s1_0_t2 = new TestSeqTag(new int[]{0x00120064,0,0x00100020}, "s1_0_t2");
+        TestSeqTag s1_0_s1_0_t1 = new TestSeqTag(new int[]{0x00120064,0,0x00120064,0,0x00100020}, "s1_0_s1_0_t1");
+        TestSeqTag s1_1_t1 = new TestSeqTag(new int[]{0x00120064,1,0x00100010}, "s1_1_t1");
+        TestSeqTag s1_1_t2 = new TestSeqTag(new int[]{0x00120064,1,0x00100020}, "s1_1_t2");
+        TestSeqTag s1_2_t1 = new TestSeqTag(new int[]{0x00120064,2,0x00100010}, "s1_2_t1");
+        TestSeqTag s1_2_t2 = new TestSeqTag(new int[]{0x00120064,2,0x00100020}, "s1_2_t2");
+
+        put( dobj, s1_0_t1);
+        put( dobj, s1_0_t2);
+        put( dobj, s1_0_s1_0_t1);
+        put( dobj, s1_1_t1);
+        put( dobj, s1_1_t2);
+        put( dobj, s1_2_t1);
+        put( dobj, s1_2_t2);
+
+        assertEquals( s1_0_t1.initialValue, dobj.getString( s1_0_t1.tag));
+        assertEquals( s1_1_t1.initialValue, dobj.getString( s1_1_t1.tag));
+        assertEquals( s1_2_t1.initialValue, dobj.getString( s1_2_t1.tag));
+        assertEquals( s1_0_t2.initialValue, dobj.getString( s1_0_t2.tag));
+        assertEquals( s1_1_t2.initialValue, dobj.getString( s1_1_t2.tag));
+        assertEquals( s1_2_t2.initialValue, dobj.getString( s1_2_t2.tag));
+        assertEquals( s1_0_s1_0_t1.initialValue, dobj.getString( s1_0_s1_0_t1.tag));
+
+        String script = "tagsToRemove := {(0012,0064)[0]}\n"
+                + "removeTags[tagsToRemove]\n";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        dobj = sa.apply( dobj);
+
+        assertFalse( dobj.contains(s1_0_t1.tag));
+        assertFalse( dobj.contains(s1_0_t2.tag));
+        assertTrue(  dobj.contains(s1_1_t1.tag));
+        assertTrue(  dobj.contains(s1_1_t2.tag));
+        assertTrue(  dobj.contains(s1_2_t1.tag));
+        assertTrue(  dobj.contains(s1_2_t2.tag));
+        assertTrue(  dobj.getItem(new int[]{0x00120064,0}).isEmpty());
+    }
+
     @Test
     public void privateTags() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
