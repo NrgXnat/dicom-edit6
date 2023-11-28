@@ -1,5 +1,5 @@
 /*
- * DicomEdit: TestTagPathSyntax
+ * DicomEdit: TestTagPathMatching
  * XNAT http://www.xnat.org
  * Copyright (c) 2017, Washington University School of Medicine
  * All Rights Reserved
@@ -176,7 +176,6 @@ public class TestTagPathMatching {
         TagPath testPath = parseTagPath( bytes(TAG_IN_SPECIFIC_PVT_SEQ_ITEM_MATCH1));
         assertTrue( tagPath.isMatch( testPath));
     }
-
 
     public TagPath parseTagPath( InputStream in) throws IOException {
 

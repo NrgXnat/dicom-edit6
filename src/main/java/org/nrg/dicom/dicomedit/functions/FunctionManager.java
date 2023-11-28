@@ -56,7 +56,7 @@ public class FunctionManager {
             register( new HashUIDListFunction());
             register( new NewUIDScriptFunction());
             register( new GetURLScriptFunction());
-            register( new RetainPrivateTagsScriptFunction());
+            register( new RetainPrivateTagsReplaceFunction());
             register( new LookupFunction());
             register( new ShiftDateByIncrementFunction());
             register( new ShiftDateTimeListByIncrementFunction());
