@@ -21,16 +21,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static java.util.Arrays.stream;
 
 /**
  * Creates a one-way hash UID by first creating a Version 5 UUID (SHA-1 hash) from the provided string,
  * then converting that UUID to a UID.
+ *
+ * All arguments not a tagPath are ignored.
  */
 public class HashUIDListFunction extends AbstractScriptFunction {
-    private static final Logger logger = LoggerFactory.getLogger(ShiftDateTimeSequenceByIncrementMethod.class);
+    private static final Logger logger = LoggerFactory.getLogger(HashUIDListFunction.class);
 
     public HashUIDListFunction() {
         super("hashUIDList", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
@@ -42,14 +43,8 @@ public class HashUIDListFunction extends AbstractScriptFunction {
         DicomObjectVisitor visitor = new DicomObjectVisitor() {
             @Override
             public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
-                List<Value> flattenedValues = flattenValueList( tagPathValues);
-                for (Value v : flattenedValues) {
-                    if( ! (v.asObject() instanceof TagPath)) {
-                        logger.warn("Arguments must be TagPaths. Skipping {}", v);
-                        break;
-                    }
-                    TagPath tpArg = (TagPath) v.asObject();
-                    if (tpArg.isMatch(tagPath) && !tagPath.isPrivateCreatorID()) {
+                for (TagPath v : getTagPaths(tagPathValues)) {
+                    if (v.isMatch(tagPath) && !tagPath.isPrivateCreatorID()) {
                         if( ! dicomElement.isUID()) {
                             logger.warn("Creating hashed UID for tag {} with VR = {}", dicomElement, dicomElement.getVRAsString());
                         }
