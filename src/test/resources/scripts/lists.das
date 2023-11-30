@@ -85,6 +85,5 @@ privateTagsToRetain := { \
 
 retainPrivateTags[ privateTagsToRetain]
 
-anonymizePatientAge[]
-
+scalePatientAgeAndDobFromStudyDate[]
 

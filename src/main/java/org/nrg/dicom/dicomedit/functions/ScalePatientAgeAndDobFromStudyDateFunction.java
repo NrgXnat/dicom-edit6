@@ -9,7 +9,7 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.dicomedit.DateTimeShifter;
 import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DateTimeString;
@@ -24,23 +24,31 @@ import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.time.Period;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
-public class AnonymizeAgeFunction extends AbstractScriptFunction {
+/**
+ * 1. All occurrences of PatientAge = 089Y if PatientAge is present and > 89 years.
+ * 2. PatientDOB is shifted to be 89 years from the studyDate if studyDate is present and age is > 89 years.
+ */
+@Slf4j
+public class ScalePatientAgeAndDobFromStudyDateFunction extends AbstractScriptFunction {
     private final MidPointDateTimeFactory midPointDateTimeFactory;
 
     private static final int PATIENT_AGE = 0x00101010;
     private static final int PATIENT_DOB = 0x00100030;
+    private static final int STUDY_DATE = 0x00080020;
+    private static final int STUDY_INSTANCE_UID = 0x0020000D;
+    private static final int INSTANCE_UID = 0x00080018;
     private static final long APPROX_DAYS_IN_89_YEARS = Math.round( 365.24 * 89);
 
-    public AnonymizeAgeFunction() {
-        super("anonymizePatientAge", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
+    public ScalePatientAgeAndDobFromStudyDateFunction() {
+        super("scalePatientAgeAndDobFromStudyDate", AbstractScriptFunction.DEFAULT_NAMESPACE, "Usage: ", "Description: ");
         this.midPointDateTimeFactory = new MidPointDateTimeFactory();
     }
 
@@ -48,11 +56,13 @@ public class AnonymizeAgeFunction extends AbstractScriptFunction {
     public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
         OffsetDateTime dob = getDOB( dicomObject);
         if(dob != null) {
-            DOBVisitor dobVisitor = new DOBVisitor(dob);
-            dobVisitor.visit(dicomObject);
-            // maxDuration is the largest interval between DOB and any Date or DateTime, or 0 if DOB is not present.
-            Duration maxDuration = dobVisitor.getMaxDuration();
-            long days = maxDuration.toDays();
+            OffsetDateTime studyDate = getStudyDate( dicomObject);
+            if (studyDate == null) {
+                log.warn("DOB is unchanged. Unable to determine DOB shift. StudyDate is not present in instance {}, studyInstanceUID {}.",dicomObject.getString(INSTANCE_UID),dicomObject.getString(STUDY_INSTANCE_UID));
+                return new ConstantValue(AbstractMizerValue.VOID);
+            }
+            Duration ageFromDOB = Duration.between( dob, studyDate);
+            long days = ageFromDOB.toDays();
             long dobShift = days - APPROX_DAYS_IN_89_YEARS;
             if( dobShift > 0) {
                 DicomObjectVisitor dobShiftVisitor = new DOBShiftVisitor(dobShift);
@@ -86,40 +96,29 @@ public class AnonymizeAgeFunction extends AbstractScriptFunction {
     }
 
     /**
+     * Find the StudyDate as OffsetDateTime
+     *
+     * @param dobj The DICOM under scrutiny
+     * @return studyDate as OffsetDateTime, null if not present.
+     */
+    private OffsetDateTime getStudyDate(DicomObjectI dobj) {
+        String dateString = dobj.getString(STUDY_DATE);
+        if (!StringUtils.isEmpty( dateString)) {
+            DateTimeString dts = DateTimeStringFactory.fromString( dateString).orElse(null);
+            if( dts != null) {
+                return midPointDateTimeFactory.dateTime(dts);
+            }
+        }
+        return null;
+    }
+
+    /**
      * Set all PatientAge tags to "089Y"
      */
     private static class PatientAgeVisitor extends DicomObjectVisitor {
         public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
             if( dicomElement.tag() == PATIENT_AGE) {
                 dicomObject.putString(PATIENT_AGE, "089Y");
-            }
-        }
-    }
-
-    /**
-     * Find the max interval between any DA an DT and the DOB.
-     */
-    private class DOBVisitor extends DicomObjectVisitor {
-        private final OffsetDateTime dob;
-        @Getter
-        private Duration maxDuration;
-
-        public DOBVisitor( OffsetDateTime dob) {
-            this.dob = dob;
-            this.maxDuration = Duration.ZERO;
-        }
-
-        private final String[] vrArray = new String[]{"DT", "DA"};
-        public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
-            if( Arrays.stream(vrArray).anyMatch( vr -> vr.equals(dicomElement.getVRAsString()))) {
-                Optional<DateTimeString> dts = DateTimeStringFactory.fromString(dicomObject.getString(dicomElement.tag()));
-                if( dts.isPresent()) {
-                    final OffsetDateTime dateTime = midPointDateTimeFactory.dateTime((dts.get()));
-                    Duration duration = Duration.between( dob, dateTime);
-                    if( duration.compareTo(maxDuration) > 0) {
-                        maxDuration = duration;
-                    }
-                }
             }
         }
     }

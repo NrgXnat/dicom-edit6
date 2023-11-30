@@ -25,7 +25,7 @@ import static org.nrg.dicom.dicomedit.TestUtils.put;
  * Run tests of anonymizeAge function.
  *
  */
-public class TestAnonymizeAgeFunction {
+public class TestScalePatientAgeAndDobFromStudyDateFunction {
     private static final int PATIENT_AGE = 0x00101010;
     private static final int PATIENT_DOB = 0x00100030;
     private static final int STUDY_DATE = 0x00080020;
@@ -40,7 +40,7 @@ public class TestAnonymizeAgeFunction {
 
         assertEquals( youngster.initialValue, dobj.getString(youngster.tag));
 
-        String script = "anonymizePatientAge[]\n";
+        String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         dobj = sa.apply(dobj);
@@ -58,7 +58,7 @@ public class TestAnonymizeAgeFunction {
 
         assertEquals( oldster.initialValue, dobj.getString(oldster.tag));
 
-        String script = "anonymizePatientAge[]\n";
+        String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         dobj = sa.apply(dobj);
@@ -76,7 +76,7 @@ public class TestAnonymizeAgeFunction {
 
         assertEquals( weirdAge.initialValue, dobj.getString(weirdAge.tag));
 
-        String script = "anonymizePatientAge[]\n";
+        String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         sa.apply(dobj);
@@ -101,7 +101,7 @@ public class TestAnonymizeAgeFunction {
         assertEquals( p1_0_t1.initialValue, dobj.getString(p1_0_t1.tag));
         assertEquals( p1_1_t1.initialValue, dobj.getString(p1_1_t1.tag));
 
-        String script = "anonymizePatientAge[]\n";
+        String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         dobj = sa.apply(dobj);
@@ -128,7 +128,7 @@ public class TestAnonymizeAgeFunction {
         assertEquals( dob.initialValue, dobj.getString(dob.tag));
         assertEquals( studydate.initialValue, dobj.getString(studydate.tag));
 
-        String script = "anonymizePatientAge[]\n";
+        String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
         dobj = sa.apply(dobj);
