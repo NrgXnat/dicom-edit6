@@ -5,6 +5,7 @@ import org.nrg.dicom.dicomedit.DE6ScriptFactory;
 import org.nrg.dicom.dicomedit.RestrictedScriptApplicator;
 import org.nrg.dicom.mizer.exceptions.MizerContextException;
 import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.exceptions.ScriptVariableMismatchException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.service.MizerContext;
 import org.nrg.dicom.mizer.service.VersionString;
@@ -124,7 +125,7 @@ public class DE6Mizer extends AbstractMizer {
             for (final String name : applicator.getExternalVariableNames()) {
                 final String value = (String) context.getElement(name);
                 if (value == null) {
-                    throw new MizerException(MessageFormat.format("Missing value for script-required variable: {0}", name));
+                    throw new ScriptVariableMismatchException("Missing value for script-required variable(s)", Collections.singletonList(name));
                 } else {
                     applicator.setVariable(name, value);
                 }
