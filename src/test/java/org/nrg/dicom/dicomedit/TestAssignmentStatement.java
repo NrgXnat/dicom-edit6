@@ -84,8 +84,8 @@ public class TestAssignmentStatement {
     public void testAssignToExistingPrivateTagFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        int tge = src_dobj.putString( 0x00191010, "GE", "GE private string");
-        int tsm = src_dobj.putString( 0x00191010, "SIEMENS", "SIEMENS private string");
+        int tge = src_dobj.putCreatorIDString( 0x00191010, "GE", "GE private string");
+        int tsm = src_dobj.putCreatorIDString( 0x00191010, "SIEMENS", "SIEMENS private string");
         assertEquals( src_dobj.getString(tge), "GE private string");
         assertEquals( src_dobj.getString(tsm), "SIEMENS private string");
 
@@ -100,7 +100,7 @@ public class TestAssignmentStatement {
     public void testAssignToNotExistingPrivateTagFromString() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        int tge = src_dobj.putString( 0x00191010, "GE", "GE private string");
+        int tge = src_dobj.putCreatorIDString( 0x00191010, "GE", "GE private string");
         assertEquals( src_dobj.getString(tge), "GE private string");
         TagPath tp = new TagPath();
         tp.addTag( new TagPrivate(0x00191010, "SIEMENS"));

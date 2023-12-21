@@ -58,6 +58,7 @@ public class TagPathValueCollector extends DicomObjectTagVisitor {
 
     public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
         if (dicomElement.tag() != PIXEL_DATA) {
+            tagPath.getLastTag().setVR(dicomElement.getVRAsString());
             tagPathMap.put(tagPath, dicomObject.getString(dicomElement.tag()));
         }
     }

@@ -222,7 +222,8 @@ public class RetainPrivateTagsReplaceFunction extends AbstractScriptFunction {
      * @param dicomObject     The object under scrutiny.
      */
     private void restoreTags(Map<TagPath, String> tagPathValueMap, DicomObjectI dicomObject) {
-        tagPathValueMap.entrySet().forEach(e -> dicomObject.putString(e.getKey().getTagsAsArray(), e.getValue()));
+        tagPathValueMap.entrySet()
+                .forEach(e -> dicomObject.putString(e.getKey().getTagsAsArray(), e.getKey().getLastTag().getVR(),e.getValue()));
     }
 
 }
