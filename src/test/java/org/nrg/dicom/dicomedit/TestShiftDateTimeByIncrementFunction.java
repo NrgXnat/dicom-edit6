@@ -39,8 +39,8 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testSimpleTags() throws MizerException {
 
         String script =
-                "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), \"600\"]\n" +
-                        "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), \"-600\"]";
+                "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), \"600\", \"seconds\"]\n" +
+                        "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), \"-600\", \"seconds\"]";
 
         SimpleDateFormat df = new SimpleDateFormat( "yyyyMMddHHmmss.S");
 
@@ -63,6 +63,58 @@ public class TestShiftDateTimeByIncrementFunction {
 
         assertEquals( df.format( dateTimeShiftedUp), result_dobj.getString(acquisitionDateTime));
         assertEquals( df.format( dateTimeShiftedDown), result_dobj.getString(frameAcquisitionDateTime));
+    }
+
+    @Test
+    public void testIntegerShift() throws MizerException {
+
+        String script =
+                "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), 600, \"seconds\"]\n" +
+                        "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), -600, \"seconds\"]";
+
+        SimpleDateFormat df = new SimpleDateFormat( "yyyyMMddHHmmss.S");
+
+        Long increment = 600000l;
+        Date dateTime = new Date();
+        Date dateTimeShiftedUp = new Date( dateTime.getTime() + increment);
+        Date dateTimeShiftedDown = new Date( dateTime.getTime() - increment);
+
+        final DicomObjectI src_dobj = createSimpleTestObject( df.format( dateTime));
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( df.format( dateTime), src_dobj.getString(acquisitionDateTime));
+        assertEquals( df.format( dateTime), src_dobj.getString(frameAcquisitionDateTime));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( df.format( dateTimeShiftedUp), result_dobj.getString(acquisitionDateTime));
+        assertEquals( df.format( dateTimeShiftedDown), result_dobj.getString(frameAcquisitionDateTime));
+    }
+
+    @Test
+    public void testShiftUnits() throws MizerException {
+        TestTag pn = new TestTag(0x00100010, "pn");
+        TestTag t1 = new TestTag( 0x0008002A, "20240115131415", "20240121131415");
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put(dobj,pn);
+        put(dobj,t1);
+
+        String script = "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), 6, \"days\"]\n";
+
+        SimpleDateFormat df = new SimpleDateFormat( "yyyyMMddHHmmss.S");
+
+        assertEquals( pn.initialValue, dobj.getString(pn.tag));
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( pn.postValue, dobj.getString(pn.tag));
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
     }
 
     @Test
@@ -166,20 +218,14 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testFractionalTimes() {
         try {
             String script =
-                    "(0008,0030) := \"20200101120000\"\n" +
-                            "(0008,0030) := shiftDateTimeByIncrement[(0008,0030) , \"10\"]\n" +
-                            "(0008,0031) := \"20200101120000\"\n" +
-                            "(0008,0031) := shiftDateTimeByIncrement[(0008,0031) , \"10\"]\n" +
-                            "(0008,0032) := \"20200101120000.4\"\n" +
-                            "(0008,0032) := shiftDateTimeByIncrement[(0008,0032) , \"10\"]\n" +
-                            "(0008,0033) := \"20200101120000.050\"\n" +
-                            "(0008,0033) := shiftDateTimeByIncrement[(0008,0033) , \"10\"]\n" +
-                            "(0008,0034) := \"20200101120000.800000\"\n" +
-                            "(0008,0034) := shiftDateTimeByIncrement[(0008,0034) , \"10\"]\n" +
-                            "(0008,0035) := \"20200101120000.800444\"\n" +
-                            "(0008,0035) := shiftDateTimeByIncrement[(0008,0035) , \"10\"]\n" +
-                            "(0008,0036) := \"20200101120000.800666\"\n" +
-                            "(0008,0036) := shiftDateTimeByIncrement[(0008,0036) , \"10\"]\n" ;
+                    "(0008,002A) := \"20200101120000\"\n"
+            + "(0008,0030) := shiftDateTimeByIncrement[(0008,002A) , \"10\", \"seconds\"]\n"
+            + "(0008,0031) := shiftDateTimeByIncrement[\"20200101120000\", \"10\", \"seconds\"]\n"
+            + "(0008,0032) := shiftDateTimeByIncrement[\"20200101120000.4\", \"10\", \"seconds\"]\n"
+            + "(0008,0033) := shiftDateTimeByIncrement[\"20200101120000.050\", \"10\", \"seconds\"]\n"
+            + "(0008,0034) := shiftDateTimeByIncrement[\"20200101120000.800000\", \"10\", \"seconds\"]\n"
+            + "(0008,0035) := shiftDateTimeByIncrement[\"20200101120000.800444\", \"10\", \"seconds\"]\n"
+            + "(0008,0036) := shiftDateTimeByIncrement[\"20200101120000.800666\", \"10\", \"seconds\"]\n" ;
 
             final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             DicomObjectI dobj = DicomObjectFactory.newInstance();

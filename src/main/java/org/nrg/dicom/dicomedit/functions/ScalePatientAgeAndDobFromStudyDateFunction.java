@@ -11,11 +11,11 @@ package org.nrg.dicom.dicomedit.functions;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.nrg.dicom.dicomedit.DateTimeShifter;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DateTimeString;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DateTimeStringFactory;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.MidPointDateTimeFactory;
+import org.nrg.dicom.dicomedit.DicomDateTimeShifter;
+import org.nrg.dicom.dicomedit.datetime.DicomDateTime;
+import org.nrg.dicom.dicomedit.datetime.DicomDateTimeFactory;
+import org.nrg.dicom.dicomedit.datetime.DefaultDicomDateTimeShifter;
+import org.nrg.dicom.dicomedit.datetime.MidPointDateTimeFactory;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -24,8 +24,6 @@ import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.time.OffsetDateTime;
@@ -87,7 +85,7 @@ public class ScalePatientAgeAndDobFromStudyDateFunction extends AbstractScriptFu
     private OffsetDateTime getDOB(DicomObjectI dobj) {
         String dobString = dobj.getString(PATIENT_DOB);
         if (!StringUtils.isEmpty( dobString)) {
-            DateTimeString dts = DateTimeStringFactory.fromString( dobString).orElse(null);
+            DicomDateTime dts = DicomDateTimeFactory.fromDateTimeString( dobString).orElse(null);
             if( dts != null) {
                 return midPointDateTimeFactory.dateTime(dts);
             }
@@ -104,7 +102,7 @@ public class ScalePatientAgeAndDobFromStudyDateFunction extends AbstractScriptFu
     private OffsetDateTime getStudyDate(DicomObjectI dobj) {
         String dateString = dobj.getString(STUDY_DATE);
         if (!StringUtils.isEmpty( dateString)) {
-            DateTimeString dts = DateTimeStringFactory.fromString( dateString).orElse(null);
+            DicomDateTime dts = DicomDateTimeFactory.fromDateTimeString( dateString).orElse(null);
             if( dts != null) {
                 return midPointDateTimeFactory.dateTime(dts);
             }
@@ -135,8 +133,8 @@ public class ScalePatientAgeAndDobFromStudyDateFunction extends AbstractScriptFu
         @Override
         public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
             if( dicomElement.tag() == PATIENT_DOB) {
-                DateTimeShifter shifter = new DefaultDateTimeShifter( dicomObject.getString(PATIENT_DOB));
-                String shiftedDate = shifter.shift( shiftInDays, "days");
+                DicomDateTimeShifter shifter = new DefaultDicomDateTimeShifter();
+                String shiftedDate = shifter.shiftDateTime( dicomObject.getString(PATIENT_DOB), shiftInDays, "days");
                 dicomObject.putString(PATIENT_DOB, shiftedDate);
             }
         }

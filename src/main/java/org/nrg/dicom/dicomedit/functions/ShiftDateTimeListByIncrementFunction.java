@@ -10,8 +10,8 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import org.apache.commons.lang3.StringUtils;
-import org.nrg.dicom.dicomedit.DateTimeShifter;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
+import org.nrg.dicom.dicomedit.DicomDateTimeShifter;
+import org.nrg.dicom.dicomedit.datetime.DefaultDicomDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -47,12 +47,12 @@ public class ShiftDateTimeListByIncrementFunction extends AbstractScriptFunction
         return new ConstantValue(AbstractMizerValue.VOID);
     }
 
-    protected String getShiftedDate( String dateString, int increment, String incrementUnits) {
-        if(StringUtils.isEmpty( dateString)) {
-            return dateString;
+    protected String getShiftedDateTime( String dateTimeString, int increment, String incrementUnits) {
+        if(StringUtils.isEmpty( dateTimeString)) {
+            return dateTimeString;
         } else {
-            DateTimeShifter shifter = new DefaultDateTimeShifter(dateString);
-            return shifter.shift(increment, incrementUnits);
+            DicomDateTimeShifter shifter = new DefaultDicomDateTimeShifter();
+            return shifter.shiftDateTime(dateTimeString, increment, incrementUnits);
         }
     }
 
@@ -73,9 +73,8 @@ public class ShiftDateTimeListByIncrementFunction extends AbstractScriptFunction
         protected void doTagPath( TagPath specifiedTagPath, TagPath testTagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
             if( specifiedTagPath.isMatch(testTagPath)) {
                 String dateTimeString = dicomObject.getString( dicomElement.tag());
-                dicomObject.putString(dicomElement.tag(), getShiftedDate(dateTimeString, increment, incrementUnits));
+                dicomObject.putString(dicomElement.tag(), getShiftedDateTime(dateTimeString, increment, incrementUnits));
             }
         }
-
     }
 }

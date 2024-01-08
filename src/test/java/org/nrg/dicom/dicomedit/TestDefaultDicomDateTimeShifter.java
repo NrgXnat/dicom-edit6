@@ -2,11 +2,11 @@ package org.nrg.dicom.dicomedit;
 
 import junit.framework.TestCase;
 import org.junit.Test;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DateTimeStringFactory;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.MidPointDateTimeFactory;
+import org.nrg.dicom.dicomedit.datetime.DicomDateTimeFactory;
+import org.nrg.dicom.dicomedit.datetime.DefaultDicomDateTimeShifter;
+import org.nrg.dicom.dicomedit.datetime.MidPointDateTimeFactory;
 
-public class TestDefaultDateTimeShifter extends TestCase {
+public class TestDefaultDicomDateTimeShifter extends TestCase {
 
     @Test
     public void test() {
@@ -174,13 +174,13 @@ public class TestDefaultDateTimeShifter extends TestCase {
 
         MidPointDateTimeFactory odtFactory = new MidPointDateTimeFactory();
 
-        assertEquals( odtFactory.dateTime( DateTimeStringFactory.fromString( y_mid).get()),     odtFactory.dateTime( DateTimeStringFactory.fromString( y).get()));
-        assertEquals( odtFactory.dateTime( DateTimeStringFactory.fromString( y31M_mid).get()),  odtFactory.dateTime( DateTimeStringFactory.fromString( y31M).get()));
-        assertEquals( odtFactory.dateTime( DateTimeStringFactory.fromString( y30M_mid).get()),  odtFactory.dateTime( DateTimeStringFactory.fromString( y30M).get()));
-        assertEquals( odtFactory.dateTime( DateTimeStringFactory.fromString( yMD_mid).get()),   odtFactory.dateTime( DateTimeStringFactory.fromString( yMD).get()));
-        assertEquals( odtFactory.dateTime( DateTimeStringFactory.fromString( yMDH_mid).get()),  odtFactory.dateTime( DateTimeStringFactory.fromString( yMDH).get()));
-        assertEquals( odtFactory.dateTime( DateTimeStringFactory.fromString( yMDHM_mid).get()), odtFactory.dateTime( DateTimeStringFactory.fromString( yMDHM).get()));
-        assertEquals( odtFactory.dateTime( DateTimeStringFactory.fromString( yHDMS_mid).get()), odtFactory.dateTime( DateTimeStringFactory.fromString( yMDHMS).get()));
+        assertEquals( odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( y_mid).get()),     odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( y).get()));
+        assertEquals( odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( y31M_mid).get()),  odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( y31M).get()));
+        assertEquals( odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( y30M_mid).get()),  odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( y30M).get()));
+        assertEquals( odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yMD_mid).get()),   odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yMD).get()));
+        assertEquals( odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yMDH_mid).get()),  odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yMDH).get()));
+        assertEquals( odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yMDHM_mid).get()), odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yMDHM).get()));
+        assertEquals( odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yHDMS_mid).get()), odtFactory.dateTime( DicomDateTimeFactory.fromDateTimeString( yMDHMS).get()));
     }
 
     @Test
@@ -205,7 +205,7 @@ public class TestDefaultDateTimeShifter extends TestCase {
     }
 
     public String shiftBySeconds( String dateTimeString, long seconds) {
-        return new DefaultDateTimeShifter( dateTimeString).shiftBySeconds( seconds);
+        return new DefaultDicomDateTimeShifter().shiftDateTime( dateTimeString, seconds, "seconds");
     }
 
     // close enough
