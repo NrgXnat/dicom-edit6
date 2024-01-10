@@ -173,7 +173,7 @@ public class TestHashUIDListFunction {
         assertEquals(u5.initialValue, dobj.getString(u5.tag));
         assertEquals(m1.initialValue, dobj.getString(m1.tag));
 
-        String script = "tags_to_hash := {(0008,001a),(0008,0014),(0008,0018),(0008,1155),(0020,000E),(0020,000D), } \n" +
+        String script = "tags_to_hash := {(0008,001a),(0008,0014),(0008,0018),(0008,1155),(0020,000E),(0020,000D) } \n" +
                 "hashUIDList[tags_to_hash]";
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
         dobj = sa.apply( dobj);

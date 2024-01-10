@@ -77,13 +77,8 @@ public class TestListSyntax {
     @Test
     public void testComments() throws IOException {
         try {
-            // The comment must end in newline.
-            // The ending newline does not need to be escaped.
-            parse(bytes("{ // comment. \\\n}"));
-            parse(bytes("{ // comment. \n}"));
-            parse(bytes("{ // comment. \n3.14, // pi\n 0, // zero\n}"));
-            parse(bytes("{ 0.0 // inline comment. \n}"));
-            parse(bytes("{ // comment. \n0.0 // inline comment. \n}"));
+            // The comment must follow element.
+            parse(bytes("{ foo /* comment.*/ \n}"));
         } catch (IllegalStateException e) {
             fail("Parse error: " + e);
         }
@@ -92,14 +87,9 @@ public class TestListSyntax {
     @Test
     public void testComplex() throws IOException {
         try {
-            String list = "{ // comment 1. \n" +
-                    "// comment 2. \n" +
-                    "\"foo\", 3.14, // pi \n" +
-                    "// comment 3 \n" +
-                    "// comment 4 \n" +
-                    "(0012,1234) , \\\n" +
-                    "// comment 5 \n" +
-                    "// comment 6 \n" +
+            String list = "{ foo /* comment 1. */,\n" +
+                    "\"foo\", 3.14 /*pi*/, \n" +
+                    "(0012,1234)  \n" +
                     "}";
             parse(bytes(list));
         } catch (IllegalStateException e) {

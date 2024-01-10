@@ -447,8 +447,8 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     @Override
     public Value visitList(DE6Parser.ListContext ctx) {
         logger.debug("Encountered list.");
-        final List<Value> values = ctx.list_element().stream()
-                .map(this::visit)
+        final List<Value> values = ctx.list_entry().stream()
+                .map(le -> visit(le.list_element()))
                 .collect(Collectors.toList());
         return new ConstantValue(values);
     }

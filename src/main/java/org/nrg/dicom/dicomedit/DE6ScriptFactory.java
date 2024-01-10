@@ -25,6 +25,7 @@ public class DE6ScriptFactory {
 
     public DE6ScriptFactory() {
         _processors = new ArrayList<>();
+        _processors.add( new ScriptProcessorRemoveEscNewline());
     }
 
     public DE6Script create() {
