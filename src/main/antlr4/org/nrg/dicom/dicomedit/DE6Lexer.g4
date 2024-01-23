@@ -58,9 +58,6 @@ NEWLINE	:	'\r'? '\n';
 
 OPEN: L_BRACE  -> mode(PVT_CREATOR_MODE) ;
 
-LIST_COMM : OPENC LC_TEXT CLOSEC ;
-OPENC: SLASH_F SPLAT_F -> mode(LIST_COMMENT_MODE) ;
-
 // space thru ~, allowing '\'. disallowing ESC.
 // except we have to disallow '?'. Parsing gets confused by '?' (TEST_SYMBOL) in condition.
 // This is in the PVT_CREATOR_MODE so not sure why this matters.
@@ -88,9 +85,4 @@ PVT_CREATOR_ID : LETTER ( LETTER | DIGIT | ' ' | '-' | '_' | '.' | ':')* ;
 //PVT_CREATOR_ID : LETTER ( DICOM_DEFAULT_LO_CHAR)* ;
 //PVT_CREATOR_ID : DICOM_DEFAULT_LO_CHAR+ ;
 CLOSE : R_BRACE  -> mode(DEFAULT_MODE) ;
-
-mode LIST_COMMENT_MODE;
-LC_TEXT :   ( LETTER | DIGIT | ' ' | '-' | '_' | '.' | ':')*;
-CLOSEC: SPLAT_F SLASH_F -> mode(DEFAULT_MODE) ;
-
 

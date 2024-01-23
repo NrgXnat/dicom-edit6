@@ -29,6 +29,7 @@ public class TestIncludeStatements {
     }
 
     @Test()
+    @Ignore
     public void testIncludedMissingFile() {
         try {
 

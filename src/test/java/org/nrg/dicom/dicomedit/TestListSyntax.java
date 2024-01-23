@@ -74,29 +74,6 @@ public class TestListSyntax {
         }
     }
 
-    @Test
-    public void testComments() throws IOException {
-        try {
-            // The comment must follow element.
-            parse(bytes("{ foo /* comment.*/ \n}"));
-        } catch (IllegalStateException e) {
-            fail("Parse error: " + e);
-        }
-    }
-
-    @Test
-    public void testComplex() throws IOException {
-        try {
-            String list = "{ foo /* comment 1. */,\n" +
-                    "\"foo\", 3.14 /*pi*/, \n" +
-                    "(0012,1234)  \n" +
-                    "}";
-            parse(bytes(list));
-        } catch (IllegalStateException e) {
-            fail("Parse error: " + e);
-        }
-    }
-
     @Test(expected = IllegalStateException.class)
     public void testBadSyntaxMissingCommas() throws IOException {
         String list = "{ // comment 1. \n" +
