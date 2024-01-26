@@ -7,10 +7,12 @@ import java.util.stream.Collectors;
 
 /**
  * This processor strips all end-line comments out of the script.
+ * Scan for comment-start string "//".
+ * Lines can contain URLs. If the character before "//" is ":" then don't match.
  */
 public class ScriptProcessorRemoveEndLineComments implements ScriptDirectiveProcessor {
 
-    private static final Pattern pattern = Pattern.compile(".*?(?<comment>//.*)$");
+    private static final Pattern pattern = Pattern.compile(".*?(?<comment>(?<!:)//)");
 
     public ScriptProcessorRemoveEndLineComments() {}
 
