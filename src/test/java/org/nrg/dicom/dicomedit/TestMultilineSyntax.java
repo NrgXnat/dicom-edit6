@@ -44,7 +44,7 @@ public class TestMultilineSyntax {
     @Test
     public void testDE_135() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
-        String script = "tagsToRemove := { \\\n" +
+        String script = "tagsToRemove := { \n" +
                 "        (0010,0010),\n" +
                 "        (0010,21B0),\n" +
                 "        (0038,0010),\n" +
