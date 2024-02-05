@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import com.google.common.collect.ImmutableMap;
+import org.nrg.dicom.dicomedit.functions.FunctionManager;
 import org.nrg.dicom.mizer.variables.BasicVariable;
 import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
@@ -17,6 +18,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Walk the parse tree and discover all referenced variables.
@@ -79,6 +81,14 @@ public class DiscoverVariablesTreeVisitor extends DE6ParserBaseVisitor<Void> {
         final String id = ctx.ID().toString();
         final Variable variable = initVariable( id);
 //        variable.setIsImmutable(true);
+        return null;
+    }
+
+    public Void visitFunction(DE6Parser.FunctionContext ctx) {
+        logger.debug("Encountered function term: " + ctx.getText());
+        String functionName = ctx.ID().getText();
+        Set<String> elementNames = FunctionManager.getInstance().getInternalContext(functionName).keySet();
+        elementNames.forEach(name -> _externalVariables.put(name, new BasicVariable(name)));
         return null;
     }
 

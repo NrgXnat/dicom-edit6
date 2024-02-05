@@ -30,7 +30,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains(t1.tag));
         assertFalse( dobj.contains(t2.tag));
@@ -57,7 +57,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[(0008,0080), tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains(t1.tag));
         assertFalse( dobj.contains(t2.tag));
@@ -90,7 +90,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains(t1.tag));
         assertTrue( dobj.contains(t2.tag));
@@ -132,7 +132,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains(t1.tag));
         assertTrue( dobj.contains(t2.tag));
@@ -176,7 +176,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertTrue(  dobj.contains(s1_0_t1.tag));
         assertTrue(  dobj.contains(s1_0_t2.tag));
@@ -223,7 +223,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains(s1_0_t1.tag));
         assertFalse( dobj.contains(s1_0_t2.tag));
@@ -272,7 +272,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertFalse(dobj.contains(t1.tag));
         assertTrue(dobj.contains(t2.tag));
@@ -309,7 +309,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains(t1.tag));
         assertTrue( dobj.contains(t2.tag));
@@ -340,7 +340,7 @@ public class TestRemoveTagsFunction {
                 + "removeTags[tagsToRemove, (0010,0010)]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains(t1.tag));
         assertFalse( dobj.contains(t2.tag));

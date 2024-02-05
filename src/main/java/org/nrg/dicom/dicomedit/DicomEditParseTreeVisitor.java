@@ -50,6 +50,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     public Map<String, Variable> getVariables() {
         return variables;
     }
+    public DicomObjectI getDicomObject() {return dicomObject;}
 
     public void setVariable(final String name, final Value value) {
         final Variable variable;
@@ -110,7 +111,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
     public Value visitIf_elseif_else(DE6Parser.If_elseif_elseContext ctx) {
         int i = 0;
         for (DE6Parser.ConditionContext condition : ctx.condition()) {
-            if (visitCondition(condition).asBoolean()) {
+            if (visit(condition).asBoolean()) {
                 visitBlock(ctx.block(i));
                 return VOID;
             }
@@ -312,7 +313,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
             DE6Parser.ArgumentlistContext c = ctx.argumentlist();
             Value termListValue = (c == null) ? new ConstantValue(new ArrayList<Value>()) : visit(ctx.argumentlist());
             List<Value> args = termListValue.asValueList();
-            value = evaluateFunction(functionName, args, dicomObject);
+            value = evaluateFunction(functionName, args, variables, dicomObject);
             logger.debug("Function " + functionName + " = " + value.asString());
             return value;
         } catch (ScriptEvaluationException e) {
@@ -453,9 +454,9 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
         return new ConstantValue(values);
     }
 
-    private Value evaluateFunction(String functionName, List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException {
+    private Value evaluateFunction(String functionName, List<Value> args, Map<String,Variable> variables, DicomObjectI dicomObject) throws ScriptEvaluationException {
         FunctionManager functionManager = FunctionManager.getInstance();
-        return functionManager.execute(functionName, args, dicomObject);
+        return functionManager.execute(functionName, args, variables, dicomObject);
     }
 
     @Override
@@ -511,7 +512,7 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
      * @return boolean result of condition evaluation.
      */
     @Override
-    public Value visitCondition(DE6Parser.ConditionContext ctx) {
+    public Value visitBooleanExpression(DE6Parser.BooleanExpressionContext ctx) {
         String op = ctx.conditionOperator().getText();
         String s1 = visit(ctx.value(0)).asString();
         String s2 = visit(ctx.value(1)).asString();
@@ -534,6 +535,12 @@ public class DicomEditParseTreeVisitor extends DE6ParserBaseVisitor<Value> {
                 logger.warn("Unknown conditional operator: " + op);
         }
         return new ConstantValue(equals);
+    }
+
+    @Override
+    public Value visitBooleanFunction(DE6Parser.BooleanFunctionContext ctx) {
+        Value value = visit(ctx.function());
+        return value.isBoolean()? value: new ConstantValue( value.asBoolean());
     }
 
     /**

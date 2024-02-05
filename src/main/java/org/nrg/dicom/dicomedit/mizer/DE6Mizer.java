@@ -1,12 +1,11 @@
 package org.nrg.dicom.dicomedit.mizer;
 
 import org.nrg.dicom.dicomedit.DE6Script;
-import org.nrg.dicom.dicomedit.DE6ScriptFactory;
 import org.nrg.dicom.dicomedit.RestrictedScriptApplicator;
+import org.nrg.dicom.dicomedit.ScriptApplicatorFactory;
 import org.nrg.dicom.mizer.exceptions.MizerContextException;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptVariableMismatchException;
-import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.objects.*;
 import org.nrg.dicom.mizer.service.MizerContext;
 import org.nrg.dicom.mizer.service.VersionString;
 import org.nrg.dicom.mizer.service.impl.AbstractMizer;
@@ -18,17 +17,14 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.text.MessageFormat;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * Handle anonymization with DicomEdit v6 scripts.
+ * Handle anonymization with DicomEdit v6 contexts.
  *
- * The Mizer is injected with a DE6ScriptFactory.
+ * The Mizer is injected with a ScriptApplicatorFactory.
  *
  */
 @Component
@@ -37,15 +33,15 @@ public class DE6Mizer extends AbstractMizer {
     // keep in sync with VersionManager.
     private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6").map(VersionString::new).collect(Collectors.toList());
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
-    private final DE6ScriptFactory _scriptFactory;
+    private final ScriptApplicatorFactory _scriptApplicatorFactory;
 
     private final Map<MizerContextWithScript, RestrictedScriptApplicator> _contextMap;
 
     @Autowired
-    public DE6Mizer( DE6ScriptFactory scriptFactory) {
+    public DE6Mizer( ScriptApplicatorFactory scriptApplicatorFactory) {
         super(supportedVersions);
         _contextMap = new HashMap<>();
-        this._scriptFactory = scriptFactory;
+        this._scriptApplicatorFactory = scriptApplicatorFactory;
     }
 
     /**
@@ -109,39 +105,19 @@ public class DE6Mizer extends AbstractMizer {
     }
 
     @Override
-    protected void anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context) throws MizerException {
+    protected AnonymizationResult anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context) throws MizerException {
         RestrictedScriptApplicator applicator = getScriptApplicator( context);
-        applicator.apply(dicomObject);
+        return applicator.apply(dicomObject);
     }
 
     private RestrictedScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
-        return (_contextMap.containsKey( context))? _contextMap.get( context): createScriptApplicator( context);
-    }
-
-    private RestrictedScriptApplicator createScriptApplicator(MizerContextWithScript context) throws MizerException {
-        try (InputStream input = context.getScriptInputStream()) {
-            final RestrictedScriptApplicator applicator = new RestrictedScriptApplicator( _scriptFactory, input);
-
-            for (final String name : applicator.getExternalVariableNames()) {
-                final String value = (String) context.getElement(name);
-                if (value == null) {
-                    throw new ScriptVariableMismatchException("Missing value for script-required variable(s)", Collections.singletonList(name));
-                } else {
-                    applicator.setVariable(name, value);
-                }
-            }
-
-            return applicator;
-        }
-        catch (IOException e) {
-            throw new MizerException( e);
-        }
+        return (_contextMap.containsKey( context))? _contextMap.get( context): _scriptApplicatorFactory.create( context);
     }
 
     @Override
     public void setContext( MizerContextWithScript context) throws MizerException {
         if( ! _contextMap.containsKey( context)) {
-            _contextMap.put(context, createScriptApplicator(context));
+            _contextMap.put(context, _scriptApplicatorFactory.create(context));
         }
     }
 

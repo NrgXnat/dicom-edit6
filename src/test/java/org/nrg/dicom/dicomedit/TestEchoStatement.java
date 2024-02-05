@@ -42,7 +42,7 @@ public class TestEchoStatement {
                 System.setOut(new PrintStream(baos));
 
                 final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes("echo (0008,0080)"));
-                final DicomObjectI result_dobj = sa.apply(src_dobj);
+                final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
                 assertEquals("Some Institution\n", baos.toString());
                 System.setOut(out);
@@ -69,7 +69,7 @@ public class TestEchoStatement {
 
                 final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes("echo format[\"{0} {1}\", (0008,0080),\"for the win.\"]"));
                 System.setOut(new PrintStream(baos));
-                final DicomObjectI result_dobj = sa.apply(src_dobj);
+                final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
                 // There may be other unflushed stuff in std out.
                 assertTrue(baos.toString().endsWith( "Some Institution for the win.\n") );

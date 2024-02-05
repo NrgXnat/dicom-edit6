@@ -10,9 +10,9 @@
 package org.nrg.dicom.dicomedit;
 
 import org.dcm4che2.data.DicomObject;
+import org.nrg.dicom.mizer.exceptions.RejectedInstanceException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
-import org.nrg.dicom.mizer.objects.DicomObjectFactory;
-import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.objects.*;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
@@ -43,9 +43,9 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
-    public RestrictedScriptApplicator( DE6ScriptFactory scriptFactory, InputStream in) throws MizerException {
+    public RestrictedScriptApplicator( DE6ScriptFactory scriptFactory, InputStream in, boolean ignoreRejections) throws MizerException {
         try {
-            script = scriptFactory.create(in);
+            script = scriptFactory.create(in, ignoreRejections);
 
             visitor = new DicomEditParseTreeVisitor();
         } catch(ScriptEvaluationException e) {
@@ -58,7 +58,7 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      *
      * @param script
      */
-    public RestrictedScriptApplicator(DE6Script script) {
+    public RestrictedScriptApplicator(DE6Script script, boolean ignoreRejections) {
         this.script = script;
         visitor = new DicomEditParseTreeVisitor();
     }
@@ -67,13 +67,12 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      * Apply this script to the specified DICOM object file.
      *
      * @param file {@link java.io.File}  The DICOM object file.
-     *
-     * @return {@link DicomObjectI} the modified DicomObject.
-     *
+     * @return {@link AnonymizationResult} encapsulates the modified DicomObject and processing details. Users must
+     * examine this object for status of the anon process.
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Override
-    public DicomObjectI apply(File file) throws MizerException {
+    public AnonymizationResult apply(File file) throws MizerException {
         logger.info("Applying script to file: " + file);
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(file);
         return apply(dicomObject);
@@ -83,13 +82,12 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      * Apply this script to the specified DICOM object input stream.
      *
      * @param is {@link InputStream}  The DICOM object input stream.
-     *
-     * @return {@link DicomObjectI} the modified DicomObject.
-     *
-     * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
+     * @return {@link AnonymizationResult} encapsulates the modified DicomObject and processing details. Users must
+     * examine this object for status of the anon process.
+     * @throws MizerException When an error occurs creating a DICOM object from the specified stream.
      */
     @Override
-    public DicomObjectI apply(InputStream is) throws MizerException {
+    public AnonymizationResult apply(InputStream is) throws MizerException {
         logger.debug("Applying script to stream.");
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
         return apply(dicomObject);
@@ -97,19 +95,31 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Apply this script to the specified DICOM object.
+     * This modifies the supplied object.
+     * No exceptions are thrown. Users must check the {@link AnonymizationResult} for status.
      *
      * @param dicomObject The DICOM object.
      *
-     * @return {@link DicomObjectI} the modified DicomObject.
+     * @return {@link AnonymizationResult} encapsulates the modified DicomObject and processing details.
      */
     @Override
-    public DicomObjectI apply(DicomObjectI dicomObject) {
+    public AnonymizationResult apply(DicomObjectI dicomObject) {
 
-        logger.trace("Applying script to Dicom object: " + dicomObject);
-        visitor.setDicomObject(dicomObject);
-        visitor.visit( script.getParseTree());
-        logger.trace("Edited Dicom object: " + dicomObject);
-        return dicomObject;
+        try {
+            if (logger.isTraceEnabled()) {
+                logger.trace("Applying script to Dicom object: {}", dicomObject);
+            }
+            visitor.setDicomObject(dicomObject);
+            visitor.visit( script.getParseTree());
+            if (logger.isTraceEnabled()) {
+                logger.trace("Edited Dicom object: {}", dicomObject);
+            }
+            return new AnonymizationResultSuccess(dicomObject);
+        } catch (RejectedInstanceException re) {
+            return new AnonymizationResultReject(dicomObject, re.getMessage());
+        } catch (Exception e) {
+            return new AnonymizationResultError(dicomObject, e.getMessage());
+        }
     }
 
     @Override

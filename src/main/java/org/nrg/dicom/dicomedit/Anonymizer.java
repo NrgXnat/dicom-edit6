@@ -10,7 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.nrg.dicom.dicomedit.functions.LookupManager;
-import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.objects.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,23 +50,23 @@ public class Anonymizer {
     public static void main(String[] args) {
         if( args.length == 3 ) {
             Anonymizer anonymizer= new Anonymizer(args[0], args[1], args[2], null);
-            anonymizer.anon();
+            anonymizer.anon(false);
         }
         else if( args.length == 4) {
             Anonymizer anonymizer= new Anonymizer(args[0], args[1], args[2], args[3]);
-            anonymizer.anon();
+            anonymizer.anon(false);
         }
         else {
             System.out.println("Usage: Anonymizer <path-to-script> <path-to-input-root> <path-to-output-root> [<path-to-lookupTable>]");
         }
     }
 
-    public void anon() {
+    public void anon(final boolean ignoreRejections) {
         final RestrictedScriptApplicator applicator;
 
         try {
             try (InputStream is = new FileInputStream( anonScriptFileString)) {
-                applicator = new RestrictedScriptApplicator( new DE6ScriptFactory(), is);
+                applicator = new RestrictedScriptApplicator( new DE6ScriptFactory(), is, ignoreRejections);
             }
 
             File inFile = new File( inRootFileString);
@@ -90,13 +90,20 @@ public class Anonymizer {
                     anonymize(applicator, f, mapper.map(f));
                 }
             } else {
-                DicomObjectI outObj = applicator.apply(inFile);
-                File parent = outFile.getAbsoluteFile().getParentFile();
-                if( ! parent.exists()) {
-                    Files.createDirectories( parent.toPath());
+                AnonymizationResult result = applicator.apply(inFile);
+                if (result instanceof AnonymizationResultReject) {
+                    logger.info("File rejected: %s", inFile.getAbsolutePath());
                 }
-                try (FileOutputStream out = new FileOutputStream(outFile)) {
-                    outObj.write(out);
+                else if (result instanceof AnonymizationResultError) {
+                    logger.error("Error processing %s", inFile.getAbsolutePath(), String.join("\n", result.getMessages()));
+                } else {
+                    File parent = outFile.getAbsoluteFile().getParentFile();
+                    if (!parent.exists()) {
+                        Files.createDirectories(parent.toPath());
+                    }
+                    try (FileOutputStream out = new FileOutputStream(outFile)) {
+                        result.getDicomObject().write(out);
+                    }
                 }
             }
         }

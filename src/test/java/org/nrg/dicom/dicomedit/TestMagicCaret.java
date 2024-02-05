@@ -36,7 +36,7 @@ public class TestMagicCaret {
         assertEquals( "Doe^John", dobj.getString( t1.tag));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(  t1.postValue,  dobj.getString( t1.tag));
     }

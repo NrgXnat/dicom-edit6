@@ -20,7 +20,7 @@ public class TestIncludeStatements {
             final String script =
 //                    "include file:///etc/passwd \n";
                     "include file:///tmp/foo \n";
-            DE6Script de6Script = factory.create(script);
+            DE6Script de6Script = factory.create(script, false);
 
         }
         catch( Exception e) {
@@ -37,7 +37,7 @@ public class TestIncludeStatements {
             factory.appendProcessor( new ScriptDirectiveProcessorInclude());
             final String script =
                     "include file:///tmp/xyzzz \n";
-            DE6Script de6Script = factory.create(script);
+            DE6Script de6Script = factory.create(script, false);
 
             fail("Missing fileNotFoundException .");
 

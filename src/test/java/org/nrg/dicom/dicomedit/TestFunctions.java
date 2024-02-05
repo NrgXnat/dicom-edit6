@@ -42,7 +42,7 @@ public class TestFunctions {
         int[] s = {0x00080080};
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(ASSIGN_TO_PUBLIC_TAG_FROM_GETURL_FUNCTION));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "text_from_URL");
     }

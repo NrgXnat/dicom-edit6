@@ -6,12 +6,15 @@ import java.io.InputStream;
 
 public class BaseScriptApplicator extends RestrictedScriptApplicator {
     public BaseScriptApplicator( InputStream in) throws MizerException {
-        this( new DE6ScriptFactory(), in);
+        this( new DE6ScriptFactory(), in, false);
     }
-    public BaseScriptApplicator( DE6ScriptFactory scriptFactory, InputStream in) throws MizerException {
-        super(scriptFactory, in);
+    public BaseScriptApplicator( InputStream in, final boolean ignoreRejections) throws MizerException {
+        this( new DE6ScriptFactory(), in, ignoreRejections);
     }
-    public BaseScriptApplicator( DE6Script script) {
-        super( script);
+    public BaseScriptApplicator( DE6ScriptFactory scriptFactory, InputStream in, final boolean ignoreRejections) throws MizerException {
+        super(scriptFactory, in, ignoreRejections);
+    }
+    public BaseScriptApplicator( DE6Script script, final boolean ignoreRejections) {
+        super( script, ignoreRejections);
     }
 }

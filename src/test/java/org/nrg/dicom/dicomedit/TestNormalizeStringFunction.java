@@ -27,7 +27,7 @@ public class TestNormalizeStringFunction {
                 + "(0010,0010) := normalizeString[(0010,0010)]";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(t1.postValue, dobj.getString(t1.tag));
         assertEquals(t2.postValue, dobj.getString(t2.tag));
@@ -50,7 +50,7 @@ public class TestNormalizeStringFunction {
                 + "(0010,0010) := normalizeString[(0010,0010)]";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(t1.postValue, dobj.getString(t1.tag));
         assertEquals(t2.postValue, dobj.getString(t2.tag));
@@ -74,7 +74,7 @@ public class TestNormalizeStringFunction {
         String script = "(0008,0080) := normalizeString[(0008,0080)]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertFalse(dobj.contains(t1.tag));
     }

@@ -1,7 +1,9 @@
 package org.nrg.dicom.dicomedit;
 
 import org.nrg.dicom.dicomedit.pixeledit.impl.PixelEditTestParams;
+import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.service.impl.MizerContextWithScript;
 
 import java.io.*;
 import java.net.URISyntaxException;
@@ -48,6 +50,16 @@ public class TestUtils {
 
     public static ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
+    }
+
+    public static RestrictedScriptApplicator createScriptApplicator(InputStream inputStream) throws MizerException {
+        return createScriptApplicator(inputStream, true);
+    }
+    public static RestrictedScriptApplicator createScriptApplicator(InputStream inputStream, boolean ignoreRejections) throws MizerException {
+        ScriptApplicatorFactory saFactory = new ScriptApplicatorFactory(new DE6ScriptFactory());
+        MizerContextWithScript context = new MizerContextWithScript(inputStream);
+        context.setIgnoreRejection(ignoreRejections);
+        return saFactory.create(context);
     }
 
     public static InputStream resourceFileInputStream(final String resourceFile) throws IOException, URISyntaxException {

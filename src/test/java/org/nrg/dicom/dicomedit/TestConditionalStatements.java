@@ -41,7 +41,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some Institution");
 
         final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
     }
@@ -58,7 +58,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some Institution");
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "True Institute");
     }
@@ -75,7 +75,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some Institution");
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "False Institute");
     }
@@ -92,7 +92,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "Some FooFoo Institution");
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
     }
@@ -109,7 +109,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "20061214");
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
     }
@@ -128,7 +128,7 @@ public class TestConditionalStatements {
         assertEquals( src_dobj.getString(s), "20061214");
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
     }
@@ -146,7 +146,7 @@ public class TestConditionalStatements {
             assertEquals(src_dobj.getString(0x00100020), "1020");
 
             final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-            DicomObjectI result_dobj = sa.apply(src_dobj);
+            DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertFalse(result_dobj.contains(0x00100010));
             assertNull( result_dobj.getString(0x00100010));
@@ -158,7 +158,7 @@ public class TestConditionalStatements {
             assertEquals(src_dobj.getString(0x00100010), "1010");
             assertEquals(src_dobj.getString(0x00100020), "1020");
 
-            result_dobj = sa.apply( src_dobj);
+            result_dobj = sa.apply( src_dobj).getDicomObject();
 
             assertEquals(result_dobj.getString(0x00100010), "1010");
             assertEquals(result_dobj.getString(0x00100020), "1020");
@@ -169,7 +169,7 @@ public class TestConditionalStatements {
             assertEquals(src_dobj.getString(0x00100010), "");
             assertEquals(src_dobj.getString(0x00100020), "1020");
 
-            result_dobj = sa.apply( src_dobj);
+            result_dobj = sa.apply( src_dobj).getDicomObject();
 
             assertEquals(result_dobj.getString(0x00100010), "1020");
             assertEquals(result_dobj.getString(0x00100020), "1020");
@@ -192,7 +192,7 @@ public class TestConditionalStatements {
             assertEquals( "1020", src_dobj.getString(0x00100020));
 
             final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-            DicomObjectI result_dobj = sa.apply(src_dobj);
+            DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertTrue( result_dobj.contains(0x00100010));
             assertEquals( "1020", result_dobj.getString(0x00100010));
@@ -204,7 +204,7 @@ public class TestConditionalStatements {
             assertEquals( "", src_dobj.getString(0x00100010));
             assertEquals( "1020", src_dobj.getString(0x00100020));
 
-            result_dobj = sa.apply( src_dobj);
+            result_dobj = sa.apply( src_dobj).getDicomObject();
 
             assertEquals( "1020", result_dobj.getString(0x00100010));
             assertEquals( "1020", result_dobj.getString(0x00100020));
@@ -215,7 +215,7 @@ public class TestConditionalStatements {
             assertEquals( "1010", src_dobj.getString(0x00100010));
             assertEquals( "1020", src_dobj.getString(0x00100020));
 
-            result_dobj = sa.apply( src_dobj);
+            result_dobj = sa.apply( src_dobj).getDicomObject();
 
             assertEquals("1010", result_dobj.getString(0x00100010));
             assertEquals( "1020", result_dobj.getString(0x00100020));
@@ -251,7 +251,7 @@ public class TestConditionalStatements {
             assertFalse( dobj.contains(0x00100010));
 
             final BaseScriptApplicator sa = new BaseScriptApplicator(bytes(statement));
-            dobj = sa.apply( dobj);
+            dobj = sa.apply( dobj).getDicomObject();
 
             assertEquals("1010", dobj.getString(0x00100010));
             assertEquals( "1020", dobj.getString(0x00100020));
