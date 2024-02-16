@@ -36,19 +36,6 @@ public class TestRejectFunction {
     }
 
     @Test
-    public void testRejectFunctionArgTrue() throws MizerException {
-        DicomObjectI dobj = DicomObjectFactory.newInstance();
-        TestTag tag = new TestTag(0x00080080, "fubar");
-        put( dobj, tag);
-
-        final String script = "reject[ true[]]\n";
-
-        final RestrictedScriptApplicator sa = TestUtils.createScriptApplicator(bytes(script), false);
-        AnonymizationResult result = sa.apply(dobj);
-        assertTrue( result instanceof AnonymizationResultReject);
-    }
-
-    @Test
     public void testRejectFunctionArgFalse() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
         TestTag tag = new TestTag(0x00080080, "fubar");

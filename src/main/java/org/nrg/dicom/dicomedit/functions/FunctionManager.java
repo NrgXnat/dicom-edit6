@@ -69,6 +69,7 @@ public class FunctionManager {
             register( new SetFunction());
             register( new MatchFunction());
             register( new IsMatchFunction());
+            register( new IsPresentFunction());
             register( new AlterPixelsFunction());
             register( new RemoveTagsFunction());
             register( new NormalizeStringFunction());
@@ -76,13 +77,6 @@ public class FunctionManager {
             register( new CollectValues());
             register( new BlankValues());
             register( new RejectFunction());
-            register( new TrueFunction());
-            register( new FalseFunction());
-            register( new AndFunction());
-            register( new OrFunction());
-            register( new EqualsFunction());
-            register( new IsPresentFunction());
-            register( new ValueAtFunction());
 
             loadCustomFunctions();
         } catch (IOException e) {
