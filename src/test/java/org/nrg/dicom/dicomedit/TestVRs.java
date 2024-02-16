@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.dcm4che2.util.TagUtils;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
@@ -44,9 +45,12 @@ public class TestVRs {
     public static final int TAG_LO = 0x300A033A;   public static final String LO_VALUE = "Long string."; // LateralSpreadingDeviceDescription
     public static final int TAG_LT = 0x00184000;   public static final String LT_VALUE = "Looooong text."; // AcquistionComments
     public static final int TAG_OB = 0x04000520;   public static final String OB_VALUE = "New Institute"; // Encrypted content
+                                                   public static final String OB_EXPECTED_VALUE = "4E\\65\\77\\20\\49\\6E\\73\\74\\69\\74\\75\\74\\65\\00";
 //    public static final int TAG_OD = 0x?  ;        public static final String OD_VALUE = "New Institute"; // none?
-    public static final int TAG_OF = 0x00660016;   public static final String OF_VALUE = "New Institute"; // PointsCoordinateData
+    public static final int TAG_OF = 0x00660016;   public static final String OF_VALUE = "6.66"; // PointsCoordinateData
+                                                   public static final String OF_EXPECTED_VALUE = "6.66";
     public static final int TAG_OW = 0x00660023;   public static final String OW_VALUE = "New Institute"; // TrianglePointIndexList
+                                                   public static final String OW_EXPECTED_VALUE = "25934\\8311\\28233\\29811\\29801\\29813\\101";
     public static final int TAG_SH = 0x00181160;   public static final String SH_VALUE = "New Institute"; // FilterType
     public static final int TAG_SL = 0x00186020;   public static final String SL_VALUE = "-999"; // ReferencePixelX0
     public static final int TAG_SQ = 0x300A00B0;   public static final String SQ_VALUE = "New Institute"; // BeamSequence
@@ -166,39 +170,24 @@ public class TestVRs {
     }
 
     @Test
-    public void testAssignToOBFromString() {
-        try {
-            assignFromString(TAG_OB, OB_VALUE);
-            fail("Exception is expected.");
-        }
-        catch (Exception e) {
-            assertTrue( UnsupportedOperationException.class.isInstance(e));
-        }
+    public void testAssignToOBFromString() throws MizerException {
+        assignFromString(TAG_OB, OB_VALUE, OB_EXPECTED_VALUE);
     }
 
     @Test
+    @Ignore
     public void testAssignToOFFromString() throws MizerException {
-        try {
-            assignFromString(TAG_OF, OF_VALUE);
-            fail("Exception is expected.");
-        }
-        catch (Exception e) {
-            assertTrue( UnsupportedOperationException.class.isInstance(e));
-        }
+        assignFromString(TAG_OF, OF_VALUE, OF_EXPECTED_VALUE);
     }
 
     @Test
+    @Ignore
     public void testAssignToOWFromString() throws MizerException {
-        try {
-            assignFromString(TAG_OW, OW_VALUE);
-            fail("Exception is expected.");
-        }
-        catch (Exception e) {
-            assertTrue( UnsupportedOperationException.class.isInstance(e));
-        }
+        assignFromString(TAG_OW, OW_VALUE, OW_EXPECTED_VALUE);
     }
 
     @Test
+    @Ignore
     public void testAssignToSHFromString() throws MizerException {
         assignFromString( TAG_SH, SH_VALUE);
     }

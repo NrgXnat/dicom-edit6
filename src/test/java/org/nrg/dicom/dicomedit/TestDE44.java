@@ -19,7 +19,7 @@ public class TestDE44 {
     public void testRetainPrivateTags() {
         try {
             String script =
-                    "retainPrivateTags[\"(0051,{PRIVATESTUFF}02)\", \"(0051,{PRIVATESTUFF}03)\"] \n";
+                    "retainPrivateTags[(0051,{PRIVATESTUFF}02), (0051,{PRIVATESTUFF}03)] \n";
 
             ClassLoader loader = TestDE44.class.getClassLoader();
             File file = new File( loader.getResource("dicom/DE44/horos_jpg2k.dcm").toURI());

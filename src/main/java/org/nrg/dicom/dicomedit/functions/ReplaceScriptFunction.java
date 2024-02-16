@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
@@ -27,7 +28,7 @@ public class ReplaceScriptFunction extends AbstractScriptFunction {
 
     @Override
     public Value apply(List<Value> values, DicomObjectI dicomObject) {
-        final String string  = values.get(0).asString();
+        final String string = (values.get(0).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(0).asObject()): values.get(0).asString();
         final String find    = values.get(1).asString();
         final String replace = values.get(2).asString();
 

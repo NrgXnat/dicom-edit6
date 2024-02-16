@@ -11,24 +11,26 @@ package org.nrg.dicom.dicomedit;
 
 import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.Tag;
 import org.nrg.dicom.mizer.tags.TagPath;
 
 import java.io.PrintStream;
 
-/**
- * Created by drm on 7/29/16.
- */
 public class DumpDicomPvtTagVisitor extends DicomObjectTagVisitor {
     private PrintStream ps;
 
-    public DumpDicomPvtTagVisitor(DicomObjectI rootDicomObject, PrintStream ps) {
+    public DumpDicomPvtTagVisitor( PrintStream ps) {
         this.ps = ps;
     }
 
     public void visitTag(TagPath tagPath, DicomElementI dicomElement, DicomObjectI dicomObject) {
         if( tagPath.isPrivate()) {
-            ps.println(tagPath.toString() + " Value = " + dicomObject.getString(dicomElement.tag()));
+            ps.println(tagPath + " Value = " + dicomObject.getString(dicomElement.tag()));
         }
     }
-
+    @Override
+    public void visitSequenceTag(Tag tag, TagPath tpContext, DicomElementI dicomElement, DicomObjectI parentDicomObject) {
+//        ps.println("Seq Tag " + tag + " in " + tpContext);
+        super.visitSequenceTag(tag, tpContext, dicomElement, parentDicomObject);
+    }
 }

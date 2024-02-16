@@ -9,10 +9,8 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.DateTimeShifter;
 import org.nrg.dicom.dicomedit.TagPathFactory;
-import org.nrg.dicom.dicomedit.defaultDateTimeShifter.DefaultDateTimeShifter;
-import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.dicomedit.datetime.DefaultDicomDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomElementI;
@@ -52,11 +50,11 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
                             TagPath tp = TagPathFactory.createDE6Instance(v.asString());
                             if (tp.isMatch(tagPath)) {
                                 String dateTimeString = dicomObject.getString( dicomElement.tag());
-                                String shiftedDateTimeString = new DefaultDateTimeShifter( dateTimeString).shiftBySeconds( increment);
+                                String shiftedDateTimeString = new DefaultDicomDateTimeShifter().shiftDateTime( dateTimeString, increment, "seconds");
                                 dicomObject.putString( dicomElement.tag(), shiftedDateTimeString);
                                 return;
                             }
-                        } catch (MizerException e) {
+                        } catch (ScriptEvaluationRuntimeException e) {
                             String msg = "function arg tagPath: " + v.asString();
                             logger.error(msg);
 //                            throw new ScriptEvaluationException( msg, e);
@@ -88,7 +86,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
                 arguments = null;
         }
 
-        MessageFormat message = new MessageFormat("shiftDateTimeByIncrement illegal arguments: '{0}'. Expect increment-in-seconds, tagpath-string");
+        MessageFormat message = new MessageFormat("shiftDateTimeSequenceByIncrement illegal arguments: ''{0}''. Expect increment-in-seconds, tagpath-string");
         throw new ScriptEvaluationRuntimeException(message.format(arguments));
     }
 

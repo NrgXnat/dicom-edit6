@@ -11,12 +11,16 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import java.io.ByteArrayInputStream;
 
 import static org.junit.Assert.assertEquals;
+
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 /**
  * Run tests of shiftDateByIncrement function.
@@ -53,6 +57,72 @@ public class TestShiftDateByIncrementFunction {
     }
 
     @Test
+    public void testIntegerShift() throws MizerException {
+
+        String script = "(0008,0020) := shiftDateByIncrement[ (0008,0020), 14]\n";
+
+        final DicomObjectI src_dobj = createTestObject();
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( "20120919", src_dobj.getString(studyDate));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( "20121003", result_dobj.getString(studyDate));
+    }
+
+    @Test
+    public void testShiftUnits() throws MizerException {
+        int seconds = 14 * 24 * 60 * 60;
+
+        String script = "(0008,0020) := shiftDateByIncrement[ (0008,0020), "+seconds+", \"seconds\"]\n";
+
+        final DicomObjectI src_dobj = createTestObject();
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( "20120919", src_dobj.getString(studyDate));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final DicomObjectI result_dobj = sa.apply(src_dobj);
+
+        assertEquals( "PatientName", src_dobj.getString(patientName));
+
+        assertEquals( "20121003", result_dobj.getString(studyDate));
+    }
+
+    @Test
+    public void testPrecision() throws MizerException {
+        final DicomObjectI dobj = DicomObjectFactory.newInstance();
+        TestTag pn = new TestTag(patientName, "PatientName");
+        TestTag std = new TestTag(studyDate, "201210", "201210");
+        TestTag sed = new TestTag(seriesDate, "201210", "201211");
+
+        put(dobj,pn);
+        put(dobj,std);
+        put(dobj,sed);
+
+        String script =
+                "(0008,0020) := shiftDateByIncrement[ (0008,0020), \"15\"]\n" +
+                        "(0008,0021) := shiftDateByIncrement[ (0008,0021), \"16\"]";
+
+        assertEquals( pn.initialValue, dobj.getString(pn.tag));
+        assertEquals( std.initialValue, dobj.getString(std.tag));
+        assertEquals( sed.initialValue, dobj.getString(sed.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        sa.apply(dobj);
+
+        assertEquals( pn.postValue, dobj.getString(pn.tag));
+        assertEquals( std.postValue, dobj.getString(std.tag));
+        assertEquals( sed.postValue, dobj.getString(sed.tag));
+    }
+
+    @Test
     public void test5YearShiftTags() throws MizerException {
         // Note date changes because of leap year.
         // 5 * 365 = 1825
@@ -74,6 +144,77 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20170918", result_dobj.getString(studyDate));
     }
 
+    @Test
+    public void testShiftString() throws MizerException {
+        DicomObjectI dobj = createTestObject();
+
+        TestTag t1 = new TestTag( 0x00080012, "19600519", "19610514");
+        TestTag t2 = new TestTag( 0x00189516, "20200101", "20200111");
+        TestTag t3 = new TestTag( 0x00189517, "20200101", "20191222");
+        TestTag t4 = new TestTag( 0x00189804, "20200228", "20200826");
+        TestTag t5 = new TestTag( 0x00189919, "19960808", "19940809");
+
+        put(dobj, t1);
+        put(dobj, t2);
+        put(dobj, t3);
+        put(dobj, t4);
+        put(dobj, t5);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+        assertEquals( t2.initialValue, dobj.getString(t2.tag));
+        assertEquals( t3.initialValue, dobj.getString(t3.tag));
+        assertEquals( t4.initialValue, dobj.getString(t4.tag));
+        assertEquals( t5.initialValue, dobj.getString(t5.tag));
+
+        String script =
+                "(0008,0012) := shiftDateByIncrement[ (0008,0012), \"360\"]\n" +
+                        "(0018,9516) := shiftDateByIncrement[\"20200101\", \"10\"]\n" +
+                        "(0018,9517) := shiftDateByIncrement[\"20200101\", \"-10\"]\n" +
+                        "(0018,9804) := shiftDateByIncrement[\"20200228\", \"180\"]\n" +
+                        "(0018,9919) := shiftDateByIncrement[\"19960808\", \"-730\"]\n" ;
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+        assertEquals( t2.postValue, dobj.getString(t2.tag));
+        assertEquals( t3.postValue, dobj.getString(t3.tag));
+        assertEquals( t4.postValue, dobj.getString(t4.tag));
+        assertEquals( t5.postValue, dobj.getString(t5.tag));
+    }
+
+    @Test(expected = ScriptEvaluationRuntimeException.class)
+    public void testNotADateString() throws MizerException {
+        DicomObjectI dobj = createTestObject();
+
+        TestTag t1 = new TestTag( 0x0008002A, "date");
+
+        put(dobj, t1);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+
+        String script =
+                "(0008,002A) := shiftDateByIncrement[ (0008,002A), \"360\"]\n" ;
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+    }
+
+    @Test(expected = ScriptEvaluationRuntimeException.class)
+    public void testMissingDateString() throws MizerException {
+        DicomObjectI dobj = createTestObject();
+
+        TestTag t1 = new TestTag( 0x0008002A, "date");
+
+        String script =
+                "(0008,002A) := shiftDateByIncrement[ (0008,002A), \"360\"]\n" ;
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj);
+
+    }
 
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
@@ -90,9 +231,8 @@ public class TestShiftDateByIncrementFunction {
         return src_dobj;
     }
 
-    private static int[] patientName = {0x00100010};
-
-    private static int[] studyDate = {0x00080020};
-    private static int[] seriesDate = {0x00080021};
+    private static int patientName = 0x00100010;
+    private static int studyDate = 0x00080020;
+    private static int seriesDate = 0x00080021;
 
 }

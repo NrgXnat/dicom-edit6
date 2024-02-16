@@ -30,12 +30,12 @@ public class TestKillTheCurves {
 
         String statement = "-(50X@,XXXX) \n";
 
-        int[] s1  = {0x50001000};
+        int[] s1 = {0x50001000};
         src_dobj.putString(s1, "data");
         int[] s2 = {0x50002000};
-        src_dobj.putString(s2, "data");
+        src_dobj.putString(s2, "1");
         int[] s3 = {0x50122000};
-        src_dobj.putString(s3, "data");
+        src_dobj.putString(s3, "2");
         int[] s4 = {0x50126767 };
         src_dobj.putString(s4, "data");
         int[] s5 = {0x50030010};

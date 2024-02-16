@@ -12,14 +12,13 @@ package org.nrg.dicom.dicomedit.functions;
 
 import com.google.common.base.Joiner;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Created by drm on 4/20/16.
- */
 public class ConcatenateScriptFunction extends AbstractScriptFunction {
 
     public ConcatenateScriptFunction() {
@@ -27,6 +26,14 @@ public class ConcatenateScriptFunction extends AbstractScriptFunction {
     }
 
     public Value apply(final List<Value> args, DicomObjectI dicomObject) {
-        return new ConstantValue(Joiner.on("").join(args));
+        List<String> strings = new ArrayList<>(args.size());
+        for( Value v: args) {
+            if( v.asObject() instanceof TagPath) {
+                strings.add( dicomObject.getString( (TagPath) v.asObject()));
+            } else {
+                strings.add( v.asString());
+            }
+        }
+        return new ConstantValue(Joiner.on("").join(strings));
     }
 }

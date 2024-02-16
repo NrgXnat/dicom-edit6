@@ -1,6 +1,10 @@
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.dicom.dicomedit.pixeledit.impl.PixelEditTestParams;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
+
+import java.io.*;
+import java.net.URISyntaxException;
 
 public class TestUtils {
     public static class TestTag {
@@ -40,6 +44,16 @@ public class TestUtils {
 
     public static void put( DicomObjectI dobj, TestSeqTag tag) {
         dobj.putString( tag.tag, tag.initialValue);
+    }
+
+    public static ByteArrayInputStream bytes(final String s) {
+        return new ByteArrayInputStream(s.getBytes());
+    }
+
+    public static InputStream resourceFileInputStream(final String resourceFile) throws IOException, URISyntaxException {
+        ClassLoader loader = PixelEditTestParams.class.getClassLoader();
+        File file = new File(loader.getResource(resourceFile).toURI());
+        return new FileInputStream( file);
     }
 
 }

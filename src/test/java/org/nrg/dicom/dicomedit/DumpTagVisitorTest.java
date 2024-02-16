@@ -19,42 +19,47 @@ public class DumpTagVisitorTest {
     @Test
     public void test() {
         TestTag p1 = new TestTag(0x00090012, "p1");
-        TestSeqTag s1 = new TestSeqTag( new int[] {0x00091200,0,0x00230020}, "s1");
-        TestSeqTag s1_s1 = new TestSeqTag( new int[] {0x00091200,0,0x000232015,0,0x00230020}, "s1_s1");
+        TestSeqTag s1 = new TestSeqTag(new int[]{0x00091200, 0, 0x00230020}, "s1");
+        TestSeqTag s1_s1 = new TestSeqTag(new int[]{0x00091200, 0, 0x000232015, 0, 0x00230020}, "s1_s1");
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString( p1.tag, p1.value);
-        dobj.putString( s1.tag, s1.value);
-        dobj.putString( s1_s1.tag, s1_s1.value);
+        dobj.putString(p1.tag, p1.value);
+        dobj.putString(s1.tag, s1.value);
+        dobj.putString(s1_s1.tag, s1_s1.value);
 
-        DumpDicomTagVisitor dumpDicomTagVisitor = new DumpDicomTagVisitor( dobj, System.out);
-        dumpDicomTagVisitor.visit( dobj);
+        DumpDicomTagVisitor dumpDicomTagVisitor = new DumpDicomTagVisitor(System.out);
+        dumpDicomTagVisitor.visit(dobj);
 
-        assertTrue( true);
+        assertTrue(true);
 
     }
 
     public class TestTag {
         int tag;
         String value;
-        public TestTag( int tag, String value) {
+
+        public TestTag(int tag, String value) {
             this.tag = tag;
             this.value = value;
         }
-        public String valueFrom( DicomObjectI dobj) {
-            return dobj.getString( tag);
+
+        public String valueFrom(DicomObjectI dobj) {
+            return dobj.getString(tag);
         }
     }
+
     public class TestSeqTag {
         int[] tag;
         String value;
-        public TestSeqTag( int[] tag, String value) {
+
+        public TestSeqTag(int[] tag, String value) {
             this.tag = tag;
             this.value = value;
         }
-        public String valueFrom( DicomObjectI dobj) {
-            return dobj.getString( tag);
+
+        public String valueFrom(DicomObjectI dobj) {
+            return dobj.getString(tag);
         }
     }
 
@@ -73,8 +78,8 @@ public class DumpTagVisitorTest {
         final DicomObjectI dobj = DicomObjectFactory.newInstance(de11);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
 //        try (PrintStream os = new PrintStream( "/tmp/dumpone.txt")) {
-        try (PrintStream os = new PrintStream( baos)) {
-            DicomObjectTagVisitor visitor = new DumpDicomPvtTagVisitor(dobj, os);
+        try (PrintStream os = new PrintStream(baos)) {
+            DicomObjectTagVisitor visitor = new DumpDicomPvtTagVisitor(os);
             visitor.visit(dobj);
         }
         baos.toString().split("\\R");
