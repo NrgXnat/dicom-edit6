@@ -4,12 +4,14 @@ import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.scripts.AbstractMizerScript;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.text.MessageFormat;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Model of DicomEdit version 6 script.
@@ -84,6 +86,8 @@ public class DE6Script extends AbstractMizerScript {
         variablesTreeVisitor.visit(_tree);
         final DiscoverReferencedTagsTreeVisitor tagsTreeVisitor = new DiscoverReferencedTagsTreeVisitor();
         tagsTreeVisitor.visit(_tree);
+        final Map<String, Variable> externalVariables = variablesTreeVisitor.getExternalVariables();
+
         setEntities(variablesTreeVisitor.getVariables(), variablesTreeVisitor.getExternalVariables(), tagsTreeVisitor.getReferenedTags());
     }
 

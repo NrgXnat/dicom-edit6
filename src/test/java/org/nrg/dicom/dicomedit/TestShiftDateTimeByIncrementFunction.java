@@ -11,7 +11,8 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.dicomedit.TestUtils.*;
@@ -57,7 +58,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( df.format( dateTime), src_dobj.getString(frameAcquisitionDateTime));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
 
@@ -79,20 +80,20 @@ public class TestShiftDateTimeByIncrementFunction {
         Date dateTimeShiftedUp = new Date( dateTime.getTime() + increment);
         Date dateTimeShiftedDown = new Date( dateTime.getTime() - increment);
 
-        final DicomObjectI src_dobj = createSimpleTestObject( df.format( dateTime));
+        DicomObjectI dobj = createSimpleTestObject( df.format( dateTime));
 
-        assertEquals( "PatientName", src_dobj.getString(patientName));
+        assertEquals( "PatientName", dobj.getString(patientName));
 
-        assertEquals( df.format( dateTime), src_dobj.getString(acquisitionDateTime));
-        assertEquals( df.format( dateTime), src_dobj.getString(frameAcquisitionDateTime));
+        assertEquals( df.format( dateTime), dobj.getString(acquisitionDateTime));
+        assertEquals( df.format( dateTime), dobj.getString(frameAcquisitionDateTime));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
-        assertEquals( "PatientName", src_dobj.getString(patientName));
+        assertEquals( "PatientName", dobj.getString(patientName));
 
-        assertEquals( df.format( dateTimeShiftedUp), result_dobj.getString(acquisitionDateTime));
-        assertEquals( df.format( dateTimeShiftedDown), result_dobj.getString(frameAcquisitionDateTime));
+        assertEquals( df.format( dateTimeShiftedUp), dobj.getString(acquisitionDateTime));
+        assertEquals( df.format( dateTimeShiftedDown), dobj.getString(frameAcquisitionDateTime));
     }
 
     @Test
@@ -111,7 +112,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( pn.postValue, dobj.getString(pn.tag));
         assertEquals( t1.postValue, dobj.getString(t1.tag));
@@ -131,34 +132,34 @@ public class TestShiftDateTimeByIncrementFunction {
         Date dateTimeShiftedUp = new Date( dateTime.getTime() + increment);
         Date dateTimeShiftedDown = new Date( dateTime.getTime() - increment);
 
-        final DicomObjectI src_dobj = createSequenceTestObject( df.format( dateTime));
+        DicomObjectI dobj = createSequenceTestObject( df.format( dateTime));
 
-        assertEquals( "PatientName", src_dobj.getString(patientName));
+        assertEquals( "PatientName", dobj.getString(patientName));
 
-        assertEquals( df.format( dateTime), src_dobj.getString(p00));
-        assertEquals( df.format( dateTime), src_dobj.getString(p01));
-        assertEquals( df.format( dateTime), src_dobj.getString(p10));
-        assertEquals( df.format( dateTime), src_dobj.getString(p11));
+        assertEquals( df.format( dateTime), dobj.getString(p00));
+        assertEquals( df.format( dateTime), dobj.getString(p01));
+        assertEquals( df.format( dateTime), dobj.getString(p10));
+        assertEquals( df.format( dateTime), dobj.getString(p11));
 
-        assertEquals( df.format( dateTime), src_dobj.getString(q00));
-        assertEquals( df.format( dateTime), src_dobj.getString(q01));
-        assertEquals( df.format( dateTime), src_dobj.getString(q10));
-        assertEquals( df.format( dateTime), src_dobj.getString(q11));
+        assertEquals( df.format( dateTime), dobj.getString(q00));
+        assertEquals( df.format( dateTime), dobj.getString(q01));
+        assertEquals( df.format( dateTime), dobj.getString(q10));
+        assertEquals( df.format( dateTime), dobj.getString(q11));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
-        assertEquals( "PatientName", src_dobj.getString(patientName));
+        assertEquals( "PatientName", dobj.getString(patientName));
 
-        assertEquals( df.format( dateTimeShiftedUp), result_dobj.getString(p00));
-        assertEquals( df.format( dateTimeShiftedUp), result_dobj.getString(p01));
-        assertEquals( df.format( dateTimeShiftedUp), result_dobj.getString(p10));
-        assertEquals( df.format( dateTimeShiftedUp), result_dobj.getString(p11));
+        assertEquals( df.format( dateTimeShiftedUp), dobj.getString(p00));
+        assertEquals( df.format( dateTimeShiftedUp), dobj.getString(p01));
+        assertEquals( df.format( dateTimeShiftedUp), dobj.getString(p10));
+        assertEquals( df.format( dateTimeShiftedUp), dobj.getString(p11));
 
-        assertEquals( df.format( dateTimeShiftedDown), result_dobj.getString(q00));
-        assertEquals( df.format( dateTimeShiftedDown), result_dobj.getString(q01));
-        assertEquals( df.format( dateTimeShiftedDown), result_dobj.getString(q10));
-        assertEquals( df.format( dateTimeShiftedDown), result_dobj.getString(q11));
+        assertEquals( df.format( dateTimeShiftedDown), dobj.getString(q00));
+        assertEquals( df.format( dateTimeShiftedDown), dobj.getString(q01));
+        assertEquals( df.format( dateTimeShiftedDown), dobj.getString(q10));
+        assertEquals( df.format( dateTimeShiftedDown), dobj.getString(q11));
     }
 
     /**
@@ -201,7 +202,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( t1_1_t2.initialValue, dobj.getString( t1_1_t2.tag));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
         assertEquals( t1_0_t1.postValue, dobj.getString( t1_0_t1.tag));
@@ -229,7 +230,7 @@ public class TestShiftDateTimeByIncrementFunction {
 
             final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
             DicomObjectI dobj = DicomObjectFactory.newInstance();
-            dobj = sa.apply( dobj);
+            dobj = sa.apply( dobj).getDicomObject();
 
             assertEquals( "20200101120010", dobj.getString( 0x00080030));
             assertEquals( "20200101120010", dobj.getString( 0x00080031));
@@ -344,7 +345,7 @@ public class TestShiftDateTimeByIncrementFunction {
         put( dobj, frameAcqDT);
         assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
         assertEquals( frameAcqDT.initialValue, dobj.getString( frameAcqDT.tag));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
         assertEquals( DATE_SHIFTED_DOWN, dobj.getString( acqDT.tag));
         assertEquals( DATE_SHIFTED_UP, dobj.getString( frameAcqDT.tag));
 
@@ -354,13 +355,13 @@ public class TestShiftDateTimeByIncrementFunction {
         put( dobj, frameAcqDT);
         assertEquals( acqDT.initialValue, dobj.getString( acqDT.tag));
         assertEquals( frameAcqDT.initialValue, dobj.getString( frameAcqDT.tag));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
         assertEquals( DATE_WITH_OFFSET_SHIFTED_DOWN, dobj.getString( acqDT.tag));
         assertEquals( DATE_WITH_OFFSET_SHIFTED_UP, dobj.getString( frameAcqDT.tag));
 
     }
 
-    @Test(expected = ScriptEvaluationRuntimeException.class)
+    @Test
     public void testNotADateTimeString() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
@@ -373,12 +374,12 @@ public class TestShiftDateTimeByIncrementFunction {
         String script = "(0018,9516) := shiftDateTimeByIncrement[(0018,9516), \"10\"]\n" ;
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
-
-        assertEquals( t1.postValue, dobj.getString(t1.tag));
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string"));
     }
 
-    @Test(expected = ScriptEvaluationRuntimeException.class)
+    @Test
     public void testMissingDateTimeString() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
@@ -387,7 +388,9 @@ public class TestShiftDateTimeByIncrementFunction {
         String script = "(0018,9516) := shiftDateTimeByIncrement[(0018,9516), \"10\"]\n" ;
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string"));
     }
 
     private ByteArrayInputStream bytes(final String s) {

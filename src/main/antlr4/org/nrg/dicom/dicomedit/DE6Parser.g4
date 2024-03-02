@@ -75,7 +75,9 @@ conditional_statement
     :   (condition QUESTION_MARK action) (COLON action)?;
 
 condition
-	:	value conditionOperator value ;
+	:	value conditionOperator value   # booleanExpression
+	|   function                        # booleanFunction
+	;
 
 conditionOperator
     :   EQUALS | MATCHES | NOT_EQUALS | NOT_MATCHES;

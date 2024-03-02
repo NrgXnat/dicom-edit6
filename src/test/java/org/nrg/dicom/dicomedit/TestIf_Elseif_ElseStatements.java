@@ -41,7 +41,7 @@ public class TestIf_Elseif_ElseStatements {
         assertEquals( src_dobj.getString(tag), name);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "if");
     }
@@ -61,7 +61,7 @@ public class TestIf_Elseif_ElseStatements {
         assertEquals( src_dobj.getString(tag), name);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "elseif");
     }
@@ -81,7 +81,7 @@ public class TestIf_Elseif_ElseStatements {
         assertEquals( src_dobj.getString(tag), name);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "else");
     }
@@ -102,7 +102,7 @@ public class TestIf_Elseif_ElseStatements {
         assertEquals( src_dobj.getString(tag), name);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "else");
     }
@@ -123,7 +123,7 @@ public class TestIf_Elseif_ElseStatements {
         assertEquals( src_dobj.getString(tag), name);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "elseif2");
     }
@@ -143,7 +143,7 @@ public class TestIf_Elseif_ElseStatements {
         assertEquals( src_dobj.getString(0x00100020), name);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00100010), "1");
         assertEquals( result_dobj.getString(0x00100020), "2");

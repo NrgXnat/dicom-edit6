@@ -12,6 +12,8 @@ package org.nrg.dicom.dicomedit;
 import org.dcm4che2.util.TagUtils;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.exceptions.MizerException;
@@ -199,13 +201,11 @@ public class TestVRs {
 
     @Test
     public void testAssignToSQFromString() throws MizerException {
-        try {
-            assignFromString(TAG_SQ, SQ_VALUE);
-            fail("Exception is expected.");
-        }
-        catch (Exception e) {
-            assertTrue( UnsupportedOperationException.class.isInstance(e));
-        }
+        final DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(assignmentStatementString(TAG_SQ, SQ_VALUE)));
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
     }
 
     @Test
@@ -264,7 +264,7 @@ public class TestVRs {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatementString(tag, value)));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         result_dobj.addMetaHeader();
         try {
@@ -286,7 +286,7 @@ public class TestVRs {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
         final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatementFloat(tag, value)));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         result_dobj.addMetaHeader();
         try {

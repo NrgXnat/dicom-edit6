@@ -109,7 +109,7 @@ public class TestRemoveAllPrivateTags {
 
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
 
         assertFalse( result_dobj.contains(geis_creator_id));
@@ -218,7 +218,7 @@ public class TestRemoveAllPrivateTags {
 
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
 
         assertTrue( src_dobj.contains(s));

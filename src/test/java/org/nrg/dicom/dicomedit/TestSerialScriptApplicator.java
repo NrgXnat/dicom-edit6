@@ -49,7 +49,7 @@ public class TestSerialScriptApplicator {
             assertEquals( "PatientID2", src_dobj.getString(pid));
 
             final SerialScriptApplicator sa = new SerialScriptApplicator( scripts);
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertEquals( "NewPatientName", src_dobj.getString(pn));
             assertEquals( "NewPatientID", src_dobj.getString(pid));
@@ -83,7 +83,7 @@ public class TestSerialScriptApplicator {
             assertEquals( "PatientID2", src_dobj.getString(pid));
 
             final SerialScriptApplicator sa = new SerialScriptApplicator( scripts);
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertEquals( "NewPatientName2", src_dobj.getString(pn));
             assertEquals( "NewPatientID2", src_dobj.getString(pid));
@@ -125,7 +125,7 @@ public class TestSerialScriptApplicator {
             assertEquals( "PatientID2", src_dobj.getString(pid));
 
             final SerialScriptApplicator sa = new SerialScriptApplicator( scripts);
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertEquals( "MappedPatientName1", src_dobj.getString(pn));
             assertEquals( "MappedPatientID2", src_dobj.getString(pid));
@@ -177,7 +177,7 @@ public class TestSerialScriptApplicator {
             assertEquals( "PatientID2", src_dobj.getString(pid));
 
             final SerialScriptApplicator sa = new SerialScriptApplicator( scripts);
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertEquals( "Mapped2PatientName1", src_dobj.getString(pn));
             assertEquals( "Mapped2PatientID2", src_dobj.getString(pid));

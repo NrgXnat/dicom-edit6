@@ -63,7 +63,7 @@ public class TestMapReferencedUIDsMethod {
         assertEquals( "MANUAL", src_dobj.getString(s2_5));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(s));
 
@@ -107,9 +107,9 @@ public class TestMapReferencedUIDsMethod {
         DicomObjectI rtstruct = createSeqTestObject();
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        img1 = sa.apply( img1);
-        img2 = sa.apply( img2);
-        rtstruct = sa.apply( rtstruct);
+        img1 = sa.apply( img1).getDicomObject();
+        img2 = sa.apply( img2).getDicomObject();
+        rtstruct = sa.apply( rtstruct).getDicomObject();
 
         assertEquals("PatientName", img1.getString(s));
         assertEquals("PatientName", img2.getString(s));

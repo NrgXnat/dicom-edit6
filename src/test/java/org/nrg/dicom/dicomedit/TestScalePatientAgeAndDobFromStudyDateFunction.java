@@ -13,11 +13,13 @@ import org.junit.Test;
 import org.nrg.dicom.dicomedit.TestUtils.TestTag;
 import org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.nrg.dicom.dicomedit.TestUtils.bytes;
 import static org.nrg.dicom.dicomedit.TestUtils.put;
 
@@ -43,7 +45,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( youngster.postValue, dobj.getString(youngster.tag));
     }
@@ -61,12 +63,12 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( oldster.postValue, dobj.getString(oldster.tag));
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testUnexpectedAgeFormat() throws MizerException {
 
         TestTag weirdAge = new TestTag( 0x00101010, "45");
@@ -79,7 +81,9 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        sa.apply(dobj);
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(String.join("\n", result.getMessages()).contains("Error parsing age"));
     }
 
     @Test
@@ -104,7 +108,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
         assertEquals( p1c.postValue, dobj.getString(p1c.tag));
@@ -131,7 +135,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( age.postValue, dobj.getString(age.tag));
         assertEquals( dob.postValue, dobj.getString(dob.tag));

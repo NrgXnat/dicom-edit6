@@ -12,8 +12,8 @@ package org.nrg.dicom.dicomedit;
 import org.dcm4che2.data.DicomObject;
 import org.nrg.dicom.dicomedit.functions.LookupManager;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.objects.DicomObjectFactory;
-import org.nrg.dicom.mizer.objects.DicomObjectI;
+import org.nrg.dicom.mizer.exceptions.RejectedInstanceException;
+import org.nrg.dicom.mizer.objects.*;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
@@ -57,7 +57,7 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Override
-    public DicomObjectI apply(File file) throws MizerException {
+    public AnonymizationResult apply(File file) throws MizerException {
         logger.info("Applying script to file: " + file);
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(file);
         return apply(dicomObject);
@@ -73,7 +73,7 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Override
-    public DicomObjectI apply(InputStream is) throws MizerException {
+    public AnonymizationResult apply(InputStream is) throws MizerException {
         logger.debug("Applying script to stream.");
         DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
         return apply(dicomObject);
@@ -87,18 +87,35 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
      * @return {@link DicomObjectI} the modified DicomObject.
      */
     @Override
-    public DicomObjectI apply(DicomObjectI dicomObject) {
+    public AnonymizationResult apply(DicomObjectI dicomObject) {
 
         logger.trace("Applying scripts to Dicom object: " + dicomObject);
         visitor.setDicomObject(dicomObject);
+        AnonymizationResult globalResult = new AnonymizationResultSuccess(dicomObject);
         int i = 0;
         for( DE6Script script: scripts) {
             logger.trace("Apply script {} of {}", ++i, scripts.size());
             LookupManager.setLookupTable( script.getLookupTable());
             visitor.visit(script.getParseTree());
+            globalResult = globalResult.merge(apply(visitor, script));
         }
         logger.trace("Edited Dicom object: " + dicomObject);
-        return dicomObject;
+        return globalResult;
+
+    }
+
+    private AnonymizationResult apply( DicomEditParseTreeVisitor visitor, DE6Script script) {
+        try {
+            if (logger.isTraceEnabled()) {
+                logger.trace("Applying script {}", script);
+            }
+            visitor.visit( script.getParseTree());
+            return new AnonymizationResultSuccess(visitor.getDicomObject());
+        } catch (RejectedInstanceException re) {
+            return new AnonymizationResultReject(visitor.getDicomObject(), re.getMessage());
+        } catch (Exception e) {
+            return new AnonymizationResultError(visitor.getDicomObject(), e.getMessage());
+        }
     }
 
     @Override

@@ -51,7 +51,7 @@ public class TestKillTheCurves {
         assertTrue(src_dobj.contains(0x50031003));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse(src_dobj.contains(0x50001000));
         assertFalse(src_dobj.contains(0x50002000));

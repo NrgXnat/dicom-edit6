@@ -11,8 +11,8 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
@@ -51,7 +51,7 @@ public class TestAlterPixelsFunction {
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
             final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
             try (FileOutputStream os = new FileOutputStream(f.toFile())) {
@@ -67,56 +67,32 @@ public class TestAlterPixelsFunction {
      * Test script with un-supported pixel editor.
      */
     @Test
-    public void testUnSupportedEditor() {
-        try {
-            String script =
-                    "alterPixels[\"foo\", \"l=100, t=100, r=200, b=200\", \"solid\", \"v=100\"] \n";
+    public void testUnSupportedEditor() throws MizerException {
+        String script =
+                "alterPixels[\"foo\", \"l=100, t=100, r=200, b=200\", \"solid\", \"v=100\"] \n";
 
-            final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final AnonymizationResult result = sa.apply(src_dobj);
 
-            Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
-            try (FileOutputStream os = new FileOutputStream(f.toFile())) {
-                result_dobj.write(os);
-            }
-            fail();
-        }
-        catch( ScriptEvaluationRuntimeException e) {
-            assertTrue( getRootCause(e) instanceof UnsupportedOperationException);
-        }
-        catch( Exception e) {
-            fail("Unexpected exception: " + e);
-        }
+        assertTrue( result instanceof AnonymizationResultError);
     }
 
     /**
      * Test script with bad parameter syntax.
      */
     @Test
-    public void testTooFewParams() {
-        try {
-            String script =
-                    "alterPixels[\"rectangle\", \"l=100, t=100, r=200, b=200\", \"solid\" ]\n";
+    public void testTooFewParams() throws MizerException {
+        String script =
+                "alterPixels[\"rectangle\", \"l=100, t=100, r=200, b=200\", \"solid\" ]\n";
 
-            final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
+        final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final AnonymizationResult result = sa.apply(src_dobj);
 
-            Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
-            try (FileOutputStream os = new FileOutputStream(f.toFile())) {
-                result_dobj.write(os);
-            }
-            fail();
-        }
-        catch( ScriptEvaluationRuntimeException e) {
-            assertTrue( getRootCause(e) instanceof ScriptEvaluationException);
-        }
-        catch( Exception e) {
-            fail("Unexpected exception: " + e);
-        }
+        assertTrue( result instanceof AnonymizationResultError);
     }
 
     public Throwable getRootCause(Throwable throwable) {

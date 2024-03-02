@@ -12,7 +12,6 @@ package org.nrg.dicom.dicomedit;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
@@ -40,7 +39,7 @@ public class TestVRFile {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(file);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(0x00100010));
     }
@@ -54,7 +53,7 @@ public class TestVRFile {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(priv);
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(0x00100010));
     }

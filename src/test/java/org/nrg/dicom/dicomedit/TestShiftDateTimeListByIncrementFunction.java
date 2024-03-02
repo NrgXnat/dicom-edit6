@@ -12,11 +12,13 @@ package org.nrg.dicom.dicomedit;
 import org.junit.Test;
 import org.nrg.dicom.dicomedit.TestUtils.TestTag;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.nrg.dicom.dicomedit.TestUtils.put;
 import static org.nrg.dicom.dicomedit.TestUtils.bytes;
 
@@ -72,7 +74,7 @@ public class TestShiftDateTimeListByIncrementFunction {
         String script = "shiftDateTimeListByIncrement[ {(0008,002A),(0018,9074),(0040,A120),(0018,A002),(0018,9151),(0040,A13A),(0400,0105)}, \"-300\", \"days\"]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
         assertEquals( d2.postValue, dobj.getString(d2.tag));
@@ -129,7 +131,7 @@ public class TestShiftDateTimeListByIncrementFunction {
         String script = "shiftDateTimeListByIncrement[ {(0008,0025),(0040,A121),(0008,0022),(0008,0012),(0010,0030),(0008,0020),(0008,0021)}, \"-300\", \"days\"]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
         assertEquals( d2.postValue, dobj.getString(d2.tag));
@@ -187,7 +189,7 @@ public class TestShiftDateTimeListByIncrementFunction {
         String script = "shiftDateTimeListByIncrement[ {(0008,0033),(0008,002A),(0070,0083),(0008,0013),(0010,0032),(0008,0030),(0008,0031)}, \"-46813\", \"seconds\"]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
         assertEquals( d2.postValue, dobj.getString(d2.tag));
@@ -225,13 +227,13 @@ public class TestShiftDateTimeListByIncrementFunction {
         String script = "shiftDateTimeListByIncrement[ {(0010,0010),(0010,0020)}, \"-46813\", \"seconds\"]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
         assertEquals( d2.postValue, dobj.getString(d2.tag));
     }
 
-    @Test(expected = ScriptEvaluationRuntimeException.class)
+    @Test
     public void testNotDateTimeFormat1() throws MizerException {
         // 13 hrs, 13 min, 13 sec = 46813 sec
         // shift -46813 days
@@ -247,10 +249,12 @@ public class TestShiftDateTimeListByIncrementFunction {
         String script = "shiftDateTimeListByIncrement[ {(0008,0033)}, \"-46813\", \"seconds\"]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string '1'"));
     }
 
-    @Test(expected = ScriptEvaluationRuntimeException.class)
+    @Test
     public void testNotDateTimeFormat2() throws MizerException {
         // 13 hrs, 13 min, 13 sec = 46813 sec
         // shift -46813 days
@@ -266,7 +270,9 @@ public class TestShiftDateTimeListByIncrementFunction {
         String script = "shiftDateTimeListByIncrement[ {(0008,0033)}, \"-46813\", \"seconds\"]\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string 'Doe^John'"));
     }
 
 }

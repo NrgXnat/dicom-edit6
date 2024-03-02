@@ -4,7 +4,8 @@ import org.dcm4che2.data.DicomObject;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.service.MizerContext;
@@ -37,7 +38,7 @@ public class VersionStringTest {
         final Map<String, Object> elements = new HashMap<>();
         final List<MizerContext> contexts  = Arrays.<MizerContext>asList(new MizerContextWithScript(0L, SCRIPT_V1, elements));
 
-        _service.anonymize(dicom, contexts);
+        final AnonymizationResult result = _service.anonymize(dicom, contexts);
 
         assertEquals( "fubar", dobj.getString( 0x00100666));
     }
@@ -53,13 +54,9 @@ public class VersionStringTest {
             final Map<String, Object> elements = new HashMap<>();
             final List<MizerContext> contexts = Arrays.<MizerContext>asList(new MizerContextWithScript(0L, SCRIPT_VUNK, elements));
 
-            try {
-                _service.anonymize(dicom, contexts);
-
-                fail("Failed to throw expected unknown version exception.");
-            } catch (ScriptEvaluationRuntimeException e) {
-                assertTrue("Expected exception: " + e.getMessage(), true);
-            }
+            final AnonymizationResult result = _service.anonymize(dicom, contexts);
+            assertTrue(result instanceof AnonymizationResultError);
+            assertTrue(String.join("\n",result.getMessages()).contains("Unsupported version"));
         }
         catch( MizerException e) {
             fail("Unexpected exception: " + e.getMessage());

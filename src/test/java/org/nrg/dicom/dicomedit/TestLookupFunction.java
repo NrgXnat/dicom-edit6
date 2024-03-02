@@ -65,7 +65,7 @@ public class TestLookupFunction {
         }
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "MappedPatientName1", src_dobj.getString(pn));
         assertEquals( "MappedPatientID2", src_dobj.getString(pid));

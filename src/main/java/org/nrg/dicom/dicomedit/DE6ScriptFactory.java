@@ -29,45 +29,45 @@ public class DE6ScriptFactory {
         _processors.add( new ScriptProcessorRemoveEndLineComments());
     }
 
-    public DE6Script create() {
+    public DE6Script create(boolean ignoreRejections) {
         return new DE6Script();
     }
 
-    public DE6Script create(final String script) throws MizerException {
-        return create( new StringReader(script));
+    public DE6Script create(final String script, boolean ignoreRejections) throws MizerException {
+        return create( new StringReader(script), ignoreRejections);
     }
 
-    public DE6Script create( final InputStream in) throws MizerException {
-        return create( new InputStreamReader( in));
+    public DE6Script create( final InputStream in, boolean ignoreRejections) throws MizerException {
+        return create( new InputStreamReader( in), ignoreRejections);
     }
 
-    public DE6Script create( Reader reader) throws MizerException {
+    public DE6Script create( Reader reader, boolean ignoreRejections) throws MizerException {
         try (BufferedReader br = new BufferedReader(reader)) {
-            return create( readLines( br));
+            return create( readLines( br), ignoreRejections);
         } catch (IOException e) {
             throw new MizerException(e);
         }
     }
 
-    public DE6Script create(final List<String> statements) throws MizerException {
-        return new DE6Script( process( statements));
+    public DE6Script create(final List<String> statements, boolean ignoreRejections) throws MizerException {
+        return new DE6Script( process( statements, ignoreRejections));
     }
 
-    public DE6Script create(final List<String> statements, final LookupTable lookupTable) throws MizerException {
-        return new DE6Script( process( statements), lookupTable);
+    public DE6Script create(final List<String> statements, final LookupTable lookupTable, boolean ignoreRejections) throws MizerException {
+        return new DE6Script( process( statements, ignoreRejections), lookupTable);
     }
 
-    public DE6Script create(final InputStream input, InputStream lookupTableStream) throws MizerException {
+    public DE6Script create(final InputStream input, InputStream lookupTableStream, boolean ignoreRejections) throws MizerException {
         try {
-            return create( readLines( input), new LookupTable( new InputStreamReader( lookupTableStream)));
+            return create( readLines( input), new LookupTable( new InputStreamReader( lookupTableStream)), ignoreRejections);
         } catch (IOException e) {
             throw new MizerException(e);
         }
     }
 
-    public DE6Script create(final Reader scriptReader, final Reader lookupTableReader) throws MizerException {
+    public DE6Script create(final Reader scriptReader, final Reader lookupTableReader, boolean ignoreRejections) throws MizerException {
         try {
-            return new DE6Script( process( readLines( scriptReader)), new LookupTable( lookupTableReader));
+            return new DE6Script( process( readLines( scriptReader), ignoreRejections), new LookupTable( lookupTableReader));
         } catch (IOException e) {
             throw new MizerException(e);
         }
@@ -83,11 +83,12 @@ public class DE6ScriptFactory {
         }
     }
 
-    protected List<String> process( List<String> statements) throws MizerException {
+    protected List<String> process( List<String> statements, boolean ignoreRejections) throws MizerException {
         List<String> lines = statements;
         for( ScriptDirectiveProcessor processor: _processors) {
             lines = processor.process( lines);
         }
+
         return lines;
     }
 

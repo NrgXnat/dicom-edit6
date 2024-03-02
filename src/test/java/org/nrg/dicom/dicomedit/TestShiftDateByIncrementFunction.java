@@ -12,6 +12,8 @@ package org.nrg.dicom.dicomedit;
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
@@ -19,6 +21,7 @@ import java.io.ByteArrayInputStream;
 
 import static org.junit.Assert.assertEquals;
 
+import static org.junit.Assert.assertTrue;
 import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
 import static org.nrg.dicom.dicomedit.TestUtils.put;
 
@@ -48,7 +51,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20131231", src_dobj.getString(seriesDate));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
 
@@ -68,7 +71,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20120919", src_dobj.getString(studyDate));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
 
@@ -88,7 +91,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20120919", src_dobj.getString(studyDate));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
 
@@ -115,7 +118,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( sed.initialValue, dobj.getString(sed.tag));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        sa.apply(dobj);
+        sa.apply(dobj).getDicomObject();
 
         assertEquals( pn.postValue, dobj.getString(pn.tag));
         assertEquals( std.postValue, dobj.getString(std.tag));
@@ -137,7 +140,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20131231", src_dobj.getString(seriesDate));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
 
@@ -174,7 +177,7 @@ public class TestShiftDateByIncrementFunction {
                         "(0018,9919) := shiftDateByIncrement[\"19960808\", \"-730\"]\n" ;
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
         assertEquals( t2.postValue, dobj.getString(t2.tag));
@@ -183,7 +186,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( t5.postValue, dobj.getString(t5.tag));
     }
 
-    @Test(expected = ScriptEvaluationRuntimeException.class)
+    @Test
     public void testNotADateString() throws MizerException {
         DicomObjectI dobj = createTestObject();
 
@@ -197,12 +200,12 @@ public class TestShiftDateByIncrementFunction {
                 "(0008,002A) := shiftDateByIncrement[ (0008,002A), \"360\"]\n" ;
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
-
-        assertEquals( t1.postValue, dobj.getString(t1.tag));
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(String.join("\n", result.getMessages()).contains("Error evaluating shiftDateByIncrement"));
     }
 
-    @Test(expected = ScriptEvaluationRuntimeException.class)
+    @Test
     public void testMissingDateString() throws MizerException {
         DicomObjectI dobj = createTestObject();
 
@@ -212,8 +215,9 @@ public class TestShiftDateByIncrementFunction {
                 "(0008,002A) := shiftDateByIncrement[ (0008,002A), \"360\"]\n" ;
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
-
+        AnonymizationResult result = sa.apply(dobj);
+        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(String.join("\n", result.getMessages()).contains("Error evaluating shiftDateByIncrement"));
     }
 
     private ByteArrayInputStream bytes(final String s) {

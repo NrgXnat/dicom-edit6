@@ -25,7 +25,7 @@ public class TestMultilineSyntax {
                 + "(0010,0020) := \\\n \"snafu\"\n";
 
         final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        sa.apply(dobj);
         assertNotNull( dobj);
     }
 
@@ -37,7 +37,7 @@ public class TestMultilineSyntax {
                 + "(0010,0020) := \"sna\\\nfu\"\n";
 
         final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        sa.apply(dobj);
         assertNotNull( dobj);
     }
 
@@ -52,7 +52,7 @@ public class TestMultilineSyntax {
                 "    }\n\n";
 
         final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        sa.apply(dobj);
         assertNotNull( dobj);
     }
 
@@ -63,7 +63,7 @@ public class TestMultilineSyntax {
                 "A STRING\" \n";
 
         final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        sa.apply(dobj);
         assertNotNull( dobj);
     }
 
@@ -74,7 +74,7 @@ public class TestMultilineSyntax {
                 + "// multi-line \\\n comment.\n";
 
         final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        sa.apply(dobj);
         assertNotNull( dobj);
     }
 
@@ -85,7 +85,7 @@ public class TestMultilineSyntax {
                 + "bar := { }\n";
 
         final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        sa.apply(dobj);
         assertNotNull( dobj);
     }
 

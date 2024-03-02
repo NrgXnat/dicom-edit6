@@ -36,7 +36,7 @@ public class TestMatchFunction {
         assertNull(  src_dobj.getString( seriesDescription));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "Name", result_dobj.getString(seriesDescription));
     }
@@ -53,7 +53,7 @@ public class TestMatchFunction {
         assertNull(  src_dobj.getString( seriesDescription));
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
-        final DicomObjectI result_dobj = sa.apply(src_dobj);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertNotEquals( "name", result_dobj.getString(seriesDescription));
         assertNull(  src_dobj.getString( seriesDescription));
@@ -73,7 +73,7 @@ public class TestMatchFunction {
             assertEquals("19600519", src_dobj.getString(dateOfBirth));
 
             final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-            final DicomObjectI result_dobj = sa.apply(src_dobj);
+            final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
 //            assertEquals("1960", src_dobj.getString(dateOfBirth));
 //            assertEquals("19600101", src_dobj.getString(dateOfBirth));

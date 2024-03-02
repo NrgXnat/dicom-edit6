@@ -13,6 +13,8 @@ import org.junit.Test;
 import org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
 import org.nrg.dicom.dicomedit.TestUtils.TestTag;
 import org.nrg.dicom.mizer.exceptions.MizerException;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
@@ -43,7 +45,7 @@ public class TestAssignIfExistsStatement {
 
         String script = "(0010,0010) ?= \"snafu\"";
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
         assertFalse( dobj.contains(t2.tag));
@@ -64,7 +66,7 @@ public class TestAssignIfExistsStatement {
 
         String script = "(0010,0010) ?= \"snafu\"";
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
         assertEquals( t2.postValue, dobj.getString( t2.tag));
@@ -72,27 +74,23 @@ public class TestAssignIfExistsStatement {
 
     @Test()
     public void testAssignFromPluralTagpath() throws MizerException {
-        try {
-            DicomObjectI dobj = DicomObjectFactory.newInstance();
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-            TestTag t1 = new TestTag(0x00080080, "Some Institution");
-            TestTag t2 = new TestTag(0x00100010, "PatientName", "snafu");
+        TestTag t1 = new TestTag(0x00080080, "Some Institution");
+        TestTag t2 = new TestTag(0x00100010, "PatientName", "snafu");
 
-            put(dobj, t1);
-            put(dobj, t2);
+        put(dobj, t1);
+        put(dobj, t2);
 
-            assertEquals(t1.initialValue, dobj.getString(t1.tag));
-            assertEquals(t2.initialValue, dobj.getString(t2.tag));
+        assertEquals(t1.initialValue, dobj.getString(t1.tag));
+        assertEquals(t2.initialValue, dobj.getString(t2.tag));
 
-            String script = "(0010,0010) ?= +/(0010,0010)";
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-            dobj = sa.apply(dobj);
+        String script = "(0010,0010) ?= +/(0010,0010)";
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final AnonymizationResult result = sa.apply(dobj);
 
-            assertEquals(t1.postValue, dobj.getString(t1.tag));
-            assertEquals(t2.postValue, dobj.getString(t2.tag));
-        } catch (IllegalArgumentException e) {
-            assertTrue( e.getMessage().contains( "Path matching multiple tags not allowed as term"));
-        }
+        assertTrue( result instanceof AnonymizationResultError);
+        assertTrue( result.getMessages().get(0).contains( "Path matching multiple tags not allowed as term"));
     }
 
     @Test
@@ -110,7 +108,7 @@ public class TestAssignIfExistsStatement {
 
         String script = "(0042,0010)[1]/(0010,0010) ?= \"snafu\"";
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1_0_t1.postValue, dobj.getString( t1_0_t1.tag));
         assertEquals( t1_1_t1.postValue, dobj.getString( t1_1_t1.tag));
@@ -133,7 +131,7 @@ public class TestAssignIfExistsStatement {
 
         String script = "(0042,0010)[2]/(0010,0010) ?= \"snafu\"";
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1_0_t1.postValue, dobj.getString( t1_0_t1.tag));
         assertEquals( t1_1_t1.postValue, dobj.getString( t1_1_t1.tag));
@@ -158,7 +156,7 @@ public class TestAssignIfExistsStatement {
 
         String script = "(0019,{GE creator ID}22) ?= \"snafu\"";
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t.postValue, dobj.getString( t.tag));
         assertEquals( pc.postValue, dobj.getString( pc.tag));
@@ -185,7 +183,7 @@ public class TestAssignIfExistsStatement {
 
         String script = "(0019,{GE creator ID}44) ?= \"snafu\"";
         final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
-        dobj = sa.apply( dobj);
+        dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t.postValue, dobj.getString( t.tag));
         assertEquals( pc.postValue, dobj.getString( pc.tag));
@@ -258,7 +256,7 @@ public class TestAssignIfExistsStatement {
         final String script = "*/(0010,0020) ?= \"ANONYMISED\"\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
         assertEquals( t2.postValue, dobj.getString( t2.tag));
@@ -335,7 +333,7 @@ public class TestAssignIfExistsStatement {
         final String script = "+/(0010,0020) ?= \"ANONYMISED\"\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
         assertEquals( t2.postValue, dobj.getString( t2.tag));
@@ -412,7 +410,7 @@ public class TestAssignIfExistsStatement {
         final String script = "./(0010,0020) ?= \"ANONYMISED\"\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
         assertEquals( t2.postValue, dobj.getString( t2.tag));
@@ -468,7 +466,7 @@ public class TestAssignIfExistsStatement {
         final String script = "(0042,0010)[%]/(0010,0020) ?= \"new value\"\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
         assertEquals( t2.postValue, dobj.getString( t2.tag));
@@ -543,7 +541,7 @@ public class TestAssignIfExistsStatement {
         final String script = "(0030,010X) ?= \"new value\"\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -624,7 +622,7 @@ public class TestAssignIfExistsStatement {
         final String script = "(0030,010@) ?= \"new value\"\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -705,7 +703,7 @@ public class TestAssignIfExistsStatement {
         final String script = "(0030,010#) ?= \"new value\"\n";
 
         final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
-        dobj = sa.apply(dobj);
+        dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));
         assertEquals( t1.postValue, dobj.getString( t1.tag));

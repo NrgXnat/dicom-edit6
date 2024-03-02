@@ -13,6 +13,7 @@ import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.Value;
+import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.Resource;
@@ -35,7 +36,7 @@ import java.util.Properties;
  */
 public class FunctionManager {
     private static final Logger logger = LoggerFactory.getLogger(FunctionManager.class);
-    private static Map<String,AbstractScriptFunction> functions;
+    private static Map<String,BaseFunction> functions;
 
     /**
      * Construct the FunctionManager, instantiating built-in functions, then external custom ones.
@@ -74,6 +75,14 @@ public class FunctionManager {
             register( new ScalePatientAgeAndDobFromStudyDateFunction());
             register( new CollectValues());
             register( new BlankValues());
+            register( new RejectFunction());
+            register( new TrueFunction());
+            register( new FalseFunction());
+            register( new AndFunction());
+            register( new OrFunction());
+            register( new EqualsFunction());
+            register( new IsPresentFunction());
+            register( new ValueAtFunction());
 
             loadCustomFunctions();
         } catch (IOException e) {
@@ -86,7 +95,7 @@ public class FunctionManager {
      *
      * @param function The function to register.
      */
-    protected void register( AbstractScriptFunction function) {
+    protected void register( BaseFunction function) {
         if( functions.containsKey( function.getFQN())) {
             String msg = MessageFormat.format("Skipping pre-existing function: {0}", function.getFQN());
             logger.warn(msg);
@@ -96,6 +105,10 @@ public class FunctionManager {
             String msg = MessageFormat.format("Registering function: {0}", function.getFQN());
             logger.info(msg);
         }
+    }
+
+    public Map<String,Object> getInternalContext(String functionName) {
+        return functions.get(functionName).getInternalContext();
     }
 
     /**
@@ -123,15 +136,15 @@ public class FunctionManager {
      * @throws ScriptEvaluationException When an error occurs evaluating the script.
      * @see AbstractMizerValue
      */
-    public Value execute(String fqn, List<Value> args, DicomObjectI dicomObject) throws ScriptEvaluationException {
+    public Value execute(String fqn, List<Value> args, Map<String,Variable> variables, DicomObjectI dicomObject) throws ScriptEvaluationException {
 
-        AbstractScriptFunction scriptFunction = functions.get(fqn);
+        BaseFunction scriptFunction = functions.get(fqn);
 
         if( scriptFunction == null) {
             logger.error( "Failed to find function: " + fqn);
             throw new ScriptEvaluationException("Failed to find function: " + fqn);
         }
-        return scriptFunction.apply(args, dicomObject);
+        return scriptFunction.apply(args, variables, dicomObject);
     }
 
     /**
@@ -154,7 +167,7 @@ public class FunctionManager {
             try (InputStream is = resource.getInputStream()) {
                 Properties properties = new Properties();
                 properties.load(is);
-                AbstractScriptFunction function = (AbstractScriptFunction.createInstance(properties));
+                BaseFunction function = (AbstractScriptFunction.createInstance(properties));
 
                 register( function);
             }

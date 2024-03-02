@@ -71,7 +71,7 @@ public class TestMixedPrivateStandardSequence {
 
             final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
             logger.info( dobj.toCompleteString());
-            dobj = sa.apply( dobj);
+            dobj = sa.apply( dobj).getDicomObject();
             logger.info( dobj.toCompleteString());
 
             assertEquals( p1.initialValue, dobj.getString( p1.tag));
@@ -153,7 +153,7 @@ public class TestMixedPrivateStandardSequence {
 
             final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
             logger.info( dobj.toCompleteString());
-            dobj = sa.apply( dobj);
+            dobj = sa.apply( dobj).getDicomObject();
             logger.info( dobj.toCompleteString());
 
             assertEquals( 3, dobj.getElement( 0x52009230).countItems());
