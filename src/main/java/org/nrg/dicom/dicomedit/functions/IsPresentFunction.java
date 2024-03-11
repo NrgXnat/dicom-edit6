@@ -27,15 +27,14 @@ public class IsPresentFunction extends AbstractScriptFunction {
         for (Value value : flattenValueList(values)) {
             if (value.asObject() instanceof TagPath) {
                 TagPath tp = (TagPath) value.asObject();
-                if (tp.isSingular()) {
-                    if ( ! dicomObject.contains(tp)) {
-                        return new ConstantValue(false);
-                    }
-                } else {
-                    throw new IllegalArgumentException("Arguments must be tagpaths mapping to a single tag: " + tp);
+                if (!tp.isSingular()) {
+                    throw new IllegalArgumentException("Argument is not a singular tagPath: " + value.asString());
+                }
+                if (!dicomObject.resolveTagPath(tp).isPresent()) {
+                    return new ConstantValue(false);
                 }
             } else {
-                throw new IllegalArgumentException("Arguments must be tagpaths mapping to a single tag: " + value.asString());
+                throw new IllegalArgumentException("Argument is not a tagPath: " + value.asString());
             }
         }
         return new ConstantValue(true);
