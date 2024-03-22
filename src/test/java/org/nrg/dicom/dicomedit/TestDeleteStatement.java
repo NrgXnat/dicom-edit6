@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
+import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
@@ -21,6 +22,8 @@ import java.io.File;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
+
 import org.nrg.dicom.dicomedit.TestUtils.*;
 
 /**
@@ -128,7 +131,7 @@ public class TestDeleteStatement {
     public void testDeleteSeqItem1() throws Exception {
         final DicomObjectI dobj = DicomObjectFactory.newInstance();
         TestSeqTag t1 = new TestSeqTag( new int[]{0x00189112,0,0x00100010}, "t1");
-        TestUtils.put( dobj, t1);
+        put( dobj, t1);
 
         assertTrue( dobj.contains( 0x00189112));
         assertTrue( dobj.contains(t1.tag));
@@ -534,26 +537,26 @@ public class TestDeleteStatement {
         TestUtils.TestSeqTag t3_0_t3 = new TestUtils.TestSeqTag(new int[]{0x00400260,0,0x00080104}, "t3_0_t3");
         TestUtils.TestSeqTag t3_0_t4 = new TestUtils.TestSeqTag(new int[]{0x00400260,0,0x0008010B}, "t3_0_t4");
 
-        TestUtils.put( dobj, t1_0_t1);
-        TestUtils.put( dobj, t1_0_t1_0_t1);
-        TestUtils.put( dobj, t1_0_t1_0_t2);
-        TestUtils.put( dobj, t1_0_t2);
-        TestUtils.put( dobj, t1_1_t1);
-        TestUtils.put( dobj, t1_1_t2);
+        put( dobj, t1_0_t1);
+        put( dobj, t1_0_t1_0_t1);
+        put( dobj, t1_0_t1_0_t2);
+        put( dobj, t1_0_t2);
+        put( dobj, t1_1_t1);
+        put( dobj, t1_1_t2);
 
-        TestUtils.put( dobj, t2_0_t1);
-        TestUtils.put( dobj, t2_0_t2);
-        TestUtils.put( dobj, t2_0_t3);
-        TestUtils.put( dobj, t2_0_t4);
-        TestUtils.put( dobj, t2_1_t1);
-        TestUtils.put( dobj, t2_1_t2);
-        TestUtils.put( dobj, t2_1_t3);
-        TestUtils.put( dobj, t2_1_t4);
+        put( dobj, t2_0_t1);
+        put( dobj, t2_0_t2);
+        put( dobj, t2_0_t3);
+        put( dobj, t2_0_t4);
+        put( dobj, t2_1_t1);
+        put( dobj, t2_1_t2);
+        put( dobj, t2_1_t3);
+        put( dobj, t2_1_t4);
 
-        TestUtils.put( dobj, t3_0_t1);
-        TestUtils.put( dobj, t3_0_t2);
-        TestUtils.put( dobj, t3_0_t3);
-        TestUtils.put( dobj, t3_0_t4);
+        put( dobj, t3_0_t1);
+        put( dobj, t3_0_t2);
+        put( dobj, t3_0_t3);
+        put( dobj, t3_0_t4);
 
         assertTrue( dobj.contains(t1_0_t1.tag));
         assertTrue( dobj.contains(t1_0_t1_0_t1.tag));
@@ -691,6 +694,68 @@ public class TestDeleteStatement {
         assertFalse( dobj.contains(t1_1_t1_0_t2.tag));
         assertFalse( dobj.contains(t1_1_t1_1_t1.tag));
         assertFalse( dobj.contains(t1_1_t1_1_t2.tag));
+    }
+
+    @Test
+    public void testType3() throws MizerException {
+        String script = "-(0008,0082)";
+
+        TestTag t1 = new TestTag(0x00080082, "t1");
+        TestUtils.TestSeqTag t1_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00080082,0,0x00100010}, "t1_0_t1");
+        TestUtils.TestSeqTag t1_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00080082,0,0x00100020}, "t1_0_t2");
+        TestUtils.TestSeqTag t1_1_t1 = new TestUtils.TestSeqTag(new int[]{0x00080082,1,0x00100010}, "t1_1_t1");
+        TestUtils.TestSeqTag t1_1_t2 = new TestUtils.TestSeqTag(new int[]{0x00080082,1,0x00100020}, "t1_1_t2");
+        final DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put(dobj, t1_0_t1);
+        put(dobj, t1_0_t2);
+        put(dobj, t1_1_t1);
+        put(dobj, t1_1_t2);
+
+        assertTrue( dobj.contains(t1.tag));
+        assertTrue( dobj.contains(t1_0_t1.tag));
+        assertTrue( dobj.contains(t1_0_t2.tag));
+        assertTrue( dobj.contains(t1_1_t1.tag));
+        assertTrue( dobj.contains(t1_1_t2.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        sa.apply(dobj);
+
+        assertFalse( dobj.contains(t1.tag));
+        assertFalse( dobj.contains(t1_0_t1.tag));
+        assertFalse( dobj.contains(t1_0_t2.tag));
+        assertFalse( dobj.contains(t1_1_t1.tag));
+        assertFalse( dobj.contains(t1_1_t2.tag));
+    }
+
+    @Test
+    public void testType1() throws MizerException {
+        String script = "-(0008,0082)[%]/*";
+
+        TestTag t1 = new TestTag(0x00080082, "t1");
+        TestUtils.TestSeqTag t1_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00080082,0,0x00100010}, "t1_0_t1");
+        TestUtils.TestSeqTag t1_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00080082,0,0x00100020}, "t1_0_t2");
+        TestUtils.TestSeqTag t1_1_t1 = new TestUtils.TestSeqTag(new int[]{0x00080082,1,0x00100010}, "t1_1_t1");
+        TestUtils.TestSeqTag t1_1_t2 = new TestUtils.TestSeqTag(new int[]{0x00080082,1,0x00100020}, "t1_1_t2");
+        final DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put(dobj, t1_0_t1);
+        put(dobj, t1_0_t2);
+        put(dobj, t1_1_t1);
+        put(dobj, t1_1_t2);
+
+        assertTrue( dobj.contains(t1.tag));
+        assertTrue( dobj.contains(t1_0_t1.tag));
+        assertTrue( dobj.contains(t1_0_t2.tag));
+        assertTrue( dobj.contains(t1_1_t1.tag));
+        assertTrue( dobj.contains(t1_1_t2.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        sa.apply(dobj);
+
+        assertFalse( dobj.contains(t1.tag));
+        assertFalse( dobj.contains(t1_0_t1.tag));
+        assertFalse( dobj.contains(t1_0_t2.tag));
+        assertFalse( dobj.contains(t1_1_t1.tag));
+        assertFalse( dobj.contains(t1_1_t2.tag));
     }
 
     private ByteArrayInputStream bytes(final String s) {
