@@ -77,6 +77,8 @@ public class FunctionManager {
             register( new CollectValues());
             register( new BlankValues());
             register( new RejectFunction());
+            register( new TrueFunction());
+            register( new FalseFunction());
 
             loadCustomFunctions();
         } catch (IOException e) {

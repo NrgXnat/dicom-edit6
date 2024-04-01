@@ -22,6 +22,69 @@ import static org.nrg.dicom.dicomedit.TestUtils.*;
  *
  */
 public class TestLogicFunctions {
+    @Test
+    public void testTrue() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        String script = "if( true[]) { (0010,0010) := \"true\"}";
+        TestTag t1 = new TestTag(0x00100010, "false", "true");
+        put( dobj, t1);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj).getDicomObject();
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+    }
+
+    @Test
+    public void testTrue2() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        String script = "true[]? (0010,0010) := \"true\": (0010,0010) := \"false\"";
+        TestTag t1 = new TestTag(0x00100010, "false", "true");
+        put( dobj, t1);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj).getDicomObject();
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+    }
+
+    @Test
+    public void testTrueIgnoresArguments() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        String script = "true[\"fubar\"]? (0010,0010) := \"true\": (0010,0010) := \"false\"";
+        TestTag t1 = new TestTag(0x00100010, "false", "true");
+        put( dobj, t1);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj).getDicomObject();
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+    }
+
+    @Test
+    public void testFalse() throws MizerException {
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+
+        String script = "if( false[]) { (0010,0010) := \"true\"}";
+        TestTag t1 = new TestTag(0x00100010, "false", "false");
+        put( dobj, t1);
+
+        assertEquals( t1.initialValue, dobj.getString(t1.tag));
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        dobj = sa.apply(dobj).getDicomObject();
+
+        assertEquals( t1.postValue, dobj.getString(t1.tag));
+    }
 
     @Test
     public void testIsPresent() throws MizerException {
