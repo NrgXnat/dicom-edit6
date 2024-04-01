@@ -96,7 +96,7 @@ public class TestLogicFunctions {
     }
 
     @Test
-    public void testIsPresentSeq() throws MizerException {
+    public void testIsPresentSequenceItem() throws MizerException {
         TestSeqTag s1_0 = new TestSeqTag(new int[] {0x00189239,0,0x00100010}, "foo");
         TestTag t2 = new TestTag(0x00120020, "CORRECT");
         DicomObjectI dobj = DicomObjectFactory.newInstance();
@@ -108,6 +108,23 @@ public class TestLogicFunctions {
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( s1_0.postValue, dobj.getString( s1_0.tag));
+        assertEquals( t2.postValue, dobj.getString( t2.tag));
+    }
+
+    @Test
+    public void testIsPresentMissingSeqItem() throws MizerException {
+        TestTag t2 = new TestTag(0x00120020, "CORRECT");
+        // Add one item
+        TestSeqTag s1_0 = new TestSeqTag(new int[] {0x00189239,0,0x00100010}, "foo");
+        DicomObjectI dobj = DicomObjectFactory.newInstance();
+        put( dobj, s1_0);
+
+        // Test presence of a second item is false.
+        String script = "isPresent[(0018,9239)[1]] ? (0012,0020) := \"INCORRECT\" : (0012,0020) := \"CORRECT\"";
+
+        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        dobj = sa.apply( dobj).getDicomObject();
+
         assertEquals( t2.postValue, dobj.getString( t2.tag));
     }
 
