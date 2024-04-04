@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -40,7 +41,7 @@ public class DE6Mizer extends AbstractMizer {
     @Autowired
     public DE6Mizer( ScriptApplicatorFactory scriptApplicatorFactory) {
         super(supportedVersions);
-        _contextMap = new HashMap<>();
+        _contextMap = new ConcurrentHashMap<>();
         this._scriptApplicatorFactory = scriptApplicatorFactory;
     }
 
@@ -116,9 +117,7 @@ public class DE6Mizer extends AbstractMizer {
 
     @Override
     public void setContext( MizerContextWithScript context) throws MizerException {
-        if( ! _contextMap.containsKey( context)) {
-            _contextMap.put(context, _scriptApplicatorFactory.create(context));
-        }
+        _contextMap.putIfAbsent(context, _scriptApplicatorFactory.create(context));
     }
 
     @Override

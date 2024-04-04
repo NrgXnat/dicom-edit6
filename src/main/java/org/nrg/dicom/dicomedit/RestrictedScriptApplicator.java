@@ -11,7 +11,6 @@ package org.nrg.dicom.dicomedit;
 
 import org.dcm4che2.data.DicomObject;
 import org.nrg.dicom.mizer.exceptions.RejectedInstanceException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.*;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
@@ -44,13 +43,7 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     public RestrictedScriptApplicator( DE6ScriptFactory scriptFactory, InputStream in, boolean ignoreRejections) throws MizerException {
-        try {
-            script = scriptFactory.create(in, ignoreRejections);
-
-            visitor = new DicomEditParseTreeVisitor();
-        } catch(ScriptEvaluationException e) {
-            throw new MizerException(e);
-        }
+        this(scriptFactory.create(in, ignoreRejections));
     }
 
     /**
@@ -59,6 +52,10 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      * @param script
      */
     public RestrictedScriptApplicator(DE6Script script, boolean ignoreRejections) {
+        this(script);
+    }
+
+    public RestrictedScriptApplicator(DE6Script script) {
         this.script = script;
         visitor = new DicomEditParseTreeVisitor();
     }
