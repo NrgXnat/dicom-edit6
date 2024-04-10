@@ -31,7 +31,7 @@ import java.util.stream.Stream;
 public class DE6Mizer extends AbstractMizer {
 
     // keep in sync with VersionManager.
-    private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6").map(VersionString::new).collect(Collectors.toList());
+    private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7").map(VersionString::new).collect(Collectors.toList());
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
     private final ScriptApplicatorFactory _scriptApplicatorFactory;
 

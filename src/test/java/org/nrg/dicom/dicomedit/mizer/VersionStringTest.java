@@ -64,7 +64,7 @@ public class VersionStringTest {
     }
 
     private static final String SCRIPT_V1 =
-            "version \"6.3\"\n" +
+            "version \"6.7\"\n" +
                     "(0010,0666) := \"fubar\"\n";
     private static final String SCRIPT_VUNK =
             "version \"6\"\n" +
