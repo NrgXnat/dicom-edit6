@@ -1,5 +1,7 @@
 package org.nrg.dicom.dicomedit;
 
+import org.nrg.dicom.dicomedit.scriptpreprocessor.ScriptProcessorRemoveEndLineComments;
+import org.nrg.dicom.dicomedit.scriptpreprocessor.ScriptProcessorRemoveEscNewline;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.io.*;
@@ -21,7 +23,7 @@ import java.util.stream.Collectors;
  *
  */
 public class DE6ScriptFactory {
-    private final List<ScriptDirectiveProcessor> _processors;
+    private final List<ScriptPreProcessor> _processors;
 
     public DE6ScriptFactory() {
         _processors = new ArrayList<>();
@@ -85,17 +87,17 @@ public class DE6ScriptFactory {
 
     protected List<String> process( List<String> statements, boolean ignoreRejections) throws MizerException {
         List<String> lines = statements;
-        for( ScriptDirectiveProcessor processor: _processors) {
+        for( ScriptPreProcessor processor: _processors) {
             lines = processor.process( lines);
         }
 
         return lines;
     }
 
-    public List<ScriptDirectiveProcessor> getProcessors() {
+    public List<ScriptPreProcessor> getProcessors() {
         return _processors;
     }
 
-    public void appendProcessor( ScriptDirectiveProcessor processor) { _processors.add( processor); }
+    public void appendProcessor( ScriptPreProcessor processor) { _processors.add( processor); }
 
 }

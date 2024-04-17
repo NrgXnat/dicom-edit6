@@ -155,7 +155,7 @@ public class TestListFunctions {
             assertEquals(p43_ge_32.initialValue, dobj.getString(p43_ge_32.tag));
             assertEquals(p43_ge_dd.initialValue, dobj.getString(p43_ge_dd.tag));
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator(resourceFileInputStream("scripts/lists.das"));
+            final ScriptApplicatorBase sa = new BaseScriptApplicator(resourceFileInputStream("scripts/lists.das"));
             dobj = sa.apply(dobj).getDicomObject();
 
 //            assertFalse( dobj.contains( r1.tag));

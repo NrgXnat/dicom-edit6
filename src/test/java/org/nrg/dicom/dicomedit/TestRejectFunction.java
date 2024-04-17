@@ -30,7 +30,7 @@ public class TestRejectFunction {
         put( dobj, tag);
 
         final String script = "reject[]\n";
-        final RestrictedScriptApplicator sa = TestUtils.createScriptApplicator(bytes(script), false);
+        final ScriptApplicatorBase sa = TestUtils.createScriptApplicator(bytes(script), false);
         AnonymizationResult result = sa.apply(dobj);
         assertTrue( result instanceof AnonymizationResultReject);
     }
@@ -43,7 +43,7 @@ public class TestRejectFunction {
 
         final String script = "reject[]\n";
 
-        final RestrictedScriptApplicator sa = TestUtils.createScriptApplicator(bytes(script), true);
+        final ScriptApplicatorBase sa = TestUtils.createScriptApplicator(bytes(script), true);
         AnonymizationResult result = sa.apply(dobj);
         assertFalse( result instanceof AnonymizationResultReject);
     }

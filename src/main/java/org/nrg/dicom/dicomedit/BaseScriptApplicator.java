@@ -4,7 +4,7 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.io.InputStream;
 
-public class BaseScriptApplicator extends RestrictedScriptApplicator {
+public class BaseScriptApplicator extends ScriptApplicatorBase {
     public BaseScriptApplicator( InputStream in) throws MizerException {
         this( new DE6ScriptFactory(), in, false);
     }

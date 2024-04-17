@@ -1,7 +1,7 @@
 package org.nrg.dicom.dicomedit.mizer;
 
 import org.nrg.dicom.dicomedit.DE6Script;
-import org.nrg.dicom.dicomedit.RestrictedScriptApplicator;
+import org.nrg.dicom.dicomedit.ScriptApplicatorBase;
 import org.nrg.dicom.dicomedit.ScriptApplicatorFactory;
 import org.nrg.dicom.mizer.exceptions.MizerContextException;
 import org.nrg.dicom.mizer.exceptions.MizerException;
@@ -35,7 +35,7 @@ public class DE6Mizer extends AbstractMizer {
     private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
     private final ScriptApplicatorFactory _scriptApplicatorFactory;
 
-    private final Map<MizerContextWithScript, RestrictedScriptApplicator> _contextMap;
+    private final Map<MizerContextWithScript, ScriptApplicatorBase> _contextMap;
 
     @Autowired
     public DE6Mizer( ScriptApplicatorFactory scriptApplicatorFactory) {
@@ -106,11 +106,11 @@ public class DE6Mizer extends AbstractMizer {
 
     @Override
     protected AnonymizationResult anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context) throws MizerException {
-        RestrictedScriptApplicator applicator = getScriptApplicator( context);
+        ScriptApplicatorBase applicator = getScriptApplicator( context);
         return applicator.apply(dicomObject);
     }
 
-    private RestrictedScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
+    private ScriptApplicatorBase getScriptApplicator(MizerContextWithScript context) throws MizerException {
         return (_contextMap.containsKey( context))? _contextMap.get( context): _scriptApplicatorFactory.create( context);
     }
 

@@ -36,7 +36,7 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final RestrictedScriptApplicator sa;
+        final ScriptApplicatorBase sa;
         try {
             sa = new BaseScriptApplicator( bytes( script));
             sa.apply(src_dobj);
@@ -74,7 +74,7 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final RestrictedScriptApplicator sa;
+        final ScriptApplicatorBase sa;
         try {
             sa = new BaseScriptApplicator( bytes( script));
             sa.apply(src_dobj);
@@ -147,7 +147,7 @@ public class TestMissingPrivateCreatorID {
         assertTrue( dobj.contains( p1_ps1_ps1_18.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_19.tag));
 
-        final RestrictedScriptApplicator sa;
+        final ScriptApplicatorBase sa;
         try {
             sa = new BaseScriptApplicator( bytes( script));
             logger.info( dobj.toCompleteString());
@@ -225,7 +225,7 @@ public class TestMissingPrivateCreatorID {
         assertTrue( dobj.contains( p1_ps1_ps1_18.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_19.tag));
 
-        final RestrictedScriptApplicator sa;
+        final ScriptApplicatorBase sa;
         try {
             sa = new BaseScriptApplicator( bytes( script));
             logger.info( dobj.toCompleteString());

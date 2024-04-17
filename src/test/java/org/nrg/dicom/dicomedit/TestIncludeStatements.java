@@ -2,6 +2,7 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Ignore;
 import org.junit.Test;
+import org.nrg.dicom.dicomedit.scriptpreprocessor.ScriptPreProcessorInclude;
 
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -34,7 +35,7 @@ public class TestIncludeStatements {
         try {
 
             DE6ScriptFactory factory = new DE6ScriptFactory();
-            factory.appendProcessor( new ScriptDirectiveProcessorInclude());
+            factory.appendProcessor( new ScriptPreProcessorInclude());
             final String script =
                     "include file:///tmp/xyzzz \n";
             DE6Script de6Script = factory.create(script, false);

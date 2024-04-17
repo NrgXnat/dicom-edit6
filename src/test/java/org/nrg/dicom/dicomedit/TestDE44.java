@@ -33,7 +33,7 @@ public class TestDE44 {
             assertEquals("GEHC_CT_ADVAPP_001", src_dobj.getString(0x00530010));
             assertEquals("40", src_dobj.getString(0x00531043));
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertEquals("PRIVATESTUFF", src_dobj.getString(0x00510010));
@@ -71,7 +71,7 @@ public class TestDE44 {
             assertEquals("GEHC_CT_ADVAPP_001", src_dobj.getString(0x00530010));
             assertEquals("40", src_dobj.getString(0x00531043));
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertNull( src_dobj.getString(0x00510010));

@@ -7,8 +7,11 @@
  * Released under the Simplified BSD.
  */
 
-package org.nrg.dicom.dicomedit;
+package org.nrg.dicom.dicomedit.visitor;
 
+import org.nrg.dicom.dicomedit.MatchingTagPathFilter;
+import org.nrg.dicom.dicomedit.PassTagPathFilter;
+import org.nrg.dicom.dicomedit.TagPathFilter;
 import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.tags.Tag;

@@ -9,14 +9,13 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.ReplaceKnownValueVisitor;
+import org.nrg.dicom.dicomedit.visitor.ReplaceKnownValueVisitor;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.values.AbstractMizerValue;
 import org.nrg.dicom.mizer.values.ConstantValue;
 import org.nrg.dicom.mizer.values.Value;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class BlankValues extends AbstractScriptFunction {
 

@@ -11,7 +11,7 @@ package org.nrg.dicom.dicomedit.functions;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.nrg.dicom.dicomedit.DicomDateTimeShifter;
+import org.nrg.dicom.dicomedit.datetime.DicomDateTimeShifter;
 import org.nrg.dicom.dicomedit.datetime.DefaultDicomDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;

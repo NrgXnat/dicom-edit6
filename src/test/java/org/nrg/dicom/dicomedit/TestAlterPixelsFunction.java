@@ -50,7 +50,7 @@ public class TestAlterPixelsFunction {
 
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
@@ -73,7 +73,7 @@ public class TestAlterPixelsFunction {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         final AnonymizationResult result = sa.apply(src_dobj);
 
         assertTrue( result instanceof AnonymizationResultError);
@@ -89,7 +89,7 @@ public class TestAlterPixelsFunction {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         final AnonymizationResult result = sa.apply(src_dobj);
 
         assertTrue( result instanceof AnonymizationResultError);

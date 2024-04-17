@@ -1,6 +1,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
+import org.nrg.dicom.dicomedit.scriptpreprocessor.ScriptProcessorRemoveEscNewline;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

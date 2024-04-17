@@ -48,7 +48,7 @@ public class TestAssignToNumericVRs {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance( de11);
         assertTrue(src_dobj.contains(0x00189182));
         assertEquals("26.080205656777398", src_dobj.getString( 0x00189182));
-        final RestrictedScriptApplicator applicator    = new BaseScriptApplicator( bytes( S_ASSIGN_FLOAT));
+        final ScriptApplicatorBase applicator    = new BaseScriptApplicator( bytes( S_ASSIGN_FLOAT));
         final DicomObjectI result_dobj = applicator.apply(src_dobj).getDicomObject();
         assertEquals("30.0", result_dobj.getString( 0x00189182));
     }
@@ -58,7 +58,7 @@ public class TestAssignToNumericVRs {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
         assertTrue(src_dobj.contains(0x00189182));
         assertEquals("26.080205656777398", src_dobj.getString(0x00189182));
-        final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_ASSIGN_FLOAT_FROM_NONFLOAT));
+        final ScriptApplicatorBase applicator = new BaseScriptApplicator( bytes(S_ASSIGN_FLOAT_FROM_NONFLOAT));
         final AnonymizationResult result = applicator.apply(src_dobj);
 
         assertTrue( result instanceof AnonymizationResultError);
@@ -69,7 +69,7 @@ public class TestAssignToNumericVRs {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance( de11);
         assertTrue(src_dobj.contains(0x001021C0));
         assertEquals("4", src_dobj.getString( 0x001021C0));
-        final RestrictedScriptApplicator applicator    = new BaseScriptApplicator( bytes( S_ASSIGN_US));
+        final ScriptApplicatorBase applicator    = new BaseScriptApplicator( bytes( S_ASSIGN_US));
         final DicomObjectI result_dobj = applicator.apply(src_dobj).getDicomObject();
         assertEquals("20", result_dobj.getString( 0x001021C0));
     }
@@ -79,7 +79,7 @@ public class TestAssignToNumericVRs {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
         assertTrue(src_dobj.contains(0x001021C0));
         assertEquals("4", src_dobj.getString(0x001021C0));
-        final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_ASSIGN_US_FROM_NON_NUMERIC));
+        final ScriptApplicatorBase applicator = new BaseScriptApplicator( bytes(S_ASSIGN_US_FROM_NON_NUMERIC));
         final AnonymizationResult result = applicator.apply(src_dobj);
 
         assertTrue( result instanceof AnonymizationResultError);
@@ -92,7 +92,7 @@ public class TestAssignToNumericVRs {
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(de11);
             assertTrue(src_dobj.contains(0x001021C0));
             assertEquals("4", src_dobj.getString(0x001021C0));
-            final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_ASSIGN_US_FROM_OUT_OF_RANGE));
+            final ScriptApplicatorBase applicator = new BaseScriptApplicator( bytes(S_ASSIGN_US_FROM_OUT_OF_RANGE));
             final DicomObjectI result_dobj = applicator.apply(src_dobj).getDicomObject();
 //            assertEquals("1234567", result_dobj.getString( 0x001021C0));
             assertEquals("54919", result_dobj.getString( 0x001021C0));

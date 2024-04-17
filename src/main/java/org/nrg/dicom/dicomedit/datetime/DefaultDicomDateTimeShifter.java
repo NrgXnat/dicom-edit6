@@ -1,6 +1,5 @@
 package org.nrg.dicom.dicomedit.datetime;
 
-import org.nrg.dicom.dicomedit.DicomDateTimeShifter;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 
 import java.time.OffsetDateTime;

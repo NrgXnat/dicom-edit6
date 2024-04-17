@@ -11,7 +11,7 @@ package org.nrg.dicom.dicomedit.mizer;
 
 import org.nrg.dicom.dicomedit.DE6ScriptFactory;
 import org.nrg.dicom.dicomedit.ScriptApplicatorFactory;
-import org.nrg.dicom.dicomedit.ScriptDirectiveProcessorInclude;
+import org.nrg.dicom.dicomedit.scriptpreprocessor.ScriptPreProcessorInclude;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -23,7 +23,7 @@ public class TestMizerConfig {
     @Bean
     public DE6ScriptFactory scriptFactory() {
         DE6ScriptFactory factory = new DE6ScriptFactory();
-        factory.appendProcessor( new ScriptDirectiveProcessorInclude());
+        factory.appendProcessor( new ScriptPreProcessorInclude());
         return factory;
     }
 

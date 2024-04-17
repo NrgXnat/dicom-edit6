@@ -203,7 +203,7 @@ public class TestVRs {
     public void testAssignToSQFromString() throws MizerException {
         final DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(assignmentStatementString(TAG_SQ, SQ_VALUE)));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(assignmentStatementString(TAG_SQ, SQ_VALUE)));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
     }
@@ -263,7 +263,7 @@ public class TestVRs {
     public void assignFromString(int tag, String value, String expectedValue) throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatementString(tag, value)));
+        final ScriptApplicatorBase sa          = new BaseScriptApplicator( bytes(assignmentStatementString(tag, value)));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         result_dobj.addMetaHeader();
@@ -285,7 +285,7 @@ public class TestVRs {
     public void assignFromNumber(int tag, Number value, String expectedValueAsString) throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(assignmentStatementFloat(tag, value)));
+        final ScriptApplicatorBase sa          = new BaseScriptApplicator( bytes(assignmentStatementFloat(tag, value)));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         result_dobj.addMetaHeader();

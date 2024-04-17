@@ -31,8 +31,8 @@ import java.util.Set;
  *
  * The applicator parses the script on creation. Dicom objects are modified by calling the applicator's apply methods.
  */
-public class RestrictedScriptApplicator implements ScriptApplicatorI {
-    private static final Logger logger = LoggerFactory.getLogger(RestrictedScriptApplicator.class);
+public class ScriptApplicatorBase implements ScriptApplicatorI {
+    private static final Logger logger = LoggerFactory.getLogger(ScriptApplicatorBase.class);
     private final DE6Script script;
     private final DicomEditParseTreeVisitor visitor;
 
@@ -43,7 +43,7 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
-    public RestrictedScriptApplicator( DE6ScriptFactory scriptFactory, InputStream in, boolean ignoreRejections) throws MizerException {
+    public ScriptApplicatorBase(DE6ScriptFactory scriptFactory, InputStream in, boolean ignoreRejections) throws MizerException {
         try {
             script = scriptFactory.create(in, ignoreRejections);
 
@@ -58,7 +58,7 @@ public class RestrictedScriptApplicator implements ScriptApplicatorI {
      *
      * @param script
      */
-    public RestrictedScriptApplicator(DE6Script script, boolean ignoreRejections) {
+    public ScriptApplicatorBase(DE6Script script, boolean ignoreRejections) {
         this.script = script;
         visitor = new DicomEditParseTreeVisitor();
     }

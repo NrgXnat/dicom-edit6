@@ -1,6 +1,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
+import org.nrg.dicom.dicomedit.visitor.PrivateBlockTerminator;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.tags.TagPath;

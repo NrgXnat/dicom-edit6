@@ -9,7 +9,10 @@
 
 package org.nrg.dicom.dicomedit.functions;
 
-import org.nrg.dicom.dicomedit.*;
+import org.nrg.dicom.dicomedit.visitor.DeleteEmptyPrivateBlocksVisitor;
+import org.nrg.dicom.dicomedit.visitor.DeleteEmptyPrivateItemsVisitor;
+import org.nrg.dicom.dicomedit.visitor.TagPathCollector;
+import org.nrg.dicom.dicomedit.visitor.TagPathValueCollector;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.DicomObjectI;

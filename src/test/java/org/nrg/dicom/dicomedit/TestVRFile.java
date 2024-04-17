@@ -38,7 +38,7 @@ public class TestVRFile {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(file);
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(0x00100010));
@@ -52,7 +52,7 @@ public class TestVRFile {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(priv);
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(0x00100010));

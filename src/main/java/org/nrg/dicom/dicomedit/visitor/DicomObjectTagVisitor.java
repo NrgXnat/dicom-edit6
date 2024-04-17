@@ -1,4 +1,4 @@
-package org.nrg.dicom.dicomedit;
+package org.nrg.dicom.dicomedit.visitor;
 
 import org.nrg.dicom.mizer.objects.DicomElementI;
 import org.nrg.dicom.mizer.objects.DicomObjectI;

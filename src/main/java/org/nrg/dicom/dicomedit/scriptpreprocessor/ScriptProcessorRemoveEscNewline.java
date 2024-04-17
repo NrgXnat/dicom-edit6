@@ -1,4 +1,7 @@
-package org.nrg.dicom.dicomedit;
+package org.nrg.dicom.dicomedit.scriptpreprocessor;
+
+import org.nrg.dicom.dicomedit.DE6Script;
+import org.nrg.dicom.dicomedit.ScriptPreProcessor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +9,7 @@ import java.util.List;
 /**
  * This processor strips all escaped newlines out of the script.
  */
-public class ScriptProcessorRemoveEscNewline implements ScriptDirectiveProcessor {
+public class ScriptProcessorRemoveEscNewline implements ScriptPreProcessor {
 
     public ScriptProcessorRemoveEscNewline() {}
 

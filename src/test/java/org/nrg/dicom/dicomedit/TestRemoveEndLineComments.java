@@ -10,6 +10,7 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
+import org.nrg.dicom.dicomedit.scriptpreprocessor.ScriptProcessorRemoveEndLineComments;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.util.Arrays;

@@ -18,9 +18,9 @@ public class ScriptApplicatorFactory {
         this._scriptFactory = scriptFactory;
     }
 
-    public RestrictedScriptApplicator create(MizerContextWithScript context) throws MizerException {
+    public ScriptApplicatorBase create(MizerContextWithScript context) throws MizerException {
         try (InputStream input = context.getScriptInputStream()) {
-            final RestrictedScriptApplicator applicator = new RestrictedScriptApplicator( _scriptFactory, input, context.ignoreRejection());
+            final ScriptApplicatorBase applicator = new ScriptApplicatorBase( _scriptFactory, input, context.ignoreRejection());
 
             for (final String name : applicator.getExternalVariableNames()) {
                 final String value = (String) context.getElement(name);

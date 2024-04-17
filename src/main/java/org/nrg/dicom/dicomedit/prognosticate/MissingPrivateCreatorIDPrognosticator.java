@@ -1,5 +1,6 @@
-package org.nrg.dicom.dicomedit;
+package org.nrg.dicom.dicomedit.prognosticate;
 
+import org.nrg.dicom.dicomedit.prognosticate.DicomTagPrognosticator;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.tags.Tag;
 import org.nrg.dicom.mizer.tags.TagPath;

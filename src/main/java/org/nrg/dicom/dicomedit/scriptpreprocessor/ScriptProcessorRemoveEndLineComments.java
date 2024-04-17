@@ -1,11 +1,11 @@
-package org.nrg.dicom.dicomedit;
+package org.nrg.dicom.dicomedit.scriptpreprocessor;
 
+import org.nrg.dicom.dicomedit.DE6Script;
+import org.nrg.dicom.dicomedit.InlineCommentRemover;
+import org.nrg.dicom.dicomedit.ScriptPreProcessor;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 /**
  * This processor strips all end-line comments out of the script.
@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
  * Comments in strings (text between double-quotes) are retained.
  * Strings are not nested, ""// comment"" parses as string-comment-string.
  */
-public class ScriptProcessorRemoveEndLineComments implements ScriptDirectiveProcessor {
+public class ScriptProcessorRemoveEndLineComments implements ScriptPreProcessor {
     private InlineCommentRemover remover;
     public ScriptProcessorRemoveEndLineComments() {
         remover = new InlineCommentRemover();

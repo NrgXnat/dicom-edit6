@@ -10,7 +10,7 @@
 package org.nrg.dicom.dicomedit.functions;
 
 import com.google.common.base.Joiner;
-import org.nrg.dicom.dicomedit.FindKnownValueVisitor;
+import org.nrg.dicom.dicomedit.visitor.FindKnownValueVisitor;
 import org.nrg.dicom.dicomedit.TagPathFactory;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;

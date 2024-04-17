@@ -24,7 +24,7 @@ public class TestFormatFunction {
 
             try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
 
-                final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes("(0008,0080) := format[\"{0} {1}\", (0008,0080),\"for the win.\"]"));
+                final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes("(0008,0080) := format[\"{0} {1}\", (0008,0080),\"for the win.\"]"));
                 final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
                 assertEquals(  "Some Institution for the win.", result_dobj.getString( 0x00080080) );

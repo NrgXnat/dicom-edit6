@@ -40,7 +40,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some Institution");
 
-        final RestrictedScriptApplicator sa          = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorBase sa          = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
@@ -57,7 +57,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some Institution");
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "True Institute");
@@ -74,7 +74,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some Institution");
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "False Institute");
@@ -91,7 +91,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some FooFoo Institution");
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
@@ -108,7 +108,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080020));
         assertEquals( src_dobj.getString(s), "20061214");
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
@@ -127,7 +127,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080020));
         assertEquals( src_dobj.getString(s), "20061214");
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
@@ -145,7 +145,7 @@ public class TestConditionalStatements {
             assertFalse(src_dobj.contains(0x00100010));
             assertEquals(src_dobj.getString(0x00100020), "1020");
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
             DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertFalse(result_dobj.contains(0x00100010));
@@ -191,7 +191,7 @@ public class TestConditionalStatements {
             assertFalse( src_dobj.contains(0x00100010));
             assertEquals( "1020", src_dobj.getString(0x00100020));
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
             DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertTrue( result_dobj.contains(0x00100010));

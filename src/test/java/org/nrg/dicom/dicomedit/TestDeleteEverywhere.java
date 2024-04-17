@@ -57,7 +57,7 @@ public class TestDeleteEverywhere {
         assertEquals( "version0", src_dobj.getString(p02));
         assertEquals( "meaning0", src_dobj.getString(p03));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "MR", src_dobj.getString(0x00080060));

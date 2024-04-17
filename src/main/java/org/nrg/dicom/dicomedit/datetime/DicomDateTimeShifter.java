@@ -1,4 +1,4 @@
-package org.nrg.dicom.dicomedit;
+package org.nrg.dicom.dicomedit.datetime;
 
 public interface DicomDateTimeShifter {
    default long toSeconds( long increment, String units) {

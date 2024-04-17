@@ -1,6 +1,7 @@
-package org.nrg.dicom.dicomedit;
+package org.nrg.dicom.dicomedit.scriptpreprocessor;
 
-import com.google.common.io.CharStreams;
+import org.nrg.dicom.dicomedit.DE6Script;
+import org.nrg.dicom.dicomedit.ScriptPreProcessor;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.io.*;
@@ -20,12 +21,12 @@ import java.util.regex.Pattern;
  * are replaced with the content found at the specified URL.
  *
  */
-public class ScriptDirectiveProcessorInclude implements ScriptDirectiveProcessor {
+public class ScriptPreProcessorInclude implements ScriptPreProcessor {
     private final List<URL> knownURLs;
 
     private static final String XNAT_SCRIPT_PROVIDER_URL_FORMAT = "https://%s/xapi/anonymize/scripts/%s/version/%s";
 
-    public ScriptDirectiveProcessorInclude() {
+    public ScriptPreProcessorInclude() {
         this.knownURLs = new ArrayList<>();
     }
 

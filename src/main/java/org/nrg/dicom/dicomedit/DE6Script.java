@@ -19,7 +19,7 @@ import java.util.Map;
  * Currently stored as a list of String statements.
  *
  * Uses the DE6Lexer and DE6Parser to create ParseTree of a script and used repeatedly by
- * a {@link RestrictedScriptApplicator}
+ * a {@link ScriptApplicatorBase}
  */
 public class DE6Script extends AbstractMizerScript {
 

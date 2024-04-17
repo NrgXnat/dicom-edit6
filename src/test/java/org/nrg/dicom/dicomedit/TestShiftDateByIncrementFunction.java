@@ -11,7 +11,6 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.objects.AnonymizationResult;
 import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
@@ -50,7 +49,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20120919", src_dobj.getString(studyDate));
         assertEquals( "20131231", src_dobj.getString(seriesDate));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -70,7 +69,7 @@ public class TestShiftDateByIncrementFunction {
 
         assertEquals( "20120919", src_dobj.getString(studyDate));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -90,7 +89,7 @@ public class TestShiftDateByIncrementFunction {
 
         assertEquals( "20120919", src_dobj.getString(studyDate));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -117,7 +116,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( std.initialValue, dobj.getString(std.tag));
         assertEquals( sed.initialValue, dobj.getString(sed.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         sa.apply(dobj).getDicomObject();
 
         assertEquals( pn.postValue, dobj.getString(pn.tag));
@@ -139,7 +138,7 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( "20120919", src_dobj.getString(studyDate));
         assertEquals( "20131231", src_dobj.getString(seriesDate));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -176,7 +175,7 @@ public class TestShiftDateByIncrementFunction {
                         "(0018,9804) := shiftDateByIncrement[\"20200228\", \"180\"]\n" +
                         "(0018,9919) := shiftDateByIncrement[\"19960808\", \"-730\"]\n" ;
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
@@ -199,7 +198,7 @@ public class TestShiftDateByIncrementFunction {
         String script =
                 "(0008,002A) := shiftDateByIncrement[ (0008,002A), \"360\"]\n" ;
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Error evaluating shiftDateByIncrement"));
@@ -214,7 +213,7 @@ public class TestShiftDateByIncrementFunction {
         String script =
                 "(0008,002A) := shiftDateByIncrement[ (0008,002A), \"360\"]\n" ;
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Error evaluating shiftDateByIncrement"));
