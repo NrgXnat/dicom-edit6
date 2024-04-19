@@ -14,9 +14,8 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of if-elseif-else statements.
@@ -40,7 +39,7 @@ public class TestIf_Elseif_ElseStatements {
         assertTrue(src_dobj.contains(tag));
         assertEquals( src_dobj.getString(tag), name);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "if");
@@ -60,7 +59,7 @@ public class TestIf_Elseif_ElseStatements {
         assertTrue(src_dobj.contains(tag));
         assertEquals( src_dobj.getString(tag), name);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "elseif");
@@ -80,7 +79,7 @@ public class TestIf_Elseif_ElseStatements {
         assertTrue(src_dobj.contains(tag));
         assertEquals( src_dobj.getString(tag), name);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "else");
@@ -101,7 +100,7 @@ public class TestIf_Elseif_ElseStatements {
         assertTrue(src_dobj.contains(tag));
         assertEquals( src_dobj.getString(tag), name);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "else");
@@ -122,7 +121,7 @@ public class TestIf_Elseif_ElseStatements {
         assertTrue(src_dobj.contains(tag));
         assertEquals( src_dobj.getString(tag), name);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(tag), "elseif2");
@@ -142,14 +141,11 @@ public class TestIf_Elseif_ElseStatements {
         assertEquals( src_dobj.getString(0x00100010), name);
         assertEquals( src_dobj.getString(0x00100020), name);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00100010), "1");
         assertEquals( result_dobj.getString(0x00100020), "2");
     }
 
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
 }

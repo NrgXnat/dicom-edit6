@@ -17,17 +17,16 @@ import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Objects;
 
 import static junit.framework.TestCase.assertTrue;
 import static junit.framework.TestCase.fail;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of alterPixels function.
@@ -50,7 +49,7 @@ public class TestAlterPixelsFunction {
 
             final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
@@ -73,7 +72,7 @@ public class TestAlterPixelsFunction {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final AnonymizationResult result = sa.apply(src_dobj);
 
         assertTrue( result instanceof AnonymizationResultError);
@@ -89,23 +88,10 @@ public class TestAlterPixelsFunction {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(FILE4);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final AnonymizationResult result = sa.apply(src_dobj);
 
         assertTrue( result instanceof AnonymizationResultError);
-    }
-
-    public Throwable getRootCause(Throwable throwable) {
-        Objects.requireNonNull(throwable);
-        Throwable rootCause = throwable;
-        while (rootCause.getCause() != null && rootCause.getCause() != rootCause) {
-            rootCause = rootCause.getCause();
-        }
-        return rootCause;
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

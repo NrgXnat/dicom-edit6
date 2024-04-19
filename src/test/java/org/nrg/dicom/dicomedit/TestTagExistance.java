@@ -14,11 +14,10 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of conditional statements using 'match anything' regex.
@@ -31,7 +30,6 @@ import static org.junit.Assert.assertTrue;
  *
  */
 public class TestTagExistance {
-
 
     @Test
     public void testMatchesAnythingRegex() throws MizerException {
@@ -49,7 +47,7 @@ public class TestTagExistance {
         assertTrue(src_dobj.contains(0x00100010));
         assertEquals(src_dobj.getString(s2), "");
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals(result_dobj.getString(0x00080080), "New Institute");
@@ -69,7 +67,7 @@ public class TestTagExistance {
         assertEquals(src_dobj.getString(s), "Some Institution");
         assertFalse(src_dobj.contains(0x00100010));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals(result_dobj.getString(0x00080080), "Some Institution");
@@ -95,7 +93,7 @@ public class TestTagExistance {
         assertFalse(src_dobj.contains(0x00200020));
         assertFalse(src_dobj.contains(0x00120012));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals(result_dobj.getString(0x00080080), "Some Institution");
@@ -103,8 +101,4 @@ public class TestTagExistance {
         assertFalse(src_dobj.contains(0x00120012));
     }
 
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
 }

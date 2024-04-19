@@ -19,8 +19,8 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 import static org.nrg.dicom.dicomedit.TestUtils.put;
-import static org.nrg.dicom.dicomedit.TestUtils.bytes;
 
 /**
  * Run tests of shiftDateTimeListByIncrement function.
@@ -73,7 +73,7 @@ public class TestShiftDateTimeListByIncrementFunction {
 
         String script = "shiftDateTimeListByIncrement[ {(0008,002A),(0018,9074),(0040,A120),(0018,A002),(0018,9151),(0040,A13A),(0400,0105)}, \"-300\", \"days\"]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
@@ -130,7 +130,7 @@ public class TestShiftDateTimeListByIncrementFunction {
 
         String script = "shiftDateTimeListByIncrement[ {(0008,0025),(0040,A121),(0008,0022),(0008,0012),(0010,0030),(0008,0020),(0008,0021)}, \"-300\", \"days\"]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
@@ -188,7 +188,7 @@ public class TestShiftDateTimeListByIncrementFunction {
 
         String script = "shiftDateTimeListByIncrement[ {(0008,0033),(0008,002A),(0070,0083),(0008,0013),(0010,0032),(0008,0030),(0008,0031)}, \"-46813\", \"seconds\"]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
@@ -226,7 +226,7 @@ public class TestShiftDateTimeListByIncrementFunction {
 
         String script = "shiftDateTimeListByIncrement[ {(0010,0010),(0010,0020)}, \"-46813\", \"seconds\"]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( d1.postValue, dobj.getString(d1.tag));
@@ -248,7 +248,7 @@ public class TestShiftDateTimeListByIncrementFunction {
 
         String script = "shiftDateTimeListByIncrement[ {(0008,0033)}, \"-46813\", \"seconds\"]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string '1'"));
@@ -269,7 +269,7 @@ public class TestShiftDateTimeListByIncrementFunction {
 
         String script = "shiftDateTimeListByIncrement[ {(0008,0033)}, \"-46813\", \"seconds\"]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string 'Doe^John'"));

@@ -14,9 +14,8 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests for issue DE-10 (Attempting to access elements with private creator IDs that do not exist in the
@@ -44,7 +43,7 @@ public class TestDE10 {
         assertFalse( src_dobj.contains( 0x30080012));
         assertFalse( src_dobj.contains( 0x00291018));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( src_dobj.contains( 0x2001100c));
@@ -52,10 +51,6 @@ public class TestDE10 {
         assertFalse( src_dobj.contains( 0x00291018));
     }
 
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
 
     private DicomObjectI createTestObject() {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();

@@ -20,7 +20,7 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
-import static org.nrg.dicom.dicomedit.TestUtils.bytes;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 /**
@@ -44,7 +44,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
 
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( youngster.postValue, dobj.getString(youngster.tag));
@@ -62,7 +62,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
 
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( oldster.postValue, dobj.getString(oldster.tag));
@@ -80,7 +80,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
 
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Error parsing age"));
@@ -107,7 +107,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
 
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
@@ -134,7 +134,7 @@ public class TestScalePatientAgeAndDobFromStudyDateFunction {
 
         String script = "scalePatientAgeAndDobFromStudyDate[]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( age.postValue, dobj.getString(age.tag));

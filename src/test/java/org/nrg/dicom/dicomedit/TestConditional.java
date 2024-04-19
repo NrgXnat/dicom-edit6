@@ -14,10 +14,9 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of if-elseif-else statements.
@@ -41,13 +40,10 @@ public class TestConditional {
         assertTrue(src_dobj.contains(tag));
         assertEquals( src_dobj.getString(tag), name);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "if", result_dobj.getString(tag));
     }
 
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
 }

@@ -15,10 +15,9 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run test to delete from multiple blocks in the same private group.
@@ -78,7 +77,7 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertTrue( src_dobj.contains(fuji_data_E131));
         assertTrue( src_dobj.contains(fuji_data_E101));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_FUJI);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));
@@ -149,7 +148,7 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
 
 //        DupPrivateBlockTerminator terminator = new DupPrivateBlockTerminator();
 //        terminator.visit( src_dobj);
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI_31));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_FUJI_31);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));
@@ -172,11 +171,6 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
 //        logger.info(result_dobj.toString());
 //        DumpVisitor dv = new DumpVisitor(result_dobj, new PrintStream(new File("/tmp/foo.txt")));
 //        dv.visit( result_dobj);
-    }
-
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createTestObject() {

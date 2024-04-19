@@ -14,19 +14,15 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.*;
-
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run test deleting invalid private tags.
  *
  */
 public class TestInvalidDuplicatedPrivateTagRemoval {
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
 
     /**
      * Same group with two blocks with the same creator ID.
@@ -58,24 +54,24 @@ public class TestInvalidDuplicatedPrivateTagRemoval {
      */
     @Test
     public void testSimple() throws MizerException {
-        TestUtils.TestTag p1   = new TestUtils.TestTag(0x00290010, "REASONABLE PERSON HEADER1");
-        TestUtils.TestTag p2   = new TestUtils.TestTag(0x00290011, "REASONABLE PERSON HEADER2");
-        TestUtils.TestTag p3   = new TestUtils.TestTag(0x00290012, "NAUGHTY PERSON");
-        TestUtils.TestTag p4   = new TestUtils.TestTag(0x002900E1, "NAUGHTY PERSON");
-        TestUtils.TestTag p1_1 = new TestUtils.TestTag(0x00291008, "MLO");
-        TestUtils.TestTag p1_2 = new TestUtils.TestTag(0x00291009, "YES");
-        TestUtils.TestTag p2_1 = new TestUtils.TestTag(0x002911AA, "meow");
-        TestUtils.TestTag p3_1 = new TestUtils.TestTag(0x00291231, "uhhh");
-        TestUtils.TestTag p4_1 = new TestUtils.TestTag(0x0029E131, "uhhh");
-        TestUtils.TestTag q1   = new TestUtils.TestTag(0x00490010, "REASONABLE PERSON HEADER1");
-        TestUtils.TestTag q2   = new TestUtils.TestTag(0x00490011, "REASONABLE PERSON HEADER2");
-        TestUtils.TestTag q3   = new TestUtils.TestTag(0x00490012, "NAUGHTY PERSON");
-        TestUtils.TestTag q4   = new TestUtils.TestTag(0x004900E1, "NAUGHTY PERSON");
-        TestUtils.TestTag q1_1 = new TestUtils.TestTag(0x00491008, "MLO");
-        TestUtils.TestTag q1_2 = new TestUtils.TestTag(0x00491009, "YES");
-        TestUtils.TestTag q2_1 = new TestUtils.TestTag(0x004911AA, "meow");
-        TestUtils.TestTag q3_1 = new TestUtils.TestTag(0x00491231, "uhhh");
-        TestUtils.TestTag q4_1 = new TestUtils.TestTag(0x0049E131, "uhhh");
+        TestTag p1   = new TestTag(0x00290010, "REASONABLE PERSON HEADER1");
+        TestTag p2   = new TestTag(0x00290011, "REASONABLE PERSON HEADER2");
+        TestTag p3   = new TestTag(0x00290012, "NAUGHTY PERSON");
+        TestTag p4   = new TestTag(0x002900E1, "NAUGHTY PERSON");
+        TestTag p1_1 = new TestTag(0x00291008, "MLO");
+        TestTag p1_2 = new TestTag(0x00291009, "YES");
+        TestTag p2_1 = new TestTag(0x002911AA, "meow");
+        TestTag p3_1 = new TestTag(0x00291231, "uhhh");
+        TestTag p4_1 = new TestTag(0x0029E131, "uhhh");
+        TestTag q1   = new TestTag(0x00490010, "REASONABLE PERSON HEADER1");
+        TestTag q2   = new TestTag(0x00490011, "REASONABLE PERSON HEADER2");
+        TestTag q3   = new TestTag(0x00490012, "NAUGHTY PERSON");
+        TestTag q4   = new TestTag(0x004900E1, "NAUGHTY PERSON");
+        TestTag q1_1 = new TestTag(0x00491008, "MLO");
+        TestTag q1_2 = new TestTag(0x00491009, "YES");
+        TestTag q2_1 = new TestTag(0x004911AA, "meow");
+        TestTag q3_1 = new TestTag(0x00491231, "uhhh");
+        TestTag q4_1 = new TestTag(0x0049E131, "uhhh");
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
@@ -119,7 +115,7 @@ public class TestInvalidDuplicatedPrivateTagRemoval {
 
         String script = "-(0029,{NAUGHTY PERSON}XX)\n" +
                 "-(0049,{NAUGHTY PERSON}31)";
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply( dobj).getDicomObject();
 
         assertTrue( dobj.contains( p1.tag));

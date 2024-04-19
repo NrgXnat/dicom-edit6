@@ -14,9 +14,8 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of Match function.
@@ -35,7 +34,7 @@ public class TestIsMatchFunction {
         assertEquals( "PatientName", src_dobj.getString( patientName));
         assertNull(  src_dobj.getString( seriesDescription));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "true", result_dobj.getString(seriesDescription));
@@ -52,7 +51,7 @@ public class TestIsMatchFunction {
         assertEquals( "PatientName", src_dobj.getString( patientName));
         assertNull(  src_dobj.getString( seriesDescription));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "false", result_dobj.getString(seriesDescription));
@@ -69,14 +68,10 @@ public class TestIsMatchFunction {
 
         assertEquals( "PatientName", src_dobj.getString( patientName));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "MATCHED", result_dobj.getString(0x00100010));
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private static int[] patientName = {0x00100010};

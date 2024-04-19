@@ -18,9 +18,14 @@ import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
 
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of assignments to all the different VRs.
@@ -203,7 +208,7 @@ public class TestVRs {
     public void testAssignToSQFromString() throws MizerException {
         final DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(assignmentStatementString(TAG_SQ, SQ_VALUE)));
+        final ScriptApplicatorI sa = createScriptApplicator( assignmentStatementString(TAG_SQ, SQ_VALUE));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
     }
@@ -263,7 +268,7 @@ public class TestVRs {
     public void assignFromString(int tag, String value, String expectedValue) throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        final ScriptApplicatorBase sa          = new BaseScriptApplicator( bytes(assignmentStatementString(tag, value)));
+        final ScriptApplicatorI sa = createScriptApplicator( assignmentStatementString(tag, value));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         result_dobj.addMetaHeader();
@@ -285,7 +290,7 @@ public class TestVRs {
     public void assignFromNumber(int tag, Number value, String expectedValueAsString) throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        final ScriptApplicatorBase sa          = new BaseScriptApplicator( bytes(assignmentStatementFloat(tag, value)));
+        final ScriptApplicatorI sa = createScriptApplicator( assignmentStatementFloat(tag, value));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         result_dobj.addMetaHeader();
@@ -302,10 +307,6 @@ public class TestVRs {
         } catch (IOException e) {
             throw new MizerException(e);
         }
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

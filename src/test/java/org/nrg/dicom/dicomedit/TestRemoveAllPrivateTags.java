@@ -15,11 +15,11 @@ import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of remoeveAllPrivateTags command.
@@ -107,10 +107,8 @@ public class TestRemoveAllPrivateTags {
         assertTrue( src_dobj.contains(geis_7FD1_data_50));
         assertTrue( src_dobj.contains(geis_7FD1_data_60));
 
-
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
-
 
         assertFalse( result_dobj.contains(geis_creator_id));
         assertFalse( result_dobj.contains(geis_data_12));
@@ -216,10 +214,8 @@ public class TestRemoveAllPrivateTags {
         assertTrue( src_dobj.contains(p1_s1));
         assertTrue( src_dobj.contains(p1_s2));
 
-
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
-
 
         assertTrue( src_dobj.contains(s));
         assertFalse( src_dobj.contains(p_creator_id));
@@ -292,10 +288,5 @@ public class TestRemoveAllPrivateTags {
     private int geis_7FD1_data_40 = 0x7FD11040;
     private int geis_7FD1_data_50 = 0x7FD11050;
     private int geis_7FD1_data_60 = 0x7FD11060;
-
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
 
 }

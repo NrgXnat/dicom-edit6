@@ -5,10 +5,10 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.*;
-import org.nrg.dicom.dicomedit.TestUtils.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
+import static org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,9 +36,8 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final ScriptApplicatorBase sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             sa.apply(src_dobj);
 
         } catch (MizerException e) {
@@ -74,9 +73,8 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final ScriptApplicatorBase sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             sa.apply(src_dobj);
 
         } catch (MizerException e) {
@@ -147,12 +145,9 @@ public class TestMissingPrivateCreatorID {
         assertTrue( dobj.contains( p1_ps1_ps1_18.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_19.tag));
 
-        final ScriptApplicatorBase sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
-            logger.info( dobj.toCompleteString());
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             sa.apply(dobj);
-            logger.info( dobj.toCompleteString());
         } catch (MizerException e) {
             fail("Unexpected exception: " + e);
         }
@@ -225,9 +220,8 @@ public class TestMissingPrivateCreatorID {
         assertTrue( dobj.contains( p1_ps1_ps1_18.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_19.tag));
 
-        final ScriptApplicatorBase sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             logger.info( dobj.toCompleteString());
             sa.apply(dobj);
             logger.info( dobj.toCompleteString());
@@ -243,11 +237,6 @@ public class TestMissingPrivateCreatorID {
         assertTrue( dobj.contains( p1_ps1_ps1_17.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_18.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_19.tag));
-    }
-
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

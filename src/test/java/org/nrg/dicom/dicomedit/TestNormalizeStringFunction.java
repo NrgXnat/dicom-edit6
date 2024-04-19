@@ -7,7 +7,9 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.nrg.dicom.dicomedit.TestUtils.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 public class TestNormalizeStringFunction {
     @Test
@@ -26,7 +28,7 @@ public class TestNormalizeStringFunction {
         String script = "(0008,0080) := normalizeString[(0008,0080)]\n"
                 + "(0010,0010) := normalizeString[(0010,0010)]";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(t1.postValue, dobj.getString(t1.tag));
@@ -49,7 +51,7 @@ public class TestNormalizeStringFunction {
         String script = "(0008,0080) := normalizeString[(0008,0080), \"_foo_\"]\n"
                 + "(0010,0010) := normalizeString[(0010,0010)]";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(t1.postValue, dobj.getString(t1.tag));
@@ -73,7 +75,7 @@ public class TestNormalizeStringFunction {
 
         String script = "(0008,0080) := normalizeString[(0008,0080)]\n";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertFalse(dobj.contains(t1.tag));

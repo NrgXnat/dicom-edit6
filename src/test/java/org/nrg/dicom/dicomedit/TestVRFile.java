@@ -16,10 +16,10 @@ import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.test.workers.resources.ResourceManager;
 
-import java.io.*;
+import java.io.File;
 
 import static org.junit.Assert.*;
-import static org.nrg.dicom.dicomedit.TestUtils.bytes;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of retainPrivateTags function.
@@ -38,7 +38,7 @@ public class TestVRFile {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(file);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(0x00100010));
@@ -52,7 +52,7 @@ public class TestVRFile {
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(priv);
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(0x00100010));

@@ -14,11 +14,10 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests for issue DE-11 (not removing elements in sequences: '*' wild card).
@@ -57,7 +56,7 @@ public class TestDeleteEverywhere {
         assertEquals( "version0", src_dobj.getString(p02));
         assertEquals( "meaning0", src_dobj.getString(p03));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "MR", src_dobj.getString(0x00080060));
@@ -74,11 +73,6 @@ public class TestDeleteEverywhere {
         assertEquals( "designator0", src_dobj.getString(p01));
         assertEquals( "version0", src_dobj.getString(p02));
         assertEquals( "meaning0", src_dobj.getString(p03));
-    }
-
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createTestObject() {

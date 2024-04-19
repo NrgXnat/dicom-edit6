@@ -5,12 +5,11 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
-import static org.nrg.dicom.dicomedit.TestUtils.put;
-import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
 import static org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 public class TestHashUIDListFunction {
     @Test
@@ -60,7 +59,7 @@ public class TestHashUIDListFunction {
         assertEquals( t4_1_t2_0_t1.initialValue, dobj.getString( t4_1_t2_0_t1.tag));
 
         String script = "hashUIDList[*/(0020,000D), */(0042,1111)/(0020,000E)]";
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -96,7 +95,7 @@ public class TestHashUIDListFunction {
         assertEquals( p2.initialValue, dobj.getString( p2.tag));
 
         String script = "hashUIDList[(0049,{PrivateCreator}10), (0049,{PrivateCreator}11)]";
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( pc.postValue, dobj.getString( pc.tag));
@@ -121,7 +120,7 @@ public class TestHashUIDListFunction {
         assertEquals( p2.initialValue, dobj.getString( p2.tag));
 
         String script = "hashUIDList[(0042,10XX)]";
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( pc.postValue, dobj.getString( pc.tag));
@@ -142,7 +141,7 @@ public class TestHashUIDListFunction {
         assertEquals( t1.initialValue, dobj.getString( t1.tag));
 
         String script = "hashUIDList[(0008,001a)]";
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -175,7 +174,7 @@ public class TestHashUIDListFunction {
 
         String script = "tags_to_hash := {(0008,001a),(0008,0014),(0008,0018),(0008,1155),(0020,000E),(0020,000D) } \n" +
                 "hashUIDList[tags_to_hash]";
-        final ScriptApplicatorBase sa = new BaseScriptApplicator(bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals(u1.postValue, dobj.getString(u1.tag));
@@ -184,10 +183,6 @@ public class TestHashUIDListFunction {
         assertEquals(u4.postValue, dobj.getString(u4.tag));
         assertEquals(u5.postValue, dobj.getString(u5.tag));
         assertEquals(m1.postValue, dobj.getString(m1.tag));
-    }
-
-    public ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

@@ -14,10 +14,9 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests for issue DE-19 (moving private elements).
@@ -47,7 +46,7 @@ public class TestNotMovingPvtBlocks {
         assertFalse( src_dobj.contains(0x00210011));
         assertFalse( src_dobj.contains(0x00211150));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "MR", result_dobj.getString(0x00080060));
@@ -57,11 +56,6 @@ public class TestNotMovingPvtBlocks {
         assertEquals( "Test_Val2", result_dobj.getString(0x00212050));
         assertFalse( result_dobj.contains(0x00210011));
         assertFalse( result_dobj.contains(0x00211150));
-    }
-
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createTestObject() {

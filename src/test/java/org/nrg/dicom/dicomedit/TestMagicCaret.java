@@ -15,10 +15,9 @@ import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertEquals;
-
 import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 import static org.nrg.dicom.dicomedit.TestUtils.put;
-import static org.nrg.dicom.dicomedit.TestUtils.bytes;
 
 public class TestMagicCaret {
 
@@ -35,7 +34,7 @@ public class TestMagicCaret {
 
         assertEquals( "Doe^John", dobj.getString( t1.tag));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(  t1.postValue,  dobj.getString( t1.tag));

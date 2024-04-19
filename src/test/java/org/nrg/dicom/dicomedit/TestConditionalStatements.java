@@ -15,9 +15,8 @@ import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of conditional statements.
@@ -40,7 +39,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some Institution");
 
-        final ScriptApplicatorBase sa          = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
@@ -57,7 +56,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some Institution");
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "True Institute");
@@ -74,7 +73,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some Institution");
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "False Institute");
@@ -91,7 +90,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080080));
         assertEquals( src_dobj.getString(s), "Some FooFoo Institution");
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "New Institute");
@@ -108,7 +107,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080020));
         assertEquals( src_dobj.getString(s), "20061214");
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
@@ -127,7 +126,7 @@ public class TestConditionalStatements {
         assertTrue(src_dobj.contains(0x00080020));
         assertEquals( src_dobj.getString(s), "20061214");
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00104000), "Session 20XX");
@@ -145,7 +144,7 @@ public class TestConditionalStatements {
             assertFalse(src_dobj.contains(0x00100010));
             assertEquals(src_dobj.getString(0x00100020), "1020");
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+            final ScriptApplicatorI sa = createScriptApplicator( statement);
             DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertFalse(result_dobj.contains(0x00100010));
@@ -191,7 +190,7 @@ public class TestConditionalStatements {
             assertFalse( src_dobj.contains(0x00100010));
             assertEquals( "1020", src_dobj.getString(0x00100020));
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+            final ScriptApplicatorI sa = createScriptApplicator( statement);
             DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
             assertTrue( result_dobj.contains(0x00100010));
@@ -250,7 +249,7 @@ public class TestConditionalStatements {
             assertEquals( "13875", dobj.getString(0x00200011));
             assertFalse( dobj.contains(0x00100010));
 
-            final BaseScriptApplicator sa = new BaseScriptApplicator(bytes(statement));
+            final ScriptApplicatorI sa = createScriptApplicator( statement);
             dobj = sa.apply( dobj).getDicomObject();
 
             assertEquals("1010", dobj.getString(0x00100010));
@@ -261,10 +260,6 @@ public class TestConditionalStatements {
             e.printStackTrace();
             fail( "Unexpected exception: " + e);
         }
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

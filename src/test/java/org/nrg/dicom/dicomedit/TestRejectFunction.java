@@ -11,11 +11,16 @@ package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.nrg.dicom.mizer.objects.*;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultReject;
+import org.nrg.dicom.mizer.objects.DicomObjectFactory;
+import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import static org.nrg.dicom.dicomedit.TestUtils.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 /**
  * Reject function tests.
@@ -30,7 +35,7 @@ public class TestRejectFunction {
         put( dobj, tag);
 
         final String script = "reject[]\n";
-        final ScriptApplicatorBase sa = TestUtils.createScriptApplicator(bytes(script), false);
+        final ScriptApplicatorI sa = createScriptApplicator(script, false);
         AnonymizationResult result = sa.apply(dobj);
         assertTrue( result instanceof AnonymizationResultReject);
     }
@@ -43,7 +48,7 @@ public class TestRejectFunction {
 
         final String script = "reject[]\n";
 
-        final ScriptApplicatorBase sa = TestUtils.createScriptApplicator(bytes(script), true);
+        final ScriptApplicatorI sa = createScriptApplicator(script, true);
         AnonymizationResult result = sa.apply(dobj);
         assertFalse( result instanceof AnonymizationResultReject);
     }

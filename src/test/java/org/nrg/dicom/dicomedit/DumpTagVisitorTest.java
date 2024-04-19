@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 
 import static org.junit.Assert.assertTrue;
+import static org.nrg.dicom.dicomedit.TestUtils.*;
 
 public class DumpTagVisitorTest {
 
@@ -27,43 +28,15 @@ public class DumpTagVisitorTest {
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        dobj.putString(p1.tag, p1.value);
-        dobj.putString(s1.tag, s1.value);
-        dobj.putString(s1_s1.tag, s1_s1.value);
+        put(dobj, p1);
+        put(dobj, s1);
+        put(dobj, s1_s1);
 
         DumpDicomTagVisitor dumpDicomTagVisitor = new DumpDicomTagVisitor(System.out);
         dumpDicomTagVisitor.visit(dobj);
 
         assertTrue(true);
 
-    }
-
-    public class TestTag {
-        int tag;
-        String value;
-
-        public TestTag(int tag, String value) {
-            this.tag = tag;
-            this.value = value;
-        }
-
-        public String valueFrom(DicomObjectI dobj) {
-            return dobj.getString(tag);
-        }
-    }
-
-    public class TestSeqTag {
-        int[] tag;
-        String value;
-
-        public TestSeqTag(int[] tag, String value) {
-            this.tag = tag;
-            this.value = value;
-        }
-
-        public String valueFrom(DicomObjectI dobj) {
-            return dobj.getString(tag);
-        }
     }
 
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();

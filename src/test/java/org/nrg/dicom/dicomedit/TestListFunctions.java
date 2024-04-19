@@ -1,17 +1,19 @@
 package org.nrg.dicom.dicomedit;
 
 import org.junit.Test;
-import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
 import static org.junit.Assert.*;
-import static org.nrg.dicom.dicomedit.TestUtils.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
+import static org.nrg.dicom.dicomedit.TestUtils.resourceFileInputStream;
 
 public class TestListFunctions {
 
     @Test
-    public void testListsScript() throws MizerException {
+    public void testListsScript() {
         try {
             DicomObjectI dobj = DicomObjectFactory.newInstance();
 
@@ -155,7 +157,7 @@ public class TestListFunctions {
             assertEquals(p43_ge_32.initialValue, dobj.getString(p43_ge_32.tag));
             assertEquals(p43_ge_dd.initialValue, dobj.getString(p43_ge_dd.tag));
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator(resourceFileInputStream("scripts/lists.das"));
+            final ScriptApplicatorI sa = createScriptApplicator( resourceFileInputStream("scripts/lists.das"));
             dobj = sa.apply(dobj).getDicomObject();
 
 //            assertFalse( dobj.contains( r1.tag));

@@ -15,14 +15,15 @@ import org.nrg.dicom.mizer.objects.AnonymizationResult;
 import org.nrg.dicom.mizer.objects.AnonymizationResultError;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
-import org.nrg.dicom.dicomedit.TestUtils.*;
 
-import java.io.ByteArrayInputStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import static org.junit.Assert.*;
 import static org.junit.Assert.fail;
+import static org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 /**
@@ -57,7 +58,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( df.format( dateTime), src_dobj.getString(acquisitionDateTime));
         assertEquals( df.format( dateTime), src_dobj.getString(frameAcquisitionDateTime));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(patientName));
@@ -87,7 +88,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( df.format( dateTime), dobj.getString(acquisitionDateTime));
         assertEquals( df.format( dateTime), dobj.getString(frameAcquisitionDateTime));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( "PatientName", dobj.getString(patientName));
@@ -111,7 +112,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( pn.initialValue, dobj.getString(pn.tag));
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( pn.postValue, dobj.getString(pn.tag));
@@ -146,7 +147,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( df.format( dateTime), dobj.getString(q10));
         assertEquals( df.format( dateTime), dobj.getString(q11));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( "PatientName", dobj.getString(patientName));
@@ -201,7 +202,7 @@ public class TestShiftDateTimeByIncrementFunction {
         assertEquals( t1_0_t2.initialValue, dobj.getString( t1_0_t2.tag));
         assertEquals( t1_1_t2.initialValue, dobj.getString( t1_1_t2.tag));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -228,7 +229,7 @@ public class TestShiftDateTimeByIncrementFunction {
             + "(0008,0035) := shiftDateTimeByIncrement[\"20200101120000.800444\", \"10\", \"seconds\"]\n"
             + "(0008,0036) := shiftDateTimeByIncrement[\"20200101120000.800666\", \"10\", \"seconds\"]\n" ;
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             DicomObjectI dobj = DicomObjectFactory.newInstance();
             dobj = sa.apply( dobj).getDicomObject();
 
@@ -333,7 +334,7 @@ public class TestShiftDateTimeByIncrementFunction {
         // 3 days in seconds = 3 * 24 * 60 * 60 = 259200
         String script = "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), \"-259200\"]\n" +
                 "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), \"259200\"]";
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();
         TestTag acqDT = new TestTag( 0x0008002A, DATE);
@@ -373,7 +374,7 @@ public class TestShiftDateTimeByIncrementFunction {
 
         String script = "(0018,9516) := shiftDateTimeByIncrement[(0018,9516), \"10\"]\n" ;
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string"));
@@ -387,14 +388,10 @@ public class TestShiftDateTimeByIncrementFunction {
 
         String script = "(0018,9516) := shiftDateTimeByIncrement[(0018,9516), \"10\"]\n" ;
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Failed to parse DICOM time string"));
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createSimpleTestObject(String dateTimeString) {

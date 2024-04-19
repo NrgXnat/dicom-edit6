@@ -15,9 +15,8 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of functions.
@@ -41,15 +40,10 @@ public class TestFunctions {
 
         int[] s = {0x00080080};
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(ASSIGN_TO_PUBLIC_TAG_FROM_GETURL_FUNCTION));
+        final ScriptApplicatorI sa = createScriptApplicator( ASSIGN_TO_PUBLIC_TAG_FROM_GETURL_FUNCTION);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( result_dobj.getString(0x00080080), "text_from_URL");
     }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
-
 
 }

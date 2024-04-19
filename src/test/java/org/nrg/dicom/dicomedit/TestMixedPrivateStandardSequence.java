@@ -16,17 +16,16 @@ import org.nrg.test.workers.resources.ResourceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
 
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 public class TestMixedPrivateStandardSequence {
 
     private static final Logger logger = LoggerFactory.getLogger(TestMixedPrivateStandardSequence.class);
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
     private static final File mellon = _resourceManager.getTestResourceFile("dicom/mellon.dcm");
 
@@ -39,20 +38,20 @@ public class TestMixedPrivateStandardSequence {
 
             DicomObjectI dobj = DicomObjectFactory.newInstance(mellon);
 
-            TestUtils.TestTag    p1 = new TestUtils.TestTag( 0x20010010, "Philips Imaging DD 001");
-            TestUtils.TestSeqTag p2 = new TestUtils.TestSeqTag(new int[]{0x2001105f, 0, 0x20010010},  "Philips Imaging DD 001");
-            TestUtils.TestSeqTag p3 = new TestUtils.TestSeqTag(new int[]{0x2001105f, 0, 0x20011032},  "0.0");
-            TestUtils.TestSeqTag p4 = new TestUtils.TestSeqTag(new int[]{0x2001105f, 0, 0x20050014},  "Philips MR Imaging DD 005");
-            TestUtils.TestSeqTag p5 = new TestUtils.TestSeqTag(new int[]{0x2001105f, 0, 0x2005143e},  "1.7E38");
-            TestUtils.TestSeqTag s0 = new TestUtils.TestSeqTag(new int[]{0x52009230, 0, 0x20050014},  "Philips MR Imaging DD 005");
-            TestUtils.TestSeqTag s0_1 = new TestUtils.TestSeqTag(new int[]{0x52009230, 0, 0x2005140f},  "");
-            TestUtils.TestSeqTag s0_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 0, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
-            TestUtils.TestSeqTag s1 = new TestUtils.TestSeqTag(new int[]{0x52009230, 1, 0x20050014},  "Philips MR Imaging DD 005");
-            TestUtils.TestSeqTag s1_1 = new TestUtils.TestSeqTag(new int[]{0x52009230, 1, 0x2005140f},  "");
-            TestUtils.TestSeqTag s1_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 1, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
-            TestUtils.TestSeqTag s2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x20050014},  "Philips MR Imaging DD 005");
-            TestUtils.TestSeqTag s2_1 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x2005140f},  "");
-            TestUtils.TestSeqTag s2_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
+            TestTag    p1 = new TestTag( 0x20010010, "Philips Imaging DD 001");
+            TestSeqTag p2 = new TestSeqTag(new int[]{0x2001105f, 0, 0x20010010},  "Philips Imaging DD 001");
+            TestSeqTag p3 = new TestSeqTag(new int[]{0x2001105f, 0, 0x20011032},  "0.0");
+            TestSeqTag p4 = new TestSeqTag(new int[]{0x2001105f, 0, 0x20050014},  "Philips MR Imaging DD 005");
+            TestSeqTag p5 = new TestSeqTag(new int[]{0x2001105f, 0, 0x2005143e},  "1.7E38");
+            TestSeqTag s0 = new TestSeqTag(new int[]{0x52009230, 0, 0x20050014},  "Philips MR Imaging DD 005");
+            TestSeqTag s0_1 = new TestSeqTag(new int[]{0x52009230, 0, 0x2005140f},  "");
+            TestSeqTag s0_2 = new TestSeqTag(new int[]{0x52009230, 0, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
+            TestSeqTag s1 = new TestSeqTag(new int[]{0x52009230, 1, 0x20050014},  "Philips MR Imaging DD 005");
+            TestSeqTag s1_1 = new TestSeqTag(new int[]{0x52009230, 1, 0x2005140f},  "");
+            TestSeqTag s1_2 = new TestSeqTag(new int[]{0x52009230, 1, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
+            TestSeqTag s2 = new TestSeqTag(new int[]{0x52009230, 2, 0x20050014},  "Philips MR Imaging DD 005");
+            TestSeqTag s2_1 = new TestSeqTag(new int[]{0x52009230, 2, 0x2005140f},  "");
+            TestSeqTag s2_2 = new TestSeqTag(new int[]{0x52009230, 2, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
 
             assertEquals( p1.initialValue, dobj.getString( p1.tag));
             assertEquals( p2.initialValue, dobj.getString( p2.tag));
@@ -69,7 +68,7 @@ public class TestMixedPrivateStandardSequence {
             assertTrue( dobj.contains( s2_1.tag));
             assertEquals( s2_2.initialValue, dobj.getString( s0_2.tag));
 
-            final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             logger.info( dobj.toCompleteString());
             dobj = sa.apply( dobj).getDicomObject();
             logger.info( dobj.toCompleteString());
@@ -125,12 +124,12 @@ public class TestMixedPrivateStandardSequence {
         try {
             DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-            TestUtils.TestSeqTag s0 = new TestUtils.TestSeqTag(new int[]{0x52009230, 0, 0x20050014},  "Philips MR Imaging DD 005");
-            TestUtils.TestSeqTag s0_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 0, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
-            TestUtils.TestSeqTag s1 = new TestUtils.TestSeqTag(new int[]{0x52009230, 1, 0x20050014},  "Philips MR Imaging DD 005");
-            TestUtils.TestSeqTag s1_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 1, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
-            TestUtils.TestSeqTag s2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x20050014},  "Philips MR Imaging DD 005");
-            TestUtils.TestSeqTag s2_2 = new TestUtils.TestSeqTag(new int[]{0x52009230, 2, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
+            TestSeqTag s0 = new TestSeqTag(new int[]{0x52009230, 0, 0x20050014},  "Philips MR Imaging DD 005");
+            TestSeqTag s0_2 = new TestSeqTag(new int[]{0x52009230, 0, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
+            TestSeqTag s1 = new TestSeqTag(new int[]{0x52009230, 1, 0x20050014},  "Philips MR Imaging DD 005");
+            TestSeqTag s1_2 = new TestSeqTag(new int[]{0x52009230, 1, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
+            TestSeqTag s2 = new TestSeqTag(new int[]{0x52009230, 2, 0x20050014},  "Philips MR Imaging DD 005");
+            TestSeqTag s2_2 = new TestSeqTag(new int[]{0x52009230, 2, 0x2005140f, 0, 0x00080008},  "ORIGINAL\\PRIMARY\\M_SE\\M\\SE");
 
             dobj.putString( s0.tag, s0.initialValue);
             dobj.putString( s0_2.tag, s0_2.initialValue);
@@ -151,7 +150,7 @@ public class TestMixedPrivateStandardSequence {
                     "-(2001,{Philips Imaging DD 001}5F)[%]/(2005,{Philips MR Imaging DD 005}3e)\n" +
                     "-(5200,9230)[1]/(2005,{Philips MR Imaging DD 005}XX)\n";
 
-            final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             logger.info( dobj.toCompleteString());
             dobj = sa.apply( dobj).getDicomObject();
             logger.info( dobj.toCompleteString());

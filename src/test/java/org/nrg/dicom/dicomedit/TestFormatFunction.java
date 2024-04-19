@@ -4,10 +4,10 @@ import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 public class TestFormatFunction {
 
@@ -24,7 +24,7 @@ public class TestFormatFunction {
 
             try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
 
-                final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes("(0008,0080) := format[\"{0} {1}\", (0008,0080),\"for the win.\"]"));
+                final ScriptApplicatorI sa = createScriptApplicator( "(0008,0080) := format[\"{0} {1}\", (0008,0080),\"for the win.\"]");
                 final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
                 assertEquals(  "Some Institution for the win.", result_dobj.getString( 0x00080080) );
@@ -34,10 +34,6 @@ public class TestFormatFunction {
         catch( Exception e) {
             fail( "Unexpected exception: " + e);
         }
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

@@ -14,10 +14,9 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static junit.framework.TestCase.assertNull;
 import static org.junit.Assert.assertEquals;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of Set function.
@@ -44,7 +43,7 @@ public class TestSetFunction {
         assertEquals( "pid", src_dobj.getString(pid));
         assertNull( "fubar", src_dobj.getString(p0));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -72,7 +71,7 @@ public class TestSetFunction {
         assertEquals( "pid", src_dobj.getString(pid));
         assertEquals( "snafu", src_dobj.getString(p0));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -102,7 +101,7 @@ public class TestSetFunction {
         assertEquals( "s0_1", src_dobj.getString(s0_1));
         assertEquals( "s0_2", src_dobj.getString(s0_2));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -133,7 +132,7 @@ public class TestSetFunction {
         assertEquals( "s0_1", src_dobj.getString(s0_1));
         assertEquals( "s0_2", src_dobj.getString(s0_2));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -160,7 +159,7 @@ public class TestSetFunction {
         assertEquals( "pvtc", src_dobj.getString(pvtc));
         assertEquals( "pvt1", src_dobj.getString(pvt1));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -189,17 +188,13 @@ public class TestSetFunction {
         assertEquals( "pid", src_dobj.getString(pid));
         assertEquals( "pvt1", src_dobj.getString(pvt1));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
         assertEquals( "pid", src_dobj.getString(pid));
         assertEquals( "fubar", src_dobj.getString(pvt1));
         assertNull( "pvtc", src_dobj.getString(pvtc));
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createSeqTestObject() {

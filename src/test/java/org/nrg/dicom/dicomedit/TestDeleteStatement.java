@@ -16,12 +16,13 @@ import org.nrg.test.workers.resources.ResourceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import org.nrg.dicom.dicomedit.TestUtils.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 /**
  * Run tests on Delete statements
@@ -60,8 +61,8 @@ public class TestDeleteStatement {
     public void testDeleteSingleTag() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         assertTrue(src_dobj.contains(0x00100020));
-        final ScriptApplicatorBase s_delete    = new BaseScriptApplicator( bytes(S_DELETE));
-        final DicomObjectI result_dobj = s_delete.apply(src_dobj).getDicomObject();
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
         assertFalse(result_dobj.contains(0x00100020));
     }
 
@@ -70,10 +71,10 @@ public class TestDeleteStatement {
         final DicomObjectI source = DicomObjectFactory.newInstance(f1);
         assertTrue(source.contains(0x00100020));
 
-        final ScriptApplicatorBase deleteWithInline    = new BaseScriptApplicator( bytes(S_DELETE_W_INLINE_COMMENT));
+        final ScriptApplicatorI deleteWithInline = createScriptApplicator( S_DELETE_W_INLINE_COMMENT);
         final DicomObjectI inlineResult = deleteWithInline.apply(f1).getDicomObject();
 
-        final ScriptApplicatorBase deleteWithTerminal = new BaseScriptApplicator( bytes(S_DELETE_W_TERMINAL_COMMENT));
+        final ScriptApplicatorI deleteWithTerminal = createScriptApplicator( S_DELETE_W_TERMINAL_COMMENT);
         final DicomObjectI terminalResult = deleteWithTerminal.apply(f1).getDicomObject();
 
         assertFalse(inlineResult.contains(0x00100020));
@@ -84,8 +85,8 @@ public class TestDeleteStatement {
     public void testDeleteSinglePvtTag() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         assertTrue(src_dobj.contains(0x00131010));
-        final ScriptApplicatorBase s_delete = new BaseScriptApplicator( bytes(S_DELETE_PVT));
-        final DicomObjectI result_dobj = s_delete.apply(src_dobj).getDicomObject();
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_PVT);
+        final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
         assertFalse(result_dobj.contains(0x00131110));
     }
 
@@ -113,7 +114,7 @@ public class TestDeleteStatement {
     public void testDeleteSeqAtRoot() throws Exception {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance(f1);
         assertTrue(src_dobj.contains(0x00120064));
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_ENTIRE_SEQ));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_ENTIRE_SEQ);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
         assertFalse(result_dobj.contains(0x00120064));
     }
@@ -128,13 +129,13 @@ public class TestDeleteStatement {
     public void testDeleteSeqItem1() throws Exception {
         final DicomObjectI dobj = DicomObjectFactory.newInstance();
         TestSeqTag t1 = new TestSeqTag( new int[]{0x00189112,0,0x00100010}, "t1");
-        TestUtils.put( dobj, t1);
+        put( dobj, t1);
 
         assertTrue( dobj.contains( 0x00189112));
         assertTrue( dobj.contains(t1.tag));
 
         String script = "- (0018,9112)[0]";
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains( 0x00189112));
@@ -163,7 +164,7 @@ public class TestDeleteStatement {
         int[] s13 = {0x00120064,1,0x00080104};
         assertTrue( src_dobj.contains(s13));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_SEQ_ITEM));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_SEQ_ITEM);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(s));
@@ -220,7 +221,7 @@ public class TestDeleteStatement {
         int[] s13 = {0x00120064,1,0x00080104};
         assertTrue( src_dobj.contains(s13));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_IN_SEQ_ITEM));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_ELEMENT_IN_SEQ_ITEM);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(s));
@@ -246,7 +247,7 @@ public class TestDeleteStatement {
         int[] s3 = {0x20051402,0,0x00080100};
         assertTrue( src_dobj.contains(s3));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes("- * / (0008, 0100)\n"));
+        final ScriptApplicatorI sa = createScriptApplicator( "- * / (0008, 0100)\n");
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(s));
@@ -297,7 +298,7 @@ public class TestDeleteStatement {
         int[] s13 = {0x00120064,1,0x00080104};
         assertTrue( src_dobj.contains(s13));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_IN_ALL_SEQ_ITEM));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_ELEMENT_IN_ALL_SEQ_ITEM);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(s));
@@ -342,7 +343,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(p1a));
         assertTrue( src_dobj.contains(p1b));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_EVERYWHERE));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_ELEMENT_EVERYWHERE);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(s));
@@ -396,7 +397,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s110));
         assertTrue( src_dobj.contains(s111));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_BELOW_FIRST_LEVEL));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_ELEMENT_BELOW_FIRST_LEVEL);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(s));
@@ -443,7 +444,7 @@ public class TestDeleteStatement {
         assertTrue( src_dobj.contains(s110));
         assertTrue( src_dobj.contains(s111));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(S_DELETE_ELEMENT_ONLY_SECOND_LEVEL));
+        final ScriptApplicatorI sa = createScriptApplicator( S_DELETE_ELEMENT_ONLY_SECOND_LEVEL);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(s));
@@ -513,47 +514,47 @@ public class TestDeleteStatement {
 
         logger.info( dobj.toCompleteString());
 
-        TestUtils.TestSeqTag t1_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00180026,0,0x00180028}, "t1_0_t1");
-        TestUtils.TestSeqTag t1_0_t1_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00180026,0,0x00180029,0,0x00080100}, "t1_0_t1_0_t1");
-        TestUtils.TestSeqTag t1_0_t1_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00180026,0,0x00180029,0,0x00080104}, "t1_0_t1_0_t2");
-        TestUtils.TestSeqTag t1_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00180026,0,0x00180034}, "t1_0_t2");
-        TestUtils.TestSeqTag t1_1_t1 = new TestUtils.TestSeqTag(new int[]{0x00180026,1,0x00180028}, "t1_1_t1");
-        TestUtils.TestSeqTag t1_1_t2 = new TestUtils.TestSeqTag(new int[]{0x00180026,1,0x00180034}, "t1_1_t2");
+        TestSeqTag t1_0_t1 = new TestSeqTag(new int[]{0x00180026,0,0x00180028}, "t1_0_t1");
+        TestSeqTag t1_0_t1_0_t1 = new TestSeqTag(new int[]{0x00180026,0,0x00180029,0,0x00080100}, "t1_0_t1_0_t1");
+        TestSeqTag t1_0_t1_0_t2 = new TestSeqTag(new int[]{0x00180026,0,0x00180029,0,0x00080104}, "t1_0_t1_0_t2");
+        TestSeqTag t1_0_t2 = new TestSeqTag(new int[]{0x00180026,0,0x00180034}, "t1_0_t2");
+        TestSeqTag t1_1_t1 = new TestSeqTag(new int[]{0x00180026,1,0x00180028}, "t1_1_t1");
+        TestSeqTag t1_1_t2 = new TestSeqTag(new int[]{0x00180026,1,0x00180034}, "t1_1_t2");
 
-        TestUtils.TestSeqTag t2_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209164}, "t2_0_t1");
-        TestUtils.TestSeqTag t2_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209213}, "t2_0_t2");
-        TestUtils.TestSeqTag t2_0_t3 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209238}, "t2_0_t3");
-        TestUtils.TestSeqTag t2_0_t4 = new TestUtils.TestSeqTag(new int[]{0x00209222,0,0x00209421}, "t2_0_t4");
-        TestUtils.TestSeqTag t2_1_t1 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209164}, "t2_1_t1");
-        TestUtils.TestSeqTag t2_1_t2 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209213}, "t2_1_t2");
-        TestUtils.TestSeqTag t2_1_t3 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209238}, "t2_1_t3");
-        TestUtils.TestSeqTag t2_1_t4 = new TestUtils.TestSeqTag(new int[]{0x00209222,1,0x00209421}, "t2_1_t4");
+        TestSeqTag t2_0_t1 = new TestSeqTag(new int[]{0x00209222,0,0x00209164}, "t2_0_t1");
+        TestSeqTag t2_0_t2 = new TestSeqTag(new int[]{0x00209222,0,0x00209213}, "t2_0_t2");
+        TestSeqTag t2_0_t3 = new TestSeqTag(new int[]{0x00209222,0,0x00209238}, "t2_0_t3");
+        TestSeqTag t2_0_t4 = new TestSeqTag(new int[]{0x00209222,0,0x00209421}, "t2_0_t4");
+        TestSeqTag t2_1_t1 = new TestSeqTag(new int[]{0x00209222,1,0x00209164}, "t2_1_t1");
+        TestSeqTag t2_1_t2 = new TestSeqTag(new int[]{0x00209222,1,0x00209213}, "t2_1_t2");
+        TestSeqTag t2_1_t3 = new TestSeqTag(new int[]{0x00209222,1,0x00209238}, "t2_1_t3");
+        TestSeqTag t2_1_t4 = new TestSeqTag(new int[]{0x00209222,1,0x00209421}, "t2_1_t4");
 
-        TestUtils.TestSeqTag t3_0_t1 = new TestUtils.TestSeqTag(new int[]{0x00400260,0,0x00080100}, "t3_0_t1");
-        TestUtils.TestSeqTag t3_0_t2 = new TestUtils.TestSeqTag(new int[]{0x00400260,0,0x00080102}, "t3_0_t2");
-        TestUtils.TestSeqTag t3_0_t3 = new TestUtils.TestSeqTag(new int[]{0x00400260,0,0x00080104}, "t3_0_t3");
-        TestUtils.TestSeqTag t3_0_t4 = new TestUtils.TestSeqTag(new int[]{0x00400260,0,0x0008010B}, "t3_0_t4");
+        TestSeqTag t3_0_t1 = new TestSeqTag(new int[]{0x00400260,0,0x00080100}, "t3_0_t1");
+        TestSeqTag t3_0_t2 = new TestSeqTag(new int[]{0x00400260,0,0x00080102}, "t3_0_t2");
+        TestSeqTag t3_0_t3 = new TestSeqTag(new int[]{0x00400260,0,0x00080104}, "t3_0_t3");
+        TestSeqTag t3_0_t4 = new TestSeqTag(new int[]{0x00400260,0,0x0008010B}, "t3_0_t4");
 
-        TestUtils.put( dobj, t1_0_t1);
-        TestUtils.put( dobj, t1_0_t1_0_t1);
-        TestUtils.put( dobj, t1_0_t1_0_t2);
-        TestUtils.put( dobj, t1_0_t2);
-        TestUtils.put( dobj, t1_1_t1);
-        TestUtils.put( dobj, t1_1_t2);
+        put( dobj, t1_0_t1);
+        put( dobj, t1_0_t1_0_t1);
+        put( dobj, t1_0_t1_0_t2);
+        put( dobj, t1_0_t2);
+        put( dobj, t1_1_t1);
+        put( dobj, t1_1_t2);
 
-        TestUtils.put( dobj, t2_0_t1);
-        TestUtils.put( dobj, t2_0_t2);
-        TestUtils.put( dobj, t2_0_t3);
-        TestUtils.put( dobj, t2_0_t4);
-        TestUtils.put( dobj, t2_1_t1);
-        TestUtils.put( dobj, t2_1_t2);
-        TestUtils.put( dobj, t2_1_t3);
-        TestUtils.put( dobj, t2_1_t4);
+        put( dobj, t2_0_t1);
+        put( dobj, t2_0_t2);
+        put( dobj, t2_0_t3);
+        put( dobj, t2_0_t4);
+        put( dobj, t2_1_t1);
+        put( dobj, t2_1_t2);
+        put( dobj, t2_1_t3);
+        put( dobj, t2_1_t4);
 
-        TestUtils.put( dobj, t3_0_t1);
-        TestUtils.put( dobj, t3_0_t2);
-        TestUtils.put( dobj, t3_0_t3);
-        TestUtils.put( dobj, t3_0_t4);
+        put( dobj, t3_0_t1);
+        put( dobj, t3_0_t2);
+        put( dobj, t3_0_t3);
+        put( dobj, t3_0_t4);
 
         assertTrue( dobj.contains(t1_0_t1.tag));
         assertTrue( dobj.contains(t1_0_t1_0_t1.tag));
@@ -576,7 +577,7 @@ public class TestDeleteStatement {
         assertTrue( dobj.contains(t3_0_t3.tag));
         assertTrue( dobj.contains(t3_0_t4.tag));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         logger.info( dobj.toCompleteString());
         sa.apply(dobj);
         logger.info( dobj.toCompleteString());
@@ -648,14 +649,14 @@ public class TestDeleteStatement {
     public void testSubSeqDelete() throws Exception {
         String script = "-(5200,9230)[%]/(0018,9152)";
 
-        TestUtils.TestSeqTag t1_0_t1_0_t1 = new TestUtils.TestSeqTag(new int[]{0x52009230,0,0x00189152,0,0x00100010}, "t1_0_t1_0_t1");
-        TestUtils.TestSeqTag t1_0_t1_0_t2 = new TestUtils.TestSeqTag(new int[]{0x52009230,0,0x00189152,0,0x00100012}, "t1_0_t1_0_t2");
-        TestUtils.TestSeqTag t1_0_t1_1_t1 = new TestUtils.TestSeqTag(new int[]{0x52009230,0,0x00189152,1,0x00100010}, "t1_0_t1_1_t1");
-        TestUtils.TestSeqTag t1_0_t1_1_t2 = new TestUtils.TestSeqTag(new int[]{0x52009230,0,0x00189152,1,0x00100012}, "t1_0_t1_1_t2");
-        TestUtils.TestSeqTag t1_1_t1_0_t1 = new TestUtils.TestSeqTag(new int[]{0x52009230,1,0x00189152,0,0x00100010}, "t1_1_t1_0_t1");
-        TestUtils.TestSeqTag t1_1_t1_0_t2 = new TestUtils.TestSeqTag(new int[]{0x52009230,1,0x00189152,0,0x00100012}, "t1_1_t1_0_t2");
-        TestUtils.TestSeqTag t1_1_t1_1_t1 = new TestUtils.TestSeqTag(new int[]{0x52009230,1,0x00189152,1,0x00100010}, "t1_1_t1_1_t1");
-        TestUtils.TestSeqTag t1_1_t1_1_t2 = new TestUtils.TestSeqTag(new int[]{0x52009230,1,0x00189152,1,0x00100012}, "t1_1_t1_1_t2");
+        TestSeqTag t1_0_t1_0_t1 = new TestSeqTag(new int[]{0x52009230,0,0x00189152,0,0x00100010}, "t1_0_t1_0_t1");
+        TestSeqTag t1_0_t1_0_t2 = new TestSeqTag(new int[]{0x52009230,0,0x00189152,0,0x00100012}, "t1_0_t1_0_t2");
+        TestSeqTag t1_0_t1_1_t1 = new TestSeqTag(new int[]{0x52009230,0,0x00189152,1,0x00100010}, "t1_0_t1_1_t1");
+        TestSeqTag t1_0_t1_1_t2 = new TestSeqTag(new int[]{0x52009230,0,0x00189152,1,0x00100012}, "t1_0_t1_1_t2");
+        TestSeqTag t1_1_t1_0_t1 = new TestSeqTag(new int[]{0x52009230,1,0x00189152,0,0x00100010}, "t1_1_t1_0_t1");
+        TestSeqTag t1_1_t1_0_t2 = new TestSeqTag(new int[]{0x52009230,1,0x00189152,0,0x00100012}, "t1_1_t1_0_t2");
+        TestSeqTag t1_1_t1_1_t1 = new TestSeqTag(new int[]{0x52009230,1,0x00189152,1,0x00100010}, "t1_1_t1_1_t1");
+        TestSeqTag t1_1_t1_1_t2 = new TestSeqTag(new int[]{0x52009230,1,0x00189152,1,0x00100012}, "t1_1_t1_1_t2");
 
         final DicomObjectI dobj = DicomObjectFactory.newInstance();
         dobj.putString( t1_0_t1_0_t1.tag, t1_0_t1_0_t1.initialValue);
@@ -677,7 +678,7 @@ public class TestDeleteStatement {
         assertTrue( dobj.contains(t1_1_t1_1_t1.tag));
         assertTrue( dobj.contains(t1_1_t1_1_t2.tag));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         sa.apply(dobj);
 
         logger.info( dobj.toCompleteString());
@@ -691,10 +692,6 @@ public class TestDeleteStatement {
         assertFalse( dobj.contains(t1_1_t1_0_t2.tag));
         assertFalse( dobj.contains(t1_1_t1_1_t1.tag));
         assertFalse( dobj.contains(t1_1_t1_1_t2.tag));
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createSeqTestObject() {

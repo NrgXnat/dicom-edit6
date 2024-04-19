@@ -13,11 +13,11 @@ import org.junit.Test;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of echo statement.
@@ -41,7 +41,7 @@ public class TestEchoStatement {
             try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
                 System.setOut(new PrintStream(baos));
 
-                final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes("echo (0008,0080)"));
+                final ScriptApplicatorI sa = createScriptApplicator( "echo (0008,0080)");
                 final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
                 assertEquals("Some Institution\n", baos.toString());
@@ -67,7 +67,7 @@ public class TestEchoStatement {
             PrintStream out = System.out;
             try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
 
-                final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes("echo format[\"{0} {1}\", (0008,0080),\"for the win.\"]"));
+                final ScriptApplicatorI sa = createScriptApplicator( "echo format[\"{0} {1}\", (0008,0080),\"for the win.\"]");
                 System.setOut(new PrintStream(baos));
                 final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
@@ -80,10 +80,6 @@ public class TestEchoStatement {
         catch( Exception e) {
             fail( "Unexpected exception: " + e);
         }
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
 }

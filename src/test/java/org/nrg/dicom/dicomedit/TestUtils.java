@@ -52,10 +52,19 @@ public class TestUtils {
         return new ByteArrayInputStream(s.getBytes());
     }
 
-    public static ScriptApplicatorBase createScriptApplicator(InputStream inputStream) throws MizerException {
+    public static ScriptApplicatorI createScriptApplicator(String string) throws MizerException {
+        return createScriptApplicator(bytes(string), false);
+    }
+
+    public static ScriptApplicatorI createScriptApplicator(String string, boolean ignoreRejections) throws MizerException {
+        return createScriptApplicator(bytes(string), ignoreRejections);
+    }
+
+    public static ScriptApplicatorI createScriptApplicator(InputStream inputStream) throws MizerException {
         return createScriptApplicator(inputStream, true);
     }
-    public static ScriptApplicatorBase createScriptApplicator(InputStream inputStream, boolean ignoreRejections) throws MizerException {
+
+    public static ScriptApplicatorI createScriptApplicator(InputStream inputStream, boolean ignoreRejections) throws MizerException {
         ScriptApplicatorFactory saFactory = new ScriptApplicatorFactory(new DE6ScriptFactory());
         MizerContextWithScript context = new MizerContextWithScript(inputStream);
         context.setIgnoreRejection(ignoreRejections);

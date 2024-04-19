@@ -14,9 +14,8 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests to delete Curve tags.
@@ -50,7 +49,7 @@ public class TestKillTheCurves {
         assertTrue(src_dobj.contains(0x50030010));
         assertTrue(src_dobj.contains(0x50031003));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(statement));
+        final ScriptApplicatorI sa = createScriptApplicator( statement);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse(src_dobj.contains(0x50001000));
@@ -61,8 +60,4 @@ public class TestKillTheCurves {
         assertTrue(src_dobj.contains(0x50031003));
     }
 
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
-    }
 }

@@ -10,7 +10,10 @@ import org.nrg.test.workers.resources.ResourceManager;
 import java.io.File;
 
 import static org.junit.Assert.*;
-import static org.nrg.dicom.dicomedit.TestUtils.*;
+import static org.nrg.dicom.dicomedit.TestUtils.TestSeqTag;
+import static org.nrg.dicom.dicomedit.TestUtils.TestTag;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
+import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 public class TestCollectValuesFunction {
 
@@ -41,7 +44,7 @@ public class TestCollectValuesFunction {
                 "myValues := collectValues[(0010,0010), (0008,0050)]\n" +
                         "blankValues[myValues]";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -83,7 +86,7 @@ public class TestCollectValuesFunction {
         final String script = "myValues := collectValues[(0010,0010), (0008,0050)]\n"
                 + "blankValues[myValues]";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -117,7 +120,7 @@ public class TestCollectValuesFunction {
         final String script = "myValues := collectValues[(0008,920X)]\n"
                 + "blankValues[myValues]";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -139,7 +142,7 @@ public class TestCollectValuesFunction {
                 + "myValues := collectValues[ tag_to_remove]"
                 +  "blankValues[myValues]";
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));

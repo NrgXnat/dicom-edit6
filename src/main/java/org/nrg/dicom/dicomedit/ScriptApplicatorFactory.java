@@ -18,7 +18,7 @@ public class ScriptApplicatorFactory {
         this._scriptFactory = scriptFactory;
     }
 
-    public ScriptApplicatorBase create(MizerContextWithScript context) throws MizerException {
+    public ScriptApplicatorI create(MizerContextWithScript context) throws MizerException {
         try (InputStream input = context.getScriptInputStream()) {
             final ScriptApplicatorBase applicator = new ScriptApplicatorBase( _scriptFactory, input, context.ignoreRejection());
 

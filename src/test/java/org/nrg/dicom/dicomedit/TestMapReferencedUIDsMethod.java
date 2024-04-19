@@ -14,10 +14,9 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of mapReferencedUIDs method.
@@ -62,7 +61,7 @@ public class TestMapReferencedUIDsMethod {
         assertEquals( "Tum3_RFront", src_dobj.getString(s2_4));
         assertEquals( "MANUAL", src_dobj.getString(s2_5));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "PatientName", src_dobj.getString(s));
@@ -106,7 +105,7 @@ public class TestMapReferencedUIDsMethod {
         DicomObjectI img2 = createImageObject2();
         DicomObjectI rtstruct = createSeqTestObject();
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         img1 = sa.apply( img1).getDicomObject();
         img2 = sa.apply( img2).getDicomObject();
         rtstruct = sa.apply( rtstruct).getDicomObject();
@@ -131,11 +130,6 @@ public class TestMapReferencedUIDsMethod {
         assertEquals( img2.getString( sopClassUID), rtstruct.getString(rfors0_7));
         assertEquals( img2.getString( sopInstanceUID), rtstruct.getString(rfors0_8));
 
-    }
-
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createImageObject1() {

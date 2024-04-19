@@ -14,9 +14,8 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Run tests of Match function.
@@ -35,7 +34,7 @@ public class TestMatchFunction {
         assertEquals( "PatientName", src_dobj.getString( patientName));
         assertNull(  src_dobj.getString( seriesDescription));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "Name", result_dobj.getString(seriesDescription));
@@ -52,7 +51,7 @@ public class TestMatchFunction {
         assertEquals( "PatientName", src_dobj.getString( patientName));
         assertNull(  src_dobj.getString( seriesDescription));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes( script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertNotEquals( "name", result_dobj.getString(seriesDescription));
@@ -72,7 +71,7 @@ public class TestMatchFunction {
 
             assertEquals("19600519", src_dobj.getString(dateOfBirth));
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
 //            assertEquals("1960", src_dobj.getString(dateOfBirth));
@@ -82,10 +81,6 @@ public class TestMatchFunction {
         catch ( MizerException e) {
             fail("Unexpected exception: " + e);
         }
-    }
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private static int[] patientName = {0x00100010};

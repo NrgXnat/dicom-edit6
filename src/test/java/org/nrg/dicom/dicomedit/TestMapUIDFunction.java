@@ -5,10 +5,9 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 
-import java.io.ByteArrayInputStream;
-
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.*;
+import static org.nrg.dicom.dicomedit.TestUtils.createScriptApplicator;
 
 /**
  * Tests of the MapUIDFunction.
@@ -51,7 +50,7 @@ public class TestMapUIDFunction {
         assertEquals( "1.2.3.4", src_dobj2.getString(studyInstanceUID));
         assertEquals( "1.2.3.4.1", src_dobj2.getString(seriesInstanceUID));
 
-        final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+        final ScriptApplicatorI sa = createScriptApplicator( script);
         final DicomObjectI result_dobj1 = sa.apply(src_dobj1).getDicomObject();
 
         String newStudyInstanceUID = result_dobj1.getString(studyInstanceUID);
@@ -66,11 +65,6 @@ public class TestMapUIDFunction {
         assertEquals( newStudyInstanceUID, result_dobj2.getString(studyInstanceUID));
         assertEquals( newSeriesInstanceUID, result_dobj2.getString(seriesInstanceUID));
 
-    }
-
-
-    private ByteArrayInputStream bytes(final String s) {
-        return new ByteArrayInputStream(s.getBytes());
     }
 
     private DicomObjectI createTestObject() {
@@ -104,7 +98,7 @@ public class TestMapUIDFunction {
 
             assertNull(  src_dobj.getString(0x00041511));
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
             assertTrue( result_dobj.getString( 0x00041511).startsWith("6.666."));
         }
@@ -126,7 +120,7 @@ public class TestMapUIDFunction {
 
             assertEquals(  "", src_dobj.getString(0x00041511));
 
-            final ScriptApplicatorBase sa = new BaseScriptApplicator( bytes(script));
+            final ScriptApplicatorI sa = createScriptApplicator( script);
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
             assertTrue( result_dobj.getString( 0x00041511).startsWith("6.666."));
         }
