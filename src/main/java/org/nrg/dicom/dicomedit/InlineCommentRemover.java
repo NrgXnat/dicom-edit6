@@ -11,6 +11,7 @@ package org.nrg.dicom.dicomedit;
 
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
+import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -118,7 +119,6 @@ public class InlineCommentRemover extends CommentBaseVisitor<Void> {
     }
 
     private String mustEndWithNewline(String line) {
-        return line.endsWith("\n")? line: line +"\n";
+        return line == null ? "\n" : StringUtils.appendIfMissing(line, "\n");
     }
-
 }
