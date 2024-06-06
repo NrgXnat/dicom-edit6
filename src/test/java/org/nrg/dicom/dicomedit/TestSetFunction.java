@@ -44,7 +44,7 @@ public class TestSetFunction {
         assertEquals( "pid", src_dobj.getString(pid));
         assertNull( "fubar", src_dobj.getString(p0));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -72,7 +72,7 @@ public class TestSetFunction {
         assertEquals( "pid", src_dobj.getString(pid));
         assertEquals( "snafu", src_dobj.getString(p0));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -102,7 +102,7 @@ public class TestSetFunction {
         assertEquals( "s0_1", src_dobj.getString(s0_1));
         assertEquals( "s0_2", src_dobj.getString(s0_2));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -133,7 +133,7 @@ public class TestSetFunction {
         assertEquals( "s0_1", src_dobj.getString(s0_1));
         assertEquals( "s0_2", src_dobj.getString(s0_2));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -160,7 +160,7 @@ public class TestSetFunction {
         assertEquals( "pvtc", src_dobj.getString(pvtc));
         assertEquals( "pvt1", src_dobj.getString(pvt1));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));
@@ -189,7 +189,7 @@ public class TestSetFunction {
         assertEquals( "pid", src_dobj.getString(pid));
         assertEquals( "pvt1", src_dobj.getString(pvt1));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "pn", src_dobj.getString(pn));

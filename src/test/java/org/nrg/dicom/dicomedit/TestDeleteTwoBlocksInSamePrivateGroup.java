@@ -78,7 +78,7 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
         assertTrue( src_dobj.contains(fuji_data_E131));
         assertTrue( src_dobj.contains(fuji_data_E101));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_DELETE_FUJI));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));
@@ -149,7 +149,7 @@ public class TestDeleteTwoBlocksInSamePrivateGroup {
 
 //        DupPrivateBlockTerminator terminator = new DupPrivateBlockTerminator();
 //        terminator.visit( src_dobj);
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_FUJI_31));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_DELETE_FUJI_31));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(siemens_csa_creator_id));

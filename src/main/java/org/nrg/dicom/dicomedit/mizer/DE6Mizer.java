@@ -1,8 +1,7 @@
 package org.nrg.dicom.dicomedit.mizer;
 
 import org.nrg.dicom.dicomedit.DE6Script;
-import org.nrg.dicom.dicomedit.RestrictedScriptApplicator;
-import org.nrg.dicom.dicomedit.ScriptApplicatorFactory;
+import org.nrg.dicom.dicomedit.BaseScriptApplicator;
 import org.nrg.dicom.mizer.exceptions.MizerContextException;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.objects.*;
@@ -33,16 +32,14 @@ public class DE6Mizer extends AbstractMizer {
 
     // keep in sync with VersionManager.
     private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7").map(VersionString::new).collect(Collectors.toList());
-    private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
-    private final ScriptApplicatorFactory _scriptApplicatorFactory;
+    private static final Logger              logger            = LoggerFactory.getLogger(DE6Mizer.class);
 
-    private final Map<MizerContextWithScript, RestrictedScriptApplicator> _contextMap;
+    private final Map<MizerContextWithScript, BaseScriptApplicator> _contextMap;
 
     @Autowired
-    public DE6Mizer( ScriptApplicatorFactory scriptApplicatorFactory) {
+    public DE6Mizer() {
         super(supportedVersions);
         _contextMap = new ConcurrentHashMap<>();
-        this._scriptApplicatorFactory = scriptApplicatorFactory;
     }
 
     /**
@@ -76,7 +73,7 @@ public class DE6Mizer extends AbstractMizer {
         if (context instanceof MizerContextWithScript) {
             final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
             try {
-                final DE6Script script = new DE6Script(scriptContext.getScript());
+                final DE6Script script = new DE6Script.Builder().statements(scriptContext.getScript()).build();
                 tags.addAll(script.getReferencedTags());
             } catch (MizerException e) {
                 logger.warn("Error looking for referenced tags in script:\n{}", scriptContext.getScriptAsString(), e);
@@ -93,7 +90,7 @@ public class DE6Mizer extends AbstractMizer {
         if (context instanceof MizerContextWithScript) {
             final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
             try {
-                final DE6Script script = new DE6Script(scriptContext.getScript());
+                final DE6Script script = new DE6Script.Builder().statements(scriptContext.getScript()).build();
                 variables.addAll(script.getVariables().values());
             } catch (MizerException e) {
                 logger.warn("Error looking for referenced variables in script:\n{}", scriptContext.getScriptAsString(), e);
@@ -107,17 +104,17 @@ public class DE6Mizer extends AbstractMizer {
 
     @Override
     protected AnonymizationResult anonymizeImpl(final DicomObjectI dicomObject, final MizerContextWithScript context) throws MizerException {
-        RestrictedScriptApplicator applicator = getScriptApplicator( context);
+        BaseScriptApplicator applicator = getScriptApplicator( context);
         return applicator.apply(dicomObject);
     }
 
-    private RestrictedScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
-        return (_contextMap.containsKey( context))? _contextMap.get( context): _scriptApplicatorFactory.create( context);
+    private BaseScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
+        return (_contextMap.containsKey( context))? _contextMap.get( context): BaseScriptApplicator.getInstance( context);
     }
 
     @Override
     public void setContext( MizerContextWithScript context) throws MizerException {
-        _contextMap.putIfAbsent(context, _scriptApplicatorFactory.create(context));
+        _contextMap.putIfAbsent(context, BaseScriptApplicator.getInstance(context));
     }
 
     @Override

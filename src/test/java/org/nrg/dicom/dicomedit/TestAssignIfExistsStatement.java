@@ -44,7 +44,7 @@ public class TestAssignIfExistsStatement {
         assertFalse( dobj.contains(t2.tag));
 
         String script = "(0010,0010) ?= \"snafu\"";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -65,7 +65,7 @@ public class TestAssignIfExistsStatement {
         assertEquals( t2.initialValue, dobj.getString( t2.tag));
 
         String script = "(0010,0010) ?= \"snafu\"";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -86,7 +86,7 @@ public class TestAssignIfExistsStatement {
         assertEquals(t2.initialValue, dobj.getString(t2.tag));
 
         String script = "(0010,0010) ?= +/(0010,0010)";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         final AnonymizationResult result = sa.apply(dobj);
 
         assertTrue( result instanceof AnonymizationResultError);
@@ -107,7 +107,7 @@ public class TestAssignIfExistsStatement {
         assertEquals( t1_1_t1.initialValue, dobj.getString( t1_1_t1.tag));
 
         String script = "(0042,0010)[1]/(0010,0010) ?= \"snafu\"";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1_0_t1.postValue, dobj.getString( t1_0_t1.tag));
@@ -130,7 +130,7 @@ public class TestAssignIfExistsStatement {
         assertFalse(dobj.contains( t1_2_t1.tag));
 
         String script = "(0042,0010)[2]/(0010,0010) ?= \"snafu\"";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t1_0_t1.postValue, dobj.getString( t1_0_t1.tag));
@@ -155,7 +155,7 @@ public class TestAssignIfExistsStatement {
         assertEquals( p1.initialValue, dobj.getString( p1.tag));
 
         String script = "(0019,{GE creator ID}22) ?= \"snafu\"";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t.postValue, dobj.getString( t.tag));
@@ -182,7 +182,7 @@ public class TestAssignIfExistsStatement {
         assertFalse( dobj.contains( p2.tag));
 
         String script = "(0019,{GE creator ID}44) ?= \"snafu\"";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t.postValue, dobj.getString( t.tag));
@@ -255,7 +255,7 @@ public class TestAssignIfExistsStatement {
 
         final String script = "*/(0010,0020) ?= \"ANONYMISED\"\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -332,7 +332,7 @@ public class TestAssignIfExistsStatement {
 
         final String script = "+/(0010,0020) ?= \"ANONYMISED\"\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -409,7 +409,7 @@ public class TestAssignIfExistsStatement {
 
         final String script = "./(0010,0020) ?= \"ANONYMISED\"\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -465,7 +465,7 @@ public class TestAssignIfExistsStatement {
 
         final String script = "(0042,0010)[%]/(0010,0020) ?= \"new value\"\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString( t1.tag));
@@ -540,7 +540,7 @@ public class TestAssignIfExistsStatement {
         // assign "new value" to all pre-existing attributes in range (0030,0100-010F)
         final String script = "(0030,010X) ?= \"new value\"\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));
@@ -621,7 +621,7 @@ public class TestAssignIfExistsStatement {
         // assign "new value" to all pre-existing attributes in range (0030,0100-010F) with even last digit
         final String script = "(0030,010@) ?= \"new value\"\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));
@@ -702,7 +702,7 @@ public class TestAssignIfExistsStatement {
         // assign "new value" to all pre-existing attributes in range (0030,0100-010F) with odd last digit
         final String script = "(0030,010#) ?= \"new value\"\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));

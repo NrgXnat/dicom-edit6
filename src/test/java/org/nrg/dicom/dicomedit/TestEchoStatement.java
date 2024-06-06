@@ -41,7 +41,7 @@ public class TestEchoStatement {
             try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
                 System.setOut(new PrintStream(baos));
 
-                final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes("echo (0008,0080)"));
+                final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes("echo (0008,0080)"));
                 final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
                 assertEquals("Some Institution\n", baos.toString());
@@ -67,7 +67,7 @@ public class TestEchoStatement {
             PrintStream out = System.out;
             try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
 
-                final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes("echo format[\"{0} {1}\", (0008,0080),\"for the win.\"]"));
+                final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes("echo format[\"{0} {1}\", (0008,0080),\"for the win.\"]"));
                 System.setOut(new PrintStream(baos));
                 final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 

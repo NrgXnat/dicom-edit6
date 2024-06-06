@@ -71,7 +71,7 @@ public class SerialScriptAnonymizer {
                     try {
                         FileReader scriptReader = new FileReader( scriptFile);
                         FileReader lookupFileReader = (lookupTableFile != null)? new FileReader( lookupTableFile): null;
-                        scripts.add( new DE6Script( scriptReader, lookupFileReader));
+                        scripts.add( new DE6Script.Builder().statements( scriptReader).lookupTable(lookupFileReader).build());
                     }
                     catch( Exception e) {
                         String msg = "Error loading script: " + e.getMessage();

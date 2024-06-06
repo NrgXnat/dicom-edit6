@@ -51,7 +51,7 @@ public class TestMapUIDFunction {
         assertEquals( "1.2.3.4", src_dobj2.getString(studyInstanceUID));
         assertEquals( "1.2.3.4.1", src_dobj2.getString(seriesInstanceUID));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         final DicomObjectI result_dobj1 = sa.apply(src_dobj1).getDicomObject();
 
         String newStudyInstanceUID = result_dobj1.getString(studyInstanceUID);
@@ -104,7 +104,7 @@ public class TestMapUIDFunction {
 
             assertNull(  src_dobj.getString(0x00041511));
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+            final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
             assertTrue( result_dobj.getString( 0x00041511).startsWith("6.666."));
         }
@@ -126,7 +126,7 @@ public class TestMapUIDFunction {
 
             assertEquals(  "", src_dobj.getString(0x00041511));
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+            final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
             assertTrue( result_dobj.getString( 0x00041511).startsWith("6.666."));
         }

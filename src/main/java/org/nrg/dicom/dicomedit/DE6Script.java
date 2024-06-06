@@ -1,6 +1,5 @@
 package org.nrg.dicom.dicomedit;
 
-import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.scripts.AbstractMizerScript;
@@ -8,10 +7,16 @@ import org.nrg.dicom.mizer.variables.Variable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.*;
-import java.text.MessageFormat;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Model of DicomEdit version 6 script.
@@ -19,57 +24,20 @@ import java.util.Map;
  * Currently stored as a list of String statements.
  *
  * Uses the DE6Lexer and DE6Parser to create ParseTree of a script and used repeatedly by
- * a {@link RestrictedScriptApplicator}
+ * a {@link BaseScriptApplicator}
  */
 public class DE6Script extends AbstractMizerScript {
 
     private static final Logger logger = LoggerFactory.getLogger(DE6Script.class);
+    private final DE6ScriptParser _scriptParser = new DE6ScriptParser();
     private final ParseTree _tree;
     private final LookupTable _lookupTable;
 
-    public DE6Script() {
-        _tree = null;
-        _lookupTable = new LookupTable();
-    }
-
-    public DE6Script(final String script) throws MizerException {
-        this(new StringReader(script));
-    }
-
-    public DE6Script(final InputStream input) throws MizerException {
-        this(new InputStreamReader(input));
-    }
-
-    public DE6Script(final InputStream input, InputStream lookupTableStream) throws MizerException {
-        this(new InputStreamReader(input), new InputStreamReader( lookupTableStream));
-    }
-
-    public DE6Script(final Reader reader) throws MizerException {
-        super(reader);
-        _tree = createParseTree();
-        _lookupTable = new LookupTable();
-    }
-
-    public DE6Script(final Reader scriptReader, final Reader lookupTableReader) throws MizerException {
-        super( scriptReader);
-        _tree = createParseTree();
-        try {
-            _lookupTable = new LookupTable( lookupTableReader);
-        } catch (IOException e) {
-            throw new MizerException(e);
-        }
-    }
-
-    public DE6Script(final List<String> statements) throws MizerException {
-        super(statements);
-        _tree = createParseTree();
-        _lookupTable = new LookupTable();
-    }
-
-    public DE6Script(final List<String> statements, final LookupTable lookupTable) throws MizerException {
-        super(statements);
-        _tree = createParseTree();
-        _lookupTable = lookupTable;
+    private DE6Script(Builder builder) throws MizerException {
+        addStatements(builder.statements);
+        _lookupTable = builder.lookupTable;
+        _scriptParser.appendProcessors(builder.processors);
+        _tree = _scriptParser.parse(getStatements());
     }
 
     protected ParseTree getParseTree() {
@@ -78,6 +46,10 @@ public class DE6Script extends AbstractMizerScript {
 
     public LookupTable getLookupTable() {
         return _lookupTable;
+    }
+
+    public List<ScriptDirectiveProcessor> getProcessors() {
+        return _scriptParser.getProcessors();
     }
 
     @Override
@@ -91,26 +63,76 @@ public class DE6Script extends AbstractMizerScript {
         setEntities(variablesTreeVisitor.getVariables(), variablesTreeVisitor.getExternalVariables(), tagsTreeVisitor.getReferenedTags());
     }
 
-    protected ParseTree createParseTree() throws MizerException {
-        logger.debug("Parsing DE6 script syntax.");
-        try (final InputStream input = getInputStream()) {
-            return new DE6Parser(new CommonTokenStream(new DE6Lexer(new ANTLRInputStream(input)))) {{
-                addErrorListener(new BaseErrorListener() {
-                    @Override
-                    public void syntaxError(final Recognizer<?, ?> recognizer,
-                                            final Object offendingSymbol,
-                                            final int line,
-                                            final int position,
-                                            final String message,
-                                            final RecognitionException e) {
-                        final String errorMessage = MessageFormat.format("Failed to parse at {0}:{1} due to {2}", line, position, message);
-                        logger.error(errorMessage, e);
-                        throw new IllegalStateException(errorMessage, e);
-                    }
-                });
-            }}.script();
-        } catch (Exception e) {
-            throw new MizerException("Failed creating DE6Lexer.", e);
+    public static class Builder {
+        private final List<String> statements = new ArrayList<>();
+        private final List<ScriptDirectiveProcessor> processors = new ArrayList<>();
+        private LookupTable lookupTable = new LookupTable();
+
+        public Builder() {}
+        public Builder statement( String statement) {
+            statements.add(statement);
+            return this;
+        }
+        public Builder statements( List<String> statements) {
+            this.statements.addAll(statements);
+            return this;
+        }
+        public Builder statements( Reader reader) throws IOException {
+            statements.addAll(readLines(reader));
+            return this;
+        }
+        public Builder processor(ScriptDirectiveProcessor processor) {
+            processors.add(processor);
+            return this;
+        }
+        public Builder lookupTable( LookupTable lookupTable) {
+            this.lookupTable = lookupTable;
+            return this;
+        }
+        public Builder lookupTable( Reader reader) throws MizerException {
+            try {
+                this.lookupTable = new LookupTable(reader);
+                return this;
+            } catch (IOException e) {
+                throw new MizerException(e);
+            }
+        }
+        public Builder lookupTable( File file) throws MizerException {
+            try {
+                this.lookupTable = new LookupTable(file);
+                return this;
+            } catch (IOException e) {
+                throw new MizerException(e);
+            }
+        }
+        public Builder lookupTable( InputStream inputStream) throws MizerException {
+            try {
+                this.lookupTable = new LookupTable(inputStream);
+                return this;
+            } catch (IOException e) {
+                throw new MizerException(e);
+            }
+        }
+        public Builder statements( InputStream inputStream) throws MizerException {
+            try {
+                statements.addAll(readLines(inputStream));
+                return this;
+            } catch (IOException e) {
+                throw new MizerException(e);
+            }
+        }
+        protected List<String> readLines( InputStream is) throws IOException {
+            return readLines( new InputStreamReader( is));
+        }
+        protected List<String> readLines(Reader reader) throws IOException {
+            try (BufferedReader br = new BufferedReader(reader)) {
+                return br.lines().collect(Collectors.toList());
+            }
+        }
+
+        public DE6Script build() throws MizerException {
+            return new DE6Script(this);
         }
     }
+
 }

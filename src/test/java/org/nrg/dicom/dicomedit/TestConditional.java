@@ -41,7 +41,7 @@ public class TestConditional {
         assertTrue(src_dobj.contains(tag));
         assertEquals( src_dobj.getString(tag), name);
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(statement));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(statement));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertEquals( "if", result_dobj.getString(tag));

@@ -24,7 +24,7 @@ public class TestMultilineSyntax {
         String script = "(0010,0010) := \"fubar\"\n"
                 + "(0010,0020) := \\\n \"snafu\"\n";
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
         assertNotNull( dobj);
     }
@@ -36,7 +36,7 @@ public class TestMultilineSyntax {
         String script = "(0010,00\\\n10) := \"fubar\"\n"
                 + "(0010,0020) := \"sna\\\nfu\"\n";
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
         assertNotNull( dobj);
     }
@@ -51,7 +51,7 @@ public class TestMultilineSyntax {
                 "        (0008,1080)\n" +
                 "    }\n\n";
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
         assertNotNull( dobj);
     }
@@ -62,7 +62,7 @@ public class TestMultilineSyntax {
         String script = "(0008,1030) := \"THIS IS \\\n" +
                 "A STRING\" \n";
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
         assertNotNull( dobj);
     }
@@ -73,7 +73,7 @@ public class TestMultilineSyntax {
         String script = "// one-line comment\n"
                 + "// multi-line \\\n comment.\n";
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
         assertNotNull( dobj);
     }
@@ -84,7 +84,7 @@ public class TestMultilineSyntax {
         String script = "foo := {}\n"
                 + "bar := { }\n";
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
         assertNotNull( dobj);
     }

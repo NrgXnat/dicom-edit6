@@ -38,7 +38,7 @@ public class TestSerialScriptApplicator {
                         + "(0010,0020) := \"NewPatientID\"";
         DE6Script script = null;
         try {
-            script = new DE6Script(scriptString);
+            script = new DE6Script.Builder().statement(scriptString).build();
 
             List<DE6Script> scripts = new ArrayList<>();
             scripts.add( script);
@@ -72,9 +72,9 @@ public class TestSerialScriptApplicator {
         try {
             List<DE6Script> scripts = new ArrayList<>();
 
-            DE6Script script = new DE6Script(scriptString1);
+            DE6Script script = new DE6Script.Builder().statement(scriptString1).build();
             scripts.add( script);
-            script = new DE6Script(scriptString2);
+            script = new DE6Script.Builder().statement(scriptString2).build();
             scripts.add( script);
 
             final DicomObjectI src_dobj = createSeqTestObject();
@@ -114,7 +114,7 @@ public class TestSerialScriptApplicator {
                 "pid/PatientID2 = MappedPatientID2\n";
 
         try {
-            DE6Script script = new DE6Script( bytes(scriptString), bytes(lookupTable));
+            DE6Script script = new DE6Script.Builder().statements( bytes(scriptString)).lookupTable( bytes(lookupTable)).build();
 
             List<DE6Script> scripts = new ArrayList<>();
             scripts.add( script);
@@ -165,10 +165,16 @@ public class TestSerialScriptApplicator {
         try {
             List<DE6Script> scripts = new ArrayList<>();
 
-            DE6Script script = new DE6Script( bytes(scriptString1), bytes(lookupTable1));
+            DE6Script script = new DE6Script.Builder()
+                    .statements( bytes(scriptString1))
+                    .lookupTable(bytes(lookupTable1))
+                    .build();
             scripts.add( script);
 
-            script = new DE6Script( bytes(scriptString2), bytes(lookupTable2));
+            script = new DE6Script.Builder()
+                    .statements( bytes(scriptString2))
+                    .lookupTable( bytes(lookupTable2))
+                    .build();
             scripts.add( script);
 
             final DicomObjectI src_dobj = createSeqTestObject();

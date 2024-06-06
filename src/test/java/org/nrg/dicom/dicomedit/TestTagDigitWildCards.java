@@ -42,7 +42,7 @@ public class TestTagDigitWildCards {
     public void testAssignToWildCard() throws MizerException {
         final DicomObjectI dobj = createTestObject();
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_ASSIGN_TO_WILDCARD));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_ASSIGN_TO_WILDCARD));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Assigning to a tagpath that maps to multiple attributes in not supported. TagPath: 0018901X"));
@@ -52,7 +52,7 @@ public class TestTagDigitWildCards {
     public void testAssignOddDigitWildCard() throws MizerException {
         final DicomObjectI dobj = createTestObject();
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_ASSIGN_TO_ODD_WILDCARD));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_ASSIGN_TO_ODD_WILDCARD));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Assigning to a tagpath that maps to multiple attributes in not supported. TagPath: 0018901#"));
@@ -62,7 +62,7 @@ public class TestTagDigitWildCards {
     public void testAssignEvenDigitWildCard() throws MizerException {
         final DicomObjectI dobj = createTestObject();
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_ASSIGN_TO_EVEN_WILDCARD));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_ASSIGN_TO_EVEN_WILDCARD));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue(result instanceof AnonymizationResultError);
         assertTrue(String.join("\n", result.getMessages()).contains("Assigning to a tagpath that maps to multiple attributes in not supported. TagPath: 0018901@"));
@@ -88,7 +88,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_EVEN_WILDCARD));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_DELETE_EVEN_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(t9000));
@@ -128,7 +128,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_ODD_WILDCARD));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_DELETE_ODD_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertTrue( result_dobj.contains(t9000));
@@ -169,7 +169,7 @@ public class TestTagDigitWildCards {
         assertTrue( src_dobj.contains(t900e));
         assertTrue( src_dobj.contains(t900f));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(S_DELETE_WILDCARD));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(S_DELETE_WILDCARD));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(t9000));

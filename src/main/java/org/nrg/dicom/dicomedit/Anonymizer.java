@@ -50,23 +50,23 @@ public class Anonymizer {
     public static void main(String[] args) {
         if( args.length == 3 ) {
             Anonymizer anonymizer= new Anonymizer(args[0], args[1], args[2], null);
-            anonymizer.anon(false);
+            anonymizer.anon();
         }
         else if( args.length == 4) {
             Anonymizer anonymizer= new Anonymizer(args[0], args[1], args[2], args[3]);
-            anonymizer.anon(false);
+            anonymizer.anon();
         }
         else {
             System.out.println("Usage: Anonymizer <path-to-script> <path-to-input-root> <path-to-output-root> [<path-to-lookupTable>]");
         }
     }
 
-    public void anon(final boolean ignoreRejections) {
-        final RestrictedScriptApplicator applicator;
+    public void anon() {
+        final BaseScriptApplicator applicator;
 
         try {
             try (InputStream is = new FileInputStream( anonScriptFileString)) {
-                applicator = new RestrictedScriptApplicator( new DE6ScriptFactory(), is, ignoreRejections);
+                applicator = BaseScriptApplicator.getInstance( is);
             }
 
             File inFile = new File( inRootFileString);
@@ -83,7 +83,7 @@ public class Anonymizer {
         }
     }
 
-    protected void anonymize(RestrictedScriptApplicator applicator, File inFile, File outFile)  {
+    protected void anonymize(BaseScriptApplicator applicator, File inFile, File outFile)  {
         try {
             if (inFile.isDirectory()) {
                 for (File f : inFile.listFiles()) {

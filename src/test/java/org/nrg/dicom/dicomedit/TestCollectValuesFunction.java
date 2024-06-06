@@ -41,7 +41,7 @@ public class TestCollectValuesFunction {
                 "myValues := collectValues[(0010,0010), (0008,0050)]\n" +
                         "blankValues[myValues]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -83,7 +83,7 @@ public class TestCollectValuesFunction {
         final String script = "myValues := collectValues[(0010,0010), (0008,0050)]\n"
                 + "blankValues[myValues]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -117,7 +117,7 @@ public class TestCollectValuesFunction {
         final String script = "myValues := collectValues[(0008,920X)]\n"
                 + "blankValues[myValues]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -139,7 +139,7 @@ public class TestCollectValuesFunction {
                 + "myValues := collectValues[ tag_to_remove]"
                 +  "blankValues[myValues]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t0.postValue, dobj.getString( t0.tag));

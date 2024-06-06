@@ -19,8 +19,6 @@ import org.nrg.test.workers.resources.ResourceManager;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
 
 import static org.junit.Assert.*;
 
@@ -82,31 +80,20 @@ public class TestScriptApplicator {
     public TestScriptApplicator() throws Exception {
     }
 
-    /**
-     * Test method for {@link BaseScriptApplicator#BaseScriptApplicator(InputStream)}.
-     *
-     * @throws IOException When something goes wrong.
-     */
-    @Test
-    public void testScriptApplicator() throws Exception {
-        final ByteArrayInputStream bais1 = bytes(S_ASSIGN_STRING_TO_PUBLIC_TAG);
-        new BaseScriptApplicator( bais1);
-    }
-
     @Test
     public void testApplyFile() throws Exception {
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         //	final DicomObject do5 = (DicomObject)loader.apply(f5);
         final DicomObjectI do6 = DicomObjectFactory.newInstance(FILE6);
 
-        final RestrictedScriptApplicator s_assign   = new BaseScriptApplicator( bytes(S_ASSIGN_STRING_TO_PUBLIC_TAG));
+        final BaseScriptApplicator s_assign   = BaseScriptApplicator.getInstance( bytes(S_ASSIGN_STRING_TO_PUBLIC_TAG));
         final DicomObjectI do6_assign = s_assign.apply(FILE6).getDicomObject();
 
         assertEquals(ORIG_INSITUTION, do6.getString(Tag.InstitutionName));
         assertEquals(NEW_INSTITUTION, do6_assign.getString(Tag.InstitutionName));
         assertTrue(do6_assign.contains(0x00100020));
 
-        final RestrictedScriptApplicator s_cond_eq   = new BaseScriptApplicator( bytes(S_COND_EQ));
+        final BaseScriptApplicator s_cond_eq   = BaseScriptApplicator.getInstance( bytes(S_COND_EQ));
         final DicomObjectI      do4_cond_eq = s_cond_eq.apply(FILE4).getDicomObject();
         final DicomObjectI      do5_cond_eq = s_cond_eq.apply(FILE5).getDicomObject();
         final DicomObjectI      do6_cond_eq = s_cond_eq.apply(FILE6).getDicomObject();
@@ -116,7 +103,7 @@ public class TestScriptApplicator {
         assertEquals("Series Five", do5_cond_eq.getString(Tag.SeriesDescription));
         assertEquals("Series Six", do6_cond_eq.getString(Tag.SeriesDescription));
 
-        final RestrictedScriptApplicator s_cond_re   = new BaseScriptApplicator( bytes(S_COND_RE));
+        final BaseScriptApplicator s_cond_re   = BaseScriptApplicator.getInstance( bytes(S_COND_RE));
         final DicomObjectI      do4_cond_re = s_cond_re.apply(FILE4).getDicomObject();
         final DicomObjectI      do5_cond_re = s_cond_re.apply(FILE5).getDicomObject();
         final DicomObjectI      do6_cond_re = s_cond_re.apply(FILE6).getDicomObject();
@@ -125,7 +112,7 @@ public class TestScriptApplicator {
         assertEquals("Four or five: 5", do5_cond_re.getString(Tag.SeriesDescription));
         assertEquals("Six through nine: 6", do6_cond_re.getString(Tag.SeriesDescription));
 
-        final RestrictedScriptApplicator s_precedence = new BaseScriptApplicator( bytes(S_PRECEDENCE));
+        final BaseScriptApplicator s_precedence = BaseScriptApplicator.getInstance( bytes(S_PRECEDENCE));
         final DicomObjectI      do4_prec     = s_precedence.apply(FILE4).getDicomObject();
         final DicomObjectI      do6_prec     = s_precedence.apply(FILE6).getDicomObject();
 
@@ -138,7 +125,7 @@ public class TestScriptApplicator {
 //        final DicomObject do4_multiline = s_multiline.apply(f4);
 //        assertEquals("foo", do4_multiline.getString(Tag.SeriesDescription));
 
-        final RestrictedScriptApplicator s_comment   = new BaseScriptApplicator( bytes(S_COMMENT));
+        final BaseScriptApplicator s_comment   = BaseScriptApplicator.getInstance( bytes(S_COMMENT));
         final DicomObjectI      do4_comment = s_comment.apply(FILE4).getDicomObject();
         assertEquals("bar", do4_comment.getString(Tag.SeriesDescription));
 
@@ -149,7 +136,7 @@ public class TestScriptApplicator {
 //        final DicomObject do5_use_variable = s_use_variable.apply(f5);
 //        assertEquals("my study", do5_use_variable.getString(Tag.SeriesDescription));
 
-        final RestrictedScriptApplicator s_use_substr   = new BaseScriptApplicator( bytes(S_USE_SUBSTR));
+        final BaseScriptApplicator s_use_substr   = BaseScriptApplicator.getInstance( bytes(S_USE_SUBSTR));
         final DicomObjectI      do4_use_substr = s_use_substr.apply(FILE4).getDicomObject();
         assertEquals(do4.getString(Tag.PatientID) + "_" + do4.getString(Tag.StudyDate).substring(2, 8),
                 do4_use_substr.getString(Tag.PatientID));
@@ -160,24 +147,24 @@ public class TestScriptApplicator {
 //        assertEquals(do4.getString(Tag.StudyInstanceUID), do4_new_uid.getString(Tag.StudyInstanceUID));
 //        assertFalse(do4.getString(Tag.SeriesInstanceUID).equals(do4_new_uid.getString(Tag.SeriesInstanceUID)));
 
-        final RestrictedScriptApplicator s_new_uid   = new BaseScriptApplicator( bytes(S_NEW_UID));
+        final BaseScriptApplicator s_new_uid   = BaseScriptApplicator.getInstance( bytes(S_NEW_UID));
         final DicomObjectI      do4_new_uid = s_new_uid.apply(FILE4).getDicomObject();
         assertEquals(do4.getString(Tag.StudyInstanceUID), do4_new_uid.getString(Tag.StudyInstanceUID));
         assertFalse(do4.getString(Tag.SeriesInstanceUID).equals(do4_new_uid.getString(Tag.SeriesInstanceUID)));
 
-        final RestrictedScriptApplicator s_init_var   = new BaseScriptApplicator( bytes(S_INIT_VAR + S_USE_VAR));
+        final BaseScriptApplicator s_init_var   = BaseScriptApplicator.getInstance( bytes(S_INIT_VAR + S_USE_VAR));
         final DicomObjectI      do6_init_var = s_init_var.apply(FILE6).getDicomObject();
         assertEquals("var init", do6_init_var.getString(Tag.SeriesDescription));
 
-        final RestrictedScriptApplicator s_use_format   = new BaseScriptApplicator( bytes(S_USE_FORMAT));
+        final BaseScriptApplicator s_use_format   = BaseScriptApplicator.getInstance( bytes(S_USE_FORMAT));
         final DicomObjectI      do4_use_format = s_use_format.apply(FILE4).getDicomObject();
         assertEquals("t1_mpr_1mm_p2_pos50_extended", do4_use_format.getString(Tag.SeriesDescription));
 
-        final RestrictedScriptApplicator s_use_replace   = new BaseScriptApplicator( bytes(S_USE_REPLACE));
+        final BaseScriptApplicator s_use_replace   = BaseScriptApplicator.getInstance( bytes(S_USE_REPLACE));
         final DicomObjectI      do4_use_replace = s_use_replace.apply(FILE4).getDicomObject();
         assertEquals("t1:mpr:1mm:p2:pos50", do4_use_replace.getString(Tag.SeriesDescription));
 
-        final RestrictedScriptApplicator s_use_hashUID   = new BaseScriptApplicator( bytes(S_USE_HASHUID));
+        final BaseScriptApplicator s_use_hashUID   = BaseScriptApplicator.getInstance( bytes(S_USE_HASHUID));
         final DicomObjectI      do4_use_hashUID = s_use_hashUID.apply(FILE4).getDicomObject();
         assertTrue(UIDUtils.isValidUID(do4_use_hashUID.getString(Tag.StudyInstanceUID)));
         assertFalse(do4.getString(Tag.StudyInstanceUID).equals(do4_use_hashUID.getString(Tag.StudyInstanceUID)));
@@ -186,7 +173,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testDescription() throws Exception {
-        final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_DESCRIPTION));
+        final BaseScriptApplicator applicator = BaseScriptApplicator.getInstance( bytes(S_DESCRIPTION));
         // Apply the script so the exported variable is created.
         final DicomObjectI dobj = applicator.apply(FILE4).getDicomObject();
         final Variable foo  = applicator.getVariable("foo");
@@ -197,7 +184,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testExportField() throws Exception {
-        final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_EXPORT_FIELD));
+        final BaseScriptApplicator applicator = BaseScriptApplicator.getInstance( bytes(S_EXPORT_FIELD));
         // Apply the script so the exported variable is created.
         final DicomObjectI dobj = applicator.apply(FILE4).getDicomObject();
         final Variable    foo  = applicator.getVariable("foo");
@@ -208,12 +195,12 @@ public class TestScriptApplicator {
 
     @Test
     public void testHidden() throws Exception {
-        final RestrictedScriptApplicator applicator = new BaseScriptApplicator( bytes(S_HIDDEN));
+        final BaseScriptApplicator applicator = BaseScriptApplicator.getInstance( bytes(S_HIDDEN));
         // Apply the script so the variable is created.
         final DicomObjectI dobj = applicator.apply(FILE4).getDicomObject();
         final Variable    foo  = applicator.getVariable("foo");
         assertTrue(foo.isHidden());
-        final RestrictedScriptApplicator a2 = new BaseScriptApplicator( bytes(S_DESCRIPTION));
+        final BaseScriptApplicator a2 = BaseScriptApplicator.getInstance( bytes(S_DESCRIPTION));
         // Apply the script so the variable is created.
         final DicomObjectI dobj2 = a2.apply(FILE4).getDicomObject();
         final Variable    f2    = a2.getVariable("foo");
@@ -249,7 +236,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testRemovePrivate() throws Exception {
-        final RestrictedScriptApplicator a1  = new BaseScriptApplicator( bytes(S_REMOVE_PRIVATE));
+        final BaseScriptApplicator a1  = BaseScriptApplicator.getInstance( bytes(S_REMOVE_PRIVATE));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertTrue(do4.contains(0x00185100));
         assertTrue(do4.contains(0x00190010));
@@ -266,7 +253,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testRemoveNestedByIndex() throws Exception {
-        final RestrictedScriptApplicator a1  = new BaseScriptApplicator( bytes(S_REMOVE_SINGIDX_NESTED));
+        final BaseScriptApplicator a1  = BaseScriptApplicator.getInstance( bytes(S_REMOVE_SINGIDX_NESTED));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertNotNull(do4.getString(new int[]{0x00081140, 0, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 1, 0x00081155}));
@@ -282,7 +269,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testRemoveMultIndex() throws Exception {
-        final RestrictedScriptApplicator a1 = new BaseScriptApplicator(bytes(S_REMOVE_MULTIDX_NESTED));
+        final BaseScriptApplicator a1 = BaseScriptApplicator.getInstance(bytes(S_REMOVE_MULTIDX_NESTED));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertNotNull(do4.getString(new int[]{0x00081140, 0, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 1, 0x00081155}));
@@ -298,7 +285,7 @@ public class TestScriptApplicator {
 
     @Test
     public void testRemoveNested() throws Exception {
-        final RestrictedScriptApplicator a1  = new BaseScriptApplicator( bytes(S_REMOVE_NESTED));
+        final BaseScriptApplicator a1  = BaseScriptApplicator.getInstance( bytes(S_REMOVE_NESTED));
         final DicomObjectI do4 = DicomObjectFactory.newInstance(FILE4);
         assertNotNull(do4.getString(new int[]{0x00081140, 0, 0x00081155}));
         assertNotNull(do4.getString(new int[]{0x00081140, 1, 0x00081155}));

@@ -69,7 +69,7 @@ public class TestMixedPrivateStandardSequence {
             assertTrue( dobj.contains( s2_1.tag));
             assertEquals( s2_2.initialValue, dobj.getString( s0_2.tag));
 
-            final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+            final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
             logger.info( dobj.toCompleteString());
             dobj = sa.apply( dobj).getDicomObject();
             logger.info( dobj.toCompleteString());
@@ -151,7 +151,7 @@ public class TestMixedPrivateStandardSequence {
                     "-(2001,{Philips Imaging DD 001}5F)[%]/(2005,{Philips MR Imaging DD 005}3e)\n" +
                     "-(5200,9230)[1]/(2005,{Philips MR Imaging DD 005}XX)\n";
 
-            final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+            final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
             logger.info( dobj.toCompleteString());
             dobj = sa.apply( dobj).getDicomObject();
             logger.info( dobj.toCompleteString());

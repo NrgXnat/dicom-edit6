@@ -32,7 +32,7 @@ public class TestLogicFunctions {
 
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
@@ -48,7 +48,7 @@ public class TestLogicFunctions {
 
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
@@ -64,7 +64,7 @@ public class TestLogicFunctions {
 
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
@@ -80,7 +80,7 @@ public class TestLogicFunctions {
 
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals( t1.postValue, dobj.getString(t1.tag));
@@ -96,14 +96,14 @@ public class TestLogicFunctions {
 
         String script = "if( isPresent[(0010,0010)]) { (0010,0010) := \"true\"}";
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
-        RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
         assertEquals( t1.postValue, dobj.getString(t1.tag));
 
         put( dobj, t1);
         script = "if( isPresent[ (0010,0020)]) { (0010,0010) := \"true\"}";
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
-        sa = new BaseScriptApplicator( bytes(script));
+        sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
         assertEquals( "false", dobj.getString(t1.tag));
 
@@ -111,7 +111,7 @@ public class TestLogicFunctions {
         put( dobj, t2);
         script = "if( isPresent[ (0010,0020), (0010,0010)]) { (0010,0010) := \"true\"}";
         assertEquals( t1.initialValue, dobj.getString(t1.tag));
-        sa = new BaseScriptApplicator( bytes(script));
+        sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
         assertEquals( "true", dobj.getString(t1.tag));
     }
@@ -150,7 +150,7 @@ public class TestLogicFunctions {
                 "} else {\n" +
                 "    (0012,0021) := \"CORRECT\"\n" +
                 "}";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t2.postValue, dobj.getString( t2.tag));
@@ -167,7 +167,7 @@ public class TestLogicFunctions {
 
         String script = "isPresent[(0018,9239)[0]] ? (0012,0020) := \"CORRECT\" : (0012,0020) := \"INCORRECT\"";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( s1_0.postValue, dobj.getString( s1_0.tag));
@@ -185,7 +185,7 @@ public class TestLogicFunctions {
         // Test presence of a second item is false.
         String script = "isPresent[(0018,9239)[1]] ? (0012,0020) := \"INCORRECT\" : (0012,0020) := \"CORRECT\"";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertEquals( t2.postValue, dobj.getString( t2.tag));

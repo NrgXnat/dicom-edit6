@@ -49,6 +49,19 @@ public class LookupTable {
         }
     }
 
+    /**
+     * Construct the LookupTable from the specified InputStream.
+     *
+     * @param inputStream can be null to indicate non-existent table.
+     * @throws IOException
+     */
+    public LookupTable( InputStream inputStream) throws IOException {
+        this();
+        if( inputStream != null) {
+            load(new InputStreamReader(inputStream));
+        }
+    }
+
     public void add( String keyType, String key, String value) {
         if( ! lookupMaps.containsKey( keyType)) {
             lookupMaps.put( keyType, new HashMap<String, String>());

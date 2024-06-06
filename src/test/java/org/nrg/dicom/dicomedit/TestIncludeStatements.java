@@ -16,11 +16,10 @@ public class TestIncludeStatements {
     public void testIncludedFileLeak() {
         try {
 
-            DE6ScriptFactory factory = new DE6ScriptFactory();
             final String script =
 //                    "include file:///etc/passwd \n";
                     "include file:///tmp/foo \n";
-            DE6Script de6Script = factory.create(script, false);
+            DE6Script de6Script = new DE6Script.Builder().statement(script).build();
 
         }
         catch( Exception e) {
@@ -33,11 +32,12 @@ public class TestIncludeStatements {
     public void testIncludedMissingFile() {
         try {
 
-            DE6ScriptFactory factory = new DE6ScriptFactory();
-            factory.appendProcessor( new ScriptDirectiveProcessorInclude());
             final String script =
                     "include file:///tmp/xyzzz \n";
-            DE6Script de6Script = factory.create(script, false);
+            DE6Script de6Script = new DE6Script.Builder()
+                    .statement(script)
+                    .processor(new ScriptDirectiveProcessorInclude())
+                    .build();
 
             fail("Missing fileNotFoundException .");
 

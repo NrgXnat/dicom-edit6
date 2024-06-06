@@ -39,7 +39,7 @@ public class TestBlankValuesFunction {
                 "myValues := {\"PatientName\", \"AccessionNumber\"}\n" +
                         "blankValues[myValues]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -72,7 +72,7 @@ public class TestBlankValuesFunction {
 
         final String script = "blankValues[\"PatientName\", \"AccessionNumber\"]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -105,7 +105,7 @@ public class TestBlankValuesFunction {
 
         final String script = "blankValues[\"PatientName\", 12345]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -147,7 +147,7 @@ public class TestBlankValuesFunction {
 
         final String script = "blankValues[\"PatientName\", \"AccessionNumber\"]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -180,7 +180,7 @@ public class TestBlankValuesFunction {
 
         final String script = "blankValues[(0008,920X)]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -210,7 +210,7 @@ public class TestBlankValuesFunction {
         final String script = "snafu := 666\n"
         + "blankValues[(0008,920X), \"foo\", snafu, 13]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -231,7 +231,7 @@ public class TestBlankValuesFunction {
         final String script = "tag_to_remove := \"SomeValue\"\n" +
                 "blankValues[tag_to_remove]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));
@@ -249,7 +249,7 @@ public class TestBlankValuesFunction {
         final String script = "tag_to_remove := (0018,9020)\n" +
                 "blankValues[tag_to_remove]";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( StringUtils.isEmpty( dobj.getString( t0.tag)));

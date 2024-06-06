@@ -74,7 +74,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( sm1_1.tag));
 
         String script = "retainPrivateTags[ \"(0029,{sm1}XX)\"]";
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains( p1.tag));
@@ -126,7 +126,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( sm1_1.tag));
 
         String script = "retainPrivateTags[ (0029,{sm1}XX)]";
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply( dobj).getDicomObject();
 
         assertFalse( dobj.contains( p1.tag));
@@ -151,7 +151,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( p1.tag));
 
         String script = "retainPrivateTags[ (0029,{sm1}XX), \"fubar\", 1]";
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue( result instanceof AnonymizationResultError);
     }
@@ -170,7 +170,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( p1.tag));
 
         String script = "retainPrivateTags[ (0028,0010)]";
-        final BaseScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         AnonymizationResult result = sa.apply(dobj);
         assertTrue( result instanceof AnonymizationResultError);
     }
@@ -192,7 +192,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( pb1_1.tag));
 
         String script = "retainPrivateTags[ (0019,10F0)]";
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         sa.apply(dobj);
     }
 
@@ -257,7 +257,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( t2_1_p1t1.tag));
         assertTrue( dobj.contains( t2_1_p1t2.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains( t1.tag));
@@ -332,7 +332,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( t2_1_p1t1.tag));
         assertTrue( dobj.contains( t2_1_p1t2.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains( t1.tag));
@@ -386,7 +386,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( pb2_1.tag));
         assertTrue( dobj.contains( pb3.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertFalse( dobj.contains( pb1.tag));
@@ -478,7 +478,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( t2_0_p4p1.tag));
         assertTrue( dobj.contains( t2_0_p4p2.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains( t1.tag));
@@ -577,7 +577,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( t2_0_p4p1.tag));
         assertTrue( dobj.contains( t2_0_p4p2.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains( t1.tag));
@@ -650,7 +650,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( pb4.tag));
         assertTrue( dobj.contains( pb4_1.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains( pb1.tag));
@@ -722,7 +722,7 @@ public class TestRetainPrivateTagsFunction {
 //        assertTrue( dobj.contains( pb4.tag));
         assertTrue( dobj.contains( pb4_1.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains( pb1.tag));
@@ -785,7 +785,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( pb3_2.tag));
         assertTrue( dobj.contains( pb3_3.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertFalse( dobj.contains( pb1.tag));
@@ -838,7 +838,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains( pb3_2.tag));
         assertTrue( dobj.contains( pb3_3.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertFalse( dobj.contains( pb1_1.tag));
@@ -923,7 +923,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( src_dobj.contains(geis_7FD1_data_50));
         assertTrue( src_dobj.contains(geis_7FD1_data_60));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(geis_creator_id));
@@ -1058,7 +1058,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( src_dobj.contains(geis_7FD1_data_50));
         assertTrue( src_dobj.contains(geis_7FD1_data_60));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
         assertFalse( result_dobj.contains(geis_creator_id));
@@ -1152,7 +1152,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains(0x20051414));
         assertTrue( dobj.contains(0x20051415));
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator(bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         String[] modTags = listAllTags(dobj);
@@ -1177,7 +1177,7 @@ public class TestRetainPrivateTagsFunction {
 
         assertTrue( numberOfPvtTags(dobj) > 0);
 
-        final BaseScriptApplicator sa = new BaseScriptApplicator(bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(0, numberOfPvtTags(dobj));
@@ -1308,7 +1308,7 @@ public class TestRetainPrivateTagsFunction {
             assertTrue( dobj.contains(SIENET_ID99_02));
             assertTrue( dobj.contains(SIENET_ID99_05));
 
-            final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes(script));
+            final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
             dobj = sa.apply(dobj).getDicomObject();
 
             assertEquals(dobj.getString(MODALITY), "CT");
@@ -1477,7 +1477,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{(0065,{AE 1}XX), */(0065,{AE 2}XX), (2005,{Philips MR Imaging DD 005}02)}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         sa.apply(dobj);
 
         String[] modPvtTags = listPvtTags(dobj);
@@ -1590,7 +1590,7 @@ public class TestRetainPrivateTagsFunction {
         assertEquals(p1_1_t2.initialValue, dobj.getString(p1_0_t2.tag));
         assertEquals(p1_1_t3.initialValue, dobj.getString(p1_0_t3.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(p1c.postValue, dobj.getString(p1c.tag));
@@ -1658,7 +1658,7 @@ public class TestRetainPrivateTagsFunction {
         assertTrue( dobj.contains(p1_1_t2.tag));
         assertTrue( dobj.contains(p1_1_t3.tag));
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue( dobj.contains(p1c.tag));
@@ -1697,7 +1697,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"(2005,{Philips MR Imaging DD 005}02)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(p1c.postValue, dobj.getString(p1c.tag));
@@ -1734,7 +1734,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"(2005,{Philips MR Imaging DD 005}02)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertEquals(p1c.postValue, dobj.getString(p1c.tag));
@@ -1783,7 +1783,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"(2005,{FICTION}02)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertFalse(dobj.contains(p1c.tag));
@@ -1861,7 +1861,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"./(2005,{p1c}BB)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator(bytes(script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue(dobj.contains(p1c.tag));
@@ -1928,7 +1928,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"+/(2005,{p1id}BB)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue(dobj.contains(p1id.tag));
@@ -1997,7 +1997,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"(2005,{p1id}BB)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue(dobj.contains(p1id.tag));
@@ -2066,7 +2066,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"*/(2005,{p1id}BB)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue(dobj.contains(p1id.tag));
@@ -2135,7 +2135,7 @@ public class TestRetainPrivateTagsFunction {
 
         String script = "retainPrivateTags[{\"*/(2005,{p1id}BB)\"}]\n";
 
-        final RestrictedScriptApplicator sa = new BaseScriptApplicator( bytes( script));
+        final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply(dobj).getDicomObject();
 
         assertTrue(dobj.contains(p1id.tag));

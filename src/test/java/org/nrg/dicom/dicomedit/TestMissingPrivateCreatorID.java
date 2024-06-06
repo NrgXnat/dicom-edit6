@@ -36,9 +36,9 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final RestrictedScriptApplicator sa;
+        final BaseScriptApplicator sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
+            sa = BaseScriptApplicator.getInstance( bytes( script));
             sa.apply(src_dobj);
 
         } catch (MizerException e) {
@@ -74,9 +74,9 @@ public class TestMissingPrivateCreatorID {
         assertTrue( src_dobj.contains(p1));
         assertFalse( src_dobj.contains(t1));
 
-        final RestrictedScriptApplicator sa;
+        final BaseScriptApplicator sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
+            sa = BaseScriptApplicator.getInstance( bytes( script));
             sa.apply(src_dobj);
 
         } catch (MizerException e) {
@@ -147,9 +147,9 @@ public class TestMissingPrivateCreatorID {
         assertTrue( dobj.contains( p1_ps1_ps1_18.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_19.tag));
 
-        final RestrictedScriptApplicator sa;
+        final BaseScriptApplicator sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
+            sa = BaseScriptApplicator.getInstance( bytes( script));
             logger.info( dobj.toCompleteString());
             sa.apply(dobj);
             logger.info( dobj.toCompleteString());
@@ -225,9 +225,9 @@ public class TestMissingPrivateCreatorID {
         assertTrue( dobj.contains( p1_ps1_ps1_18.tag));
         assertTrue( dobj.contains( p1_ps1_ps1_19.tag));
 
-        final RestrictedScriptApplicator sa;
+        final BaseScriptApplicator sa;
         try {
-            sa = new BaseScriptApplicator( bytes( script));
+            sa = BaseScriptApplicator.getInstance( bytes( script));
             logger.info( dobj.toCompleteString());
             sa.apply(dobj);
             logger.info( dobj.toCompleteString());
