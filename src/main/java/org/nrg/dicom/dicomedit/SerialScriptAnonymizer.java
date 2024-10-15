@@ -19,7 +19,6 @@ import org.slf4j.LoggerFactory;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -87,7 +86,7 @@ public class SerialScriptAnonymizer {
                         System.out.println(msg);
                         System.exit(1);
                     }
-                    inRootPath = Paths.get(inRootString);
+                    inRootPath = Path.of(inRootString);
                     iarg++;
                     break;
                 case "-o":
@@ -97,7 +96,7 @@ public class SerialScriptAnonymizer {
                         System.out.println(msg);
                         System.exit(1);
                     }
-                    outRootPath = Paths.get( outRootString);
+                    outRootPath = Path.of( outRootString);
                     iarg++;
                     break;
                 default:

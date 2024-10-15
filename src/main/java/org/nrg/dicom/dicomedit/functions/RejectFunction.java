@@ -40,10 +40,10 @@ public class RejectFunction extends AbstractInjectedScriptFunction {
 
     @Override
     public Value apply(List<Value> values, Map<String, Variable> variables, DicomObjectI dicomObject) throws ScriptEvaluationException {
-        boolean isRejected = (values.size() > 0)? values.get(0).asBoolean(): true;
+        boolean isRejected = (values.size() > 0)? values.getFirst().asBoolean(): true;
         if (isRejected) {
             if (isContextEnabled(variables)) {
-                throw new RejectedInstanceException(String.format("Rejected: SOPInstanceUID %s", dicomObject.getString(0x00080018)));
+                throw new RejectedInstanceException("Rejected: SOPInstanceUID %s".formatted(dicomObject.getString(0x00080018)));
             } else if (warnDisabledRejection(variables)){
                 logger.warn("Rejection of SOPInstanceUID {} disabled.",dicomObject.getString(SOPInstanceUID));
             }

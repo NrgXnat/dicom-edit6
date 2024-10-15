@@ -122,7 +122,7 @@ public class DicomImageBlackout {
 
             load( list);
         } catch (Exception e) {
-            String msg = String.format("Read failed: %s", currentFile.getAbsolutePath());
+            String msg = "Read failed: %s".formatted(currentFile.getAbsolutePath());
             logger.error(msg, e);
             throw new Exception( msg, e);
         }
@@ -149,7 +149,7 @@ public class DicomImageBlackout {
             if (SOPClass.isImageStorage(useSOPClassUID)) {
                 sImg = new SourceImage(list);
             } else {
-                String msg = String.format("Unsupported SOP Class (non image storage): %s", useSOPClassUID);
+                String msg = "Unsupported SOP Class (non image storage): %s".formatted(useSOPClassUID);
                 logger.error(msg);
                 throw new DicomException( msg);
             }

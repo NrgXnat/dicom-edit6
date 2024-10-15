@@ -30,7 +30,7 @@ public class LowercaseScriptFunction extends AbstractScriptFunction {
     @Override
     public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
         if( values.size() == 1 ) {
-            final String value = (values.get(0).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(0).asObject()): values.get(0).asString();
+            final String value = (values.getFirst().asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.getFirst().asObject()): values.getFirst().asString();
             return new ConstantValue(value.toLowerCase());
         }
         else {

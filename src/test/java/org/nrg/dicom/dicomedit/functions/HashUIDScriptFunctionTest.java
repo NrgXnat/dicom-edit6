@@ -22,8 +22,10 @@ public class HashUIDScriptFunctionTest {
     public void testSimpleTags() throws MizerException {
 
         String script =
-                "(0020,000D) := hashUID[ (0020,000D)]\n" +
-                        "(0020,000E) := hashUID[ (0020,000E)]";
+                """
+                (0020,000D) := hashUID[ (0020,000D)]
+                (0020,000E) := hashUID[ (0020,000E)]\
+                """;
 
         final DicomObjectI src_dobj1 = createTestObject();
 

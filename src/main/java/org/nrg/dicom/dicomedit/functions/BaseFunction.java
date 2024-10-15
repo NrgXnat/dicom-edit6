@@ -133,7 +133,7 @@ public abstract class BaseFunction {
             try {
                 return TagPathFactory.createDE6Instance( value.asString());
             } catch (ScriptEvaluationRuntimeException e) {
-                throw new ScriptEvaluationRuntimeException(String.format("Argument %s is not a valid tagPath.", value.asString()));
+                throw new ScriptEvaluationRuntimeException("Argument %s is not a valid tagPath.".formatted(value.asString()));
             }
         } else {
             throw new ScriptEvaluationRuntimeException("Arguments must be tagpaths : " + value.asString());

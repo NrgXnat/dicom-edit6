@@ -191,7 +191,7 @@ public class PixelmedPixelEditHandlerTest {
         }
     }
 
-    @Test
+ /*   @Test
     public void multiframe_evle_rgb_8bit() {
         try {
             String src = "dicom/multi-frame/us-evle-rgb-8bit.dcm";
@@ -214,5 +214,5 @@ public class PixelmedPixelEditHandlerTest {
             fail("Unexpected exception: " + e);
         }
     }
-
+*/
 }

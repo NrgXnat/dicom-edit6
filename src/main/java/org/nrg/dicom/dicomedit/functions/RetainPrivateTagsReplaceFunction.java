@@ -150,8 +150,8 @@ public class RetainPrivateTagsReplaceFunction extends AbstractScriptFunction {
         if (logger.isTraceEnabled()) {
             logger.trace("get creator ID {}", tagPath);
         }
-        if (lastTag instanceof TagSequence) {
-            lastTag = ((TagSequence) lastTag).getTag();
+        if (lastTag instanceof TagSequence sequence) {
+            lastTag = sequence.getTag();
         }
         if (lastTag.isPrivate() && !lastTag.isPrivateCreatorID()) {
             TagPrivate t = (TagPrivate) lastTag;

@@ -46,7 +46,7 @@ public class DefaultDicomDateTimeShifter implements DicomDateTimeShifter {
     @Override
     public String shiftTimeBySeconds(String dicomTimeString, long seconds) {
         DicomDateTime dicomDateTime =  DicomDateTimeFactory.fromTimeString( dicomTimeString)
-                .orElseThrow( () -> new ScriptEvaluationRuntimeException( String.format( "Failed to parse DICOM time string '%s'", dicomTimeString)));
+                .orElseThrow( () -> new ScriptEvaluationRuntimeException(  "Failed to parse DICOM time string '%s'".formatted(dicomTimeString)));
         OffsetTime ot = midPointDateTimeFactory.time(dicomDateTime);
         return dicomDateTime.toDicomTimeString( ot.plusSeconds(seconds));
     }
@@ -54,7 +54,7 @@ public class DefaultDicomDateTimeShifter implements DicomDateTimeShifter {
     @Override
     public String shiftDateTimeBySeconds(String dicomDateTimeString, long seconds) {
         DicomDateTime dicomDateTime =  DicomDateTimeFactory.fromDateTimeString( dicomDateTimeString)
-                .orElseThrow( () -> new ScriptEvaluationRuntimeException( String.format( "Failed to parse DICOM time string '%s'", dicomDateTimeString)));
+                .orElseThrow( () -> new ScriptEvaluationRuntimeException(  "Failed to parse DICOM time string '%s'".formatted(dicomDateTimeString)));
         OffsetDateTime odt = midPointDateTimeFactory.dateTime(dicomDateTime);
         return dicomDateTime.toDicomDateTimeString( odt.plusSeconds(seconds));
     }

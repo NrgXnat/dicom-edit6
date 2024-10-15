@@ -30,9 +30,11 @@ public class TestIf_Elseif_ElseStatements {
     public void testMatchesIf() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "if ((0010,0010) = \"Howard^Curly\" ) { (0010,0010) := \"if\"}\n" +
-                "elseif ((0010,0010) = \"Fine^Larry\" ) { (0010,0010) := \"elseif\"}\n" +
-                "else { (0010,0010) := \"else\" }";
+        String statement = """
+                if ((0010,0010) = "Howard^Curly" ) { (0010,0010) := "if"}
+                elseif ((0010,0010) = "Fine^Larry" ) { (0010,0010) := "elseif"}
+                else { (0010,0010) := "else" }\
+                """;
         String name = "Howard^Curly";
         int tag = 0x00100010;
         src_dobj.putString( tag, name);
@@ -50,9 +52,11 @@ public class TestIf_Elseif_ElseStatements {
     public void testMatchesElseif() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "if ((0010,0010) = \"Howard^Curly\" ) { (0010,0010) := \"if\"}\n" +
-                "elseif ((0010,0010) = \"Fine^Larry\" ) { (0010,0010) := \"elseif\"}\n" +
-                "else { (0010,0010) := \"else\" }";
+        String statement = """
+                if ((0010,0010) = "Howard^Curly" ) { (0010,0010) := "if"}
+                elseif ((0010,0010) = "Fine^Larry" ) { (0010,0010) := "elseif"}
+                else { (0010,0010) := "else" }\
+                """;
         String name = "Fine^Larry";
         int tag = 0x00100010;
         src_dobj.putString( tag, name);
@@ -70,9 +74,11 @@ public class TestIf_Elseif_ElseStatements {
     public void testMatchesElse() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "if ((0010,0010) = \"Howard^Curly\" ) { (0010,0010) := \"if\"}\n" +
-                "elseif ((0010,0010) = \"Fine^Larry\" ) { (0010,0010) := \"elseif\"}\n" +
-                "else { (0010,0010) := \"else\" }";
+        String statement = """
+                if ((0010,0010) = "Howard^Curly" ) { (0010,0010) := "if"}
+                elseif ((0010,0010) = "Fine^Larry" ) { (0010,0010) := "elseif"}
+                else { (0010,0010) := "else" }\
+                """;
         String name = "Howard^Moe";
         int tag = 0x00100010;
         src_dobj.putString( tag, name);
@@ -90,10 +96,12 @@ public class TestIf_Elseif_ElseStatements {
     public void testMatchesElseWithMultipleElseif() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "if ((0010,0010) = \"Howard^Curly\" ) { (0010,0010) := \"if\"}\n" +
-                "elseif ((0010,0010) = \"Fine^Larry\" ) { (0010,0010) := \"elseif1\"}\n" +
-                "elseif ((0010,0010) = \"Howard^Shemp\" ) { (0010,0010) := \"elseif2\"}\n" +
-                "else { (0010,0010) := \"else\" }";
+        String statement = """
+                if ((0010,0010) = "Howard^Curly" ) { (0010,0010) := "if"}
+                elseif ((0010,0010) = "Fine^Larry" ) { (0010,0010) := "elseif1"}
+                elseif ((0010,0010) = "Howard^Shemp" ) { (0010,0010) := "elseif2"}
+                else { (0010,0010) := "else" }\
+                """;
         String name = "Howard^Moe";
         int tag = 0x00100010;
         src_dobj.putString( tag, name);
@@ -111,10 +119,12 @@ public class TestIf_Elseif_ElseStatements {
     public void testMatchesElseifWithMultipleElseif() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "if ((0010,0010) = \"Howard^Curly\" ) { (0010,0010) := \"if\"}\n" +
-                "elseif ((0010,0010) = \"Fine^Larry\" ) { (0010,0010) := \"elseif1\"}\n" +
-                "elseif ((0010,0010) = \"Howard^Shemp\" ) { (0010,0010) := \"elseif2\"}\n" +
-                "else { (0010,0010) := \"else\" }";
+        String statement = """
+                if ((0010,0010) = "Howard^Curly" ) { (0010,0010) := "if"}
+                elseif ((0010,0010) = "Fine^Larry" ) { (0010,0010) := "elseif1"}
+                elseif ((0010,0010) = "Howard^Shemp" ) { (0010,0010) := "elseif2"}
+                else { (0010,0010) := "else" }\
+                """;
         String name = "Howard^Shemp";
         int tag = 0x00100010;
         src_dobj.putString( tag, name);
@@ -132,9 +142,11 @@ public class TestIf_Elseif_ElseStatements {
     public void testIfWithMultipleStatementBlock() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "if ((0010,0010) = \"Howard^Curly\" ) { \n" +
-                " (0010,0010) := \"1\"\n" +
-                " (0010,0020) := \"2\"}\n";
+        String statement = """
+                if ((0010,0010) = "Howard^Curly" ) {\s
+                 (0010,0010) := "1"
+                 (0010,0020) := "2"}
+                """;
         String name = "Howard^Curly";
         src_dobj.putString( 0x00100010, name);
         src_dobj.putString( 0x00100020, name);

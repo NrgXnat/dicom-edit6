@@ -37,7 +37,7 @@ public class TestRemoveEscNewLine {
         List<String> joinedLines = processor.process(lines);
 
         assertEquals( 7, joinedLines.size());
-        assertEquals( "line1a", joinedLines.get(0));
+        assertEquals( "line1a", joinedLines.getFirst());
         assertEquals( "line2aline2b", joinedLines.get(1));
         assertEquals( "line3aline3bline3c", joinedLines.get(2));
         assertEquals( "line4b", joinedLines.get(3));

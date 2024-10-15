@@ -17,7 +17,6 @@ import org.slf4j.LoggerFactory;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.text.MessageFormat;
 
 /**
@@ -44,7 +43,7 @@ public class Anonymizer {
         this.lookupTablePathString = lookupTablePathString;
         this.inRootFileString = inRootFileString;
         this.outRootFileString = outRootFileString;
-        this.mapper = new PathMapper( Paths.get(inRootFileString).toFile(), Paths.get(outRootFileString).toFile());
+        this.mapper = new PathMapper( Path.of(inRootFileString).toFile(), Path.of(outRootFileString).toFile());
     }
 
     public static void main(String[] args) {
@@ -72,7 +71,7 @@ public class Anonymizer {
             File inFile = new File( inRootFileString);
             File outFile = new File( outRootFileString);
             if( lookupTablePathString != null) {
-                LookupManager.getInstance().load( Paths.get( lookupTablePathString).toFile());
+                LookupManager.getInstance().load( Path.of( lookupTablePathString).toFile());
             }
             mapper = new PathMapper( inFile, outFile);
             anonymize( applicator, inFile, mapper.map( inFile));

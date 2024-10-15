@@ -37,7 +37,7 @@ public class HashUIDScriptFunction extends AbstractScriptFunction {
         if (values.isEmpty()) {
             throw new ScriptEvaluationException("usage: hashUID[string-to-hash {, optional algorithm-name} ]");
         }
-        final String valueString = (values.get(0).asObject() instanceof TagPath) ? dicomObject.getString((TagPath) values.get(0).asObject()) : values.get(0).asString();
+        final String valueString = (values.getFirst().asObject() instanceof TagPath) ? dicomObject.getString((TagPath) values.getFirst().asObject()) : values.getFirst().asString();
         return UIDValue.getHashedUIDValue(valueString);
     }
 }

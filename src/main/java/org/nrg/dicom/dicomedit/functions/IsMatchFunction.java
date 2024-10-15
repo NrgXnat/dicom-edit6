@@ -36,7 +36,7 @@ public class IsMatchFunction extends AbstractScriptFunction {
             if (values.size() != 2) {
                 throw new ScriptEvaluationException("usage: ismatch[ value, regex]");
             }
-            String value = (values.get(0).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(0).asObject()): values.get(0).asString();
+            String value = (values.getFirst().asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.getFirst().asObject()): values.getFirst().asString();
             String regex = values.get(1).asString();
 
             Pattern pattern = Pattern.compile( regex);

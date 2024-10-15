@@ -38,7 +38,7 @@ public class FormatScriptFunction extends AbstractScriptFunction {
                     strings.add( v.asString());
                 }
             }
-            return values.size() > 0 ? new ConstantValue(MessageFormat.format(values.get(0).asString(), strings.toArray())) : null;
+            return values.size() > 0 ? new ConstantValue(MessageFormat.format(values.getFirst().asString(), strings.toArray())) : null;
         } catch( IllegalArgumentException e) {
             throw new ScriptEvaluationRuntimeException(getFormattedErrorMessage(values));
         }

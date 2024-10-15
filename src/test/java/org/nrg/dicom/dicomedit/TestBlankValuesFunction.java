@@ -36,8 +36,10 @@ public class TestBlankValuesFunction {
         assertEquals( t4.initialValue, dobj.getString( t4.tag));
 
         final String script =
-                "myValues := {\"PatientName\", \"AccessionNumber\"}\n" +
-                        "blankValues[myValues]";
+                """
+                myValues := {"PatientName", "AccessionNumber"}
+                blankValues[myValues]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -207,8 +209,10 @@ public class TestBlankValuesFunction {
         assertEquals( t2.initialValue, dobj.getString( t2.tag));
         assertEquals( t3.initialValue, dobj.getString( t3.tag));
 
-        final String script = "snafu := 666\n"
-        + "blankValues[(0008,920X), \"foo\", snafu, 13]\n";
+        final String script = """
+        snafu := 666
+        blankValues[(0008,920X), "foo", snafu, 13]
+        """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -228,8 +232,10 @@ public class TestBlankValuesFunction {
 
         assertEquals( t0.initialValue, dobj.getString( t0.tag));
 
-        final String script = "tag_to_remove := \"SomeValue\"\n" +
-                "blankValues[tag_to_remove]";
+        final String script = """
+                tag_to_remove := "SomeValue"
+                blankValues[tag_to_remove]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -246,8 +252,10 @@ public class TestBlankValuesFunction {
 
         assertEquals( t0.initialValue, dobj.getString( t0.tag));
 
-        final String script = "tag_to_remove := (0018,9020)\n" +
-                "blankValues[tag_to_remove]";
+        final String script = """
+                tag_to_remove := (0018,9020)
+                blankValues[tag_to_remove]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();

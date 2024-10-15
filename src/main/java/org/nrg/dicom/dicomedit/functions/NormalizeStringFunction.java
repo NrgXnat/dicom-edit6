@@ -34,14 +34,14 @@ public class NormalizeStringFunction extends AbstractScriptFunction {
         final String replacementString;
 
         if (values.isEmpty() || values.size() > 2) {
-            String msg = String.format("Usage: normalizeString[<tagpath> | <string>, [<replacementString>] ] (default replacement is '%s'.", DEFAULT_REPLACEMENT_STRING);
+            String msg = "Usage: normalizeString[<tagpath> | <string>, [<replacementString>] ] (default replacement is '%s'.".formatted(DEFAULT_REPLACEMENT_STRING);
             throw new ScriptEvaluationException(msg);
         }
 
-        if (values.get(0).asObject() instanceof TagPath) {
-            string = dicomObject.getString((TagPath) values.get(0).asObject());
+        if (values.getFirst().asObject() instanceof TagPath) {
+            string = dicomObject.getString((TagPath) values.getFirst().asObject());
         } else {
-            string = values.get(0).asString();
+            string = values.getFirst().asString();
         }
         replacementString = (values.size() == 2) ? values.get(1).asString() : DEFAULT_REPLACEMENT_STRING;
 

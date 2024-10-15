@@ -32,11 +32,11 @@ public class TestMethodAssign extends AbstractScriptFunction {
         }
 
         try {
-            TagPath tp = TagPathFactory.createDE6Instance(values.get(0).asString());
+            TagPath tp = TagPathFactory.createDE6Instance(values.getFirst().asString());
             dicomObject.assign( tp, values.get(1).asString());
         }
         catch( ScriptEvaluationRuntimeException e) {
-            String msg = "function arg tagPath: " + values.get(0).asString();
+            String msg = "function arg tagPath: " + values.getFirst().asString();
             logger.error( msg);
 //         throw new ScriptEvaluationException( msg, e);
         }

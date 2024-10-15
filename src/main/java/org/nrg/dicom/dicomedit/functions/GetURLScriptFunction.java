@@ -18,6 +18,7 @@ import org.nrg.dicom.mizer.values.Value;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.util.List;
 
@@ -32,9 +33,9 @@ public class GetURLScriptFunction extends AbstractScriptFunction {
 
     @Override
     public Value apply(List<Value> values, DicomObjectI dicomObject) throws ScriptEvaluationException {
-        String url = values.get(0).asString();
+        String url = values.getFirst().asString();
         try {
-            final List<String> response = getHttpClient().requestAsList(new URL(url));
+            final List<String> response = getHttpClient().requestAsList(URI.create(url).toURL());
             if (response.isEmpty()) {
                 throw new ScriptEvaluationException("Empty response from external webservice: " + url);
             }

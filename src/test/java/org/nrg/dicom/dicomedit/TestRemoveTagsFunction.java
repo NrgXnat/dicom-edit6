@@ -26,8 +26,10 @@ public class TestRemoveTagsFunction {
         assertEquals( t2.initialValue, dobj.getString( t2.tag));
         assertEquals( t3.initialValue, dobj.getString( t3.tag));
 
-        String script = "tagsToRemove := {(0008,0080), (0010,0010)}\n"
-                + "removeTags[tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0008,0080), (0010,0010)}
+                removeTags[tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
@@ -53,8 +55,10 @@ public class TestRemoveTagsFunction {
         assertEquals( t2.initialValue, dobj.getString( t2.tag));
         assertEquals( t3.initialValue, dobj.getString( t3.tag));
 
-        String script = "tagsToRemove := {(0010,0010)}\n"
-                + "removeTags[(0008,0080), tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0010,0010)}
+                removeTags[(0008,0080), tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
@@ -86,8 +90,10 @@ public class TestRemoveTagsFunction {
         assertEquals( s1_0_t1.initialValue, dobj.getString( s1_0_t1.tag));
         assertEquals( s1_1_t1.initialValue, dobj.getString( s1_1_t1.tag));
 
-        String script = "tagsToRemove := {(0008,0080), (0012,0064)}\n"
-                + "removeTags[tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0008,0080), (0012,0064)}
+                removeTags[tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
@@ -128,8 +134,10 @@ public class TestRemoveTagsFunction {
         assertEquals( s1_0_t2.initialValue, dobj.getString( s1_0_t2.tag));
         assertEquals( s1_1_t2.initialValue, dobj.getString( s1_1_t2.tag));
 
-        String script = "tagsToRemove := {(0008,0080), (0012,0064)/(0010,0020)}\n"
-                + "removeTags[tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0008,0080), (0012,0064)/(0010,0020)}
+                removeTags[tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
@@ -172,8 +180,10 @@ public class TestRemoveTagsFunction {
         assertEquals( s1_1_t2.initialValue, dobj.getString( s1_1_t2.tag));
         assertEquals( s1_2_t2.initialValue, dobj.getString( s1_2_t2.tag));
 
-        String script = "tagsToRemove := {(0012,0064)[1]/(0010,00XX)}\n"
-                + "removeTags[tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0012,0064)[1]/(0010,00XX)}
+                removeTags[tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
@@ -219,8 +229,10 @@ public class TestRemoveTagsFunction {
         assertEquals( s1_2_t2.initialValue, dobj.getString( s1_2_t2.tag));
         assertEquals( s1_0_s1_0_t1.initialValue, dobj.getString( s1_0_s1_0_t1.tag));
 
-        String script = "tagsToRemove := {(0012,0064)[0]}\n"
-                + "removeTags[tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0012,0064)[0]}
+                removeTags[tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
@@ -268,8 +280,10 @@ public class TestRemoveTagsFunction {
         assertEquals(p2_t1.initialValue, dobj.getString(p2_t1.tag));
         assertEquals(p2_t2.initialValue, dobj.getString(p2_t2.tag));
 
-        String script = "tagsToRemove := {(0008,0080), (0019,{P2 creator ID}xx)}\n"
-                + "removeTags[tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0008,0080), (0019,{P2 creator ID}xx)}
+                removeTags[tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -305,8 +319,10 @@ public class TestRemoveTagsFunction {
         assertEquals( t3.initialValue, dobj.getString( t3.tag));
         assertEquals( t4.initialValue, dobj.getString( t4.tag));
 
-        String script = "tagsToRemove := {(0008,008X)}\n"
-                + "removeTags[tagsToRemove]\n";
+        String script = """
+                tagsToRemove := {(0008,008X)}
+                removeTags[tagsToRemove]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();
@@ -336,8 +352,10 @@ public class TestRemoveTagsFunction {
         assertEquals( t3.initialValue, dobj.getString( t3.tag));
         assertEquals( t4.initialValue, dobj.getString( t4.tag));
 
-        String script = "tagsToRemove := {(0008,008X)}\n"
-                + "removeTags[tagsToRemove, (0010,0010)]\n";
+        String script = """
+                tagsToRemove := {(0008,008X)}
+                removeTags[tagsToRemove, (0010,0010)]
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply( dobj).getDicomObject();

@@ -39,11 +39,11 @@ public class DicomDateTime {
     public String toDicomDateString(OffsetDateTime odt) {
         StringBuilder sb = new StringBuilder();
         if( hasYear()) {
-            sb.append(String.format("%04d", odt.getYear()));
+            sb.append("%04d".formatted(odt.getYear()));
             if (hasMonth()) {
-                sb.append(String.format("%02d", odt.getMonthValue()));
+                sb.append("%02d".formatted(odt.getMonthValue()));
                 if (hasDay()) {
-                    sb.append(String.format("%02d", odt.getDayOfMonth()));
+                    sb.append("%02d".formatted(odt.getDayOfMonth()));
                 }
             }
         }
@@ -59,11 +59,11 @@ public class DicomDateTime {
     public String toDicomTimeString(OffsetTime ot) {
         StringBuilder sb = new StringBuilder();
         if( hasHour()) {
-            sb.append( String.format("%02d", ot.getHour()));
+            sb.append( "%02d".formatted(ot.getHour()));
             if( hasMinute()) {
-                sb.append( String.format("%02d", ot.getMinute()));
+                sb.append( "%02d".formatted(ot.getMinute()));
                 if( hasSeconds()) {
-                    sb.append( String.format("%02d", ot.getSecond()));
+                    sb.append( "%02d".formatted(ot.getSecond()));
                     if( hasFractionalSeconds()) {
                         sb.append( getFractionalSeconds());
                     }
@@ -83,17 +83,17 @@ public class DicomDateTime {
     public String toDicomDateTimeString( OffsetDateTime odt) {
         StringBuilder sb = new StringBuilder();
         if( hasYear()) {
-            sb.append( String.format("%04d", odt.getYear()));
+            sb.append( "%04d".formatted(odt.getYear()));
             if( hasMonth()) {
-                sb.append( String.format("%02d", odt.getMonthValue()));
+                sb.append( "%02d".formatted(odt.getMonthValue()));
                 if( hasDay()) {
-                    sb.append( String.format("%02d", odt.getDayOfMonth()));
+                    sb.append( "%02d".formatted(odt.getDayOfMonth()));
                     if( hasHour()) {
-                        sb.append( String.format("%02d", odt.getHour()));
+                        sb.append( "%02d".formatted(odt.getHour()));
                         if( hasMinute()) {
-                            sb.append( String.format("%02d", odt.getMinute()));
+                            sb.append( "%02d".formatted(odt.getMinute()));
                             if( hasSeconds()) {
-                                sb.append( String.format("%02d", odt.getSecond()));
+                                sb.append( "%02d".formatted(odt.getSecond()));
                                 if( hasFractionalSeconds()) {
                                     sb.append( getFractionalSeconds());
                                 }

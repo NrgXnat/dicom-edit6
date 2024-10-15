@@ -37,8 +37,10 @@ public class TestTagExistance {
     public void testMatchesAnythingRegex() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "(0008,0080) ~ \".*\" ? (0008,0080) := \"New Institute\" \n"
-                + "(0010,0010) ~ \".*\" ? (0010,0010) := \"New Value\" \n";
+        String statement = """
+                (0008,0080) ~ ".*" ? (0008,0080) := "New Institute"\s
+                (0010,0010) ~ ".*" ? (0010,0010) := "New Value"\s
+                """;
         int[] s = {0x00080080};
         src_dobj.putString(s, "Some Institution");
         int[] s2 = {0x00100010};
@@ -60,8 +62,10 @@ public class TestTagExistance {
     public void testNotMatchesAnythingRegex() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "(0008,0080) !~ \"Some Institution\" ? (0008,0080) := \"New Institute\" \n"
-                + "(0010,0010) !~ \".*\" ? (0010,0010) := \"New Value\" \n";
+        String statement = """
+                (0008,0080) !~ "Some Institution" ? (0008,0080) := "New Institute"\s
+                (0010,0010) !~ ".*" ? (0010,0010) := "New Value"\s
+                """;
         int[] s = {0x00080080};
         src_dobj.putString(s, "Some Institution");
 
@@ -80,9 +84,11 @@ public class TestTagExistance {
     public void testNullDoesNotMatchAnything() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "(0020,0020) ~ (0080,0080) ? (0008,0080) := \"New Institute\" \n"
-                + "(0020,0020) ~ (0010,0010) ? (0010,0010) := \"New Value\" \n"
-                + "(0020,0020) ~ (0012,0012) ? (0012,0012) := \"New Value\" \n";
+        String statement = """
+                (0020,0020) ~ (0080,0080) ? (0008,0080) := "New Institute"\s
+                (0020,0020) ~ (0010,0010) ? (0010,0010) := "New Value"\s
+                (0020,0020) ~ (0012,0012) ? (0012,0012) := "New Value"\s
+                """;
         int[] s = {0x00080080};
         src_dobj.putString(s, "Some Institution");
         int[] s2 = {0x00100010};

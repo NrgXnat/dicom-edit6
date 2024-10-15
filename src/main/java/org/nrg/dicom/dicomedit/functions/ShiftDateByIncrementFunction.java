@@ -40,18 +40,18 @@ public class ShiftDateByIncrementFunction extends AbstractScriptFunction {
         }
 
         String dateString = null;
-        if (values.get(0).asObject() instanceof TagPath) {
-            TagPath tp = (TagPath) values.get(0).asObject();
+        if (values.getFirst().asObject() instanceof TagPath) {
+            TagPath tp = (TagPath) values.getFirst().asObject();
             if (!tp.isSingular()) {
                 throw new ScriptEvaluationException("shiftDateByIncrement-argument must resolve to a single attribute: " + tp);
             }
             if ( ! "DA".equals(dicomObject.getVR(tp))) {
-                String msg = String.format("shiftDateByIncrement-argument must resolve to an attribute with VR = DA: %s, %s", tp,dicomObject.getVR(tp));
+                String msg = "shiftDateByIncrement-argument must resolve to an attribute with VR = DA: %s, %s".formatted(tp, dicomObject.getVR(tp));
                 throw new ScriptEvaluationException(msg);
             }
             dateString = dicomObject.getString(tp);
         } else {
-            dateString = values.get(0).asString();
+            dateString = values.getFirst().asString();
         }
         if(StringUtils.isEmpty( dateString)) {
             log.warn("Skipping empty dateTime.");

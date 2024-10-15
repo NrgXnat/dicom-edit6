@@ -34,8 +34,10 @@ public class TestNotMovingPvtBlocks {
     public void testDE19() throws MizerException {
 
         String script = 
-                "version \"6.1\"\n" +
-                "// test";
+                """
+                version "6.1"
+                // test\
+                """;
 
         final DicomObjectI src_dobj = createTestObject();
 

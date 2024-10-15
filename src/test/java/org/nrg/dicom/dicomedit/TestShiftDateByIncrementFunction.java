@@ -39,8 +39,10 @@ public class TestShiftDateByIncrementFunction {
     public void testSimpleTags() throws MizerException {
 
         String script =
-                "(0008,0020) := shiftDateByIncrement[ (0008,0020), \"14\"]\n" +
-                        "(0008,0021) := shiftDateByIncrement[ (0008,0021), \"14\"]";
+                """
+                (0008,0020) := shiftDateByIncrement[ (0008,0020), "14"]
+                (0008,0021) := shiftDateByIncrement[ (0008,0021), "14"]\
+                """;
 
         final DicomObjectI src_dobj = createTestObject();
 
@@ -109,8 +111,10 @@ public class TestShiftDateByIncrementFunction {
         put(dobj,sed);
 
         String script =
-                "(0008,0020) := shiftDateByIncrement[ (0008,0020), \"15\"]\n" +
-                        "(0008,0021) := shiftDateByIncrement[ (0008,0021), \"16\"]";
+                """
+                (0008,0020) := shiftDateByIncrement[ (0008,0020), "15"]
+                (0008,0021) := shiftDateByIncrement[ (0008,0021), "16"]\
+                """;
 
         assertEquals( pn.initialValue, dobj.getString(pn.tag));
         assertEquals( std.initialValue, dobj.getString(std.tag));
@@ -169,11 +173,13 @@ public class TestShiftDateByIncrementFunction {
         assertEquals( t5.initialValue, dobj.getString(t5.tag));
 
         String script =
-                "(0008,0012) := shiftDateByIncrement[ (0008,0012), \"360\"]\n" +
-                        "(0018,9516) := shiftDateByIncrement[\"20200101\", \"10\"]\n" +
-                        "(0018,9517) := shiftDateByIncrement[\"20200101\", \"-10\"]\n" +
-                        "(0018,9804) := shiftDateByIncrement[\"20200228\", \"180\"]\n" +
-                        "(0018,9919) := shiftDateByIncrement[\"19960808\", \"-730\"]\n" ;
+                """
+                (0008,0012) := shiftDateByIncrement[ (0008,0012), "360"]
+                (0018,9516) := shiftDateByIncrement["20200101", "10"]
+                (0018,9517) := shiftDateByIncrement["20200101", "-10"]
+                (0018,9804) := shiftDateByIncrement["20200228", "180"]
+                (0018,9919) := shiftDateByIncrement["19960808", "-730"]
+                """ ;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();

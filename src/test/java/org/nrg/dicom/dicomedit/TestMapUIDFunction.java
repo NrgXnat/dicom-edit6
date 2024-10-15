@@ -32,8 +32,10 @@ public class TestMapUIDFunction {
     public void testSimpleTags() throws MizerException {
 
         String script =
-                "(0020,000D) := mapUID[ (0020,000D), \"6.666\"]\n" +
-                        "(0020,000E) := mapUID[ (0020,000E), \"6.666\"]";
+                """
+                (0020,000D) := mapUID[ (0020,000D), "6.666"]
+                (0020,000E) := mapUID[ (0020,000E), "6.666"]\
+                """;
 
         final DicomObjectI src_dobj1 = createTestObject();
 

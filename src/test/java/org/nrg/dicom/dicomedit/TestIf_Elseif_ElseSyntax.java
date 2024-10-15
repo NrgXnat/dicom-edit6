@@ -38,75 +38,87 @@ public class TestIf_Elseif_ElseSyntax {
 
     @Test
     public void testIfTermNewLineFormatting() throws IOException {
-        parse( bytes( "if ((0010,0010) = \"foo\")\n" +
-                "{\n" +
-                "(0010,0010) := bar\n" +
-                "}\n"));
+        parse( bytes( """
+                if ((0010,0010) = "foo")
+                {
+                (0010,0010) := bar
+                }
+                """));
     }
 
     @Test
     public void testIf_Else() throws IOException {
-        parse( bytes( "if ((0010,0010) = \"foo\") {\n" +
-                "(0010,0010) := bar\n" +
-                "}\n" +
-                "else {\n" +
-                "(0010,0010) := bar\n" +
-                "}\n"));
+        parse( bytes( """
+                if ((0010,0010) = "foo") {
+                (0010,0010) := bar
+                }
+                else {
+                (0010,0010) := bar
+                }
+                """));
     }
 
     @Test
     public void testIf_One_Elseif() throws IOException {
-        parse( bytes( "if ((0010,0010) = \"foo\") {\n" +
-                "(0010,0010) := bar\n" +
-                "}\n" +
-                "elseif ((0010,0010) = \"snafu\"){\n" +
-                "(0010,0010) := fubar\n" +
-                "}\n"));
+        parse( bytes( """
+                if ((0010,0010) = "foo") {
+                (0010,0010) := bar
+                }
+                elseif ((0010,0010) = "snafu"){
+                (0010,0010) := fubar
+                }
+                """));
     }
 
     @Test
     public void testIf_Two_Elseif() throws IOException {
-        parse( bytes( "if ((0010,0010) = \"foo\") {\n" +
-                "(0010,0010) := bar\n" +
-                "}\n" +
-                "elseif ((0010,0010) = \"snafu\"){\n" +
-                "(0010,0010) := fubar\n" +
-                "}\n" +
-                "elseif ((0010,0010) = \"yuk\"){\n" +
-                "(0010,0010) := \"666\"\n" +
-                "}\n"));
+        parse( bytes( """
+                if ((0010,0010) = "foo") {
+                (0010,0010) := bar
+                }
+                elseif ((0010,0010) = "snafu"){
+                (0010,0010) := fubar
+                }
+                elseif ((0010,0010) = "yuk"){
+                (0010,0010) := "666"
+                }
+                """));
     }
 
     @Test
     public void testIf_Two_Elseif_Else() throws IOException {
-        parse( bytes( "if ((0010,0010) = \"foo\") {\n" +
-                "(0010,0010) := bar\n" +
-                "}\n" +
-                "elseif ((0010,0010) = \"snafu\"){\n" +
-                "(0010,0010) := fubar\n" +
-                "}\n" +
-                "elseif ((0010,0010) = \"yuk\"){\n" +
-                "(0010,0010) := \"666\"\n" +
-                "}\n" +
-                "else {\n" +
-                "(0010,0010) := \"667\"\n" +
-                "}\n"));
+        parse( bytes( """
+                if ((0010,0010) = "foo") {
+                (0010,0010) := bar
+                }
+                elseif ((0010,0010) = "snafu"){
+                (0010,0010) := fubar
+                }
+                elseif ((0010,0010) = "yuk"){
+                (0010,0010) := "666"
+                }
+                else {
+                (0010,0010) := "667"
+                }
+                """));
     }
 
     @Test
     public void testIf_Two_Elseif_Else_With_PrivateTags() throws IOException {
-        parse( bytes( "if ((0019,{SIEMENS}10) = \"foo\") {\n" +
-                "(0019,{SIEMENS}10) := bar\n" +
-                "}\n" +
-                "elseif ((0010,0010) = \"snafu\"){\n" +
-                "(0010,0010) := fubar\n" +
-                "}\n" +
-                "elseif ((0019,{Foo bar}10) = \"yuk\"){\n" +
-                "(0019,{SIEMENS}20) := \"666\"\n" +
-                "}\n" +
-                "else {\n" +
-                "(0019,{x y}10) := (0019,{SIEMENS}10)\n" +
-                "}\n"));
+        parse( bytes( """
+                if ((0019,{SIEMENS}10) = "foo") {
+                (0019,{SIEMENS}10) := bar
+                }
+                elseif ((0010,0010) = "snafu"){
+                (0010,0010) := fubar
+                }
+                elseif ((0019,{Foo bar}10) = "yuk"){
+                (0019,{SIEMENS}20) := "666"
+                }
+                else {
+                (0019,{x y}10) := (0019,{SIEMENS}10)
+                }
+                """));
     }
 
     @Test

@@ -83,8 +83,10 @@ public class TestScriptAggregation {
         assertEquals("SOMETHING ELSE", modifiedValue);
     }
 
-    private static final String XLECTRIC_SCRIPT = "version \"6.1\"\n" +
-                                                  "(0008,0070) := \"SOMETHING ELSE\"";
+    private static final String XLECTRIC_SCRIPT = """
+                                                  version "6.1"
+                                                  (0008,0070) := "SOMETHING ELSE"\
+                                                  """;
     private static final String SITE_TAG        = "DicomEdit 6 site anonymization";
     private static final String PROJ_TAG        = "DicomEdit 6 XNAT 01 project anonymization";
     private static final String SCRIPT_SITE     = "version \"6.1\"\n" +

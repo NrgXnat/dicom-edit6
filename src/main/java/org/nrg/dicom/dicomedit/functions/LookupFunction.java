@@ -39,7 +39,7 @@ public class LookupFunction extends AbstractScriptFunction {
 
         if (values.size() == 2) {
 
-            final String keyType = values.get(0).asString();
+            final String keyType = values.getFirst().asString();
             final String key = (values.get(1).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(1).asObject()): values.get(1).asString();
             final String newValueString = LookupManager.getInstance().lookup( keyType, key);
             return new ConstantValue( newValueString);

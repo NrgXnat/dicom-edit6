@@ -23,8 +23,10 @@ public class TestNormalizeStringFunction {
         assertEquals(t1.initialValue, dobj.getString(t1.tag));
         assertEquals(t2.initialValue, dobj.getString(t2.tag));
 
-        String script = "(0008,0080) := normalizeString[(0008,0080)]\n"
-                + "(0010,0010) := normalizeString[(0010,0010)]";
+        String script = """
+                (0008,0080) := normalizeString[(0008,0080)]
+                (0010,0010) := normalizeString[(0010,0010)]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -46,8 +48,10 @@ public class TestNormalizeStringFunction {
         assertEquals(t1.initialValue, dobj.getString(t1.tag));
         assertEquals(t2.initialValue, dobj.getString(t2.tag));
 
-        String script = "(0008,0080) := normalizeString[(0008,0080), \"_foo_\"]\n"
-                + "(0010,0010) := normalizeString[(0010,0010)]";
+        String script = """
+                (0008,0080) := normalizeString[(0008,0080), "_foo_"]
+                (0010,0010) := normalizeString[(0010,0010)]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance(bytes(script));
         dobj = sa.apply(dobj).getDicomObject();

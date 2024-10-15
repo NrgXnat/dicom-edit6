@@ -38,8 +38,10 @@ public class TestCollectValuesFunction {
         assertEquals( t3.initialValue, dobj.getString( t3.tag));
 
         final String script =
-                "myValues := collectValues[(0010,0010), (0008,0050)]\n" +
-                        "blankValues[myValues]";
+                """
+                myValues := collectValues[(0010,0010), (0008,0050)]
+                blankValues[myValues]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -80,8 +82,10 @@ public class TestCollectValuesFunction {
         assertEquals( t4_1_t1.initialValue, dobj.getString( t4_1_t1.tag));
         assertEquals( t4_1_t2.initialValue, dobj.getString( t4_1_t2.tag));
 
-        final String script = "myValues := collectValues[(0010,0010), (0008,0050)]\n"
-                + "blankValues[myValues]";
+        final String script = """
+                myValues := collectValues[(0010,0010), (0008,0050)]
+                blankValues[myValues]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -114,8 +118,10 @@ public class TestCollectValuesFunction {
         assertEquals( t2.initialValue, dobj.getString( t2.tag));
         assertEquals( t3.initialValue, dobj.getString( t3.tag));
 
-        final String script = "myValues := collectValues[(0008,920X)]\n"
-                + "blankValues[myValues]";
+        final String script = """
+                myValues := collectValues[(0008,920X)]
+                blankValues[myValues]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();
@@ -135,9 +141,11 @@ public class TestCollectValuesFunction {
 
         assertEquals( t0.initialValue, dobj.getString( t0.tag));
 
-        final String script = "tag_to_remove := (0018,9020)\n"
-                + "myValues := collectValues[ tag_to_remove]"
-                +  "blankValues[myValues]";
+        final String script = """
+                tag_to_remove := (0018,9020)
+                myValues := collectValues[ tag_to_remove]\
+                blankValues[myValues]\
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         dobj = sa.apply(dobj).getDicomObject();

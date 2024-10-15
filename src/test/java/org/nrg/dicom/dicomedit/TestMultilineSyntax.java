@@ -21,8 +21,11 @@ public class TestMultilineSyntax {
     public void test1() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        String script = "(0010,0010) := \"fubar\"\n"
-                + "(0010,0020) := \\\n \"snafu\"\n";
+        String script = """
+                (0010,0010) := "fubar"
+                (0010,0020) := \\
+                 "snafu"
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
@@ -33,8 +36,12 @@ public class TestMultilineSyntax {
     public void test2() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
 
-        String script = "(0010,00\\\n10) := \"fubar\"\n"
-                + "(0010,0020) := \"sna\\\nfu\"\n";
+        String script = """
+                (0010,00\\
+                10) := "fubar"
+                (0010,0020) := "sna\\
+                fu"
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
@@ -44,12 +51,15 @@ public class TestMultilineSyntax {
     @Test
     public void testDE_135() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
-        String script = "tagsToRemove := { \n" +
-                "        (0010,0010),\n" +
-                "        (0010,21B0),\n" +
-                "        (0038,0010),\n" +
-                "        (0008,1080)\n" +
-                "    }\n\n";
+        String script = """
+                tagsToRemove := {\s
+                        (0010,0010),
+                        (0010,21B0),
+                        (0038,0010),
+                        (0008,1080)
+                    }
+                
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
@@ -59,8 +69,10 @@ public class TestMultilineSyntax {
     @Test
     public void testDE_138() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
-        String script = "(0008,1030) := \"THIS IS \\\n" +
-                "A STRING\" \n";
+        String script = """
+                (0008,1030) := "THIS IS \\
+                A STRING"\s
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
@@ -70,8 +82,11 @@ public class TestMultilineSyntax {
     @Test
     public void testComment() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
-        String script = "// one-line comment\n"
-                + "// multi-line \\\n comment.\n";
+        String script = """
+                // one-line comment
+                // multi-line \\
+                 comment.
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);
@@ -81,8 +96,10 @@ public class TestMultilineSyntax {
     @Test
     public void testEmptyList() throws MizerException {
         DicomObjectI dobj = DicomObjectFactory.newInstance();
-        String script = "foo := {}\n"
-                + "bar := { }\n";
+        String script = """
+                foo := {}
+                bar := { }
+                """;
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
         sa.apply(dobj);

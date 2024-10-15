@@ -4,9 +4,10 @@ import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -79,7 +80,7 @@ public class IncludeChecker {
         List<String> statements = new ArrayList<>();
         switch (url.getProtocol()) {
             case "file":
-                statements.addAll( Files.readAllLines( Paths.get( url.getFile())));
+                statements.addAll( Files.readAllLines( Path.of( url.getFile())));
                 break;
             default:
                 throw new UnsupportedOperationException( "Unsupported scheme for anon script: " + url);
@@ -115,10 +116,10 @@ public class IncludeChecker {
             URL url = null;
             String[] tokens = line.trim().split("\\s+");
             if( tokens.length == 4) {
-                url = new URL( String.format(XNAT_SCRIPT_PROVIDER_URL_FORMAT, tokens[1], tokens[2], tokens[3]));
+                url = URI.create(XNAT_SCRIPT_PROVIDER_URL_FORMAT.formatted(tokens[1], tokens[2], tokens[3])).toURL();
             }
             else if( tokens.length == 2) {
-                url = new URL( tokens[1]);
+                url = URI.create(tokens[1]).toURL();
             }
             return Optional.ofNullable( url);
         }

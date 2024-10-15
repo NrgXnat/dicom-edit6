@@ -35,8 +35,10 @@ public class TestDeleteEverywhere {
     public void testDE11() throws MizerException {
 
         String script = 
-                "version \"6.1\"\n" +
-                "-*/(0008,0100)";
+                """
+                version "6.1"
+                -*/(0008,0100)\
+                """;
 
         final DicomObjectI src_dobj = createTestObject();
 

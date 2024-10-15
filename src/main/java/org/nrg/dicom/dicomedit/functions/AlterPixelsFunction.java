@@ -29,7 +29,7 @@ public class AlterPixelsFunction extends AbstractScriptFunction {
             throw new ScriptEvaluationException("usage: alterPixels[<shape>, <shape-params>, <fill-algorithm>, <fill-params> ]");
         }
 
-        String shape = values.get(0).asString().trim();
+        String shape = values.getFirst().asString().trim();
         String shapeProperties = values.get(1).asString().trim();
         String algorithm = values.get(2).asString().trim();
         String algorithmProperties = values.get(3).asString().trim();
@@ -37,7 +37,7 @@ public class AlterPixelsFunction extends AbstractScriptFunction {
             PixelEditorManager.getInstance().apply(shape, shapeProperties, algorithm, algorithmProperties, dicomObject);
         }
         catch( Exception e) {
-            String msg = String.format("Error in alterPixels function. shape = %s, shapeProperties = %s, algorithm = %s, algorithmProperties = %s",
+            String msg = "Error in alterPixels function. shape = %s, shapeProperties = %s, algorithm = %s, algorithmProperties = %s".formatted(
                     shape, shapeProperties, algorithm, algorithmProperties);
             throw new ScriptEvaluationException( msg, e);
         }

@@ -34,9 +34,11 @@ public class TestDE10 {
     public void testDE10() throws MizerException {
 
         String script = 
-                "version \"6.1\"\n" +
-                "(2001,{NONEXISTENT PVT CREATOR ID}0c) = \"N\" ? (3008,0012) := \"Bad\"\n" +
-                "-(0029,{SIEMENS CSA HEADER}18)";
+                """
+                version "6.1"
+                (2001,{NONEXISTENT PVT CREATOR ID}0c) = "N" ? (3008,0012) := "Bad"
+                -(0029,{SIEMENS CSA HEADER}18)\
+                """;
 
         final DicomObjectI src_dobj = createTestObject();
 

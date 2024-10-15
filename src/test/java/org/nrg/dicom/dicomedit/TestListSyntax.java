@@ -76,9 +76,11 @@ public class TestListSyntax {
 
     @Test(expected = IllegalStateException.class)
     public void testBadSyntaxMissingCommas() throws IOException {
-        String list = "{ // comment 1. \n" +
-                "foo bar snafu\n" +
-                "}";
+        String list = """
+                { // comment 1.\s
+                foo bar snafu
+                }\
+                """;
         parse(bytes(list));
     }
 

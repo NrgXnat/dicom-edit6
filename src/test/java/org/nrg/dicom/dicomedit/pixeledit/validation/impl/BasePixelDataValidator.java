@@ -77,7 +77,7 @@ public class BasePixelDataValidator extends PixelDataValidator {
         final int height = image.getHeight();
         final boolean isColor = isColor( image);
         PixelValue[][][] pixelValues = new PixelValue[nSlices][height][width];
-        logger.debug(String.format("Creating pixel data image with %d slice(s) and 2-D resolution %d,%d (x,y)...",nSlices,width,height));
+        logger.debug("Creating pixel data image with %d slice(s) and 2-D resolution %d,%d (x,y)...".formatted(nSlices, width, height));
 
         for( int z = 0; z < nSlices; z++) {
             image.setSliceWithoutUpdate(z + 1);

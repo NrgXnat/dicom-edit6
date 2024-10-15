@@ -38,7 +38,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
 
         if (values.size() > 1) {
 
-            final int increment = values.get(0).asInteger();
+            final int increment = values.getFirst().asInteger();
             final List<Value> tagPathValues = values.subList(1, values.size());
 
             DicomObjectVisitor visitor = new DicomObjectVisitor() {
@@ -80,7 +80,7 @@ public class ShiftDateTimeSequenceByIncrementMethod extends AbstractScriptFuncti
                 arguments = "null";
                 break;
             case 1:
-                arguments = values.get(0).asString();
+                arguments = values.getFirst().asString();
                 break;
             default:
                 arguments = null;

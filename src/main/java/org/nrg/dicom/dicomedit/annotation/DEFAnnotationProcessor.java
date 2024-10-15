@@ -33,6 +33,6 @@ public class DEFAnnotationProcessor extends NrgAbstractAnnotationProcessor<Dicom
 
     @Override
     protected String getPropertiesName(final TypeElement element, final DicomEditFunction function) {
-        return String.format("dicom-edit/%s-function.properties", function.name());
+        return "dicom-edit/%s-function.properties".formatted(function.name());
     }
 }

@@ -23,7 +23,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Objects;
 
 import static junit.framework.TestCase.assertTrue;
@@ -53,7 +52,7 @@ public class TestAlterPixelsFunction {
             final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
             final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
 
-            Path f = Files.createTempFile(Paths.get("/tmp"),"de6", ".dcm");
+            Path f = Files.createTempFile(Path.of("/tmp"),"de6", ".dcm");
             try (FileOutputStream os = new FileOutputStream(f.toFile())) {
                 result_dobj.write(os);
             }

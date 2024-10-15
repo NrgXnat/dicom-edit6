@@ -19,8 +19,10 @@ public class TestMissingPrivateCreatorID {
     public void testMissingCreatorID() {
 
         String script =
-                "(0010,0010) := \"pn\" \n"
-                        + "(0010,0020) := (0021,{PT Test Creator ID}10)";
+                """
+                (0010,0010) := "pn"\s
+                (0010,0020) := (0021,{PT Test Creator ID}10)\
+                """;
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
@@ -56,9 +58,11 @@ public class TestMissingPrivateCreatorID {
     public void testAddCreatorID() {
 
         String script =
-                "(0010,0010) := \"pn\" \n"
-                        + "set[ \"(0021,0010)\", \"PT Test Creator ID\"] \n"
-                        + "(0010,0020) := (0021,{PT Test Creator ID}10)";
+                """
+                (0010,0010) := "pn"\s
+                set[ "(0021,0010)", "PT Test Creator ID"]\s
+                (0010,0020) := (0021,{PT Test Creator ID}10)\
+                """;
 
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 

@@ -117,8 +117,10 @@ public class TestInvalidDuplicatedPrivateTagRemoval {
         assertTrue( dobj.contains( q3_1.tag));
         assertTrue( dobj.contains( q4_1.tag));
 
-        String script = "-(0029,{NAUGHTY PERSON}XX)\n" +
-                "-(0049,{NAUGHTY PERSON}31)";
+        String script = """
+                -(0029,{NAUGHTY PERSON}XX)
+                -(0049,{NAUGHTY PERSON}31)\
+                """;
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
         dobj = sa.apply( dobj).getDicomObject();
 

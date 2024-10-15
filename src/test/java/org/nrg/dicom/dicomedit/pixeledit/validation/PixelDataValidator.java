@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public abstract class PixelDataValidator {
     private File sourceFile;
@@ -39,7 +38,7 @@ public abstract class PixelDataValidator {
             for( int x = 0; x < nCols; x++) {
                 for( int y = 0; y < nRows; y++) {
                     if (!pixelValueTest.testPixel(x, y, z, sourcePixelData, generatedPixelData)) {
-                        throw new DataValidationException(String.format("Failed pixel test at (nslices,nrows,ncols) (%d,%d,%d)",z,y,x));
+                        throw new DataValidationException("Failed pixel test at (nslices,nrows,ncols) (%d,%d,%d)".formatted(z, y, x));
                     }
                 }
             }
@@ -53,14 +52,14 @@ public abstract class PixelDataValidator {
         int gRows = generatedPixelData.getNRows();
         int gCols = generatedPixelData.getNCols();
         if( nSlices != gSlices || nCols != gCols || nRows != gRows) {
-            String msg = String.format("Source-image dimensions (nslices, nrows, ncols) (%d,%d,%d) does not match generated-image dimensions (%d,%d,%d).",nSlices,nRows,nCols,gSlices,gRows,gCols);
+            String msg = "Source-image dimensions (nslices, nrows, ncols) (%d,%d,%d) does not match generated-image dimensions (%d,%d,%d).".formatted(nSlices, nRows, nCols, gSlices, gRows, gCols);
             throw new DataValidationException(msg);
         }
     }
 
     private File stringToFile( String filePathString) throws IOException {
         File file;
-        Path srcPath = Paths.get(filePathString);
+        Path srcPath = Path.of(filePathString);
         if( srcPath.isAbsolute()) {
             file = srcPath.toFile();
         } else {

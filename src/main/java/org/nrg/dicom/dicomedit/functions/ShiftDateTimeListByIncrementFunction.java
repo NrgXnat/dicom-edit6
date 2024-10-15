@@ -37,7 +37,7 @@ public class ShiftDateTimeListByIncrementFunction extends AbstractScriptFunction
             throw new ScriptEvaluationException("usage: shiftDateByIncrement[src-date, increment, incrementUnits ]");
         }
 
-        List<TagPath> specifiedTagPaths = getTagPaths( values.get(0).asValueList());
+        List<TagPath> specifiedTagPaths = getTagPaths( values.getFirst().asValueList());
         final int increment = values.get(1).asInteger();
         final String incrementUnits = values.get(2).asString();
         Visitor visitor = new Visitor( specifiedTagPaths, increment, incrementUnits);

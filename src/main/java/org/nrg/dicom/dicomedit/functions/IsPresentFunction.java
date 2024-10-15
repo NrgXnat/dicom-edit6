@@ -30,7 +30,7 @@ public class IsPresentFunction extends AbstractScriptFunction {
                 if (!tp.isSingular()) {
                     throw new IllegalArgumentException("Argument is not a singular tagPath: " + value.asString());
                 }
-                if (!dicomObject.resolveTagPath(tp).isPresent()) {
+                if (dicomObject.resolveTagPath(tp).isEmpty()) {
                     return new ConstantValue(false);
                 }
             } else {

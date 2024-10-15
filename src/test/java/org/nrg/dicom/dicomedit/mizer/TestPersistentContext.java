@@ -45,8 +45,8 @@ public class TestPersistentContext {
         if (script instanceof List) {
             //noinspection unchecked
             mizerContext.setScript((List<String>) script);
-        } else if (script instanceof InputStream) {
-            mizerContext.setScript((InputStream) script);
+        } else if (script instanceof InputStream stream) {
+            mizerContext.setScript(stream);
         } else {
             mizerContext.setScript(script.toString());
         }

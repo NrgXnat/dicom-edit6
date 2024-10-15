@@ -62,7 +62,7 @@ public class TestRemoveEndLineComments {
 
         List<String> lines = Arrays.asList( line0, line1, line2, line3, line4, line5, line6, line7, line8, line9, line10, line11, line12, line13, line14);
 
-        assertEquals(line0, lines.get(0));
+        assertEquals(line0, lines.getFirst());
         assertEquals(line1, lines.get(1));
         assertEquals(line2, lines.get(2));
         assertEquals(line3, lines.get(3));
@@ -80,7 +80,7 @@ public class TestRemoveEndLineComments {
 
         List<String> lines_post = processor.process(lines);
 
-        assertEquals(line0_post, lines_post.get(0));
+        assertEquals(line0_post, lines_post.getFirst());
         assertEquals(line1_post, lines_post.get(1));
         assertEquals(line2_post, lines_post.get(2));
         assertEquals(line3_post, lines_post.get(3));
@@ -138,7 +138,7 @@ public class TestRemoveEndLineComments {
 
         List<String> linesIn = Arrays.asList(line0, line1, line2, line3, line4, line5, line6, line7, line8, line9, line10, line11, line12, line13, line14, line15, line16);
 
-        assertEquals(line0, linesIn.get(0));
+        assertEquals(line0, linesIn.getFirst());
         assertEquals(line1, linesIn.get(1));
         assertEquals(line2, linesIn.get(2));
         assertEquals(line3, linesIn.get(3));
@@ -159,7 +159,7 @@ public class TestRemoveEndLineComments {
         InlineCommentRemover visitor = new InlineCommentRemover();
         List<String> linesOut = visitor.removeInLineComments( linesIn);
 
-        assertEquals(line0_post, linesOut.get(0));
+        assertEquals(line0_post, linesOut.getFirst());
         assertEquals(line1_post, linesOut.get(1));
         assertEquals(line2_post, linesOut.get(2));
         assertEquals(line3_post, linesOut.get(3));

@@ -71,7 +71,7 @@ public abstract class AbstractIndexedLabelFunction extends AbstractScriptFunctio
                 final NumberFormat formatter = new DecimalFormat(StringUtils.leftPad("", indexLength, "0"));
                 final String formatString = matcher.group("open") + "%s" + matcher.group("close");
                 for (int i = 0; true; i++) {
-                    final String label = String.format(formatString, formatter.format(i));
+                    final String label = formatString.formatted(formatter.format(i));
                     if (isAvailable(label, args)) {
                         return label;
                     }
@@ -84,7 +84,7 @@ public abstract class AbstractIndexedLabelFunction extends AbstractScriptFunctio
 
     private Value getFormat(final List<? extends Value> values) throws ScriptEvaluationException {
         try {
-            return values.get(0);
+            return values.getFirst();
         } catch (IndexOutOfBoundsException e) {
             try {
                 throw new ScriptEvaluationException(getClass().getField("name").get(null) + " requires format argument");

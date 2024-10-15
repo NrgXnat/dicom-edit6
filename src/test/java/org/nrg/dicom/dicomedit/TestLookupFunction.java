@@ -40,8 +40,10 @@ public class TestLookupFunction {
     public void testScriptWithLookup() throws MizerException {
 
         String script =
-             "(0010,0010) := lookup[ \"pn\", (0010,0010) ] \n"
-                     + "(0010,0020) := lookup[ \"pid\", (0010,0020)]";
+             """
+             (0010,0010) := lookup[ "pn", (0010,0010) ]\s
+             (0010,0020) := lookup[ "pid", (0010,0020)]\
+             """;
 
         String[] lookupTable = {
                 " // Test lookup table.",

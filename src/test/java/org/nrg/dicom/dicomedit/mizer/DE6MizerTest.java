@@ -74,19 +74,21 @@ public class DE6MizerTest {
             "session := \"XNAT_01_01_MR1\"\n" +
             "(0008,0070) := modalityLabel\n" +
             "(0010,0020) := session";
-    private static final String SCRIPT_INLINE_COMMENTS = "version \"6.6\"\n" +
-                                                         "(0008,1030) := project\n" +
-                                                         "(0010,0020) := subject\n" +
-                                                         "(0010,0030) := modalityLabel\n" +
-                                                         "tagsToRemove := {\n" +
-                                                         "    (0008,0070),  // Manufacturer\n" +
-                                                         "    (0008,0080),  // InstitutionName\n" +
-                                                         "    (0008,0081),  // InstitutionAddress\n" +
-                                                         "    (0008,1010),  // StationName\n" +
-                                                         "    (0008,1090),  // ManufacturerModelName\n" +
-                                                         "    (0010,0030)   // PatientBirthDate\n" +
-                                                         "}\n" +
-                                                         "removeTags[tagsToRemove]\n";
+    private static final String SCRIPT_INLINE_COMMENTS = """
+                                                         version "6.6"
+                                                         (0008,1030) := project
+                                                         (0010,0020) := subject
+                                                         (0010,0030) := modalityLabel
+                                                         tagsToRemove := {
+                                                             (0008,0070),  // Manufacturer
+                                                             (0008,0080),  // InstitutionName
+                                                             (0008,0081),  // InstitutionAddress
+                                                             (0008,1010),  // StationName
+                                                             (0008,1090),  // ManufacturerModelName
+                                                             (0010,0030)   // PatientBirthDate
+                                                         }
+                                                         removeTags[tagsToRemove]
+                                                         """;
 
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
     private static final File DICOM_TEST       = _resourceManager.getTestResourceFile("dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");

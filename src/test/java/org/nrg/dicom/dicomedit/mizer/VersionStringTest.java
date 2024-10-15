@@ -64,11 +64,15 @@ public class VersionStringTest {
     }
 
     private static final String SCRIPT_V1 =
-            "version \"6.7\"\n" +
-                    "(0010,0666) := \"fubar\"\n";
+            """
+            version "6.7"
+            (0010,0666) := "fubar"
+            """;
     private static final String SCRIPT_VUNK =
-            "version \"6\"\n" +
-                    "(0010,0666) := \"fubar\"\n";
+            """
+            version "6"
+            (0010,0666) := "fubar"
+            """;
 
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();
     private static final File DICOM_TEST = _resourceManager.getTestResourceFile("dicom/1.MR.head_DHead.4.1.20061214.091206.156000.1632817982.dcm.gz");

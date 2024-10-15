@@ -90,7 +90,7 @@ public class TestAssignIfExistsStatement {
         final AnonymizationResult result = sa.apply(dobj);
 
         assertTrue( result instanceof AnonymizationResultError);
-        assertTrue( result.getMessages().get(0).contains( "Path matching multiple tags not allowed as term"));
+        assertTrue( result.getMessages().getFirst().contains( "Path matching multiple tags not allowed as term"));
     }
 
     @Test

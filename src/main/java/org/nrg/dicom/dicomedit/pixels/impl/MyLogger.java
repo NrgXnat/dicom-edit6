@@ -6,14 +6,13 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public class MyLogger implements Closeable {
     private FileOutputStream fos = null;
 
     public MyLogger( String name) {
         try {
-            Path tmpDir = Paths.get("/tmp/pixelEdit");
+            Path tmpDir = Path.of("/tmp/pixelEdit");
             Files.createDirectories(tmpDir);
             File logFile = Files.createTempFile(tmpDir, name, ".log").toFile();
             fos = new FileOutputStream(logFile);

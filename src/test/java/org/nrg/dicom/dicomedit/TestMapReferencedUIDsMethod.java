@@ -37,8 +37,10 @@ public class TestMapReferencedUIDsMethod {
     @Test
     public void testStructureSetROISequence() throws MizerException {
 
-        String script = "uidprefix := \"1.23.4\" \n" +
-                "mapReferencedUIDs[ uidprefix, \"(3006, 0020)/(3006, 0024)\"]";
+        String script = """
+                uidprefix := "1.23.4"\s
+                mapReferencedUIDs[ uidprefix, "(3006, 0020)/(3006, 0024)"]\
+                """;
 
         final DicomObjectI src_dobj = createSeqTestObject();
 
@@ -92,15 +94,17 @@ public class TestMapReferencedUIDsMethod {
     @Test
     public void testReferencedFrameOfReferenceSequence() throws MizerException {
 
-        String script = "uidprefix := \"1.23.4\" \n" +
-                "mapReferencedUIDs[ uidprefix, \"(0008,0018)\"] \n" +
-                "mapReferencedUIDs[ uidprefix, \"(0020,000E)\"] \n" +
-                "mapReferencedUIDs[ uidprefix, \"(0020,000D)\"] \n" +
-                "mapReferencedUIDs[ uidprefix, \"(0020,0052)\"] \n" +
-                "mapReferencedUIDs[ uidprefix, \"(3006,0010)/(0020,0052)\"] \n" +
-                "mapReferencedUIDs[ uidprefix, \"(3006,0010)/(3006,0012)/(0008,1155)\"] \n" +
-                "mapReferencedUIDs[ uidprefix, \"(3006,0010)/(3006,0012)/(3006,0014)/(0020,000E)\"] \n" +
-                "mapReferencedUIDs[ uidprefix, \"(3006,0010)/(3006,0012)/(3006,0014)/(3006,0016)/(0008,1155)\"]";
+        String script = """
+                uidprefix := "1.23.4"\s
+                mapReferencedUIDs[ uidprefix, "(0008,0018)"]\s
+                mapReferencedUIDs[ uidprefix, "(0020,000E)"]\s
+                mapReferencedUIDs[ uidprefix, "(0020,000D)"]\s
+                mapReferencedUIDs[ uidprefix, "(0020,0052)"]\s
+                mapReferencedUIDs[ uidprefix, "(3006,0010)/(0020,0052)"]\s
+                mapReferencedUIDs[ uidprefix, "(3006,0010)/(3006,0012)/(0008,1155)"]\s
+                mapReferencedUIDs[ uidprefix, "(3006,0010)/(3006,0012)/(3006,0014)/(0020,000E)"]\s
+                mapReferencedUIDs[ uidprefix, "(3006,0010)/(3006,0012)/(3006,0014)/(3006,0016)/(0008,1155)"]\
+                """;
 
         DicomObjectI img1 = createImageObject1();
         DicomObjectI img2 = createImageObject2();

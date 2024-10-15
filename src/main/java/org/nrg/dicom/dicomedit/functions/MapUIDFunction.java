@@ -50,7 +50,7 @@ public class MapUIDFunction extends AbstractScriptFunction {
         if (values.size() == 2) {
 
             final String prefix = values.get(1).asString();
-            final String uid = values.get(0).asString();
+            final String uid = values.getFirst().asString();
             logger.debug("arguments= {}, {}", uid, prefix);
 
             if( ! uidMap.containsKey( uid)) {

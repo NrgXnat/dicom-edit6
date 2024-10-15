@@ -33,9 +33,11 @@ public class TestMixedPrivateStandardSequence {
     @Test
     public void test() {
         try {
-            String script = "-(2001,{Philips Imaging DD 001}5F)[%]/(2001,{Philips Imaging DD 001}32)\n" +
-                    "-(2001,{Philips Imaging DD 001}5F)[%]/(2005,{Philips MR Imaging DD 005}3e)\n" +
-                    "-(5200,9230)[1]/(2005,{Philips MR Imaging DD 005}XX)\n";
+            String script = """
+                    -(2001,{Philips Imaging DD 001}5F)[%]/(2001,{Philips Imaging DD 001}32)
+                    -(2001,{Philips Imaging DD 001}5F)[%]/(2005,{Philips MR Imaging DD 005}3e)
+                    -(5200,9230)[1]/(2005,{Philips MR Imaging DD 005}XX)
+                    """;
 
             DicomObjectI dobj = DicomObjectFactory.newInstance(mellon);
 
@@ -147,9 +149,11 @@ public class TestMixedPrivateStandardSequence {
             assertEquals( s2.initialValue, dobj.getString( s2.tag));
             assertEquals( s2_2.initialValue, dobj.getString( s2_2.tag));
 
-            String script = "-(2001,{Philips Imaging DD 001}5F)[%]/(2001,{Philips Imaging DD 001}32)\n" +
-                    "-(2001,{Philips Imaging DD 001}5F)[%]/(2005,{Philips MR Imaging DD 005}3e)\n" +
-                    "-(5200,9230)[1]/(2005,{Philips MR Imaging DD 005}XX)\n";
+            String script = """
+                    -(2001,{Philips Imaging DD 001}5F)[%]/(2001,{Philips Imaging DD 001}32)
+                    -(2001,{Philips Imaging DD 001}5F)[%]/(2005,{Philips MR Imaging DD 005}3e)
+                    -(5200,9230)[1]/(2005,{Philips MR Imaging DD 005}XX)
+                    """;
 
             final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes( script));
             logger.info( dobj.toCompleteString());

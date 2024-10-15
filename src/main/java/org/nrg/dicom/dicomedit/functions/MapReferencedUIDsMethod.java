@@ -45,7 +45,7 @@ public class MapReferencedUIDsMethod extends AbstractScriptFunction {
 
         if (values.size() > 1) {
 
-            final String prefix = values.get(0).asString();
+            final String prefix = values.getFirst().asString();
             final List<Value> tagPathValues = values.subList(1, values.size());
 
             DicomObjectVisitor visitor = new DicomObjectVisitor() {
@@ -90,7 +90,7 @@ public class MapReferencedUIDsMethod extends AbstractScriptFunction {
                 arguments = "null";
                 break;
             case 1:
-                arguments = values.get(0).asString();
+                arguments = values.getFirst().asString();
                 break;
             default:
                 arguments = null;

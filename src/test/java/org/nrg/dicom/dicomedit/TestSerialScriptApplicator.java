@@ -34,8 +34,10 @@ public class TestSerialScriptApplicator {
     @Test
     public void testOneScriptWithNoLookup() {
         String scriptString =
-                "(0010,0010) := \"NewPatientName\" \n"
-                        + "(0010,0020) := \"NewPatientID\"";
+                """
+                (0010,0010) := "NewPatientName"\s
+                (0010,0020) := "NewPatientID"\
+                """;
         DE6Script script = null;
         try {
             script = new DE6Script.Builder().statement(scriptString).build();
@@ -62,12 +64,16 @@ public class TestSerialScriptApplicator {
     @Test
     public void testTwoScriptWithNoLookup() {
         String scriptString1 =
-                "(0010,0010) := \"NewPatientName1\" \n"
-                        + "(0010,0020) := \"NewPatientID1\"";
+                """
+                (0010,0010) := "NewPatientName1"\s
+                (0010,0020) := "NewPatientID1"\
+                """;
 
         String scriptString2 =
-                "(0010,0010) := \"NewPatientName2\" \n"
-                        + "(0010,0020) := \"NewPatientID2\"";
+                """
+                (0010,0010) := "NewPatientName2"\s
+                (0010,0020) := "NewPatientID2"\
+                """;
 
         try {
             List<DE6Script> scripts = new ArrayList<>();
@@ -102,16 +108,20 @@ public class TestSerialScriptApplicator {
     public void testOneScriptWithLookup() throws MizerException {
 
         String scriptString =
-             "(0010,0010) := lookup[ \"pn\", (0010,0010) ] \n"
-                     + "(0010,0020) := lookup[ \"pid\", (0010,0020)]";
+             """
+             (0010,0010) := lookup[ "pn", (0010,0010) ]\s
+             (0010,0020) := lookup[ "pid", (0010,0020)]\
+             """;
 
         String lookupTable =
-                " // Test lookup table.\n" +
-                "\n" +
-                "pn/PatientName1 = MappedPatientName1\n" +
-                "pid/PatientID1 = MappedPatientID1\n" +
-                "pn/PatientName2 = MappedPatientName2\n" +
-                "pid/PatientID2 = MappedPatientID2\n";
+                """
+                 // Test lookup table.
+                
+                pn/PatientName1 = MappedPatientName1
+                pid/PatientID1 = MappedPatientID1
+                pn/PatientName2 = MappedPatientName2
+                pid/PatientID2 = MappedPatientID2
+                """;
 
         try {
             DE6Script script = new DE6Script.Builder().statements( bytes(scriptString)).lookupTable( bytes(lookupTable)).build();
@@ -139,28 +149,36 @@ public class TestSerialScriptApplicator {
     public void testTwoScriptWithLookup() throws MizerException {
 
         String scriptString1 =
-                "(0010,0010) := lookup[ \"pn\", (0010,0010) ] \n"
-                        + "(0010,0020) := lookup[ \"pid\", (0010,0020)]";
+                """
+                (0010,0010) := lookup[ "pn", (0010,0010) ]\s
+                (0010,0020) := lookup[ "pid", (0010,0020)]\
+                """;
 
         String lookupTable1 =
-                " // Test lookup table.\n" +
-                        "\n" +
-                        "pn/PatientName1 = MappedPatientName1\n" +
-                        "pid/PatientID1 = MappedPatientID1\n" +
-                        "pn/PatientName2 = MappedPatientName2\n" +
-                        "pid/PatientID2 = MappedPatientID2\n";
+                """
+                 // Test lookup table.
+                
+                pn/PatientName1 = MappedPatientName1
+                pid/PatientID1 = MappedPatientID1
+                pn/PatientName2 = MappedPatientName2
+                pid/PatientID2 = MappedPatientID2
+                """;
 
         String scriptString2 =
-                "(0010,0010) := lookup[ \"pn\", (0010,0010) ] \n"
-                        + "(0010,0020) := lookup[ \"pid\", (0010,0020)]";
+                """
+                (0010,0010) := lookup[ "pn", (0010,0010) ]\s
+                (0010,0020) := lookup[ "pid", (0010,0020)]\
+                """;
 
         String lookupTable2 =
-                " // Test lookup table.\n" +
-                        "\n" +
-                        "pn/MappedPatientName1 = Mapped2PatientName1\n" +
-                        "pid/MappedPatientID1 = Mapped2PatientID1\n" +
-                        "pn/MappedPatientName2 = Mapped2PatientName2\n" +
-                        "pid/MappedPatientID2 = Mapped2PatientID2\n";
+                """
+                 // Test lookup table.
+                
+                pn/MappedPatientName1 = Mapped2PatientName1
+                pid/MappedPatientID1 = Mapped2PatientID1
+                pn/MappedPatientName2 = Mapped2PatientName2
+                pid/MappedPatientID2 = Mapped2PatientID2
+                """;
 
         try {
             List<DE6Script> scripts = new ArrayList<>();

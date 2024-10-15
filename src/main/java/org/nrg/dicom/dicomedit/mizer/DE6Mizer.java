@@ -70,8 +70,7 @@ public class DE6Mizer extends AbstractMizer {
     @Override
     public Set<TagPath> getScriptTags(final MizerContext context) {
         final Set<TagPath> tags = new HashSet<>();
-        if (context instanceof MizerContextWithScript) {
-            final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
+        if (context instanceof MizerContextWithScript scriptContext) {
             try {
                 final DE6Script script = new DE6Script.Builder().statements(scriptContext.getScript()).build();
                 tags.addAll(script.getReferencedTags());
@@ -87,15 +86,14 @@ public class DE6Mizer extends AbstractMizer {
      */
     @Override
     public void getReferencedVariables(final MizerContext context, final Set<Variable> variables) throws MizerContextException {
-        if (context instanceof MizerContextWithScript) {
-            final MizerContextWithScript scriptContext = (MizerContextWithScript) context;
+        if (context instanceof MizerContextWithScript scriptContext) {
             try {
                 final DE6Script script = new DE6Script.Builder().statements(scriptContext.getScript()).build();
                 variables.addAll(script.getVariables().values());
             } catch (MizerException e) {
                 logger.warn("Error looking for referenced variables in script:\n{}", scriptContext.getScriptAsString(), e);
-                if (e instanceof MizerContextException) {
-                    throw (MizerContextException) e;
+                if (e instanceof MizerContextException exception) {
+                    throw exception;
                 }
                 throw new MizerContextException(scriptContext, e);
             }

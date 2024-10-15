@@ -66,11 +66,11 @@ public class TestVRs {
     public static final int TAG_UT = 0x00400602;   public static final String UT_VALUE = "New Institute"; // SpecimenDetailedDescription
 
     public String assignmentStatementString( int tag, String value) {
-        return String.format("%s := \"%s\"", TagUtils.toString(tag), value);
+        return "%s := \"%s\"".formatted(TagUtils.toString(tag), value);
     }
 
     public String assignmentStatementFloat( int tag, Number value) {
-        return String.format("%s := %f", TagUtils.toString(tag), value.floatValue());
+        return "%s := %f".formatted(TagUtils.toString(tag), value.floatValue());
     }
 
     @Test

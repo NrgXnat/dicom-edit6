@@ -506,10 +506,12 @@ public class TestDeleteStatement {
     @Test
     public void testStandardSeqDelete() throws Exception {
         final DicomObjectI dobj = DicomObjectFactory.newInstance( );
-        String script = "-(0018,0026)[1]\n" +
-                "-(0040,100A)[0]/(0008,0100)\n" +
-                "-(0020,9222)[2]/(0008,0100)\n" +
-                "-(0040,0260)[0]/(0008,010b)";
+        String script = """
+                -(0018,0026)[1]
+                -(0040,100A)[0]/(0008,0100)
+                -(0020,9222)[2]/(0008,0100)
+                -(0040,0260)[0]/(0008,010b)\
+                """;
 
         logger.info( dobj.toCompleteString());
 

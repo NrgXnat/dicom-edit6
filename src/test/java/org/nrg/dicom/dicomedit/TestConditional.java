@@ -31,9 +31,11 @@ public class TestConditional {
     public void testMatchesIf() throws MizerException {
         final DicomObjectI src_dobj = DicomObjectFactory.newInstance();
 
-        String statement = "if ((0010,0010) ~ \".*Curly.*\" ) { (0010,0010) := \"if\"}\n" +
-                "elseif ((0010,0010) ~ \".*Larry.*\" ) { (0010,0010) := \"elseif\"}\n" +
-                "else { (0010,0010) := \"else\" }";
+        String statement = """
+                if ((0010,0010) ~ ".*Curly.*" ) { (0010,0010) := "if"}
+                elseif ((0010,0010) ~ ".*Larry.*" ) { (0010,0010) := "elseif"}
+                else { (0010,0010) := "else" }\
+                """;
         String name = "Howard^Curly";
         int tag = 0x00100010;
         src_dobj.putString( tag, name);

@@ -188,7 +188,7 @@ public class TestDefaultDicomDateTimeShifter extends TestCase {
         String badYear = "20";
         try {
             String s = shiftBySeconds( badYear, seconds(20));
-            fail( String.format("Expected exception for bad dateTime string: '%s'", badYear));
+            fail( "Expected exception for bad dateTime string: '%s'".formatted(badYear));
         }
         catch (Exception e) {
             assertTrue( e.getMessage().contains("Failed to parse"));
@@ -197,7 +197,7 @@ public class TestDefaultDicomDateTimeShifter extends TestCase {
         String badFractionalSecs = "20220519123344.";
         try {
             String s = shiftBySeconds( badFractionalSecs, seconds(20));
-            fail( String.format("Expected exception for bad dateTime string: '%s'", badFractionalSecs));
+            fail( "Expected exception for bad dateTime string: '%s'".formatted(badFractionalSecs));
         }
         catch (Exception e) {
             assertTrue( e.getMessage().contains("Failed to parse"));

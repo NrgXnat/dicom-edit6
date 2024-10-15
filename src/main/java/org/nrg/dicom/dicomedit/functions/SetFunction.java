@@ -37,7 +37,7 @@ public class SetFunction extends AbstractScriptFunction {
             throw new ScriptEvaluationException("usage: set[tagpath-string (direct notation), value]");
         }
 
-        Value value = values.get(0);
+        Value value = values.getFirst();
         String tagPathString = value.asString();
         int[] ints = TagPathFactory.createTagPathInstance( tagPathString);
 

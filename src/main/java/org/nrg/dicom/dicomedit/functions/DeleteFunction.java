@@ -37,7 +37,7 @@ public class DeleteFunction extends AbstractScriptFunction {
             throw new ScriptEvaluationException("usage: delete[tagpath-string (direct notation)]");
         }
 
-        final Value value = values.get(0);
+        final Value value = values.getFirst();
         String tagPathString = value.asString();
 
         int[] ints = TagPathFactory.createTagPathInstance( tagPathString);

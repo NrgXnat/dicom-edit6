@@ -40,8 +40,10 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testSimpleTags() throws MizerException {
 
         String script =
-                "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), \"600\", \"seconds\"]\n" +
-                        "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), \"-600\", \"seconds\"]";
+                """
+                (0008,002A) := shiftDateTimeByIncrement[ (0008,002A), "600", "seconds"]
+                (0018,9074) := shiftDateTimeByIncrement[ (0018,9074), "-600", "seconds"]\
+                """;
 
         SimpleDateFormat df = new SimpleDateFormat( "yyyyMMddHHmmss.S");
 
@@ -70,8 +72,10 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testIntegerShift() throws MizerException {
 
         String script =
-                "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), 600, \"seconds\"]\n" +
-                        "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), -600, \"seconds\"]";
+                """
+                (0008,002A) := shiftDateTimeByIncrement[ (0008,002A), 600, "seconds"]
+                (0018,9074) := shiftDateTimeByIncrement[ (0018,9074), -600, "seconds"]\
+                """;
 
         SimpleDateFormat df = new SimpleDateFormat( "yyyyMMddHHmmss.S");
 
@@ -122,8 +126,10 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testSequenceTags() throws MizerException {
 
         String script =
-                "shiftDateTimeSequenceByIncrement[ \"600\", \"(5200,9230)/(0020,9111)/(0018,9074)\"]\n" +
-                        "shiftDateTimeSequenceByIncrement[ \"-600\", \"(5200,9230)/(0020,9111)/(0018,9151)\"]";
+                """
+                shiftDateTimeSequenceByIncrement[ "600", "(5200,9230)/(0020,9111)/(0018,9074)"]
+                shiftDateTimeSequenceByIncrement[ "-600", "(5200,9230)/(0020,9111)/(0018,9151)"]\
+                """;
 
         SimpleDateFormat df = new SimpleDateFormat( "yyyyMMddHHmmss.S");
 
@@ -219,14 +225,16 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testFractionalTimes() {
         try {
             String script =
-                    "(0008,002A) := \"20200101120000\"\n"
-            + "(0008,0030) := shiftDateTimeByIncrement[(0008,002A) , \"10\", \"seconds\"]\n"
-            + "(0008,0031) := shiftDateTimeByIncrement[\"20200101120000\", \"10\", \"seconds\"]\n"
-            + "(0008,0032) := shiftDateTimeByIncrement[\"20200101120000.4\", \"10\", \"seconds\"]\n"
-            + "(0008,0033) := shiftDateTimeByIncrement[\"20200101120000.050\", \"10\", \"seconds\"]\n"
-            + "(0008,0034) := shiftDateTimeByIncrement[\"20200101120000.800000\", \"10\", \"seconds\"]\n"
-            + "(0008,0035) := shiftDateTimeByIncrement[\"20200101120000.800444\", \"10\", \"seconds\"]\n"
-            + "(0008,0036) := shiftDateTimeByIncrement[\"20200101120000.800666\", \"10\", \"seconds\"]\n" ;
+                    """
+            (0008,002A) := "20200101120000"
+            (0008,0030) := shiftDateTimeByIncrement[(0008,002A) , "10", "seconds"]
+            (0008,0031) := shiftDateTimeByIncrement["20200101120000", "10", "seconds"]
+            (0008,0032) := shiftDateTimeByIncrement["20200101120000.4", "10", "seconds"]
+            (0008,0033) := shiftDateTimeByIncrement["20200101120000.050", "10", "seconds"]
+            (0008,0034) := shiftDateTimeByIncrement["20200101120000.800000", "10", "seconds"]
+            (0008,0035) := shiftDateTimeByIncrement["20200101120000.800444", "10", "seconds"]
+            (0008,0036) := shiftDateTimeByIncrement["20200101120000.800666", "10", "seconds"]
+            """ ;
 
             final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
             DicomObjectI dobj = DicomObjectFactory.newInstance();
@@ -331,8 +339,10 @@ public class TestShiftDateTimeByIncrementFunction {
     public void testShiftDays() throws MizerException {
 
         // 3 days in seconds = 3 * 24 * 60 * 60 = 259200
-        String script = "(0008,002A) := shiftDateTimeByIncrement[ (0008,002A), \"-259200\"]\n" +
-                "(0018,9074) := shiftDateTimeByIncrement[ (0018,9074), \"259200\"]";
+        String script = """
+                (0008,002A) := shiftDateTimeByIncrement[ (0008,002A), "-259200"]
+                (0018,9074) := shiftDateTimeByIncrement[ (0018,9074), "259200"]\
+                """;
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(script));
 
         DicomObjectI dobj = DicomObjectFactory.newInstance();

@@ -134,7 +134,7 @@ public class DupPrivateBlockTerminator extends DicomObjectVisitor {
         creatorIDMap.keySet().forEach(
                 id ->{ creatorIDMap.get(id).forEach(
                         tp -> {
-                            String key = String.format("%s_0x%04X", id, Tag.getGroup( tp.getLastTag().asInt()));
+                            String key = "%s_0x%04X".formatted(id, Tag.getGroup(tp.getLastTag().asInt()));
                             if( map.containsKey( key)) {
                                 map.get( key).add( tp);
                             } else {

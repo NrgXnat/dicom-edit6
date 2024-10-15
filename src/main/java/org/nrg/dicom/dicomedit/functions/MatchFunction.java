@@ -39,7 +39,7 @@ public class MatchFunction extends AbstractScriptFunction {
             if (values.size() != 3) {
                 throw new ScriptEvaluationException("usage: match[ value, regex, group-index ]");
             }
-            String value = (values.get(0).asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.get(0).asObject()): values.get(0).asString();
+            String value = (values.getFirst().asObject() instanceof TagPath)? dicomObject.getString((TagPath)values.getFirst().asObject()): values.getFirst().asString();
             String regex = values.get(1).asString();
             int index = values.get(2).asInteger();
 
