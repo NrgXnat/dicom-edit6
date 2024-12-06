@@ -27,7 +27,7 @@ import java.util.*;
 
 /**
  * Apply an ordered list of scripts serially.
- *
+ * <p>
  * The applicator parses the script on creation. Dicom objects are modified by calling the applicator's apply methods.
  */
 public class SerialScriptApplicator implements ScriptApplicatorI {
@@ -37,23 +37,21 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Construct the applicator from the specified list of anon scripts.
-     *
+     * <p>
      * Scripts will be applied in order supplied.
      *
      * @param scripts List of DE6 anon scripts.
      */
-    public SerialScriptApplicator( List<DE6Script> scripts) {
-        this.scripts.addAll( scripts);
-        visitor = new DicomEditParseTreeVisitor();
+    public SerialScriptApplicator(List<DE6Script> scripts) {
+        this.scripts.addAll(scripts);
+        visitor = new DicomEditParseTreeVisitor(scripts.toArray(new DE6Script[0]));
     }
 
     /**
      * Apply this script to the specified DICOM object file.
      *
      * @param file {@link File}  The DICOM object file.
-     *
      * @return {@link DicomObjectI} the modified DicomObject.
-     *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Override
@@ -67,9 +65,7 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
      * Apply this script to the specified DICOM object input stream.
      *
      * @param is {@link InputStream}  The DICOM object input stream.
-     *
      * @return {@link DicomObjectI} the modified DicomObject.
-     *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Override
@@ -83,7 +79,6 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
      * Apply this script to the specified DICOM object.
      *
      * @param dicomObject The DICOM object.
-     *
      * @return {@link DicomObjectI} the modified DicomObject.
      */
     @Override
@@ -93,9 +88,9 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
         visitor.setDicomObject(dicomObject);
         AnonymizationResult globalResult = new AnonymizationResultSuccess(dicomObject);
         int i = 0;
-        for( DE6Script script: scripts) {
+        for (DE6Script script : scripts) {
             logger.trace("Apply script {} of {}", ++i, scripts.size());
-            LookupManager.setLookupTable( script.getLookupTable());
+            LookupManager.setLookupTable(script.getLookupTable());
             visitor.visit(script.getParseTree());
             globalResult = globalResult.merge(apply(visitor, script));
         }
@@ -104,12 +99,12 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
 
     }
 
-    private AnonymizationResult apply( DicomEditParseTreeVisitor visitor, DE6Script script) {
+    private AnonymizationResult apply(DicomEditParseTreeVisitor visitor, DE6Script script) {
         try {
             if (logger.isTraceEnabled()) {
                 logger.trace("Applying script {}", script);
             }
-            visitor.visit( script.getParseTree());
+            visitor.visit(script.getParseTree());
             return new AnonymizationResultSuccess(visitor.getDicomObject());
         } catch (RejectedInstanceException re) {
             return new AnonymizationResultReject(visitor.getDicomObject(), re.getMessage());
@@ -122,7 +117,7 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
     public Set<String> getVariableNames() {
         Set<String> set = new HashSet<>();
 
-        for( DE6Script s: scripts) {
+        for (DE6Script s : scripts) {
             set.addAll(s.getVariables().keySet());
         }
         return set;
@@ -132,7 +127,7 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
     public Set<String> getExternalVariableNames() {
         Set<String> set = new HashSet<>();
 
-        for( DE6Script s: scripts) {
+        for (DE6Script s : scripts) {
             set.addAll(s.getExternalVariables().keySet());
         }
         return set;
@@ -142,7 +137,6 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
      * Return the {@link Variable} with the specified name.
      *
      * @param name The name of the variable.
-     *
      * @return {@link Variable} the value of the named variable, null if it does not exist.
      */
     @Override
@@ -154,7 +148,6 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
      * Return the {@link AbstractMizerValue} of the defined variable with the specified name.
      *
      * @param name The name of the variable.
-     *
      * @return {@link AbstractMizerValue} the value of the named variable, null if the variable is not defined.
      */
     @Override
@@ -165,7 +158,7 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Maximum tag value potentially required for or modified by this operation.
-     *
+     * <p>
      * Punt for now and assume everything up to Pixel Data is allowed.
      *
      * @return The value of the top tag.
@@ -177,23 +170,22 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Apply the script to the provided dcm4che2 dicom object.
-     *
+     * <p>
      * This is for backwards compatibility with anonymize package.
      *
      * @param matchFile   TODO:  What is this? Ignored for now.
      * @param dicomObject The DICOM object to be processed.
-     *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Override
     public void apply(final File matchFile, final DicomObject dicomObject) throws MizerException {
-        DicomObjectI de_dobj = DicomObjectFactory.newInstance( matchFile, dicomObject);
+        DicomObjectI de_dobj = DicomObjectFactory.newInstance(matchFile, dicomObject);
         apply(de_dobj);
     }
 
     /**
      * Return a map with variables.
-     *
+     * <p>
      * For compatibility with anonymize package which hardcodes use of dcm4che2.
      *
      * @return The variables for the script application.
@@ -205,7 +197,7 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Set a variable.
-     *
+     * <p>
      * TODO: will want a "Variable" version too?
      *
      * @param name  The name of the variable to set.
