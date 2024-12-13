@@ -13,7 +13,7 @@ import org.dcm4che2.util.TagUtils;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.AnonymizationResult;
-import org.nrg.dicom.mizer.objects.AnonymizationResultError;
+import org.nrg.dicom.mizer.objects.AnonymizationResultSuccess;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.exceptions.MizerException;
@@ -199,13 +199,18 @@ public class TestVRs {
         assignFromString( TAG_SL, SL_VALUE);
     }
 
+    /**
+     * tags with VR = SQ are added but do not have values.
+     * @throws MizerException
+     */
     @Test
     public void testAssignToSQFromString() throws MizerException {
         final DicomObjectI dobj = DicomObjectFactory.newInstance();
 
         final BaseScriptApplicator sa = BaseScriptApplicator.getInstance( bytes(assignmentStatementString(TAG_SQ, SQ_VALUE)));
         AnonymizationResult result = sa.apply(dobj);
-        assertTrue(result instanceof AnonymizationResultError);
+        assertTrue(result instanceof AnonymizationResultSuccess);
+        assertTrue(dobj.contains(TAG_SQ));
     }
 
     @Test
