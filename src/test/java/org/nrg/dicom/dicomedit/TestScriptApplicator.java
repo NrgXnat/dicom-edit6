@@ -12,6 +12,8 @@ package org.nrg.dicom.dicomedit;
 import org.dcm4che2.data.Tag;
 import org.dcm4che2.util.UIDUtils;
 import org.junit.Test;
+import org.nrg.dicom.mizer.objects.AnonymizationResult;
+import org.nrg.dicom.mizer.objects.AnonymizationResultSeverity;
 import org.nrg.dicom.mizer.objects.DicomObjectFactory;
 import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.variables.Variable;
@@ -72,6 +74,9 @@ public class TestScriptApplicator {
 
     private static final String S_REMOVE_NESTED = "-*/(0008,1155)\n"; // "-*(0008,1155)\n";
 
+    private static final String S_LOWERCASE_NULL_VALUE = "-(0008,0070)\nfoo := lowercase[(0008,0070)]";
+
+    private static final String ERROR_EVALUATING_LOWERCASE_EXPECTED_MESSAGE = "Error evaluating lowercase";
 
     private ByteArrayInputStream bytes(final String s) {
         return new ByteArrayInputStream(s.getBytes());
@@ -297,6 +302,15 @@ public class TestScriptApplicator {
         assertNull(do4a.getString(new int[]{0x00081140, 1, 0x00081155}));
         assertNull(do4a.getString(new int[]{0x00081140, 2, 0x00081155}));
         assertNull(do4a.getString(new int[]{0x00081140, 3, 0x00081155}));
+    }
+
+    @Test
+    public void testLowercaseNullValue() throws Exception {
+        final BaseScriptApplicator a1 = BaseScriptApplicator.getInstance( bytes(S_LOWERCASE_NULL_VALUE));
+        final AnonymizationResult result = a1.apply(FILE4);
+        assertNotNull(result);
+        assertEquals(AnonymizationResultSeverity.ERROR, result.getSeverity());
+        assertEquals(ERROR_EVALUATING_LOWERCASE_EXPECTED_MESSAGE, result.getMessage());
     }
 
     private static final ResourceManager _resourceManager = ResourceManager.getInstance();

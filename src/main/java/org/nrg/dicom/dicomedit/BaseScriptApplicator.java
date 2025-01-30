@@ -153,7 +153,9 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
         } catch (RejectedInstanceException re) {
             return new AnonymizationResultReject(dicomObject, re.getMessage());
         } catch (Exception e) {
-            return new AnonymizationResultError(dicomObject, e.getMessage());
+            logger.error("Failed to apply script", e);
+            return new AnonymizationResultError(visitor.getDicomObject(),
+                    e.getMessage() == null ? e.getClass().getName() : e.getMessage());
         }
     }
 
