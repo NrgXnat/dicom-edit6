@@ -1,8 +1,8 @@
 package org.nrg.dicom.dicomedit;
 
 import org.antlr.v4.runtime.*;
+import org.antlr.v4.runtime.atn.PredictionMode;
 import org.antlr.v4.runtime.tree.ParseTree;
-import org.nrg.dicom.mizer.exceptions.MizerException;
 import org.nrg.dicom.mizer.exceptions.ScriptEvaluationRuntimeException;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.values.Value;
@@ -10,9 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.io.InputStream;
-import java.text.MessageFormat;
 import java.util.List;
 import java.util.Objects;
 
@@ -49,45 +47,22 @@ public class TagPathFactory  {
     protected static ParseTree createDE6ParseTree( String string) throws ScriptEvaluationRuntimeException {
         logger.trace("Parsing '{}' for DE6 tagpath syntax.", string);
         try (final InputStream input = new ByteArrayInputStream( string.getBytes())) {
-            return new DE6Parser(new CommonTokenStream(new DE6Lexer(new ANTLRInputStream(input)))) {{
-                addErrorListener(new BaseErrorListener() {
-                    @Override
-                    public void syntaxError(final Recognizer<?, ?> recognizer,
-                                            final Object offendingSymbol,
-                                            final int line,
-                                            final int position,
-                                            final String message,
-                                            final RecognitionException e) {
-                        final String errorMessage = MessageFormat.format("Failed to parse tagpath at {0}:{1} due to {2}", line, position, message);
-                        logger.error(errorMessage, e);
-                        throw new IllegalStateException(errorMessage, e);
-                    }
-                });
-            }}.tagpath();
+            final DE6Parser parser = new DE6Parser(new CommonTokenStream(new DE6Lexer(CharStreams.fromStream(input))));
+            parser.addErrorListener(DE6ScriptParser.ERROR_LISTENER);
+            parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
+            return parser.tagpath();
         } catch (Exception e) {
             throw new ScriptEvaluationRuntimeException("Failed creating DE6 Tagpath: " + string, e);
         }
     }
 
-
     protected static TagPathParser.TagpathContext createTagPathParseTree(String tagPathString) {
         logger.debug("Parsing TagPath tagpath syntax.");
-        return new TagPathParser( new CommonTokenStream( new TagPathLexer( CharStreams.fromString( tagPathString)))) {
-            { addErrorListener(new BaseErrorListener() {
-                @Override
-                public void syntaxError(final Recognizer<?, ?> recognizer,
-                                        final Object offendingSymbol,
-                                        final int line,
-                                        final int position,
-                                        final String message,
-                                        final RecognitionException e) {
-                    final String errorMessage = MessageFormat.format("Failed to parse at {0}:{1} due to {2}", line, position, message);
-                    logger.error(errorMessage, e);
-                    throw new IllegalStateException(errorMessage, e);
-                }
-            });}}.tagpath();
+        final TagPathParser parser = new TagPathParser(new CommonTokenStream(new TagPathLexer(CharStreams.fromString(tagPathString))));
+        parser.addErrorListener(DE6ScriptParser.ERROR_LISTENER);
+        parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
+        return parser.tagpath();
     }
 
     private static final Logger logger = LoggerFactory.getLogger(TagPathFactory.class);
-
 }

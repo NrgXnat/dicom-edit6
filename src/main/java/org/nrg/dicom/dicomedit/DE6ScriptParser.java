@@ -1,10 +1,10 @@
 package org.nrg.dicom.dicomedit;
 
+import lombok.extern.slf4j.Slf4j;
 import org.antlr.v4.runtime.*;
+import org.antlr.v4.runtime.atn.PredictionMode;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.nrg.dicom.mizer.exceptions.MizerException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.text.MessageFormat;
@@ -18,9 +18,23 @@ import java.util.stream.Collectors;
  * Provides a place to extend the DE6 language by providing hooks for pre-processing of script files.
  *
  */
+@Slf4j
 public class DE6ScriptParser {
+    public static final BaseErrorListener ERROR_LISTENER = new BaseErrorListener() {
+        @Override
+        public void syntaxError(final Recognizer<?, ?> recognizer,
+                                final Object offendingSymbol,
+                                final int line,
+                                final int position,
+                                final String message,
+                                final RecognitionException e) {
+            final String errorMessage = MessageFormat.format("Failed to parse at {0}:{1} due to {2}", line, position, message);
+            log.error(errorMessage, e);
+            throw new IllegalStateException(errorMessage, e);
+        }
+    };
+
     private final List<ScriptDirectiveProcessor> _processors;
-    private static final Logger logger = LoggerFactory.getLogger(DE6Script.class);
 
     public DE6ScriptParser() {
         _processors = new ArrayList<>();
@@ -52,23 +66,12 @@ public class DE6ScriptParser {
     }
 
     protected ParseTree createParseTree(List<String> lines) throws MizerException {
-        logger.debug("Parsing DE6 script syntax.");
+        log.debug("Parsing DE6 script syntax.");
         try (final InputStream input = getInputStream(asString(lines))) {
-            return new DE6Parser(new CommonTokenStream(new DE6Lexer(new ANTLRInputStream(input)))) {{
-                addErrorListener(new BaseErrorListener() {
-                    @Override
-                    public void syntaxError(final Recognizer<?, ?> recognizer,
-                                            final Object offendingSymbol,
-                                            final int line,
-                                            final int position,
-                                            final String message,
-                                            final RecognitionException e) {
-                        final String errorMessage = MessageFormat.format("Failed to parse at {0}:{1} due to {2}", line, position, message);
-                        logger.error(errorMessage, e);
-                        throw new IllegalStateException(errorMessage, e);
-                    }
-                });
-            }}.script();
+            final DE6Parser parser = new DE6Parser(new CommonTokenStream(new DE6Lexer(CharStreams.fromStream(input))));
+            parser.addErrorListener(ERROR_LISTENER);
+            parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
+            return parser.script();
         } catch (Exception e) {
             throw new MizerException("Failed creating DE6Parser.", e);
         }
