@@ -1,8 +1,10 @@
 package org.nrg.dicom.dicomedit;
 
+import org.apache.commons.lang3.StringUtils;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * This processor strips all end-line comments out of the script.
@@ -28,6 +30,38 @@ public class ScriptProcessorRemoveEndLineComments implements ScriptDirectiveProc
      */
     @Override
     public List<String> process(List<String> lines) throws MizerException {
-        return new InlineCommentRemover().removeInLineComments(lines);
+        return lines.stream().map(line -> {
+            if (line.trim().matches(".*\"[^\"]*(?<!https?:)//[^\"]*\".*")) {
+                return removeComments(line);
+            } else {
+                return line.replaceAll("(?<!https?:)//.*$", "");
+            }
+        }).collect(Collectors.toList());
+    }
+
+    private static String removeComments(String line) {
+        boolean       inString = false;
+        int           length   = line.length();
+        StringBuilder result   = new StringBuilder();
+
+        for (int i = 0; i < length; i++) {
+            char c = line.charAt(i);
+
+            if (c == '"') {
+                inString = !inString;
+            }
+
+            if (!inString && i < length - 1 && c == '/' && line.charAt(i + 1) == '/') {
+                if (i > 0 && line.charAt(i - 1) == ':') {
+                    result.append("/");
+                    continue;
+                }
+                break;
+            }
+
+            result.append(c);
+        }
+
+        return StringUtils.endsWith(line, "\n") ? StringUtils.appendIfMissing(result.toString(), "\n") : result.toString();
     }
 }
