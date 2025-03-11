@@ -16,7 +16,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
-import static org.nrg.dicom.dicomedit.TestUtils.put;
 
 /**
  * Run tests of scriptProcessorRemoveEndLineComments.
@@ -156,8 +155,8 @@ public class TestRemoveEndLineComments {
         assertEquals(line15, linesIn.get(15));
         assertEquals(line16, linesIn.get(16));
 
-        InlineCommentRemover visitor = new InlineCommentRemover();
-        List<String> linesOut = visitor.removeInLineComments( linesIn);
+        ScriptProcessorRemoveEndLineComments comments = new ScriptProcessorRemoveEndLineComments();
+        List<String> linesOut = comments.process(linesIn);
 
         assertEquals(line0_post, linesOut.get(0));
         assertEquals(line1_post, linesOut.get(1));
