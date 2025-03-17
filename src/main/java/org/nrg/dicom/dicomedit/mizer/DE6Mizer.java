@@ -57,11 +57,10 @@ public class DE6Mizer extends AbstractMizer {
      */
     @Override
     public Set<TagPath> getScriptTags(final List<MizerContext> contexts) {
-        return new HashSet<TagPath>() {{
-            for (final MizerContext context : contexts) {
-                addAll(getScriptTags(context));
-            }
-        }};
+        return contexts.stream()
+                       .map(this::getScriptTags)
+                       .flatMap(Collection::stream)
+                       .collect(Collectors.toSet());
     }
 
     /**
@@ -109,7 +108,9 @@ public class DE6Mizer extends AbstractMizer {
     }
 
     private BaseScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
-        return (_contextMap.containsKey( context))? _contextMap.get( context): BaseScriptApplicator.getInstance( context);
+        return _contextMap.containsKey(context)
+               ? _contextMap.get(context)
+               : BaseScriptApplicator.getInstance(context);
     }
 
     @Override
