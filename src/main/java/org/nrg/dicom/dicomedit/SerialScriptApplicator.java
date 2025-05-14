@@ -109,7 +109,9 @@ public class SerialScriptApplicator implements ScriptApplicatorI {
         } catch (RejectedInstanceException re) {
             return new AnonymizationResultReject(visitor.getDicomObject(), re.getMessage());
         } catch (Exception e) {
-            return new AnonymizationResultError(visitor.getDicomObject(), e.getMessage());
+            logger.error("Failed to apply script", e);
+            return new AnonymizationResultError(visitor.getDicomObject(),
+                    e.getMessage() == null ? e.getClass().getName() : e.getMessage());
         }
     }
 
