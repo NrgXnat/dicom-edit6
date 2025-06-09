@@ -1,5 +1,6 @@
 package org.nrg.dicom.dicomedit.mizer;
 
+import lombok.extern.slf4j.Slf4j;
 import org.nrg.dicom.dicomedit.DE6Script;
 import org.nrg.dicom.dicomedit.RestrictedScriptApplicator;
 import org.nrg.dicom.dicomedit.ScriptApplicatorFactory;
@@ -12,8 +13,6 @@ import org.nrg.dicom.mizer.service.impl.AbstractMizer;
 import org.nrg.dicom.mizer.service.impl.MizerContextWithScript;
 import org.nrg.dicom.mizer.tags.TagPath;
 import org.nrg.dicom.mizer.variables.Variable;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -26,16 +25,15 @@ import java.util.stream.Stream;
  * Handle anonymization with DicomEdit v6 contexts.
  *
  * The Mizer is injected with a ScriptApplicatorFactory.
- *
  */
 @Component
+@Slf4j
 public class DE6Mizer extends AbstractMizer {
 
     // keep in sync with VersionManager.
     private static final List<VersionString> supportedVersions = Stream.of("6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6").map(VersionString::new).collect(Collectors.toList());
-    private static final Logger              logger            = LoggerFactory.getLogger(DE6Script.class);
-    private final ScriptApplicatorFactory _scriptApplicatorFactory;
 
+    private final ScriptApplicatorFactory                                 _scriptApplicatorFactory;
     private final Map<MizerContextWithScript, RestrictedScriptApplicator> _contextMap;
 
     @Autowired
@@ -78,7 +76,7 @@ public class DE6Mizer extends AbstractMizer {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
                 tags.addAll(script.getReferencedTags());
             } catch (MizerException e) {
-                logger.warn("Error looking for referenced tags in script:\n{}", scriptContext.getScriptAsString(), e);
+                log.warn("Error looking for referenced tags in script:\n{}", scriptContext.getScriptAsString(), e);
             }
         }
         return tags;
@@ -95,7 +93,7 @@ public class DE6Mizer extends AbstractMizer {
                 final DE6Script script = new DE6Script(scriptContext.getScript());
                 variables.addAll(script.getVariables().values());
             } catch (MizerException e) {
-                logger.warn("Error looking for referenced variables in script:\n{}", scriptContext.getScriptAsString(), e);
+                log.warn("Error looking for referenced variables in script:\n{}", scriptContext.getScriptAsString(), e);
                 if (e instanceof MizerContextException) {
                     throw (MizerContextException) e;
                 }
@@ -110,12 +108,11 @@ public class DE6Mizer extends AbstractMizer {
         return applicator.apply(dicomObject);
     }
 
-    private BaseScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
+    private RestrictedScriptApplicator getScriptApplicator(MizerContextWithScript context) throws MizerException {
         return _contextMap.containsKey(context)
                ? _contextMap.get(context)
-               : BaseScriptApplicator.getInstance(context);
+               : _scriptApplicatorFactory.create(context);
     }
-
     @Override
     public void setContext( MizerContextWithScript context) throws MizerException {
         _contextMap.putIfAbsent(context, _scriptApplicatorFactory.create(context));
