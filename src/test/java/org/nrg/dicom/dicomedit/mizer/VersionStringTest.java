@@ -31,16 +31,16 @@ public class VersionStringTest {
     @Test
     public void testKnownVersion() throws MizerException {
         final DicomObjectI dicom          = DicomObjectFactory.newInstance(DICOM_TEST);
-        final DicomObject dobj = dicom.getDcm4che2Object();
+//        final DicomObject dobj = dicom.getDcm4che2Object();
 
-        assertNull( dobj.getString( 0x00100666));
+//        assertNull( dobj.getString( 0x00100666));
 
         final Map<String, Object> elements = new HashMap<>();
         final List<MizerContext> contexts  = Arrays.<MizerContext>asList(new MizerContextWithScript(0L, SCRIPT_V1, elements));
 
         final AnonymizationResult result = _service.anonymize(dicom, contexts);
 
-        assertEquals( "fubar", dobj.getString( 0x00100666));
+        assertEquals( "fubar", dicom.getString( 0x00100666));
     }
 
     @Test

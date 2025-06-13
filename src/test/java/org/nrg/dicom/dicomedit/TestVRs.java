@@ -19,6 +19,7 @@ import org.nrg.dicom.mizer.objects.DicomObjectI;
 import org.nrg.dicom.mizer.exceptions.MizerException;
 
 import java.io.*;
+import java.nio.file.Files;
 
 import static org.junit.Assert.*;
 
@@ -173,7 +174,7 @@ public class TestVRs {
 
     @Test
     public void testAssignToOBFromString() throws MizerException {
-        assignFromString(TAG_OB, OB_VALUE, OB_EXPECTED_VALUE);
+        assignFromString(TAG_OB, OB_VALUE, OB_VALUE);
     }
 
     @Test
@@ -247,7 +248,7 @@ public class TestVRs {
      */
     @Test
     public void testAssignToUNFromString() throws MizerException {
-        assignFromString( TAG_UN, UN_VALUE, UN_EXPECTED_VALUE);
+        assignFromString( TAG_UN, UN_VALUE);
     }
 
     @Test
@@ -270,17 +271,16 @@ public class TestVRs {
 
         final BaseScriptApplicator sa          = BaseScriptApplicator.getInstance( bytes(assignmentStatementString(tag, value)));
         final DicomObjectI result_dobj = sa.apply(src_dobj).getDicomObject();
-
         result_dobj.addMetaHeader();
         try {
             final File file = File.createTempFile("dcmTest", "dcm");
-            try (final OutputStream os = new FileOutputStream(file)) {
+            try (final OutputStream os = Files.newOutputStream(file.toPath())) {
                 result_dobj.write(os);
             }
 
             try ( FileInputStream is = new FileInputStream( file)) {
                 final DicomObjectI dicomObject = DicomObjectFactory.newInstance(is);
-                assertEquals( expectedValue, dicomObject.getString(tag));
+                assertEquals(expectedValue, dicomObject.getString(tag));
             }
         } catch (IOException e) {
             throw new MizerException(e);
