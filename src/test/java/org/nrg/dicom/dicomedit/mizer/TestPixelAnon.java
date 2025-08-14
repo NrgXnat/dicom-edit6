@@ -30,7 +30,7 @@ public class TestPixelAnon {
     @Ignore
     public void testPixelAnon() throws MizerException {
         final DicomObjectI dicom          = DicomObjectFactory.newInstance(DICOM_TEST);
-        final DicomObject dcm4che2Object = dicom.getDcm4che2Object();
+        final DicomObjectI dcm4che2Object = dicom;
 
         assertEquals("head^DHead", dcm4che2Object.getString(Tag.StudyDescription));
         assertEquals("Sample Patient", dcm4che2Object.getString(Tag.PatientName));

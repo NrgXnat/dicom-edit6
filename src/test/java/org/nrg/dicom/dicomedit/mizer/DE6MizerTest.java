@@ -1,6 +1,5 @@
 package org.nrg.dicom.dicomedit.mizer;
 
-import org.dcm4che2.data.DicomObject;
 import org.dcm4che2.data.Tag;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -17,7 +16,12 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 
 import java.io.File;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -28,7 +32,8 @@ public class DE6MizerTest {
     @Test
     public void testMultiscriptResolution() throws MizerException {
         final DicomObjectI dicom          = DicomObjectFactory.newInstance(DICOM_TEST);
-        final DicomObject dcm4che2Object = dicom.getDcm4che2Object();
+//        final DicomObject dcm4che2Object = dicom.getDcm4che2Object();
+        DicomObjectI dcm4che2Object = dicom;
 
         assertEquals("head^DHead", dcm4che2Object.getString(Tag.StudyDescription));
         assertEquals("Sample Patient", dcm4che2Object.getString(Tag.PatientName));
