@@ -9,7 +9,6 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.dcm4che2.data.DicomObject;
 import org.nrg.dicom.mizer.exceptions.RejectedInstanceException;
 import org.nrg.dicom.mizer.objects.*;
 import org.nrg.dicom.mizer.exceptions.MizerException;
