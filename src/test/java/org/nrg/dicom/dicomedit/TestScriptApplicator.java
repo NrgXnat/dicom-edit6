@@ -10,8 +10,8 @@
 package org.nrg.dicom.dicomedit;
 
 import org.apache.commons.lang3.StringUtils;
-import org.dcm4che2.data.Tag;
-import org.dcm4che2.util.UIDUtils;
+import org.dcm4che3.data.Tag;
+import org.dcm4che3.util.UIDUtils;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.AnonymizationResult;
 import org.nrg.dicom.mizer.objects.AnonymizationResultSeverity;
@@ -172,7 +172,7 @@ public class TestScriptApplicator {
 
         final BaseScriptApplicator s_use_hashUID   = BaseScriptApplicator.getInstance( bytes(S_USE_HASHUID));
         final DicomObjectI      do4_use_hashUID = s_use_hashUID.apply(FILE4).getDicomObject();
-        assertTrue(UIDUtils.isValidUID(do4_use_hashUID.getString(Tag.StudyInstanceUID)));
+        assertTrue(UIDUtils.isValid(do4_use_hashUID.getString(Tag.StudyInstanceUID)));
         assertFalse(do4.getString(Tag.StudyInstanceUID).equals(do4_use_hashUID.getString(Tag.StudyInstanceUID)));
 
     }

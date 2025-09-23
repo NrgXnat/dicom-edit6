@@ -9,7 +9,7 @@
 
 package org.nrg.dicom.dicomedit.mizer;
 
-import org.dcm4che2.data.Tag;
+import org.dcm4che3.data.Tag;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.nrg.dicom.mizer.exceptions.MizerException;

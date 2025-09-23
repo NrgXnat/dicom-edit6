@@ -9,7 +9,7 @@
 
 package org.nrg.dicom.dicomedit;
 
-import org.dcm4che2.util.TagUtils;
+import org.dcm4che3.util.TagUtils;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.nrg.dicom.mizer.objects.AnonymizationResult;
