@@ -20,9 +20,9 @@ import java.util.stream.Collectors;
 
 /**
  * Model of DicomEdit version 6 script.
- *
+ * <p>
  * Currently stored as a list of String statements.
- *
+ * <p>
  * Uses the DE6Lexer and DE6Parser to create ParseTree of a script and used repeatedly by
  * a {@link BaseScriptApplicator}
  */
@@ -38,6 +38,7 @@ public class DE6Script extends AbstractMizerScript {
         _lookupTable = builder.lookupTable;
         _scriptParser.appendProcessors(builder.processors);
         _tree = _scriptParser.parse(getStatements());
+        initialize();
     }
 
     protected ParseTree getParseTree() {
@@ -68,28 +69,35 @@ public class DE6Script extends AbstractMizerScript {
         private final List<ScriptDirectiveProcessor> processors = new ArrayList<>();
         private LookupTable lookupTable = new LookupTable();
 
-        public Builder() {}
-        public Builder statement( String statement) {
+        public Builder() {
+        }
+
+        public Builder statement(String statement) {
             statements.add(statement);
             return this;
         }
-        public Builder statements( List<String> statements) {
+
+        public Builder statements(List<String> statements) {
             this.statements.addAll(statements);
             return this;
         }
-        public Builder statements( Reader reader) throws IOException {
+
+        public Builder statements(Reader reader) throws IOException {
             statements.addAll(readLines(reader));
             return this;
         }
+
         public Builder processor(ScriptDirectiveProcessor processor) {
             processors.add(processor);
             return this;
         }
-        public Builder lookupTable( LookupTable lookupTable) {
+
+        public Builder lookupTable(LookupTable lookupTable) {
             this.lookupTable = lookupTable;
             return this;
         }
-        public Builder lookupTable( Reader reader) throws MizerException {
+
+        public Builder lookupTable(Reader reader) throws MizerException {
             try {
                 this.lookupTable = new LookupTable(reader);
                 return this;
@@ -97,7 +105,8 @@ public class DE6Script extends AbstractMizerScript {
                 throw new MizerException(e);
             }
         }
-        public Builder lookupTable( File file) throws MizerException {
+
+        public Builder lookupTable(File file) throws MizerException {
             try {
                 this.lookupTable = new LookupTable(file);
                 return this;
@@ -105,7 +114,8 @@ public class DE6Script extends AbstractMizerScript {
                 throw new MizerException(e);
             }
         }
-        public Builder lookupTable( InputStream inputStream) throws MizerException {
+
+        public Builder lookupTable(InputStream inputStream) throws MizerException {
             try {
                 this.lookupTable = new LookupTable(inputStream);
                 return this;
@@ -113,7 +123,8 @@ public class DE6Script extends AbstractMizerScript {
                 throw new MizerException(e);
             }
         }
-        public Builder statements( InputStream inputStream) throws MizerException {
+
+        public Builder statements(InputStream inputStream) throws MizerException {
             try {
                 statements.addAll(readLines(inputStream));
                 return this;
@@ -121,9 +132,11 @@ public class DE6Script extends AbstractMizerScript {
                 throw new MizerException(e);
             }
         }
-        protected List<String> readLines( InputStream is) throws IOException {
-            return readLines( new InputStreamReader( is));
+
+        protected List<String> readLines(InputStream is) throws IOException {
+            return readLines(new InputStreamReader(is));
         }
+
         protected List<String> readLines(Reader reader) throws IOException {
             try (BufferedReader br = new BufferedReader(reader)) {
                 return br.lines().collect(Collectors.toList());

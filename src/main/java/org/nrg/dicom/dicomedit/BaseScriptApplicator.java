@@ -28,7 +28,7 @@ import java.util.Set;
 
 /**
  * The entry point into the library.
- *
+ * <p>
  * The applicator parses the script on creation. Dicom objects are modified by calling the applicator's apply methods.
  */
 public class BaseScriptApplicator implements ScriptApplicatorI {
@@ -44,7 +44,7 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
      */
     private BaseScriptApplicator(MizerContextWithScript context) throws MizerException {
         script = new DE6Script.Builder().statements(context.getScript()).build();
-        visitor = new DicomEditParseTreeVisitor();
+        visitor = new DicomEditParseTreeVisitor(script);
 
         // script may contain functions with "hidden" parameters. They can be manipulated programmatically
         // as variables.
@@ -57,24 +57,13 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
     }
 
     /**
-     * Construct the applicator from the specified anon-script stream.
-     *
-     * @param in {@link InputStream} to anon-script.
-     *
-     * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
-     */
-    private BaseScriptApplicator(InputStream in) throws MizerException {
-        this(new DE6Script.Builder().statements(in).build());
-    }
-
-    /**
      * Construct the applicator with the specified anon-script.
      *
      * @param script
      */
     private BaseScriptApplicator(DE6Script script) {
         this.script = script;
-        visitor = new DicomEditParseTreeVisitor();
+        visitor = new DicomEditParseTreeVisitor(script);
     }
 
     public static BaseScriptApplicator getInstance(DE6Script script) throws MizerException {
@@ -146,7 +135,6 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
      * No exceptions are thrown. Users must check the {@link AnonymizationResult} for status.
      *
      * @param dicomObject The DICOM object.
-     *
      * @return {@link AnonymizationResult} encapsulates the modified DicomObject and processing details.
      */
     @Override
@@ -157,7 +145,7 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
                 logger.trace("Applying script to Dicom object: {}", dicomObject);
             }
             visitor.setDicomObject(dicomObject);
-            visitor.visit( script.getParseTree());
+            visitor.visit(script.getParseTree());
             if (logger.isTraceEnabled()) {
                 logger.trace("Edited Dicom object: {}", dicomObject);
             }
@@ -165,7 +153,9 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
         } catch (RejectedInstanceException re) {
             return new AnonymizationResultReject(dicomObject, re.getMessage());
         } catch (Exception e) {
-            return new AnonymizationResultError(dicomObject, e.getMessage());
+            logger.error("Failed to apply script", e);
+            return new AnonymizationResultError(visitor.getDicomObject(),
+                    e.getMessage() == null ? e.getClass().getName() : e.getMessage());
         }
     }
 
@@ -183,7 +173,6 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
      * Return the {@link Variable} with the specified name.
      *
      * @param name The name of the variable.
-     *
      * @return {@link Variable} the value of the named variable, null if it does not exist.
      */
     @Override
@@ -195,7 +184,6 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
      * Return the {@link AbstractMizerValue} of the defined variable with the specified name.
      *
      * @param name The name of the variable.
-     *
      * @return {@link AbstractMizerValue} the value of the named variable, null if the variable is not defined.
      */
     @Override
@@ -206,7 +194,7 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Maximum tag value potentially required for or modified by this operation.
-     *
+     * <p>
      * Punt for now and assume everything up to Pixel Data is allowed.
      *
      * @return The value of the top tag.
@@ -218,23 +206,22 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Apply the script to the provided dcm4che2 dicom object.
-     *
+     * <p>
      * This is for backwards compatibility with anonymize package.
      *
      * @param matchFile   TODO:  What is this? Ignored for now.
      * @param dicomObject The DICOM object to be processed.
-     *
      * @throws MizerException When an error occurs creating a DICOM object from the submitted file.
      */
     @Override
     public void apply(final File matchFile, final DicomObject dicomObject) throws MizerException {
-        DicomObjectI de_dobj = DicomObjectFactory.newInstance( matchFile, dicomObject);
+        DicomObjectI de_dobj = DicomObjectFactory.newInstance(matchFile, dicomObject);
         apply(de_dobj);
     }
 
     /**
      * Return a map with variables.
-     *
+     * <p>
      * For compatibility with anonymize package which hardcodes use of dcm4che2.
      *
      * @return The variables for the script application.
@@ -246,7 +233,7 @@ public class BaseScriptApplicator implements ScriptApplicatorI {
 
     /**
      * Set a variable.
-     *
+     * <p>
      * TODO: will want a "Variable" version too?
      *
      * @param name  The name of the variable to set.
